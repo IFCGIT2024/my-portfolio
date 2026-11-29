@@ -8,9 +8,9 @@ class InputValidator{
  static validate(m,input,c,d){
   if(E.terminal(m,c))return {ok:false,error:"This machine has halted. Check your attempt or reset."};
   if(m.type==="tm"){
-   const missing=[];if(!this.alphabet(m).includes(d.write))missing.push("write symbol");if(![-1,1].includes(d.move))missing.push("head direction (L or R)");if(!m.states.includes(d.state))missing.push("next state");
+   const missing=[];if(d.write!=="keep"&&!this.alphabet(m).includes(d.write))missing.push("write symbol or Keep");if(![-1,1].includes(d.move))missing.push("head direction (L or R)");if(!m.states.includes(d.state))missing.push("next state");
    if(missing.length)return {ok:false,error:"Choose "+missing.join(" and ")+"."};
-   return {ok:true,value:{write:d.write,move:d.move,state:d.state}};
+   return {ok:true,value:{write:d.write==="keep"?E.read(c):d.write,move:d.move,state:d.state}};
   }
   if(!Number.isInteger(d.pc)||d.pc< -1||d.pc>=m.program.length)return {ok:false,error:"Select the next instruction or HALTED."};
   if(!Array.isArray(d.r)||d.r.length!==m.n||!d.r.every(nat))return {ok:false,error:"Every register must contain a nonnegative whole number."};

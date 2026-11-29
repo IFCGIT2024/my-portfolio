@@ -4,7 +4,7 @@ const copy=E.copy;
 const nat=x=>typeof x==="string"&&/^\d+$/.test(x.trim())&&Number.isSafeInteger(Number(x));
 class InputValidator{
  static alphabet(m){return [...new Set(m.groups.flatMap(([s,reads,t,w])=>[...reads,...(w===null?[]:[w])]))];}
- static draft(m,c){return m.type==="tm"?{write:E.read(c),move:null,state:null}:{pc:null,r:c.r.map(String),ip:String(c.ip),out:c.out.join(",")};}
+ static draft(m,c){return m.type==="tm"?{write:null,move:null,state:null}:{pc:null,r:c.r.map(String),ip:String(c.ip),out:c.out.join(",")};}
  static validate(m,input,c,d){
   if(E.terminal(m,c))return {ok:false,error:"This machine has halted. Check your attempt or reset."};
   if(m.type==="tm"){
@@ -52,6 +52,7 @@ class TraceSession{
   const next=ConfigurationUpdater.apply(this.m,this.history.current,v.value);
   this.history.append(next);this.draft=InputValidator.draft(this.m,next);return {ok:true,kind:"save"};
  }
+ undo(){if(this.revealed||this.history.frames.length<=1)return false;this.history.truncate(this.history.frames.length-2);this.draft=InputValidator.draft(this.m,this.history.current);return true;}
  reset(){this.history=new TraceHistory(this.m,this.input);this.draft=InputValidator.draft(this.m,this.history.current);this.revealed=false;}
  check(){this.revealed=true;let first=-1;for(let i=0;i<Math.max(this.history.frames.length,this.reference.length);i++){if(!E.same(this.m,this.history.frames[i],this.reference[i])){first=i;break;}}return {first,perfect:first<0,incomplete:first===this.history.frames.length&&this.history.frames.length<this.reference.length};}
  resume(first){if(first>=0&&first<this.history.frames.length)this.history.truncate(first-1);else this.history.go(this.history.frames.length-1);this.draft=InputValidator.draft(this.m,this.history.current);this.revealed=false;}

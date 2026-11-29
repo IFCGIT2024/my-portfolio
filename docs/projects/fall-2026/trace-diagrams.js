@@ -65,7 +65,7 @@ function edges(m,id){
  const grouped={};for(const rule of m.groups){const key=rule[0]+":"+rule[2];(grouped[key]??=[]).push(rule);}
  if(Object.keys(grouped).length!==Object.keys(layout.e).length||Object.keys(grouped).some(k=>!layout.e[k]))throw Error("Diagram routes do not match rules: "+id);
  if(m.states.some(k=>!layout.n[k])||Object.keys(layout.n).length!==m.states.length)throw Error("Diagram nodes do not match states: "+id);
- return Object.entries(grouped).map(([key,rs])=>({key,from:rs[0][0],to:rs[0][2],route:layout.e[key],rules:rs,labels:rs.map(r=>[...r[1]].map(E.fmt).join(",")+" → "+(r[3]===null?"same":E.fmt(r[3]))+", "+(r[4]===1?"R":"L"))}));
+ return Object.entries(grouped).map(([key,rs])=>({key,from:rs[0][0],to:rs[0][2],route:layout.e[key],rules:rs,labels:rs.map(r=>[...r[1]].map(E.fmt).join(",")+(r[3]===null?" → ":" → "+E.fmt(r[3])+", ")+(r[4]===1?"R":"L"))}));
 }
 function render(m,id,c,draft,prefix="main"){
  const l=layouts[id],arrows=edges(m,id),arrow=prefix+"-arrow",hot=prefix+"-current";

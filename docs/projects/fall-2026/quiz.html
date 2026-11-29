@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fall 2026 Practice Test</title>
-  <link rel="stylesheet" href="style.css?v=2122-concepts-1">
+  <link rel="stylesheet" href="style.css?v=2115-module3-1">
 </head>
 <body>
   <nav class="topbar">
@@ -12,6 +12,11 @@
     <span id="nav-course">Practice Test</span>
   </nav>
   <main class="quiz-shell">
+    <nav id="2115-course-links" class="quiz-links hidden" aria-label="CSCI 2115 modules">
+      <a id="module1-nav" class="secondary-button" href="quiz.html?course=2115">Module 1</a>
+      <a class="secondary-button" href="../cfl-lab/index.html">Context-free languages</a>
+      <a id="module3-nav" class="secondary-button" href="quiz.html?course=2115&amp;quiz=module3">Module 3</a>
+    </nav>
     <nav id="course-quizzes" class="quiz-links hidden" aria-label="CSCI 2122 quizzes">
       <a class="secondary-button" href="basics.html">Basics drill</a>
       <a class="secondary-button" href="drill.html">Full-pass trainer</a>
@@ -30,6 +35,10 @@
       <p class="eyebrow" id="course-code"></p>
       <h1 id="course-title"></h1>
       <p id="course-description" class="muted"></p>
+      <div id="module3-resources" class="quiz-links hidden">
+        <a class="secondary-button" href="module3-study-guide.html">Printable study guide</a>
+        <a class="secondary-button" href="module3-coverage.html">Topic coverage &amp; review notes</a>
+      </div>
 
       <div class="setup-block">
         <div class="row-between">
@@ -41,10 +50,26 @@
           <button id="select-2115-assignment" class="secondary-button" type="button">Assignment style (140)</button>
           <button id="select-2115-all" class="secondary-button" type="button">All 450</button>
         </div>
+        <div id="module3-presets" class="topic-presets hidden" aria-label="Module 3 topic groups">
+          <button id="select-m3-all" class="secondary-button" type="button">All topics</button>
+          <button id="select-m3-tm" class="secondary-button" type="button">Turing machines</button>
+          <button id="select-m3-ram" class="secondary-button" type="button">RAM</button>
+          <button id="select-m3-dec" class="secondary-button" type="button">Computability</button>
+          <button id="select-m3-complexity" class="secondary-button" type="button">Complexity classes</button>
+          <button id="select-m3-npc" class="secondary-button" type="button">NP-completeness &amp; halting</button>
+        </div>
         <div id="section-options" class="section-options"></div>
       </div>
 
       <div class="settings-row">
+        <label id="kind-setting" class="hidden">
+          Question type
+          <select id="question-kind">
+            <option value="all">Recall + application</option>
+            <option value="recall">Recall &amp; definitions</option>
+            <option value="application">Apply the ideas</option>
+          </select>
+        </label>
         <label>
           Questions
           <select id="question-count"></select>
@@ -62,6 +87,7 @@
         </label>
       </div>
 
+      <p id="eligible-count" class="muted hidden" aria-live="polite"></p>
       <p id="setup-message" class="error" role="alert"></p>
       <button id="start-button" class="primary-button" type="button">Start practice test</button>
     </section>
@@ -72,11 +98,13 @@
         <span id="topic-text" class="topic-pill"></span>
       </div>
       <div class="progress-track"><div id="progress-fill"></div></div>
-      <h1 id="question-text" class="question-text"></h1>
+      <h1 id="question-text" class="question-text" tabindex="-1"></h1>
       <div id="question-support" class="question-support hidden"></div>
+      <details id="question-hint" class="quiz-context hidden"><summary>Show a hint</summary><p id="hint-text"></p></details>
       <div id="answer-options" class="answer-options"></div>
       <div id="feedback" class="feedback hidden" aria-live="polite"></div>
       <button id="next-button" class="primary-button hidden" type="button">Next question</button>
+      <button id="back-to-topics" class="text-button" type="button">Back to topics</button>
     </section>
 
     <section id="results" class="panel hidden">
@@ -88,6 +116,7 @@
       </div>
       <div id="breakdown" class="breakdown"></div>
       <div class="result-actions">
+        <button id="retry-missed-button" class="primary-button hidden" type="button">Retry missed questions</button>
         <button id="retry-button" class="primary-button" type="button">Practice again</button>
         <a class="secondary-button" href="index.html">Choose another course</a>
       </div>
@@ -99,7 +128,8 @@
       <a class="secondary-button" href="index.html">Return to the hub</a>
     </section>
   </main>
-  <script src="quiz.js?v=2122-concepts-1"></script>
+  <script src="quiz.js?v=2115-module3-1"></script>
 </body>
 </html>
+
 

@@ -4,6 +4,40 @@ This directory is intentionally self-contained. `index.html` is the course hub a
 
 Each course owns one file in `data/`: `2115.json`, `2122.json`, `2134.json`, or `2141.json`.
 
+## CSCI 2115 Module 3 — 2026-11-29
+
+`quiz.html?course=2115&quiz=module3` adds 350 multiple-choice questions to the
+shared review engine: 75 on Turing machines, 45 on RAMs, 65 on computability,
+105 on complexity classes, and 60 on NP-completeness and halting. The bank
+contains 87 recall/definition questions and 263 application questions. All 50
+supplied learning-objective and key-topic bullets map to at least seven
+questions in `data/2115-module3-audit.json`.
+
+The source of truth is `data/2115-module3.json`. Each question has a stable ID,
+four options, a zero-based answer index, a closed optional hint, an explanation,
+source PDF pages, and coverage tags. Stems are self-contained and require no
+unseen diagrams. Topic groups, finer topic selection, recall/application filters,
+ordered or random sessions, optional choice shuffling, and missed-only retry
+support both initial study and mixed review. This route does not save sessions.
+
+`module3-study-guide.html` contains questions only. Its separate answer key uses
+the stored option order, and `module3-coverage.html` documents coverage,
+worked examples, and corrections to ambiguous or simplified source claims.
+The original PDFs are not republished. Content received both author review and
+independent review, including arithmetic and reduction witnesses.
+
+Rebuild the static pages and validate from the repository root:
+
+```sh
+python3 docs/projects/fall-2026/scripts/build-module3.py
+python3 docs/projects/fall-2026/tests/validate-module3.py
+node --test docs/projects/fall-2026/tests/quiz-engine.test.cjs
+```
+
+Shared-engine tests exercise every Module 3 answer with fixed and shuffled
+options, hidden feedback, topic/type filters, single-attempt scoring, and retry
+selection, along with the existing course routes.
+
 ## CSCI 2122 C syntax repetition
 
 `syntax.html` adds a dedicated multiple-choice memorization drill, linked from the
@@ -421,3 +455,4 @@ targeted retries, and restored sessions. The DOM harness renders and answers all
 self-rating, navigation, incomplete submissions, load/storage failures, and
 literal rendering of code-like user input. Shared-engine regressions cover A1
 and all other course routes. Browser inspection supplements these logic checks.
+

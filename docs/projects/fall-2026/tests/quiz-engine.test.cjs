@@ -45,6 +45,7 @@ class Element {
 async function load(query, failFetch=false) {
   const els = Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element(m[1])]));
   els['practice-order'].value = 'study';
+  els['question-kind'].value = 'all';
   const links = ['general','a1'].map(v => {const e=new Element();e.dataset.quiz=v;return e;});
   const select = selector => {
     if (selector === '#course-quizzes a') return links;
@@ -124,3 +125,91 @@ test('other course routes, 2115 presets and table support, and load errors',asyn
   }
   const e=await load('?course=2122&quiz=a1',true);assert.match(e['error-message'].textContent,/503/);
 });
+
+const module3Path = path.join(root, 'data/2115-module3.json');
+const module3 = JSON.parse(fs.readFileSync(module3Path, 'utf8'));
+const module3ById = new Map(module3.questions.map(q=>[q.id,q]));
+const currentModule3 = e => module3ById.get(e['progress-text'].textContent.split(' · ').pop());
+
+for (const shuffle of [false,true]) test(`all 350 Module 3 questions: hidden answers, correct scoring, sources; shuffle=${shuffle}`,async()=>{
+  const e=await load('?course=2115&quiz=module3');
+  assert.match(e['course-description'].textContent,/350 questions/);
+  assert.ok(e['2115-presets'].classList.contains('hidden'));
+  assert.ok(!e['module3-presets'].classList.contains('hidden'));
+  assert.ok(!e['practice-order-setting'].classList.contains('hidden'));
+  e['question-count'].value='350';e['shuffle-options'].checked=shuffle;e['start-button'].fire('click');
+  const seen=new Set();
+  for(const q of module3.questions) {
+    assert.equal(currentModule3(e).id,q.id);
+    seen.add(q.id);
+    assert.equal(buttons(e).length,4);
+    assert.equal(e['question-text'].textContent,q.question);
+    assert.ok(e['feedback'].classList.contains('hidden'));
+    assert.equal(e['feedback'].textContent,'');
+    assert.equal(e['question-hint'].open,false);
+    assert.equal(e['hint-text'].textContent,q.hint);
+    assert.ok(buttons(e).every(b=>!b.classList.contains('correct')&&!b.classList.contains('wrong')));
+    buttons(e).find(b=>Number(b.dataset.originalIndex)===q.correct).fire('click');
+    assert.ok(e['feedback'].classList.contains('correct'));
+    assert.ok(e['feedback'].innerHTML.includes('Source:'));
+    assert.ok(buttons(e).every(b=>b.disabled));
+    e['next-button'].fire('click');
+  }
+  assert.equal(seen.size,350);
+  assert.equal(e['score-percent'].textContent,'100%');
+  assert.equal(e['score-fraction'].textContent,'350 of 350 correct');
+  assert.ok(e['retry-missed-button'].classList.contains('hidden'));
+});
+
+test('Module 3 lecture and recall/application filters select exactly the eligible questions',async()=>{
+  const e=await load('?course=2115&quiz=module3');
+  for(const lecture of ['tm','ram','dec','complexity','npc']) {
+    e[`select-m3-${lecture}`].fire('click');
+    for(const kind of ['all','recall','application']) {
+      e['question-kind'].value=kind;e['question-kind'].fire('change');
+      const expected=module3.questions.filter(q=>q.lecture===lecture&&(kind==='all'||q.kind===kind));
+      assert.match(e['eligible-count'].textContent,new RegExp(`^${expected.length} questions`));
+      e['question-count'].value=String(expected.length);e['start-button'].fire('click');
+      for(const q of expected) {
+        assert.equal(currentModule3(e).id,q.id);
+        buttons(e).find(b=>Number(b.dataset.originalIndex)===q.correct).fire('click');
+        e['next-button'].fire('click');
+      }
+      assert.equal(e['score-percent'].textContent,'100%');
+      e['retry-button'].fire('click');
+    }
+  }
+  e['select-m3-all'].fire('click');e['question-kind'].value='all';e['question-kind'].fire('change');
+  assert.match(e['eligible-count'].textContent,/^350 questions/);
+});
+
+test('Module 3 scores once, retries only missed questions, and resets hint/feedback',async()=>{
+  const e=await load('?course=2115&quiz=module3');
+  e['question-count'].value='5';e['shuffle-options'].checked=true;e['start-button'].fire('click');
+  const missed=[];
+  for(let i=0;i<5;i++) {
+    const q=currentModule3(e), isWrong=i%2===0;
+    if(isWrong) missed.push(q.id);
+    const b=buttons(e).find(b=>Number(b.dataset.originalIndex)===(q.correct+(isWrong?1:0))%4);
+    e['question-hint'].open=true;
+    b.fire('click');
+    // Also invoke the original callback twice to verify the scoring guard.
+    b.events.click[0]();
+    e['next-button'].fire('click');
+    if(i<4) assert.equal(e['question-hint'].open,false);
+  }
+  assert.equal(e['score-fraction'].textContent,'2 of 5 correct');
+  assert.ok(!e['retry-missed-button'].classList.contains('hidden'));
+  e['retry-missed-button'].fire('click');
+  for(const id of missed) {
+    const q=currentModule3(e);assert.equal(q.id,id);
+    assert.ok(e['feedback'].classList.contains('hidden'));
+    buttons(e).find(b=>Number(b.dataset.originalIndex)===q.correct).fire('click');
+    e['next-button'].fire('click');
+  }
+  assert.equal(e['score-fraction'].textContent,'3 of 3 correct');
+  assert.ok(e['retry-missed-button'].classList.contains('hidden'));
+  e['retry-button'].fire('click');e['toggle-all'].fire('click');e['start-button'].fire('click');
+  assert.match(e['setup-message'].textContent,/Select at least one topic/);
+});
+

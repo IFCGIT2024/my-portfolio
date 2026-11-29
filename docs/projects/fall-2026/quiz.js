@@ -6,7 +6,8 @@
   const course = params.get("course");
   const quiz = params.get("quiz");
   const isA1 = course === "2122" && quiz === "a1";
-  const state = { bank: null, questions: [], index: 0, score: 0, stats: {} };
+  const isModule3 = course === "2115" && quiz === "module3";
+  const state = { bank: null, questions: [], index: 0, score: 0, stats: {}, missed: [], answered: false };
   const $ = (id) => document.getElementById(id);
 
   const shuffle = (items) => {
@@ -124,12 +125,12 @@
       fail("Choose one of the four courses from the Fall 2026 hub.");
       return;
     }
-    if (quiz && !isA1) {
+    if (quiz && !isA1 && !isModule3) {
       fail("This quiz is not available for the selected course. Choose a quiz from the Fall 2026 hub.");
       return;
     }
     try {
-      const response = await fetch(`data/${course}${isA1 ? "-a1" : ""}.json`, { cache: "no-store" });
+      const response = await fetch(`data/${course}${isA1 ? "-a1" : isModule3 ? "-module3" : ""}.json`, { cache: "no-store" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       state.bank = await response.json();
       if (course === "2115" && Array.isArray(state.bank.questionFiles)) {
@@ -137,6 +138,18 @@
       }
       if (!Array.isArray(state.bank.questions) || state.bank.questions.length === 0) {
         throw new Error("The question list is empty.");
+      }
+      if (isModule3) {
+        const ids = new Set();
+        if (state.bank.questions.length !== state.bank.expectedCount) throw new Error("The Module 3 question count is incomplete.");
+        for (const q of state.bank.questions) {
+          if (!q.id || ids.has(q.id) || !Array.isArray(q.options) || q.options.length !== 4
+              || !Number.isInteger(q.correct) || q.correct < 0 || q.correct > 3
+              || !q.question || !q.explanation || !q.section || !["recall", "application"].includes(q.kind)) {
+            throw new Error(`Invalid Module 3 question: ${q.id || "missing ID"}`);
+          }
+          ids.add(q.id);
+        }
       }
       renderSetup();
     } catch (error) {
@@ -149,15 +162,21 @@
     $("shuffle-options").checked = course !== "2115";
     $("quiz-context").querySelector("summary").textContent = isA1
       ? "C practice notes and assumptions"
-      : course === "2115" ? "Module 1 source scope" : "Practice notes";
+      : isModule3 ? "Module 3 scope and notation" : course === "2115" ? "Module 1 source scope" : "Practice notes";
     document.title = `${code} Practice Test`;
     $("nav-course").textContent = code;
     $("course-code").textContent = code;
     $("course-title").textContent = title;
     $("course-description").textContent = `${description} ${questions.length} questions available.`;
     $("course-quizzes").classList.toggle("hidden", course !== "2122");
-    $("2115-presets").classList.toggle("hidden", course !== "2115");
-    $("practice-order-setting").classList.toggle("hidden", !isA1);
+    $("2115-presets").classList.toggle("hidden", course !== "2115" || isModule3);
+    $("2115-course-links").classList.toggle("hidden", course !== "2115");
+    $(isModule3 ? "module3-nav" : "module1-nav").setAttribute("aria-current", "page");
+    $("module3-presets").classList.toggle("hidden", !isModule3);
+    $("module3-resources").classList.toggle("hidden", !isModule3);
+    $("kind-setting").classList.toggle("hidden", !isModule3);
+    $("eligible-count").classList.toggle("hidden", !isModule3);
+    $("practice-order-setting").classList.toggle("hidden", !isA1 && !isModule3);
     document.querySelectorAll("#course-quizzes a").forEach((link) => {
       const active = link.dataset.quiz === (isA1 ? "a1" : "general");
       if (active) link.setAttribute("aria-current", "page");
@@ -185,7 +204,8 @@
 
   function eligibleQuestions() {
     const sections = new Set(selectedSections());
-    return state.bank.questions.filter((q) => sections.has(q.section));
+    const kind = isModule3 ? $("question-kind").value : "all";
+    return state.bank.questions.filter((q) => sections.has(q.section) && (kind === "all" || q.kind === kind));
   }
 
   function updateCountOptions() {
@@ -195,6 +215,7 @@
     $("question-count").innerHTML = choices.map((n) => `<option value="${n}">${n === available ? `All ${n}` : n}</option>`).join("");
     if (choices.length) $("question-count").value = String(choices[Math.min(1, choices.length - 1)]);
     $("setup-message").textContent = "";
+    if (isModule3) $("eligible-count").textContent = `${available} questions match these topics and question type.`;
     $("toggle-all").textContent = selectedSections().length === document.querySelectorAll("#section-options input").length ? "Deselect all" : "Select all";
   }
 
@@ -205,11 +226,12 @@
       return;
     }
     const count = Math.min(Number($("question-count").value), pool.length);
-    const orderedStudy = isA1 && $("practice-order").value === "study";
+    const orderedStudy = (isA1 || isModule3) && $("practice-order").value === "study";
     state.questions = (orderedStudy ? pool : shuffle(pool)).slice(0, count);
     state.index = 0;
     state.score = 0;
     state.stats = {};
+    state.missed = [];
     state.questions.forEach((q) => { state.stats[q.section] ??= { correct: 0, total: 0 }; });
     show("quiz");
     renderQuestion();
@@ -227,6 +249,7 @@
 
   function renderQuestion() {
     const question = state.questions[state.index];
+    state.answered = false;
     const shouldShuffle = $("shuffle-options").checked;
     const correctIndices = getCorrectIndices(question);
     const isMulti = correctIndices.length > 1;
@@ -237,6 +260,9 @@
     $("topic-text").textContent = question.section;
     $("progress-fill").style.width = `${((state.index + 1) / state.questions.length) * 100}%`;
     $("question-text").textContent = question.question;
+    $("question-hint").classList.toggle("hidden", !isModule3 || !question.hint);
+    $("question-hint").open = false;
+    $("hint-text").textContent = isModule3 ? question.hint || "" : "";
     const support = $("question-support");
     support.innerHTML = (question.code ? `<pre class="question-code" aria-label="C code"><code>${escapeHtml(question.code)}</code></pre>` : "")
       + (question.table ? renderStudyTable(question.table) : "");
@@ -245,6 +271,7 @@
     $("feedback").textContent = "";
     $("next-button").classList.add("hidden");
     $("answer-options").innerHTML = "";
+    $("question-text").focus?.();
 
     options.forEach((option, displayIndex) => {
       const button = document.createElement("button");
@@ -289,6 +316,8 @@
   }
 
   function submitAnswer(question, selectedIndices) {
+    if (state.answered) return;
+    state.answered = true;
     const correctIndices = getCorrectIndices(question);
     const isCorrect = sameAnswerSet(selectedIndices, correctIndices);
     const selectedSet = new Set(selectedIndices);
@@ -298,7 +327,7 @@
     if (isCorrect) {
       state.score += 1;
       state.stats[question.section].correct += 1;
-    }
+    } else state.missed.push(question);
 
     document.querySelectorAll(".answer-button").forEach((button) => {
       const originalIndex = Number(button.dataset.originalIndex);
@@ -340,6 +369,8 @@
     $("result-heading").textContent = percent >= 90 ? "Excellent exam-level accuracy." : percent >= 70 ? "Solid start—target the weak topics next." : "This bank found useful review targets.";
     $("score-percent").textContent = `${percent}%`;
     $("score-fraction").textContent = `${state.score} of ${total} correct`;
+    $("retry-missed-button").classList.toggle("hidden", !isModule3 || state.missed.length === 0);
+    $("retry-missed-button").textContent = `Retry missed questions (${state.missed.length})`;
     $("breakdown").innerHTML = Object.entries(state.stats).map(([section, score]) => `
       <div class="breakdown-row">
         <span>${escapeHtml(section)}</span>
@@ -350,13 +381,32 @@
   }
 
   function select2115Group(group) {
-    if (course !== "2115") return;
+    if (course !== "2115" || isModule3) return;
     const inputs = [...document.querySelectorAll("#section-options input")];
     inputs.forEach((input) => {
       input.checked = group === "all"
         || input.value.startsWith(group === "core" ? "Core — " : "Assignment — ");
     });
     updateCountOptions();
+  }
+
+  function selectModule3Lecture(lecture) {
+    if (!isModule3) return;
+    const sections = new Set(state.bank.questions.filter((q) => lecture === "all" || q.lecture === lecture).map((q) => q.section));
+    document.querySelectorAll("#section-options input").forEach((input) => { input.checked = sections.has(input.value); });
+    updateCountOptions();
+  }
+
+  function retryMissed() {
+    if (!isModule3 || !state.missed.length) return;
+    state.questions = [...state.missed];
+    state.missed = [];
+    state.index = 0;
+    state.score = 0;
+    state.stats = {};
+    state.questions.forEach((q) => { state.stats[q.section] ??= { correct: 0, total: 0 }; });
+    show("quiz");
+    renderQuestion();
   }
 
   function toggleAllSections() {
@@ -374,9 +424,16 @@
   $("start-button").addEventListener("click", startQuiz);
   $("next-button").addEventListener("click", nextQuestion);
   $("retry-button").addEventListener("click", () => show("setup"));
+  $("back-to-topics").addEventListener("click", () => show("setup"));
+  $("retry-missed-button").addEventListener("click", retryMissed);
+  $("question-kind").addEventListener("change", updateCountOptions);
+  ["all", "tm", "ram", "dec", "complexity", "npc"].forEach((lecture) => {
+    $(`select-m3-${lecture}`).addEventListener("click", () => selectModule3Lecture(lecture));
+  });
   $("toggle-all").addEventListener("click", toggleAllSections);
   $("select-2115-core").addEventListener("click", () => select2115Group("core"));
   $("select-2115-assignment").addEventListener("click", () => select2115Group("assignment"));
   $("select-2115-all").addEventListener("click", () => select2115Group("all"));
   loadBank();
 })();
+

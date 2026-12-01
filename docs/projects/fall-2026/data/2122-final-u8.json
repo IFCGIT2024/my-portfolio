@@ -1,0 +1,613 @@
+{
+ "lecture": 8,
+ "questions": [
+  {
+   "id": "U08-001",
+   "lecture": 8,
+   "section": "Storage duration and allocation",
+   "kind": "list",
+   "question": "Which order matches instruction bytes, file-scope counter, malloc buffer and typical unoptimized local?",
+   "options": [
+    "Static data, code, stack, heap",
+    "Stack, heap, static data, code",
+    "Code, static data, heap, stack",
+    "Heap, stack, code, static data"
+   ],
+   "correct": 2,
+   "explanation": "The course process model distinguishes storage areas; optimized locals may be registers.",
+   "source": "Lecture 8 · Memory management, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-002",
+   "lecture": 8,
+   "section": "Storage duration and allocation",
+   "kind": "list",
+   "question": "Which three lifetime descriptions match automatic, static and allocated objects?",
+   "options": [
+    "Entire program; one instruction; only caller's stack frame",
+    "Block execution; entire program; successful allocation until deallocation",
+    "All survive until the process exits",
+    "Heap; stack; code segment"
+   ],
+   "correct": 1,
+   "explanation": "Lifetime depends on storage duration, not pointer scope.",
+   "source": "Lecture 8 · Memory management, source PDF p. 4 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-003",
+   "lecture": 8,
+   "section": "Storage duration and allocation",
+   "kind": "application",
+   "question": "A function returns a pointer to ordinary local char buffer[32]. Why is later dereference unsafe?",
+   "options": [
+    "The array ceases to exist on function return.",
+    "C does not allow local char arrays.",
+    "The pointer is automatically copied to heap storage.",
+    "The array becomes static."
+   ],
+   "correct": 0,
+   "explanation": "A copied address does not extend the object's lifetime.",
+   "source": "Lecture 8 · Memory management, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-004",
+   "lecture": 8,
+   "section": "Storage duration and allocation",
+   "kind": "application",
+   "question": "A function contains static int visits; return ++visits;. What are the first three results?",
+   "options": [
+    "1, 1, 1",
+    "0, 0, 0",
+    "Indeterminate each time",
+    "1, 2, 3"
+   ],
+   "correct": 3,
+   "explanation": "The static local begins at zero and persists.",
+   "source": "Lecture 8 · Memory management, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-005",
+   "lecture": 8,
+   "section": "Storage duration and allocation",
+   "kind": "application",
+   "question": "A function checks a successful malloc and returns its local pointer p. Which object survives?",
+   "options": [
+    "The allocated object, not the local pointer variable.",
+    "The allocation necessarily lives on the stack.",
+    "Only the pointer variable survives.",
+    "Neither survives."
+   ],
+   "correct": 0,
+   "explanation": "The caller receives the address by value.",
+   "source": "Lecture 8 · Memory management, source PDF p. 7 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-006",
+   "lecture": 8,
+   "section": "Storage duration and allocation",
+   "kind": "list",
+   "question": "Which list matches malloc, calloc, realloc and free?",
+   "options": [
+    "Allocate zeroed bytes; release; resize stack; allocate register",
+    "Allocate uninitialized bytes; allocate zeroed bytes; resize allocation; release allocation",
+    "Free; resize; zero; allocate",
+    "Resize; allocate pointers only; initialize structs; return length"
+   ],
+   "correct": 1,
+   "explanation": "calloc clears allocated bytes; malloc does not.",
+   "source": "Lecture 8 · Memory management, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-007",
+   "lecture": 8,
+   "section": "Storage duration and allocation",
+   "kind": "application",
+   "question": "For a nonzero new_size, why store realloc(p,new_size) in a temporary?",
+   "options": [
+    "If it fails, the old allocation remains valid and p is still available.",
+    "It always moves storage.",
+    "It always frees p on failure.",
+    "Old p can always be dereferenced after successful realloc."
+   ],
+   "correct": 0,
+   "explanation": "Check before replacing the only address of the allocation.",
+   "source": "Lecture 8 · Memory management, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-008",
+   "lecture": 8,
+   "section": "Storage duration and allocation",
+   "kind": "application",
+   "question": "Which argument may validly be passed to free?",
+   "options": [
+    "An interior pointer p+1",
+    "A previously freed pointer",
+    "Address of an automatic local",
+    "NULL or a live allocation's original pointer"
+   ],
+   "correct": 3,
+   "explanation": "free(NULL) is harmless; only live allocations may be freed.",
+   "source": "Lecture 8 · Memory management, source PDF p. 9 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-009",
+   "lecture": 8,
+   "section": "Storage duration and allocation",
+   "kind": "recall",
+   "question": "What is a memory leak?",
+   "options": [
+    "A null pointer is assigned before allocation.",
+    "A freed node is safely disconnected.",
+    "Allocated storage becomes unreachable or is not released when no longer needed.",
+    "An automatic variable ends its lifetime."
+   ],
+   "correct": 2,
+   "explanation": "Losing the only address prevents release.",
+   "source": "Lecture 8 · Memory management, source PDF p. 10 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-010",
+   "lecture": 8,
+   "section": "Storage duration and allocation",
+   "kind": "application",
+   "question": "Which expression allocates space for n nodes of struct node *p?",
+   "options": [
+    "malloc(n * sizeof *p)",
+    "malloc(n)",
+    "malloc(n * sizeof p) in all cases",
+    "malloc(sizeof n)"
+   ],
+   "correct": 0,
+   "explanation": "sizeof *p measures the node, not the pointer; check size multiplication.",
+   "source": "Lecture 8 · Memory management, source PDF p. 11 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-011",
+   "lecture": 8,
+   "section": "Storage duration and allocation",
+   "kind": "application",
+   "question": "A string has 25 nonzero characters. How many bytes minimally store a full copy?",
+   "options": [
+    "25",
+    "26",
+    "200",
+    "24"
+   ],
+   "correct": 1,
+   "explanation": "Reserve the terminating zero.",
+   "source": "Lecture 8 · Memory management, source PDF p. 11 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-012",
+   "lecture": 8,
+   "section": "Storage duration and allocation",
+   "kind": "application",
+   "question": "Which expression allocates n ints and clears the allocated bytes?",
+   "options": [
+    "calloc(n, sizeof(int))",
+    "calloc(sizeof(int *), 1)",
+    "realloc(NULL, n) necessarily zeroes bytes",
+    "malloc(n)"
+   ],
+   "correct": 0,
+   "explanation": "calloc multiplies count and size and zeroes the bytes.",
+   "source": "Lecture 8 · Memory management, source PDF p. 12 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-013",
+   "lecture": 8,
+   "section": "Storage duration and allocation",
+   "kind": "list",
+   "question": "Which responsibilities accompany heap allocation?",
+   "options": [
+    "Assume success; read uninitialized bytes; forget ownership",
+    "Return local addresses; free interior pointers; ignore errors",
+    "Always allocate one byte; always use static; never free",
+    "Check success; initialize before reading; release owned storage on exit paths"
+   ],
+   "correct": 3,
+   "explanation": "Heap lifetime and failure must be managed.",
+   "source": "Lecture 8 · Memory management, source PDF p. 13-14 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-014",
+   "lecture": 8,
+   "section": "Storage duration and allocation",
+   "kind": "application",
+   "question": "To examine each distinct unordered pair of points exactly once, which loop bounds are correct?",
+   "options": [
+    "0 <= i < j < n",
+    "Only i==j",
+    "0 <= i <= j < n",
+    "Every ordered pair including both (i,j) and (j,i)"
+   ],
+   "correct": 0,
+   "explanation": "Exclude self-pairs and duplicate orderings.",
+   "source": "Lecture 8 · Memory management, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-015",
+   "lecture": 8,
+   "section": "Storage duration and allocation",
+   "kind": "application",
+   "question": "Which quantity preserves the ordering of Euclidean distances without square roots?",
+   "options": [
+    "x1*y1+x2*y2",
+    "(x1−x2)^2+(y1−y2)^2",
+    "(x1−x2)+(y1−y2)",
+    "abs(x1−x2) only"
+   ],
+   "correct": 1,
+   "explanation": "Square root is increasing on nonnegative numbers.",
+   "source": "Lecture 8 · Memory management, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-016",
+   "lecture": 8,
+   "section": "Storage duration and allocation",
+   "kind": "application",
+   "question": "A closest-pair input has one point. What can be concluded?",
+   "options": [
+    "There is no distinct pair; follow the specified error convention if any.",
+    "The program must print distance zero.",
+    "The second point is automatically (0,0).",
+    "The point is its own closest pair."
+   ],
+   "correct": 0,
+   "explanation": "The original exercise does not define output for fewer than two points.",
+   "source": "Lecture 8 · Memory management, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-017",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "Allocate 3 objects of 4 bytes each. Assuming no overflow, how many data bytes are requested?",
+   "options": [
+    "3",
+    "16",
+    "8",
+    "12"
+   ],
+   "correct": 3,
+   "explanation": "Requested bytes = 3 × 4 = 12.",
+   "source": "Lecture 8 · Memory management, source PDF p. 11-15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-018",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "Allocate 4 objects of 8 bytes each. Assuming no overflow, how many data bytes are requested?",
+   "options": [
+    "32",
+    "40",
+    "4",
+    "24"
+   ],
+   "correct": 0,
+   "explanation": "Requested bytes = 4 × 8 = 32.",
+   "source": "Lecture 8 · Memory management, source PDF p. 11-15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-019",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "Allocate 5 objects of 24 bytes each. Assuming no overflow, how many data bytes are requested?",
+   "options": [
+    "5",
+    "120",
+    "96",
+    "144"
+   ],
+   "correct": 1,
+   "explanation": "Requested bytes = 5 × 24 = 120.",
+   "source": "Lecture 8 · Memory management, source PDF p. 11-15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-020",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "Allocate 6 objects of 4 bytes each. Assuming no overflow, how many data bytes are requested?",
+   "options": [
+    "20",
+    "24",
+    "6",
+    "28"
+   ],
+   "correct": 1,
+   "explanation": "Requested bytes = 6 × 4 = 24.",
+   "source": "Lecture 8 · Memory management, source PDF p. 11-15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-021",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "Allocate 7 objects of 8 bytes each. Assuming no overflow, how many data bytes are requested?",
+   "options": [
+    "56",
+    "64",
+    "7",
+    "48"
+   ],
+   "correct": 0,
+   "explanation": "Requested bytes = 7 × 8 = 56.",
+   "source": "Lecture 8 · Memory management, source PDF p. 11-15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-022",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "Allocate 8 objects of 24 bytes each. Assuming no overflow, how many data bytes are requested?",
+   "options": [
+    "8",
+    "216",
+    "168",
+    "192"
+   ],
+   "correct": 3,
+   "explanation": "Requested bytes = 8 × 24 = 192.",
+   "source": "Lecture 8 · Memory management, source PDF p. 11-15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-023",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "Allocate 9 objects of 4 bytes each. Assuming no overflow, how many data bytes are requested?",
+   "options": [
+    "36",
+    "32",
+    "40",
+    "9"
+   ],
+   "correct": 0,
+   "explanation": "Requested bytes = 9 × 4 = 36.",
+   "source": "Lecture 8 · Memory management, source PDF p. 11-15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-024",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "Allocate 10 objects of 8 bytes each. Assuming no overflow, how many data bytes are requested?",
+   "options": [
+    "72",
+    "80",
+    "10",
+    "88"
+   ],
+   "correct": 1,
+   "explanation": "Requested bytes = 10 × 8 = 80.",
+   "source": "Lecture 8 · Memory management, source PDF p. 11-15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-025",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "Allocate 11 objects of 24 bytes each. Assuming no overflow, how many data bytes are requested?",
+   "options": [
+    "288",
+    "11",
+    "264",
+    "240"
+   ],
+   "correct": 2,
+   "explanation": "Requested bytes = 11 × 24 = 264.",
+   "source": "Lecture 8 · Memory management, source PDF p. 11-15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-026",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "Allocate 12 objects of 4 bytes each. Assuming no overflow, how many data bytes are requested?",
+   "options": [
+    "12",
+    "52",
+    "44",
+    "48"
+   ],
+   "correct": 3,
+   "explanation": "Requested bytes = 12 × 4 = 48.",
+   "source": "Lecture 8 · Memory management, source PDF p. 11-15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-027",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "Allocate 13 objects of 8 bytes each. Assuming no overflow, how many data bytes are requested?",
+   "options": [
+    "104",
+    "96",
+    "112",
+    "13"
+   ],
+   "correct": 0,
+   "explanation": "Requested bytes = 13 × 8 = 104.",
+   "source": "Lecture 8 · Memory management, source PDF p. 11-15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-028",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "Allocate 14 objects of 24 bytes each. Assuming no overflow, how many data bytes are requested?",
+   "options": [
+    "312",
+    "336",
+    "14",
+    "360"
+   ],
+   "correct": 1,
+   "explanation": "Requested bytes = 14 × 24 = 336.",
+   "source": "Lecture 8 · Memory management, source PDF p. 11-15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-029",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "How many distinct unordered pairs of 3 points does brute-force i<j examine?",
+   "options": [
+    "6",
+    "9",
+    "3",
+    "4"
+   ],
+   "correct": 2,
+   "explanation": "3×2/2=3.",
+   "source": "Lecture 8 · Memory management, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-030",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "How many distinct unordered pairs of 4 points does brute-force i<j examine?",
+   "options": [
+    "6",
+    "7",
+    "12",
+    "16"
+   ],
+   "correct": 0,
+   "explanation": "4×3/2=6.",
+   "source": "Lecture 8 · Memory management, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-031",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "How many distinct unordered pairs of 5 points does brute-force i<j examine?",
+   "options": [
+    "25",
+    "11",
+    "20",
+    "10"
+   ],
+   "correct": 3,
+   "explanation": "5×4/2=10.",
+   "source": "Lecture 8 · Memory management, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-032",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "How many distinct unordered pairs of 6 points does brute-force i<j examine?",
+   "options": [
+    "30",
+    "36",
+    "15",
+    "16"
+   ],
+   "correct": 2,
+   "explanation": "6×5/2=15.",
+   "source": "Lecture 8 · Memory management, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-033",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "How many distinct unordered pairs of 7 points does brute-force i<j examine?",
+   "options": [
+    "22",
+    "21",
+    "49",
+    "42"
+   ],
+   "correct": 1,
+   "explanation": "7×6/2=21.",
+   "source": "Lecture 8 · Memory management, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-034",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "How many distinct unordered pairs of 8 points does brute-force i<j examine?",
+   "options": [
+    "28",
+    "29",
+    "56",
+    "64"
+   ],
+   "correct": 0,
+   "explanation": "8×7/2=28.",
+   "source": "Lecture 8 · Memory management, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-035",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "How many distinct unordered pairs of 9 points does brute-force i<j examine?",
+   "options": [
+    "81",
+    "72",
+    "37",
+    "36"
+   ],
+   "correct": 3,
+   "explanation": "9×8/2=36.",
+   "source": "Lecture 8 · Memory management, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-036",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "How many distinct unordered pairs of 10 points does brute-force i<j examine?",
+   "options": [
+    "90",
+    "100",
+    "45",
+    "46"
+   ],
+   "correct": 2,
+   "explanation": "10×9/2=45.",
+   "source": "Lecture 8 · Memory management, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-037",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "How many distinct unordered pairs of 11 points does brute-force i<j examine?",
+   "options": [
+    "56",
+    "55",
+    "121",
+    "110"
+   ],
+   "correct": 1,
+   "explanation": "11×10/2=55.",
+   "source": "Lecture 8 · Memory management, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 38–39"
+  },
+  {
+   "id": "U08-038",
+   "lecture": 8,
+   "section": "Allocation and pair-count calculations",
+   "kind": "application",
+   "question": "How many distinct unordered pairs of 12 points does brute-force i<j examine?",
+   "options": [
+    "66",
+    "132",
+    "67",
+    "144"
+   ],
+   "correct": 0,
+   "explanation": "12×11/2=66.",
+   "source": "Lecture 8 · Memory management, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 38–39"
+  }
+ ]
+}

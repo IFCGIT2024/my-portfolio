@@ -1,0 +1,997 @@
+{
+ "lecture": 14,
+ "questions": [
+  {
+   "id": "U14-001",
+   "lecture": 14,
+   "section": "Arrays and address calculation",
+   "kind": "list",
+   "question": "Under the course ABI, what byte sizes correspond to char s[12], int a[5], double d[3], char *p[3]?",
+   "options": [
+    "12,5,3,3",
+    "96,20,24,12",
+    "12,20,24,24",
+    "12,40,24,3"
+   ],
+   "correct": 2,
+   "explanation": "char=1,int=4,double=8,pointer=8. The pointer array does not allocate pointees.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 1-2 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-002",
+   "lecture": 14,
+   "section": "Arrays and address calculation",
+   "kind": "application",
+   "question": "int a[5]={1,5,2,1,3}; base address 100. What is &a[2] and what is a[2]?",
+   "options": [
+    "108, 5",
+    "100, 3",
+    "108, 2",
+    "102, 2"
+   ],
+   "correct": 2,
+   "explanation": "Two four-byte elements from base; index two contains 2.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 3 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-003",
+   "lecture": 14,
+   "section": "Arrays and address calculation",
+   "kind": "application",
+   "question": "For int a[5], which expression can be formed as a one-past stopping pointer but not dereferenced?",
+   "options": [
+    "a−1",
+    "*(a+5) as a value",
+    "a+6",
+    "a+5"
+   ],
+   "correct": 3,
+   "explanation": "Only elements 0–4 exist; one-past is allowed for arithmetic.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 3 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-004",
+   "lecture": 14,
+   "section": "Arrays and address calculation",
+   "kind": "application",
+   "question": "typedef int zip_dig[5]; zip_dig dal, smu, msv; What is guaranteed about these three arrays?",
+   "options": [
+    "Each contains five contiguous ints; their relative placement is not guaranteed.",
+    "They are all contiguous in declaration order necessarily.",
+    "Each array is just one 8-byte pointer.",
+    "They always overlap in memory."
+   ],
+   "correct": 0,
+   "explanation": "Separate objects need not occupy adjacent or ordered locations.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 4 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-005",
+   "lecture": 14,
+   "section": "Arrays and address calculation",
+   "kind": "application",
+   "question": "An int array base is in rdi and a valid widened index in rsi. Which instruction loads one indexed int into eax?",
+   "options": [
+    "leaq (%rdi,%rsi,4),%rax",
+    "movl (%rdi,%rsi,1),%eax",
+    "movl (%rdi,%rsi,4),%eax",
+    "movq (%rdi,%rsi,8),%rax"
+   ],
+   "correct": 2,
+   "explanation": "Scale by four and load four bytes.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-006",
+   "lecture": 14,
+   "section": "Arrays and address calculation",
+   "kind": "application",
+   "question": "A loop converts digits {1,5,2,1,3} to an integer by acc=10*acc+digit. What is acc after the third digit?",
+   "options": [
+    "152",
+    "125",
+    "15",
+    "8"
+   ],
+   "correct": 0,
+   "explanation": "Starting from zero gives 1,15,152.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 6-7 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-007",
+   "lecture": 14,
+   "section": "Arrays and address calculation",
+   "kind": "application",
+   "question": "leal (%rax,%rax,4),%edx computes 5×old accumulator. Then eax loads digit; leal (%rax,%rdx,2),%eax executes. Which expression is computed?",
+   "options": [
+    "2*digit + old accumulator",
+    "The memory address of the digit",
+    "digit + 5*old accumulator",
+    "digit + 10*old accumulator"
+   ],
+   "correct": 3,
+   "explanation": "The second lea adds digit to twice the earlier 5× value.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 7 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-008",
+   "lecture": 14,
+   "section": "Arrays and address calculation",
+   "kind": "application",
+   "question": "Inside void f(int a[5]), what does sizeof a measure under the course ABI?",
+   "options": [
+    "8 bytes, because the parameter adjusts to an int pointer",
+    "20 bytes, because it measures all five ints",
+    "5 bytes",
+    "4 bytes, because it measures one int"
+   ],
+   "correct": 0,
+   "explanation": "Array parameter syntax does not retain array extent as its type.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-009",
+   "lecture": 14,
+   "section": "Arrays and address calculation",
+   "kind": "application",
+   "question": "int sea[4][5] begins at byte address 76. What is the byte address of sea[3][2]?",
+   "options": [
+    "136",
+    "144",
+    "148",
+    "93"
+   ],
+   "correct": 1,
+   "explanation": "76+4*(3*5+2)=144.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-13 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-010",
+   "lecture": 14,
+   "section": "Arrays and address calculation",
+   "kind": "recall",
+   "question": "For T a[R][C], how many bytes of data does the array occupy?",
+   "options": [
+    "R+C+sizeof(T)",
+    "C*sizeof(T)",
+    "R*sizeof(void*)",
+    "R*C*sizeof(T)"
+   ],
+   "correct": 3,
+   "explanation": "There are R full rows of C elements.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 10 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-011",
+   "lecture": 14,
+   "section": "Arrays and address calculation",
+   "kind": "application",
+   "question": "int sea[4][5] begins at 76. Which list gives its row starts?",
+   "options": [
+    "76,96,116,136",
+    "76,81,86,91",
+    "76,100,124,148",
+    "76,80,84,88"
+   ],
+   "correct": 0,
+   "explanation": "Row stride=5*4=20 bytes.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 11-12 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-012",
+   "lecture": 14,
+   "section": "Arrays and address calculation",
+   "kind": "recall",
+   "question": "What formula gives byte address of a[i][j] in contiguous T a[R][C]?",
+   "options": [
+    "base+(i*R+j)*sizeof(T)",
+    "base+i*sizeof(void*)+j",
+    "base+(i*C+j)*sizeof(T)",
+    "base+i+j"
+   ],
+   "correct": 2,
+   "explanation": "The rightmost dimension determines row stride.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 13 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-013",
+   "lecture": 14,
+   "section": "Arrays and address calculation",
+   "kind": "application",
+   "question": "GNU AT&T syntax uses addl for 32-bit operands. Which corrected instruction adds a previously widened rax index into rsi?",
+   "options": [
+    "addq %rax,%rsi",
+    "addl %rax,%rsi",
+    "addb %rax,%rsi",
+    "addq %eax,%esi"
+   ],
+   "correct": 0,
+   "explanation": "The register names must match the instruction width.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-014",
+   "lecture": 14,
+   "section": "Arrays and address calculation",
+   "kind": "application",
+   "question": "For int sea[4][5], which access is guaranteed within declared array bounds?",
+   "options": [
+    "sea[2][5]",
+    "sea[4][-1]",
+    "sea[2][-1]",
+    "sea[3][3]"
+   ],
+   "correct": 3,
+   "explanation": "Each subscript must be valid independently; apparent neighboring addresses do not legalize out-of-bounds indexing.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-015",
+   "lecture": 14,
+   "section": "Row pointers versus inline rows",
+   "kind": "application",
+   "question": "Why does int *univ[3] have an 8-byte slot stride even though its pointees are ints?",
+   "options": [
+    "The array elements are pointers, each eight bytes on Timberlea.",
+    "The declaration allocates three inline rows of eight ints.",
+    "The compiler stores every array's elements eight bytes apart.",
+    "All ints occupy eight bytes."
+   ],
+   "correct": 0,
+   "explanation": "Slot stride is sizeof(int*), not sizeof(int).",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 16 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-016",
+   "lecture": 14,
+   "section": "Row pointers versus inline rows",
+   "kind": "application",
+   "question": "Given a base address of a pointer array, which two data reads implement univ[i][j] if row pointers are not already loaded?",
+   "options": [
+    "Read int at base+4*i, then pointer at int+8*j.",
+    "Read no memory because lea returns the value.",
+    "Read row pointer at base+8*i, then int at pointer+4*j.",
+    "Read only a qword at base+8*(i+j)."
+   ],
+   "correct": 2,
+   "explanation": "First load the row address, then fetch the requested int.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 17-18 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-017",
+   "lecture": 14,
+   "section": "Row pointers versus inline rows",
+   "kind": "application",
+   "question": "Which representation normally allows a[i][j]'s address to be computed from base and fixed stride without loading a row pointer?",
+   "options": [
+    "int a[4][5]",
+    "int *a[4] with independent row allocations",
+    "int **a with independent row allocations",
+    "A pointer table holding arbitrary row addresses"
+   ],
+   "correct": 0,
+   "explanation": "Inline rows occupy contiguous storage.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 18 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-018",
+   "lecture": 14,
+   "section": "Row pointers versus inline rows",
+   "kind": "application",
+   "question": "A diagram provides pointer slots [160]=36, [168]=16, [176]=56; each points to a five-int row. Which raw address is selected by univ[2][3]?",
+   "options": [
+    "64",
+    "80",
+    "172",
+    "68"
+   ],
+   "correct": 3,
+   "explanation": "The third slot holds row address 56; add 3*4=12.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 19 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-019",
+   "lecture": 14,
+   "section": "Row pointers versus inline rows",
+   "kind": "application",
+   "question": "A pointer array has three slots. What is wrong with univ[3][-1]?",
+   "options": [
+    "It always selects the final element of row 2.",
+    "It is valid if the raw address appears in the diagram.",
+    "Accessing slot 3 already exceeds its bounds; no valid row base is obtained.",
+    "Negative inner index repairs the outer index automatically."
+   ],
+   "correct": 2,
+   "explanation": "Both dimensions must be valid under C semantics.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 19 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-020",
+   "lecture": 14,
+   "section": "Row pointers versus inline rows",
+   "kind": "list",
+   "question": "What do int a[4][5] and int *b[4] contain?",
+   "options": [
+    "a contains 20 inline ints; b contains four pointer slots.",
+    "Both contain four pointers to allocated rows.",
+    "a contains five pointers; b contains 4 inline ints.",
+    "Both contain 20 inline ints."
+   ],
+   "correct": 0,
+   "explanation": "Declaration determines the actual stored objects.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 20 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-021",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "int a[4][3] begins at byte address 80 (decimal). What is the byte address of a[1][0]?",
+   "options": [
+    "96",
+    "84",
+    "83",
+    "92"
+   ],
+   "correct": 3,
+   "explanation": "80+(1×3+0)×4=92.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-022",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "long a[5][4] begins at byte address 96 (decimal). What is the byte address of a[2][1]?",
+   "options": [
+    "105",
+    "184",
+    "168",
+    "161"
+   ],
+   "correct": 2,
+   "explanation": "96+(2×4+1)×8=168.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-023",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "char a[6][5] begins at byte address 112 (decimal). What is the byte address of a[3][2]?",
+   "options": [
+    "132",
+    "241",
+    "129",
+    "125"
+   ],
+   "correct": 2,
+   "explanation": "112+(3×5+2)×1=129.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-024",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "int a[7][6] begins at byte address 128 (decimal). What is the byte address of a[4][3]?",
+   "options": [
+    "236",
+    "155",
+    "227",
+    "252"
+   ],
+   "correct": 0,
+   "explanation": "128+(4×6+3)×4=236.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-025",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "long a[4][7] begins at byte address 144 (decimal). What is the byte address of a[2][4]?",
+   "options": [
+    "240",
+    "260",
+    "162",
+    "288"
+   ],
+   "correct": 3,
+   "explanation": "144+(2×7+4)×8=288.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-026",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "char a[5][8] begins at byte address 160 (decimal). What is the byte address of a[2][5]?",
+   "options": [
+    "181",
+    "175",
+    "202",
+    "341"
+   ],
+   "correct": 0,
+   "explanation": "160+(2×8+5)×1=181.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-027",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "int a[6][3] begins at byte address 176 (decimal). What is the byte address of a[2][0]?",
+   "options": [
+    "224",
+    "184",
+    "200",
+    "182"
+   ],
+   "correct": 2,
+   "explanation": "176+(2×3+0)×4=200.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-028",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "long a[7][4] begins at byte address 192 (decimal). What is the byte address of a[2][3]?",
+   "options": [
+    "280",
+    "203",
+    "259",
+    "328"
+   ],
+   "correct": 0,
+   "explanation": "192+(2×4+3)×8=280.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-029",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "char a[4][5] begins at byte address 208 (decimal). What is the byte address of a[3][3]?",
+   "options": [
+    "223",
+    "0",
+    "434",
+    "226"
+   ],
+   "correct": 3,
+   "explanation": "208+(3×5+3)×1=226.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-030",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "int a[5][6] begins at byte address 224 (decimal). What is the byte address of a[2][3]?",
+   "options": [
+    "275",
+    "284",
+    "276",
+    "239"
+   ],
+   "correct": 1,
+   "explanation": "224+(2×6+3)×4=284.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-031",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "long a[6][7] begins at byte address 240 (decimal). What is the byte address of a[1][3]?",
+   "options": [
+    "320",
+    "250",
+    "312",
+    "299"
+   ],
+   "correct": 0,
+   "explanation": "240+(1×7+3)×8=320.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-032",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "char a[7][8] begins at byte address 256 (decimal). What is the byte address of a[6][3]?",
+   "options": [
+    "301",
+    "286",
+    "563",
+    "307"
+   ],
+   "correct": 3,
+   "explanation": "256+(6×8+3)×1=307.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-033",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "int a[4][3] begins at byte address 272 (decimal). What is the byte address of a[1][0]?",
+   "options": [
+    "284",
+    "276",
+    "275",
+    "288"
+   ],
+   "correct": 0,
+   "explanation": "272+(1×3+0)×4=284.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-034",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "long a[5][4] begins at byte address 288 (decimal). What is the byte address of a[2][1]?",
+   "options": [
+    "353",
+    "360",
+    "376",
+    "297"
+   ],
+   "correct": 1,
+   "explanation": "288+(2×4+1)×8=360.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-035",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "char a[6][5] begins at byte address 304 (decimal). What is the byte address of a[5][4]?",
+   "options": [
+    "333",
+    "329",
+    "338",
+    "637"
+   ],
+   "correct": 0,
+   "explanation": "304+(5×5+4)×1=333.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-036",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "int a[7][6] begins at byte address 320 (decimal). What is the byte address of a[4][3]?",
+   "options": [
+    "444",
+    "347",
+    "419",
+    "428"
+   ],
+   "correct": 3,
+   "explanation": "320+(4×6+3)×4=428.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-037",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "long a[4][7] begins at byte address 336 (decimal). What is the byte address of a[2][2]?",
+   "options": [
+    "464",
+    "450",
+    "352",
+    "416"
+   ],
+   "correct": 0,
+   "explanation": "336+(2×7+2)×8=464.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-038",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "char a[5][8] begins at byte address 352 (decimal). What is the byte address of a[2][1]?",
+   "options": [
+    "363",
+    "369",
+    "721",
+    "362"
+   ],
+   "correct": 1,
+   "explanation": "352+(2×8+1)×1=369.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-039",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "int a[6][3] begins at byte address 368 (decimal). What is the byte address of a[4][0]?",
+   "options": [
+    "416",
+    "380",
+    "464",
+    "384"
+   ],
+   "correct": 0,
+   "explanation": "368+(4×3+0)×4=416.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-040",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "long a[7][4] begins at byte address 384 (decimal). What is the byte address of a[2][3]?",
+   "options": [
+    "472",
+    "395",
+    "520",
+    "451"
+   ],
+   "correct": 0,
+   "explanation": "384+(2×4+3)×8=472.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-041",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "char a[4][5] begins at byte address 400 (decimal). What is the byte address of a[3][0]?",
+   "options": [
+    "412",
+    "415",
+    "815",
+    "403"
+   ],
+   "correct": 1,
+   "explanation": "400+(3×5+0)×1=415.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-042",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "int a[5][6] begins at byte address 416 (decimal). What is the byte address of a[2][3]?",
+   "options": [
+    "431",
+    "467",
+    "476",
+    "468"
+   ],
+   "correct": 2,
+   "explanation": "416+(2×6+3)×4=476.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-043",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "long a[6][7] begins at byte address 432 (decimal). What is the byte address of a[3][1]?",
+   "options": [
+    "584",
+    "454",
+    "601",
+    "608"
+   ],
+   "correct": 3,
+   "explanation": "432+(3×7+1)×8=608.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-044",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "char a[7][8] begins at byte address 448 (decimal). What is the byte address of a[6][7]?",
+   "options": [
+    "503",
+    "510",
+    "497",
+    "951"
+   ],
+   "correct": 0,
+   "explanation": "448+(6×8+7)×1=503.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-045",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "int a[4][3] begins at byte address 464 (decimal). What is the byte address of a[1][0]?",
+   "options": [
+    "480",
+    "476",
+    "468",
+    "467"
+   ],
+   "correct": 1,
+   "explanation": "464+(1×3+0)×4=476.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-046",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "long a[5][4] begins at byte address 480 (decimal). What is the byte address of a[2][1]?",
+   "options": [
+    "552",
+    "545",
+    "489",
+    "568"
+   ],
+   "correct": 0,
+   "explanation": "480+(2×4+1)×8=552.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-047",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "char a[6][5] begins at byte address 496 (decimal). What is the byte address of a[2][1]?",
+   "options": [
+    "509",
+    "503",
+    "1003",
+    "507"
+   ],
+   "correct": 3,
+   "explanation": "496+(2×5+1)×1=507.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-048",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "int a[7][6] begins at byte address 512 (decimal). What is the byte address of a[4][3]?",
+   "options": [
+    "620",
+    "539",
+    "636",
+    "611"
+   ],
+   "correct": 0,
+   "explanation": "512+(4×6+3)×4=620.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-049",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "long a[4][7] begins at byte address 528 (decimal). What is the byte address of a[2][0]?",
+   "options": [
+    "592",
+    "640",
+    "544",
+    "542"
+   ],
+   "correct": 1,
+   "explanation": "528+(2×7+0)×8=640.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-050",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "char a[5][8] begins at byte address 544 (decimal). What is the byte address of a[2][5]?",
+   "options": [
+    "586",
+    "1109",
+    "559",
+    "565"
+   ],
+   "correct": 3,
+   "explanation": "544+(2×8+5)×1=565.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-051",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "An int* row table begins at 100. Slot 2 contains row address 1000; each row has 3 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "options": [
+    "1008",
+    "1028",
+    "1004",
+    "120"
+   ],
+   "correct": 2,
+   "explanation": "Load row pointer from 116, then add 4×1 to 1000; data address 1004.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-052",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "An int* row table begins at 100. Slot 2 contains row address 1032; each row has 4 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "options": [
+    "120",
+    "1036",
+    "1068",
+    "1040"
+   ],
+   "correct": 1,
+   "explanation": "Load row pointer from 116, then add 4×1 to 1032; data address 1036.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-053",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "An int* row table begins at 100. Slot 2 contains row address 1064; each row has 5 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "options": [
+    "1068",
+    "1072",
+    "120",
+    "1108"
+   ],
+   "correct": 0,
+   "explanation": "Load row pointer from 116, then add 4×1 to 1064; data address 1068.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-054",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "An int* row table begins at 100. Slot 2 contains row address 1096; each row has 6 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "options": [
+    "120",
+    "1104",
+    "1148",
+    "1100"
+   ],
+   "correct": 3,
+   "explanation": "Load row pointer from 116, then add 4×1 to 1096; data address 1100.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-055",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "An int* row table begins at 100. Slot 2 contains row address 1128; each row has 7 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "options": [
+    "1136",
+    "1188",
+    "1132",
+    "120"
+   ],
+   "correct": 2,
+   "explanation": "Load row pointer from 116, then add 4×1 to 1128; data address 1132.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-056",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "An int* row table begins at 100. Slot 2 contains row address 1160; each row has 8 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "options": [
+    "120",
+    "1164",
+    "1228",
+    "1168"
+   ],
+   "correct": 1,
+   "explanation": "Load row pointer from 116, then add 4×1 to 1160; data address 1164.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-057",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "An int* row table begins at 100. Slot 2 contains row address 1192; each row has 9 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "options": [
+    "1196",
+    "1200",
+    "120",
+    "1268"
+   ],
+   "correct": 0,
+   "explanation": "Load row pointer from 116, then add 4×1 to 1192; data address 1196.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-058",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "An int* row table begins at 100. Slot 2 contains row address 1224; each row has 10 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "options": [
+    "1232",
+    "1308",
+    "120",
+    "1228"
+   ],
+   "correct": 3,
+   "explanation": "Load row pointer from 116, then add 4×1 to 1224; data address 1228.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-059",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "An int* row table begins at 100. Slot 2 contains row address 1256; each row has 11 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "options": [
+    "1264",
+    "1348",
+    "1260",
+    "120"
+   ],
+   "correct": 2,
+   "explanation": "Load row pointer from 116, then add 4×1 to 1256; data address 1260.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-060",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "An int* row table begins at 100. Slot 2 contains row address 1288; each row has 12 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "options": [
+    "1292",
+    "1388",
+    "1296",
+    "120"
+   ],
+   "correct": 0,
+   "explanation": "Load row pointer from 116, then add 4×1 to 1288; data address 1292.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-061",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "An int* row table begins at 100. Slot 2 contains row address 1320; each row has 13 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "options": [
+    "120",
+    "1328",
+    "1428",
+    "1324"
+   ],
+   "correct": 3,
+   "explanation": "Load row pointer from 116, then add 4×1 to 1320; data address 1324.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
+  },
+  {
+   "id": "U14-062",
+   "lecture": 14,
+   "section": "Row-major address drills",
+   "kind": "application",
+   "question": "An int* row table begins at 100. Slot 2 contains row address 1352; each row has 14 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "options": [
+    "1360",
+    "120",
+    "1356",
+    "1468"
+   ],
+   "correct": 2,
+   "explanation": "Load row pointer from 116, then add 4×1 to 1352; data address 1356.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
+  }
+ ]
+}

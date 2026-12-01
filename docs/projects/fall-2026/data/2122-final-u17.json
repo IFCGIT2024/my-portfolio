@@ -1,0 +1,885 @@
+{
+ "lecture": 17,
+ "questions": [
+  {
+   "id": "U17-001",
+   "lecture": 17,
+   "section": "Memory hierarchy and storage",
+   "kind": "recall",
+   "question": "Why can two programs with the same computation and number of array references have different execution times?",
+   "options": [
+    "The number of references alone determines cache misses.",
+    "Data layout cannot affect execution time.",
+    "Their access order can yield different cache reuse and numbers of slow memory transfers.",
+    "The compiler must make their execution times identical."
+   ],
+   "correct": 2,
+   "explanation": "Cache behavior depends on actual addresses, block placement and reuse.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-002",
+   "lecture": 17,
+   "section": "Memory hierarchy and storage",
+   "kind": "list",
+   "question": "Which three properties trade off across levels of a memory hierarchy?",
+   "options": [
+    "Source lines, comments, compiler warnings",
+    "Speed, capacity, cost per byte",
+    "Argument count, stack depth, return value",
+    "Tag, index, byte offset only"
+   ],
+   "correct": 1,
+   "explanation": "Closer levels are generally faster, smaller and more costly per byte.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 4 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-003",
+   "lecture": 17,
+   "section": "Memory hierarchy and storage",
+   "kind": "list",
+   "question": "Order these course memory-hierarchy levels from nearest CPU to farther away.",
+   "options": [
+    "Registers, SRAM cache, DRAM, SSD/HDD, remote storage",
+    "SSD/HDD, registers, DRAM, SRAM, remote",
+    "DRAM, SRAM cache, registers, remote storage, disk",
+    "Remote storage, SSD/HDD, DRAM, registers, SRAM"
+   ],
+   "correct": 0,
+   "explanation": "Registers and caches are fast/small; backing storage tends to be larger and slower.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-004",
+   "lecture": 17,
+   "section": "Memory hierarchy and storage",
+   "kind": "application",
+   "question": "Sixteen general-purpose registers each store eight bytes. How many data bytes do they represent together?",
+   "options": [
+    "64",
+    "256",
+    "16",
+    "128"
+   ],
+   "correct": 3,
+   "explanation": "16×8=128 bytes.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-005",
+   "lecture": 17,
+   "section": "Memory hierarchy and storage",
+   "kind": "list",
+   "question": "What do address, data and control lines convey in the shared-bus model?",
+   "options": [
+    "Cache associativity, pointer type, variable name",
+    "Instruction name, tag width, compiler version",
+    "Location, transferred value, operation/control information",
+    "Value, location, source code"
+   ],
+   "correct": 2,
+   "explanation": "A transaction needs location, data and control.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-006",
+   "lecture": 17,
+   "section": "Memory hierarchy and storage",
+   "kind": "recall",
+   "question": "Why does ordinary DRAM need refresh?",
+   "options": [
+    "Every register write deletes the entire memory.",
+    "Bits are represented using charge that leaks over time.",
+    "SRAM cells are mechanically rotated.",
+    "Data is permanently written to disk."
+   ],
+   "correct": 1,
+   "explanation": "DRAM uses capacitor-based storage and is volatile.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 7 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-007",
+   "lecture": 17,
+   "section": "Memory hierarchy and storage",
+   "kind": "recall",
+   "question": "Which distinction separates secondary storage such as SSD/HDD from ordinary volatile RAM?",
+   "options": [
+    "Secondary storage retains stored data without power.",
+    "RAM cannot store binary data.",
+    "Secondary storage is always faster than registers.",
+    "SSD and HDD must always use mechanical heads."
+   ],
+   "correct": 0,
+   "explanation": "SSD and HDD are nonvolatile; HDDs have mechanical positioning delays.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-008",
+   "lecture": 17,
+   "section": "Memory hierarchy and storage",
+   "kind": "list",
+   "question": "Which list identifies HDD geometry terms used in the course?",
+   "options": [
+    "Tag, set, line, way, offset",
+    "Register, frame, node, field, heap",
+    "Input, output, clobber, template, bit",
+    "Platter, track, sector, head, cylinder"
+   ],
+   "correct": 3,
+   "explanation": "Sectors subdivide tracks; corresponding tracks form cylinders.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 9 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-009",
+   "lecture": 17,
+   "section": "Memory hierarchy and storage",
+   "kind": "application",
+   "question": "A simplified disk read has seek time S, rotational latency R, transfer time T. What is total access time?",
+   "options": [
+    "S−R+T",
+    "T only",
+    "S+R+T",
+    "S*R*T"
+   ],
+   "correct": 2,
+   "explanation": "Seek and rotation are mechanical delays; transfer moves the data.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 10 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-010",
+   "lecture": 17,
+   "section": "Memory hierarchy and storage",
+   "kind": "recall",
+   "question": "What is the purpose of DMA in a storage transfer?",
+   "options": [
+    "Let a controller transfer data between device and RAM after CPU setup without CPU copying every word.",
+    "Make all RAM accesses cache hits.",
+    "Make disks volatile.",
+    "Require the CPU to copy every byte using a register."
+   ],
+   "correct": 0,
+   "explanation": "DMA offloads block movement from the processor.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 11 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-011",
+   "lecture": 17,
+   "section": "Memory hierarchy and storage",
+   "kind": "application",
+   "question": "A cache misses on a block that must be brought from the next slower level, and every eligible line is occupied. What must happen?",
+   "options": [
+    "Read any line with a matching offset regardless of tag.",
+    "Replace every line of every level.",
+    "Fetch the requested block and choose a resident eligible line to evict.",
+    "Delete the requested data from main memory."
+   ],
+   "correct": 2,
+   "explanation": "Placement and replacement determine the victim; the requested block is copied into cache.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 12-14 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-012",
+   "lecture": 17,
+   "section": "Memory hierarchy and storage",
+   "kind": "recall",
+   "question": "What lesson does the course's historical CPU–DRAM performance graph illustrate?",
+   "options": [
+    "CPU computation improved faster than DRAM latency over the shown period, making memory stalls important.",
+    "DRAM always becomes faster than CPU registers.",
+    "Cache design cannot affect performance.",
+    "Every processor has the same access times as its memory."
+   ],
+   "correct": 0,
+   "explanation": "Faster arithmetic alone cannot eliminate time waiting for slower memory.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-013",
+   "lecture": 17,
+   "section": "Locality and cache performance",
+   "kind": "recall",
+   "question": "What is temporal locality?",
+   "options": [
+    "Nearby addresses are always accessed once only.",
+    "Objects must have static lifetime.",
+    "All accesses are to distinct cache sets.",
+    "Recently accessed data or instructions are likely to be accessed again soon."
+   ],
+   "correct": 3,
+   "explanation": "Temporal locality concerns reuse of the same item.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 16 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-014",
+   "lecture": 17,
+   "section": "Locality and cache performance",
+   "kind": "recall",
+   "question": "What is spatial locality?",
+   "options": [
+    "All cache lines must have the same tag.",
+    "The same address is never accessed again.",
+    "Nearby addresses are likely to be accessed soon.",
+    "Every access skips a complete page."
+   ],
+   "correct": 2,
+   "explanation": "Cache block fetches exploit nearby addresses.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 16 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-015",
+   "lecture": 17,
+   "section": "Locality and cache performance",
+   "kind": "application",
+   "question": "In a loop sum+=a[i] with ascending i, which locality pattern is typical?",
+   "options": [
+    "sum has spatial locality only and array has temporal locality only.",
+    "All data accesses necessarily miss.",
+    "Repeated sum has temporal locality; consecutive array elements have spatial locality.",
+    "Neither has locality."
+   ],
+   "correct": 2,
+   "explanation": "The repeated accumulator and neighboring array values are different kinds of reuse.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 17 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-016",
+   "lecture": 17,
+   "section": "Locality and cache performance",
+   "kind": "application",
+   "question": "For int a[3][4] at byte address 76, what are the first three addresses for row-first versus column-first traversal?",
+   "options": [
+    "Row: 76,80,84; column: 76,92,108",
+    "Row: 76,77,78; column: 76,80,84",
+    "Both: 76,92,108",
+    "Row: 76,92,108; column: 76,80,84"
+   ],
+   "correct": 0,
+   "explanation": "Row-major adjacent ints stride 4 bytes; column traversal jumps 4 ints or 16 bytes.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 18-19 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-017",
+   "lecture": 17,
+   "section": "Locality and cache performance",
+   "kind": "application",
+   "question": "For int a[M][3][4], what is the byte stride when the first subscript changes by one with other subscripts fixed?",
+   "options": [
+    "12",
+    "16",
+    "4",
+    "48"
+   ],
+   "correct": 3,
+   "explanation": "One plane is 3×4 ints, each 4 bytes.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 20-21 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-018",
+   "lecture": 17,
+   "section": "Locality and cache performance",
+   "kind": "application",
+   "question": "For contiguous a[M][N][L] with ordinary row-major layout, which subscript should normally change in the innermost loop for spatial locality?",
+   "options": [
+    "The rightmost subscript",
+    "The leftmost subscript",
+    "Always the middle subscript",
+    "All must change at once"
+   ],
+   "correct": 0,
+   "explanation": "The rightmost subscript selects consecutive elements.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 20 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-019",
+   "lecture": 17,
+   "section": "Locality and cache performance",
+   "kind": "list",
+   "question": "What are the roles of I-cache and D-cache?",
+   "options": [
+    "I-cache stores integers only; D-cache stores doubles only.",
+    "I-cache stores data; D-cache stores instructions.",
+    "I-cache stores instruction bytes; D-cache stores data bytes.",
+    "Both store only addresses without data."
+   ],
+   "correct": 2,
+   "explanation": "Split instruction/data caches specialize the fast storage of each access stream.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 22 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-020",
+   "lecture": 17,
+   "section": "Locality and cache performance",
+   "kind": "recall",
+   "question": "Why can a cache much smaller than main memory still be effective?",
+   "options": [
+    "Every program fits fully in the cache.",
+    "Accesses often concentrate on a subset of blocks with temporal or spatial locality.",
+    "Each byte is accessed exactly once.",
+    "A cache copies every memory block permanently."
+   ],
+   "correct": 1,
+   "explanation": "The active working set may be smaller than total memory.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 23-24 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-021",
+   "lecture": 17,
+   "section": "Locality and cache performance",
+   "kind": "application",
+   "question": "Cache contains valid blocks 8,9,14,3. A request for block 14 is what?",
+   "options": [
+    "Hit",
+    "Conflict miss",
+    "Compulsory miss",
+    "Capacity miss"
+   ],
+   "correct": 0,
+   "explanation": "The requested block is already resident.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 25 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-022",
+   "lecture": 17,
+   "section": "Locality and cache performance",
+   "kind": "application",
+   "question": "The cache currently has blocks 8,9,14,3 and the replacement illustration evicts 9 on a request for block 12. What is the resulting block set?",
+   "options": [
+    "8,9,12,3",
+    "8,9,14,12",
+    "12,9,14,3",
+    "8,12,14,3"
+   ],
+   "correct": 3,
+   "explanation": "Replace the illustrated victim with the incoming block.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 26 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-023",
+   "lecture": 17,
+   "section": "Locality and cache performance",
+   "kind": "list",
+   "question": "What are the three standard cache-miss categories?",
+   "options": [
+    "Temporal, spatial, sequential",
+    "Tag, set, offset",
+    "Compulsory, conflict, capacity",
+    "Read, write, execute"
+   ],
+   "correct": 2,
+   "explanation": "First touch, mapping interference and insufficient capacity are distinct.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 27 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-024",
+   "lecture": 17,
+   "section": "Locality and cache performance",
+   "kind": "application",
+   "question": "Two blocks fit in a fully associative four-line cache but repeatedly evict each other from one direct-mapped set. What kind of repeated misses occur?",
+   "options": [
+    "Compulsory misses forever",
+    "Conflict misses",
+    "No misses",
+    "Capacity misses only"
+   ],
+   "correct": 1,
+   "explanation": "The total data can fit; placement constraints cause conflict.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 27 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-025",
+   "lecture": 17,
+   "section": "Locality and cache performance",
+   "kind": "list",
+   "question": "Which three quantities determine AMAT in the simple single-cache model?",
+   "options": [
+    "Hit time, miss rate per access, extra miss penalty",
+    "Tag, set, offset",
+    "Clock speed, total instructions, bytes per pointer only",
+    "Seek, rotation, transfer only"
+   ],
+   "correct": 0,
+   "explanation": "AMAT=hit time+miss fraction per access×additional miss penalty.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-026",
+   "lecture": 17,
+   "section": "Locality and cache performance",
+   "kind": "application",
+   "question": "Hit time 1 cycle, 97% hits, extra miss penalty 100 cycles. What is AMAT?",
+   "options": [
+    "98 cycles",
+    "101 cycles",
+    "3 cycles",
+    "4 cycles"
+   ],
+   "correct": 3,
+   "explanation": "Miss fraction .03, so 1+.03×100=4.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-027",
+   "lecture": 17,
+   "section": "Locality and cache performance",
+   "kind": "application",
+   "question": "A slide gives one cycle per cache hit and 0.02 misses per instruction. Why is that not enough by itself to determine base CPI?",
+   "options": [
+    "Miss rate per instruction is automatically the same as miss rate per memory access.",
+    "Clock period equals CPI.",
+    "A hit latency is per access; base CPI is per instruction and needs an explicit model.",
+    "Every instruction always takes exactly one memory access and one cycle."
+   ],
+   "correct": 2,
+   "explanation": "Keep compatible denominators; separate base CPI and miss stalls.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 30 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-028",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Hit time=1 cycles, miss rate=2% per access, extra miss penalty=20 cycles. What is AMAT in cycles?",
+   "options": [
+    "0.40",
+    "1.40",
+    "20.60",
+    "21.00"
+   ],
+   "correct": 1,
+   "explanation": "AMAT=1+2/100×20=1.40 cycles.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28-29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-029",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Hit time=2 cycles, miss rate=3% per access, extra miss penalty=25 cycles. What is AMAT in cycles?",
+   "options": [
+    "2.75",
+    "27.00",
+    "0.75",
+    "26.25"
+   ],
+   "correct": 0,
+   "explanation": "AMAT=2+3/100×25=2.75 cycles.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28-29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-030",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Hit time=3 cycles, miss rate=4% per access, extra miss penalty=30 cycles. What is AMAT in cycles?",
+   "options": [
+    "33.00",
+    "31.80",
+    "4.20",
+    "1.20"
+   ],
+   "correct": 2,
+   "explanation": "AMAT=3+4/100×30=4.20 cycles.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28-29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-031",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Hit time=1 cycles, miss rate=5% per access, extra miss penalty=35 cycles. What is AMAT in cycles?",
+   "options": [
+    "36.00",
+    "34.25",
+    "1.75",
+    "2.75"
+   ],
+   "correct": 3,
+   "explanation": "AMAT=1+5/100×35=2.75 cycles.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28-29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-032",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Hit time=2 cycles, miss rate=6% per access, extra miss penalty=40 cycles. What is AMAT in cycles?",
+   "options": [
+    "4.40",
+    "2.40",
+    "42.00",
+    "39.60"
+   ],
+   "correct": 0,
+   "explanation": "AMAT=2+6/100×40=4.40 cycles.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28-29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-033",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Hit time=3 cycles, miss rate=7% per access, extra miss penalty=45 cycles. What is AMAT in cycles?",
+   "options": [
+    "3.15",
+    "44.85",
+    "6.15",
+    "48.00"
+   ],
+   "correct": 2,
+   "explanation": "AMAT=3+7/100×45=6.15 cycles.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28-29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-034",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Hit time=1 cycles, miss rate=8% per access, extra miss penalty=50 cycles. What is AMAT in cycles?",
+   "options": [
+    "51.00",
+    "47.00",
+    "5.00",
+    "4.00"
+   ],
+   "correct": 2,
+   "explanation": "AMAT=1+8/100×50=5.00 cycles.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28-29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-035",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Hit time=2 cycles, miss rate=9% per access, extra miss penalty=55 cycles. What is AMAT in cycles?",
+   "options": [
+    "57.00",
+    "52.05",
+    "4.95",
+    "6.95"
+   ],
+   "correct": 3,
+   "explanation": "AMAT=2+9/100×55=6.95 cycles.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28-29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-036",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Hit time=3 cycles, miss rate=10% per access, extra miss penalty=60 cycles. What is AMAT in cycles?",
+   "options": [
+    "9.00",
+    "6.00",
+    "63.00",
+    "57.00"
+   ],
+   "correct": 0,
+   "explanation": "AMAT=3+10/100×60=9.00 cycles.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28-29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-037",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Hit time=1 cycles, miss rate=2% per access, extra miss penalty=65 cycles. What is AMAT in cycles?",
+   "options": [
+    "1.30",
+    "2.30",
+    "64.70",
+    "66.00"
+   ],
+   "correct": 1,
+   "explanation": "AMAT=1+2/100×65=2.30 cycles.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28-29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-038",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Hit time=2 cycles, miss rate=3% per access, extra miss penalty=70 cycles. What is AMAT in cycles?",
+   "options": [
+    "72.00",
+    "69.90",
+    "4.10",
+    "2.10"
+   ],
+   "correct": 2,
+   "explanation": "AMAT=2+3/100×70=4.10 cycles.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28-29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-039",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Hit time=3 cycles, miss rate=4% per access, extra miss penalty=75 cycles. What is AMAT in cycles?",
+   "options": [
+    "78.00",
+    "75.00",
+    "3.00",
+    "6.00"
+   ],
+   "correct": 3,
+   "explanation": "AMAT=3+4/100×75=6.00 cycles.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28-29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-040",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Hit time=1 cycles, miss rate=5% per access, extra miss penalty=80 cycles. What is AMAT in cycles?",
+   "options": [
+    "4.00",
+    "81.00",
+    "77.00",
+    "5.00"
+   ],
+   "correct": 3,
+   "explanation": "AMAT=1+5/100×80=5.00 cycles.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28-29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-041",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Hit time=2 cycles, miss rate=6% per access, extra miss penalty=85 cycles. What is AMAT in cycles?",
+   "options": [
+    "7.10",
+    "81.90",
+    "87.00",
+    "5.10"
+   ],
+   "correct": 0,
+   "explanation": "AMAT=2+6/100×85=7.10 cycles.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28-29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-042",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Hit time=3 cycles, miss rate=7% per access, extra miss penalty=90 cycles. What is AMAT in cycles?",
+   "options": [
+    "86.70",
+    "9.30",
+    "6.30",
+    "93.00"
+   ],
+   "correct": 1,
+   "explanation": "AMAT=3+7/100×90=9.30 cycles.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28-29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-043",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Hit time=1 cycles, miss rate=8% per access, extra miss penalty=95 cycles. What is AMAT in cycles?",
+   "options": [
+    "96.00",
+    "7.60",
+    "8.60",
+    "88.40"
+   ],
+   "correct": 2,
+   "explanation": "AMAT=1+8/100×95=8.60 cycles.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 28-29 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-044",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Assume base CPI=2, 0.01 extra-penalty misses/instruction, 20 cycles extra per miss, and clock period 100 ps. Under additive stalls, what is time per instruction in ps?",
+   "options": [
+    "120.0",
+    "2200.0",
+    "200.0",
+    "220.0"
+   ],
+   "correct": 3,
+   "explanation": "CPI=2+0.01×20; multiply by 100 ps/cycle.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 30 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-045",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Assume base CPI=3, 0.02 extra-penalty misses/instruction, 25 cycles extra per miss, and clock period 110 ps. Under additive stalls, what is time per instruction in ps?",
+   "options": [
+    "385.0",
+    "330.0",
+    "3080.0",
+    "165.0"
+   ],
+   "correct": 0,
+   "explanation": "CPI=3+0.02×25; multiply by 110 ps/cycle.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 30 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-046",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Assume base CPI=4, 0.03 extra-penalty misses/instruction, 30 cycles extra per miss, and clock period 120 ps. Under additive stalls, what is time per instruction in ps?",
+   "options": [
+    "480.0",
+    "588.0",
+    "228.0",
+    "4080.0"
+   ],
+   "correct": 1,
+   "explanation": "CPI=4+0.03×30; multiply by 120 ps/cycle.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 30 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-047",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Assume base CPI=5, 0.04 extra-penalty misses/instruction, 35 cycles extra per miss, and clock period 130 ps. Under additive stalls, what is time per instruction in ps?",
+   "options": [
+    "5200.0",
+    "312.0",
+    "832.0",
+    "650.0"
+   ],
+   "correct": 2,
+   "explanation": "CPI=5+0.04×35; multiply by 130 ps/cycle.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 30 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-048",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Assume base CPI=2, 0.05 extra-penalty misses/instruction, 40 cycles extra per miss, and clock period 140 ps. Under additive stalls, what is time per instruction in ps?",
+   "options": [
+    "420.0",
+    "5880.0",
+    "280.0",
+    "560.0"
+   ],
+   "correct": 3,
+   "explanation": "CPI=2+0.05×40; multiply by 140 ps/cycle.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 30 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-049",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Assume base CPI=3, 0.06 extra-penalty misses/instruction, 45 cycles extra per miss, and clock period 150 ps. Under additive stalls, what is time per instruction in ps?",
+   "options": [
+    "855.0",
+    "450.0",
+    "7200.0",
+    "555.0"
+   ],
+   "correct": 0,
+   "explanation": "CPI=3+0.06×45; multiply by 150 ps/cycle.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 30 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-050",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Assume base CPI=4, 0.07 extra-penalty misses/instruction, 50 cycles extra per miss, and clock period 160 ps. Under additive stalls, what is time per instruction in ps?",
+   "options": [
+    "8640.0",
+    "720.0",
+    "1200.0",
+    "640.0"
+   ],
+   "correct": 2,
+   "explanation": "CPI=4+0.07×50; multiply by 160 ps/cycle.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 30 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-051",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Assume base CPI=5, 0.08 extra-penalty misses/instruction, 55 cycles extra per miss, and clock period 170 ps. Under additive stalls, what is time per instruction in ps?",
+   "options": [
+    "850.0",
+    "1598.0",
+    "918.0",
+    "10200.0"
+   ],
+   "correct": 1,
+   "explanation": "CPI=5+0.08×55; multiply by 170 ps/cycle.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 30 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-052",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Assume base CPI=2, 0.09 extra-penalty misses/instruction, 60 cycles extra per miss, and clock period 180 ps. Under additive stalls, what is time per instruction in ps?",
+   "options": [
+    "1332.0",
+    "360.0",
+    "11160.0",
+    "1152.0"
+   ],
+   "correct": 0,
+   "explanation": "CPI=2+0.09×60; multiply by 180 ps/cycle.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 30 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-053",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Assume base CPI=3, 0.10 extra-penalty misses/instruction, 65 cycles extra per miss, and clock period 190 ps. Under additive stalls, what is time per instruction in ps?",
+   "options": [
+    "1425.0",
+    "570.0",
+    "12920.0",
+    "1805.0"
+   ],
+   "correct": 3,
+   "explanation": "CPI=3+0.10×65; multiply by 190 ps/cycle.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 30 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-054",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Assume base CPI=4, 0.11 extra-penalty misses/instruction, 70 cycles extra per miss, and clock period 200 ps. Under additive stalls, what is time per instruction in ps?",
+   "options": [
+    "14800.0",
+    "1740.0",
+    "2340.0",
+    "800.0"
+   ],
+   "correct": 2,
+   "explanation": "CPI=4+0.11×70; multiply by 200 ps/cycle.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 30 · CSCI 2122 Exam Workbook pp. 65–68"
+  },
+  {
+   "id": "U17-055",
+   "lecture": 17,
+   "section": "Stride and memory-time calculations",
+   "kind": "application",
+   "question": "Assume base CPI=5, 0.12 extra-penalty misses/instruction, 75 cycles extra per miss, and clock period 210 ps. Under additive stalls, what is time per instruction in ps?",
+   "options": [
+    "1050.0",
+    "2940.0",
+    "2100.0",
+    "16800.0"
+   ],
+   "correct": 1,
+   "explanation": "CPI=5+0.12×75; multiply by 210 ps/cycle.",
+   "source": "Lecture 15 · Memory and locality, source PDF p. 30 · CSCI 2122 Exam Workbook pp. 65–68"
+  }
+ ]
+}

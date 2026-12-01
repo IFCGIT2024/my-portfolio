@@ -1,0 +1,1125 @@
+{
+ "lecture": 4,
+ "questions": [
+  {
+   "id": "U04-001",
+   "lecture": 4,
+   "section": "Bitmaps and bitstream indexing",
+   "kind": "list",
+   "question": "What are the four steps for updating a single packed bit?",
+   "options": [
+    "Locate containing unit, load, apply mask, store",
+    "Set all bits, clear all bits, test pointer, ignore result",
+    "Shift array, read decimal, allocate, compare",
+    "Locate bit address, free unit, replace pointer, return"
+   ],
+   "correct": 0,
+   "explanation": "Read-modify-write preserves other bits.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-002",
+   "lecture": 4,
+   "section": "Bitmaps and bitstream indexing",
+   "kind": "recall",
+   "question": "How do a bitmap and a bitstream differ?",
+   "options": [
+    "Stream cannot cross bytes.",
+    "Bitmap maps positions to membership/status; bitstream consumes ordered fields.",
+    "Bitmap is always MSB-first and stream always LSB-first.",
+    "Bitmap only stores characters."
+   ],
+   "correct": 1,
+   "explanation": "Identical bytes can serve either purpose.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-003",
+   "lecture": 4,
+   "section": "Bitmaps and bitstream indexing",
+   "kind": "application",
+   "question": "Byte 0 is 0xB6 (10110110). What is global bit 0 for MSB-first and LSB-first respectively?",
+   "options": [
+    "1 and 1",
+    "0 and 1",
+    "1 and 0",
+    "0 and 0"
+   ],
+   "correct": 2,
+   "explanation": "MSB-first chooses leftmost; LSB-first rightmost.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-7 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-004",
+   "lecture": 4,
+   "section": "Bitmaps and bitstream indexing",
+   "kind": "recall",
+   "question": "What takes priority when choosing a bit numbering convention?",
+   "options": [
+    "Always LSB-first for every file.",
+    "Always MSB-first for every bitmap.",
+    "Host endianness alone.",
+    "Follow the specified file/stream format."
+   ],
+   "correct": 3,
+   "explanation": "The lecture's suggested convention applies only when free to choose.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 7 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-005",
+   "lecture": 4,
+   "section": "Bitmaps and bitstream indexing",
+   "kind": "application",
+   "question": "For global bit 30 in an LSB-first byte array, which byte and local index?",
+   "options": [
+    "3 and 6",
+    "6 and 3",
+    "3 and 7",
+    "4 and 0"
+   ],
+   "correct": 0,
+   "explanation": "30/8=3, 30%8=6.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-006",
+   "lecture": 4,
+   "section": "Bitmaps and bitstream indexing",
+   "kind": "application",
+   "question": "For global bit 97 in 32-bit words, which word and LSB offset?",
+   "options": [
+    "2 and 33",
+    "3 and 1",
+    "12 and 1",
+    "3 and 0"
+   ],
+   "correct": 1,
+   "explanation": "97=3×32+1.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 9 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-007",
+   "lecture": 4,
+   "section": "Bitmaps and bitstream indexing",
+   "kind": "application",
+   "question": "Which low-byte mask clears bit 5 when ANDed with a byte?",
+   "options": [
+    "0xEF",
+    "0x20",
+    "0xDF",
+    "0xFF"
+   ],
+   "correct": 2,
+   "explanation": "0x20 selects bit 5; its complement is DF.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 10-12 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-008",
+   "lecture": 4,
+   "section": "Bitmaps and bitstream indexing",
+   "kind": "list",
+   "question": "What happens when set, clear and toggle are each applied twice?",
+   "options": [
+    "All restore initial bit.",
+    "Set leaves 0; clear leaves 1; toggle always leaves 1.",
+    "All leave 1.",
+    "Set leaves 1; clear leaves 0; toggle restores initial bit."
+   ],
+   "correct": 3,
+   "explanation": "Set and clear are idempotent; toggle twice reverses itself.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 13 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-009",
+   "lecture": 4,
+   "section": "Bitmaps and bitstream indexing",
+   "kind": "application",
+   "question": "For LSB-first global index b, what mask selects its bit in the byte?",
+   "options": [
+    "1u << (b%8)",
+    "b & 7",
+    "1u >> b",
+    "1u << (b/8)"
+   ],
+   "correct": 0,
+   "explanation": "Modulo identifies the local position.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-010",
+   "lecture": 4,
+   "section": "Bitmaps and bitstream indexing",
+   "kind": "application",
+   "question": "Why is return bits[idx] & mask != 0; an incorrect normalized bit test?",
+   "options": [
+    "It never returns an integer.",
+    "& always means address-of.",
+    "!= binds before &, so it tests bits[idx] & (mask!=0).",
+    "Mask is automatically shifted to zero."
+   ],
+   "correct": 2,
+   "explanation": "Use (bits[idx] & mask) != 0.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-011",
+   "lecture": 4,
+   "section": "Bitmaps and bitstream indexing",
+   "kind": "application",
+   "question": "Starting B6 57 1C D0 LSB-first, which byte changes when bit 22 is set?",
+   "options": [
+    "Byte 2 becomes 0x1D.",
+    "Byte 2 becomes 0x5C.",
+    "Byte 1 becomes 0x77.",
+    "Byte 3 becomes 0xD4."
+   ],
+   "correct": 1,
+   "explanation": "22/8=2 and shift 6; 1C|40=5C.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-012",
+   "lecture": 4,
+   "section": "Bitmaps and bitstream indexing",
+   "kind": "application",
+   "question": "Reset bit 12 in B6 57 1C D0 using LSB-first indexing. Which sequence results?",
+   "options": [
+    "B6 47 1C D0",
+    "B6 57 5C D0",
+    "B6 57 0C D0",
+    "B6 17 1C D0"
+   ],
+   "correct": 0,
+   "explanation": "57 & EF = 47.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 17-18 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-013",
+   "lecture": 4,
+   "section": "Bitmaps and bitstream indexing",
+   "kind": "application",
+   "question": "Starting byte 0x5C, toggle bit 6. What is the result?",
+   "options": [
+    "0x5C",
+    "0x40",
+    "0x7C",
+    "0x1C"
+   ],
+   "correct": 3,
+   "explanation": "XOR with 0x40 clears the existing one.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 17-18 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-014",
+   "lecture": 4,
+   "section": "Bitmaps and bitstream indexing",
+   "kind": "recall",
+   "question": "How do you verify a single-bit update?",
+   "options": [
+    "Check only pointer changed.",
+    "Check only result nonzero.",
+    "Check requested bit's truth-table change and all other bits unchanged.",
+    "Check only highest bit."
+   ],
+   "correct": 2,
+   "explanation": "The mask specifies the only bit allowed to change.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 19 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-015",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With MSB-first numbering, global bit 0 has which (byte index, right-shift count)?",
+   "options": [
+    "7, 0",
+    "0, 7",
+    "0, 0",
+    "1, 7"
+   ],
+   "correct": 1,
+   "explanation": "Byte index=floor(0/8)=0; local index=0; shift=7.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-016",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With LSB-first numbering, global bit 1 has which (byte index, right-shift count)?",
+   "options": [
+    "0, 1",
+    "1, 0",
+    "1, 1",
+    "0, 6"
+   ],
+   "correct": 0,
+   "explanation": "Byte index=floor(1/8)=0; local index=1; shift=1.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-017",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With MSB-first numbering, global bit 2 has which (byte index, right-shift count)?",
+   "options": [
+    "0, 2",
+    "5, 0",
+    "1, 5",
+    "0, 5"
+   ],
+   "correct": 3,
+   "explanation": "Byte index=floor(2/8)=0; local index=2; shift=5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-018",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With LSB-first numbering, global bit 3 has which (byte index, right-shift count)?",
+   "options": [
+    "1, 3",
+    "0, 4",
+    "0, 3",
+    "3, 0"
+   ],
+   "correct": 2,
+   "explanation": "Byte index=floor(3/8)=0; local index=3; shift=3.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-019",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With MSB-first numbering, global bit 4 has which (byte index, right-shift count)?",
+   "options": [
+    "0, 4",
+    "3, 0",
+    "0, 3",
+    "1, 3"
+   ],
+   "correct": 2,
+   "explanation": "Byte index=floor(4/8)=0; local index=4; shift=3.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-020",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With LSB-first numbering, global bit 5 has which (byte index, right-shift count)?",
+   "options": [
+    "0, 2",
+    "0, 5",
+    "5, 0",
+    "1, 5"
+   ],
+   "correct": 1,
+   "explanation": "Byte index=floor(5/8)=0; local index=5; shift=5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-021",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With MSB-first numbering, global bit 6 has which (byte index, right-shift count)?",
+   "options": [
+    "0, 1",
+    "1, 1",
+    "0, 6",
+    "1, 0"
+   ],
+   "correct": 0,
+   "explanation": "Byte index=floor(6/8)=0; local index=6; shift=1.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-022",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With LSB-first numbering, global bit 7 has which (byte index, right-shift count)?",
+   "options": [
+    "1, 7",
+    "7, 0",
+    "0, 0",
+    "0, 7"
+   ],
+   "correct": 3,
+   "explanation": "Byte index=floor(7/8)=0; local index=7; shift=7.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-023",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With MSB-first numbering, global bit 8 has which (byte index, right-shift count)?",
+   "options": [
+    "2, 7",
+    "7, 1",
+    "1, 7",
+    "1, 0"
+   ],
+   "correct": 2,
+   "explanation": "Byte index=floor(8/8)=1; local index=0; shift=7.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-024",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With LSB-first numbering, global bit 9 has which (byte index, right-shift count)?",
+   "options": [
+    "1, 6",
+    "1, 1",
+    "1, 2",
+    "2, 1"
+   ],
+   "correct": 1,
+   "explanation": "Byte index=floor(9/8)=1; local index=1; shift=1.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-025",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With MSB-first numbering, global bit 10 has which (byte index, right-shift count)?",
+   "options": [
+    "1, 5",
+    "1, 2",
+    "2, 5",
+    "5, 1"
+   ],
+   "correct": 0,
+   "explanation": "Byte index=floor(10/8)=1; local index=2; shift=5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-026",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With LSB-first numbering, global bit 11 has which (byte index, right-shift count)?",
+   "options": [
+    "2, 3",
+    "3, 1",
+    "1, 4",
+    "1, 3"
+   ],
+   "correct": 3,
+   "explanation": "Byte index=floor(11/8)=1; local index=3; shift=3.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-027",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With MSB-first numbering, global bit 12 has which (byte index, right-shift count)?",
+   "options": [
+    "2, 3",
+    "3, 1",
+    "1, 3",
+    "1, 4"
+   ],
+   "correct": 2,
+   "explanation": "Byte index=floor(12/8)=1; local index=4; shift=3.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-028",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With LSB-first numbering, global bit 13 has which (byte index, right-shift count)?",
+   "options": [
+    "1, 2",
+    "5, 1",
+    "1, 5",
+    "2, 5"
+   ],
+   "correct": 2,
+   "explanation": "Byte index=floor(13/8)=1; local index=5; shift=5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-029",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With MSB-first numbering, global bit 14 has which (byte index, right-shift count)?",
+   "options": [
+    "1, 1",
+    "1, 6",
+    "2, 1",
+    "1, 2"
+   ],
+   "correct": 0,
+   "explanation": "Byte index=floor(14/8)=1; local index=6; shift=1.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-030",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With LSB-first numbering, global bit 15 has which (byte index, right-shift count)?",
+   "options": [
+    "1, 7",
+    "7, 1",
+    "2, 7",
+    "1, 0"
+   ],
+   "correct": 0,
+   "explanation": "Byte index=floor(15/8)=1; local index=7; shift=7.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-031",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With MSB-first numbering, global bit 16 has which (byte index, right-shift count)?",
+   "options": [
+    "2, 0",
+    "3, 7",
+    "7, 2",
+    "2, 7"
+   ],
+   "correct": 3,
+   "explanation": "Byte index=floor(16/8)=2; local index=0; shift=7.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-032",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With LSB-first numbering, global bit 17 has which (byte index, right-shift count)?",
+   "options": [
+    "2, 1",
+    "3, 1",
+    "2, 6",
+    "1, 2"
+   ],
+   "correct": 0,
+   "explanation": "Byte index=floor(17/8)=2; local index=1; shift=1.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-033",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With MSB-first numbering, global bit 18 has which (byte index, right-shift count)?",
+   "options": [
+    "5, 2",
+    "2, 5",
+    "2, 2",
+    "3, 5"
+   ],
+   "correct": 1,
+   "explanation": "Byte index=floor(18/8)=2; local index=2; shift=5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-034",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With LSB-first numbering, global bit 19 has which (byte index, right-shift count)?",
+   "options": [
+    "2, 3",
+    "3, 2",
+    "3, 3",
+    "2, 4"
+   ],
+   "correct": 0,
+   "explanation": "Byte index=floor(19/8)=2; local index=3; shift=3.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-035",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With MSB-first numbering, global bit 20 has which (byte index, right-shift count)?",
+   "options": [
+    "2, 4",
+    "3, 3",
+    "3, 2",
+    "2, 3"
+   ],
+   "correct": 3,
+   "explanation": "Byte index=floor(20/8)=2; local index=4; shift=3.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-036",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With LSB-first numbering, global bit 21 has which (byte index, right-shift count)?",
+   "options": [
+    "3, 5",
+    "2, 2",
+    "2, 5",
+    "5, 2"
+   ],
+   "correct": 2,
+   "explanation": "Byte index=floor(21/8)=2; local index=5; shift=5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-037",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With MSB-first numbering, global bit 22 has which (byte index, right-shift count)?",
+   "options": [
+    "1, 2",
+    "2, 1",
+    "2, 6",
+    "3, 1"
+   ],
+   "correct": 1,
+   "explanation": "Byte index=floor(22/8)=2; local index=6; shift=1.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-038",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With LSB-first numbering, global bit 23 has which (byte index, right-shift count)?",
+   "options": [
+    "2, 7",
+    "7, 2",
+    "3, 7",
+    "2, 0"
+   ],
+   "correct": 0,
+   "explanation": "Byte index=floor(23/8)=2; local index=7; shift=7.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-039",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With MSB-first numbering, global bit 24 has which (byte index, right-shift count)?",
+   "options": [
+    "3, 0",
+    "4, 7",
+    "7, 3",
+    "3, 7"
+   ],
+   "correct": 3,
+   "explanation": "Byte index=floor(24/8)=3; local index=0; shift=7.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-040",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With LSB-first numbering, global bit 25 has which (byte index, right-shift count)?",
+   "options": [
+    "3, 6",
+    "1, 3",
+    "4, 1",
+    "3, 1"
+   ],
+   "correct": 3,
+   "explanation": "Byte index=floor(25/8)=3; local index=1; shift=1.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-041",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With MSB-first numbering, global bit 26 has which (byte index, right-shift count)?",
+   "options": [
+    "3, 5",
+    "4, 5",
+    "5, 3",
+    "3, 2"
+   ],
+   "correct": 0,
+   "explanation": "Byte index=floor(26/8)=3; local index=2; shift=5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-042",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With LSB-first numbering, global bit 27 has which (byte index, right-shift count)?",
+   "options": [
+    "3, 4",
+    "0",
+    "3, 3",
+    "4, 3"
+   ],
+   "correct": 2,
+   "explanation": "Byte index=floor(27/8)=3; local index=3; shift=3.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-043",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With MSB-first numbering, global bit 28 has which (byte index, right-shift count)?",
+   "options": [
+    "3, 3",
+    "3, 4",
+    "4, 3",
+    "0"
+   ],
+   "correct": 0,
+   "explanation": "Byte index=floor(28/8)=3; local index=4; shift=3.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-044",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With LSB-first numbering, global bit 29 has which (byte index, right-shift count)?",
+   "options": [
+    "4, 5",
+    "5, 3",
+    "3, 2",
+    "3, 5"
+   ],
+   "correct": 3,
+   "explanation": "Byte index=floor(29/8)=3; local index=5; shift=5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-045",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With MSB-first numbering, global bit 30 has which (byte index, right-shift count)?",
+   "options": [
+    "3, 1",
+    "4, 1",
+    "1, 3",
+    "3, 6"
+   ],
+   "correct": 0,
+   "explanation": "Byte index=floor(30/8)=3; local index=6; shift=1.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-046",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "With LSB-first numbering, global bit 31 has which (byte index, right-shift count)?",
+   "options": [
+    "3, 0",
+    "7, 3",
+    "3, 7",
+    "4, 7"
+   ],
+   "correct": 2,
+   "explanation": "Byte index=floor(31/8)=3; local index=7; shift=7.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-047",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 1: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "01101, 13, 6",
+    "01101, 45, 6",
+    "01101, 13, 5",
+    "01100, 13, 6"
+   ],
+   "correct": 0,
+   "explanation": "Read bits 1–5. Unsigned value 13; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-048",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 2: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "11011, 27, 7",
+    "11010, -5, 7",
+    "11011, -5, 6",
+    "11011, -5, 7"
+   ],
+   "correct": 3,
+   "explanation": "Read bits 2–6. Unsigned value 27; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-049",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 3: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "10110, -10, 8",
+    "10110, -10, 7",
+    "10111, -10, 8",
+    "10110, 22, 8"
+   ],
+   "correct": 0,
+   "explanation": "Read bits 3–7. Unsigned value 22; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-050",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 4: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "01100, 12, 9",
+    "01100, 44, 9",
+    "01100, 12, 8",
+    "01101, 12, 9"
+   ],
+   "correct": 0,
+   "explanation": "Read bits 4–8. Unsigned value 12; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-051",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 5: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "11001, 25, 10",
+    "11000, -7, 10",
+    "11001, -7, 10",
+    "11001, -7, 9"
+   ],
+   "correct": 2,
+   "explanation": "Read bits 5–9. Unsigned value 25; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-052",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 6: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "10010, -14, 10",
+    "10011, -14, 11",
+    "10010, -14, 11",
+    "10010, 18, 11"
+   ],
+   "correct": 2,
+   "explanation": "Read bits 6–10. Unsigned value 18; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-053",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 7: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "00101, 5, 11",
+    "00100, 5, 12",
+    "00101, 37, 12",
+    "00101, 5, 12"
+   ],
+   "correct": 3,
+   "explanation": "Read bits 7–11. Unsigned value 5; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-054",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 8: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "01010, 10, 13",
+    "01010, 42, 13",
+    "01010, 10, 12",
+    "01011, 10, 13"
+   ],
+   "correct": 0,
+   "explanation": "Read bits 8–12. Unsigned value 10; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-055",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 9: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "10101, 21, 14",
+    "10100, -11, 14",
+    "10101, -11, 14",
+    "10101, -11, 13"
+   ],
+   "correct": 2,
+   "explanation": "Read bits 9–13. Unsigned value 21; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-056",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 10: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "01011, 11, 14",
+    "01010, 11, 15",
+    "01011, 11, 15",
+    "01011, 43, 15"
+   ],
+   "correct": 2,
+   "explanation": "Read bits 10–14. Unsigned value 11; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-057",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 11: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "10111, -9, 15",
+    "10110, -9, 16",
+    "10111, 23, 16",
+    "10111, -9, 16"
+   ],
+   "correct": 3,
+   "explanation": "Read bits 11–15. Unsigned value 23; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-058",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 12: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "01110, 14, 17",
+    "01110, 46, 17",
+    "01110, 14, 16",
+    "01111, 14, 17"
+   ],
+   "correct": 0,
+   "explanation": "Read bits 12–16. Unsigned value 14; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-059",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 13: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "11100, 28, 18",
+    "11101, -4, 18",
+    "11100, -4, 18",
+    "11100, -4, 17"
+   ],
+   "correct": 2,
+   "explanation": "Read bits 13–17. Unsigned value 28; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-060",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 14: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "11000, 24, 19",
+    "11001, -8, 19",
+    "11000, -8, 19",
+    "11000, -8, 18"
+   ],
+   "correct": 2,
+   "explanation": "Read bits 14–18. Unsigned value 24; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-061",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 15: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "10001, -15, 20",
+    "10001, 17, 20",
+    "10001, -15, 19",
+    "10000, -15, 20"
+   ],
+   "correct": 0,
+   "explanation": "Read bits 15–19. Unsigned value 17; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-062",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 16: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "00011, 3, 20",
+    "00010, 3, 21",
+    "00011, 35, 21",
+    "00011, 3, 21"
+   ],
+   "correct": 3,
+   "explanation": "Read bits 16–20. Unsigned value 3; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-063",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 17: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "00111, 7, 21",
+    "00110, 7, 22",
+    "00111, 7, 22",
+    "00111, 39, 22"
+   ],
+   "correct": 2,
+   "explanation": "Read bits 17–21. Unsigned value 7; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-064",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 18: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "01110, 46, 23",
+    "01110, 14, 23",
+    "01111, 14, 23",
+    "01110, 14, 22"
+   ],
+   "correct": 1,
+   "explanation": "Read bits 18–22. Unsigned value 14; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-065",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 19: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "11100, -4, 24",
+    "11100, 28, 24",
+    "11100, -4, 23",
+    "11101, -4, 24"
+   ],
+   "correct": 0,
+   "explanation": "Read bits 19–23. Unsigned value 28; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-066",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 20: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "11001, -7, 24",
+    "11000, -7, 25",
+    "11001, 25, 25",
+    "11001, -7, 25"
+   ],
+   "correct": 3,
+   "explanation": "Read bits 20–24. Unsigned value 25; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-067",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 21: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "10011, -13, 25",
+    "10010, -13, 26",
+    "10011, -13, 26",
+    "10011, 19, 26"
+   ],
+   "correct": 2,
+   "explanation": "Read bits 21–25. Unsigned value 19; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-068",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 22: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "00110, 38, 27",
+    "00110, 6, 27",
+    "00111, 6, 27",
+    "00110, 6, 26"
+   ],
+   "correct": 1,
+   "explanation": "Read bits 22–26. Unsigned value 6; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-069",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 23: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "01101, 13, 28",
+    "01101, 13, 27",
+    "01101, 45, 28",
+    "01100, 13, 28"
+   ],
+   "correct": 0,
+   "explanation": "Read bits 23–27. Unsigned value 13; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  },
+  {
+   "id": "U04-070",
+   "lecture": 4,
+   "section": "Byte indexing and cross-byte fields",
+   "kind": "application",
+   "question": "MSB-first stream B6 57 1C D0, starting at global bit 24: read 5 bits (first bit most significant). Give pattern, signed value, next cursor.",
+   "options": [
+    "11010, -6, 29",
+    "11010, -6, 28",
+    "11011, -6, 29",
+    "11010, 26, 29"
+   ],
+   "correct": 0,
+   "explanation": "Read bits 24–28. Unsigned value 26; subtract 32 if sign is set; cursor advances 5.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8,14-16 · CSCI 2122 Exam Workbook pp. 30–32"
+  }
+ ]
+}

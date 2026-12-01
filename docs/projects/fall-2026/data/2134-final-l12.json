@@ -1,0 +1,1349 @@
+{
+ "lecture": 12,
+ "questions": [
+  {
+   "id": "L12-001",
+   "lecture": 12,
+   "section": "Defensive programming foundations",
+   "kind": "recall",
+   "question": "Which description best fits Robustness?",
+   "options": [
+    "The ability to keep operating safely despite invalid or unexpected data.",
+    "Avoid producing inaccurate results; report invalid input rather than silently computing nonsense.",
+    "Detect invalid data and violated assumptions by checking input and state before use.",
+    "Select appropriate recovery and reporting once bad data or a violated assumption has been detected."
+   ],
+   "correct": 0,
+   "explanation": "Robustness: The ability to keep operating safely despite invalid or unexpected data.",
+   "source": "Lecture 12, PDF page(s) 4"
+  },
+  {
+   "id": "L12-002",
+   "lecture": 12,
+   "section": "Defensive programming foundations",
+   "kind": "application",
+   "question": "A data import rejects a malformed row and processes the remaining valid records. Which goal is most directly demonstrated by continuing?",
+   "options": [
+    "Error handling",
+    "Robustness",
+    "Correctness",
+    "Data validation"
+   ],
+   "correct": 1,
+   "explanation": "Robustness: The ability to keep operating safely despite invalid or unexpected data.",
+   "source": "Lecture 12, PDF page(s) 4"
+  },
+  {
+   "id": "L12-003",
+   "lecture": 12,
+   "section": "Defensive programming foundations",
+   "kind": "recall",
+   "question": "Which description best fits Correctness?",
+   "options": [
+    "Select appropriate recovery and reporting once bad data or a violated assumption has been detected.",
+    "Data supplied by a caller to a method through its arguments.",
+    "Avoid producing inaccurate results; report invalid input rather than silently computing nonsense.",
+    "Detect invalid data and violated assumptions by checking input and state before use."
+   ],
+   "correct": 2,
+   "explanation": "Correctness: Avoid producing inaccurate results; report invalid input rather than silently computing nonsense.",
+   "source": "Lecture 12, PDF page(s) 4"
+  },
+  {
+   "id": "L12-004",
+   "lecture": 12,
+   "section": "Defensive programming foundations",
+   "kind": "application",
+   "question": "A GPA calculator refuses to report a numerical GPA when a grade is invalid. Which goal is most directly protected?",
+   "options": [
+    "Data validation",
+    "Error handling",
+    "Parameter values",
+    "Correctness"
+   ],
+   "correct": 3,
+   "explanation": "Correctness: Avoid producing inaccurate results; report invalid input rather than silently computing nonsense.",
+   "source": "Lecture 12, PDF page(s) 4"
+  },
+  {
+   "id": "L12-005",
+   "lecture": 12,
+   "section": "Defensive programming foundations",
+   "kind": "recall",
+   "question": "Which description best fits Data validation?",
+   "options": [
+    "Detect invalid data and violated assumptions by checking input and state before use.",
+    "Select appropriate recovery and reporting once bad data or a violated assumption has been detected.",
+    "Data supplied by a caller to a method through its arguments.",
+    "Data received as the result of a call to another method."
+   ],
+   "correct": 0,
+   "explanation": "Data validation: Detect invalid data and violated assumptions by checking input and state before use.",
+   "source": "Lecture 12, PDF page(s) 8"
+  },
+  {
+   "id": "L12-006",
+   "lecture": 12,
+   "section": "Defensive programming foundations",
+   "kind": "application",
+   "question": "A method checks whether its received index lies inside the array before accessing it. Which pillar performs this detection?",
+   "options": [
+    "Return values",
+    "Data validation",
+    "Error handling",
+    "Parameter values"
+   ],
+   "correct": 1,
+   "explanation": "Data validation: Detect invalid data and violated assumptions by checking input and state before use.",
+   "source": "Lecture 12, PDF page(s) 8"
+  },
+  {
+   "id": "L12-007",
+   "lecture": 12,
+   "section": "Defensive programming foundations",
+   "kind": "recall",
+   "question": "Which description best fits Error handling?",
+   "options": [
+    "Data received as the result of a call to another method.",
+    "Data read from files, databases, users or the operating environment.",
+    "Select appropriate recovery and reporting once bad data or a violated assumption has been detected.",
+    "Data supplied by a caller to a method through its arguments."
+   ],
+   "correct": 2,
+   "explanation": "Error handling: Select appropriate recovery and reporting once bad data or a violated assumption has been detected.",
+   "source": "Lecture 12, PDF page(s) 8"
+  },
+  {
+   "id": "L12-008",
+   "lecture": 12,
+   "section": "Defensive programming foundations",
+   "kind": "application",
+   "question": "After detecting a malformed record, the importer records the failure and skips the record. Which pillar determines what happens next?",
+   "options": [
+    "Parameter values",
+    "Return values",
+    "External inputs",
+    "Error handling"
+   ],
+   "correct": 3,
+   "explanation": "Error handling: Select appropriate recovery and reporting once bad data or a violated assumption has been detected.",
+   "source": "Lecture 12, PDF page(s) 8"
+  },
+  {
+   "id": "L12-009",
+   "lecture": 12,
+   "section": "Defensive programming foundations",
+   "kind": "recall",
+   "question": "Which description best fits Parameter values?",
+   "options": [
+    "Data supplied by a caller to a method through its arguments.",
+    "Data received as the result of a call to another method.",
+    "Data read from files, databases, users or the operating environment.",
+    "Passing invalid or misleading results downstream rather than containing the failure."
+   ],
+   "correct": 0,
+   "explanation": "Parameter values: Data supplied by a caller to a method through its arguments.",
+   "source": "Lecture 12, PDF page(s) 6"
+  },
+  {
+   "id": "L12-010",
+   "lecture": 12,
+   "section": "Defensive programming foundations",
+   "kind": "application",
+   "question": "An invalid index arrives as the second argument to getElement(array, index). Which source injected the bad value?",
+   "options": [
+    "Error propagation through data",
+    "Parameter values",
+    "Return values",
+    "External inputs"
+   ],
+   "correct": 1,
+   "explanation": "Parameter values: Data supplied by a caller to a method through its arguments.",
+   "source": "Lecture 12, PDF page(s) 6"
+  },
+  {
+   "id": "L12-011",
+   "lecture": 12,
+   "section": "Defensive programming foundations",
+   "kind": "recall",
+   "question": "Which description best fits Return values?",
+   "options": [
+    "Passing invalid or misleading results downstream rather than containing the failure.",
+    "The ability to keep operating safely despite invalid or unexpected data.",
+    "Data received as the result of a call to another method.",
+    "Data read from files, databases, users or the operating environment."
+   ],
+   "correct": 2,
+   "explanation": "Return values: Data received as the result of a call to another method.",
+   "source": "Lecture 12, PDF page(s) 6"
+  },
+  {
+   "id": "L12-012",
+   "lecture": 12,
+   "section": "Defensive programming foundations",
+   "kind": "application",
+   "question": "A method receives a null result from getArray() and immediately dereferences it. Which source introduced the problematic data?",
+   "options": [
+    "External inputs",
+    "Error propagation through data",
+    "Robustness",
+    "Return values"
+   ],
+   "correct": 3,
+   "explanation": "Return values: Data received as the result of a call to another method.",
+   "source": "Lecture 12, PDF page(s) 6"
+  },
+  {
+   "id": "L12-013",
+   "lecture": 12,
+   "section": "Defensive programming foundations",
+   "kind": "recall",
+   "question": "Which description best fits External inputs?",
+   "options": [
+    "Data read from files, databases, users or the operating environment.",
+    "Passing invalid or misleading results downstream rather than containing the failure.",
+    "The ability to keep operating safely despite invalid or unexpected data.",
+    "Avoid producing inaccurate results; report invalid input rather than silently computing nonsense."
+   ],
+   "correct": 0,
+   "explanation": "External inputs: Data read from files, databases, users or the operating environment.",
+   "source": "Lecture 12, PDF page(s) 6"
+  },
+  {
+   "id": "L12-014",
+   "lecture": 12,
+   "section": "Defensive programming foundations",
+   "kind": "application",
+   "question": "A CSV record contains an unexpected date format. Which major source of injected data is involved?",
+   "options": [
+    "Correctness",
+    "External inputs",
+    "Error propagation through data",
+    "Robustness"
+   ],
+   "correct": 1,
+   "explanation": "External inputs: Data read from files, databases, users or the operating environment.",
+   "source": "Lecture 12, PDF page(s) 6"
+  },
+  {
+   "id": "L12-015",
+   "lecture": 12,
+   "section": "Defensive programming foundations",
+   "kind": "recall",
+   "question": "Which description best fits Error propagation through data?",
+   "options": [
+    "Avoid producing inaccurate results; report invalid input rather than silently computing nonsense.",
+    "Detect invalid data and violated assumptions by checking input and state before use.",
+    "Passing invalid or misleading results downstream rather than containing the failure.",
+    "The ability to keep operating safely despite invalid or unexpected data."
+   ],
+   "correct": 2,
+   "explanation": "Error propagation through data: Passing invalid or misleading results downstream rather than containing the failure.",
+   "source": "Lecture 12, PDF page(s) 7"
+  },
+  {
+   "id": "L12-016",
+   "lecture": 12,
+   "section": "Defensive programming foundations",
+   "kind": "application",
+   "question": "A GPA routine receives an unknown letter grade and silently returns a misleading number that another module uses. Which rule has been violated?",
+   "options": [
+    "Robustness",
+    "Correctness",
+    "Data validation",
+    "Error propagation through data"
+   ],
+   "correct": 3,
+   "explanation": "Error propagation through data: Passing invalid or misleading results downstream rather than containing the failure.",
+   "source": "Lecture 12, PDF page(s) 7"
+  },
+  {
+   "id": "L12-017",
+   "lecture": 12,
+   "section": "Data validation categories",
+   "kind": "recall",
+   "question": "Which description best fits Null reference?",
+   "options": [
+    "An object reference has no referent; simple null checking can detect it.",
+    "A non-null but invalid reference, such as an uninitialized pointer in C; often difficult to detect.",
+    "Data does not match the expected representation; ease of detection depends on the format.",
+    "A value of an otherwise valid type lies outside allowed limits."
+   ],
+   "correct": 0,
+   "explanation": "Null reference: An object reference has no referent; simple null checking can detect it.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-018",
+   "lecture": 12,
+   "section": "Data validation categories",
+   "kind": "application",
+   "question": "A list variable contains null rather than a list object. Which validation category applies?",
+   "options": [
+    "Out-of-range value",
+    "Null reference",
+    "Bad pointer",
+    "Bad format"
+   ],
+   "correct": 1,
+   "explanation": "Null reference: An object reference has no referent; simple null checking can detect it.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-019",
+   "lecture": 12,
+   "section": "Data validation categories",
+   "kind": "recall",
+   "question": "Which description best fits Bad pointer?",
+   "options": [
+    "A value of an otherwise valid type lies outside allowed limits.",
+    "A value is not a member of a permitted set of choices.",
+    "A non-null but invalid reference, such as an uninitialized pointer in C; often difficult to detect.",
+    "Data does not match the expected representation; ease of detection depends on the format."
+   ],
+   "correct": 2,
+   "explanation": "Bad pointer: A non-null but invalid reference, such as an uninitialized pointer in C; often difficult to detect.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-020",
+   "lecture": 12,
+   "section": "Data validation categories",
+   "kind": "application",
+   "question": "A C pointer contains a garbage address despite not being zero. Which data problem is most direct?",
+   "options": [
+    "Bad format",
+    "Out-of-range value",
+    "Invalid enumerated value",
+    "Bad pointer"
+   ],
+   "correct": 3,
+   "explanation": "Bad pointer: A non-null but invalid reference, such as an uninitialized pointer in C; often difficult to detect.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-021",
+   "lecture": 12,
+   "section": "Data validation categories",
+   "kind": "recall",
+   "question": "Which description best fits Bad format?",
+   "options": [
+    "Data does not match the expected representation; ease of detection depends on the format.",
+    "A value of an otherwise valid type lies outside allowed limits.",
+    "A value is not a member of a permitted set of choices.",
+    "A string contains a character disallowed by its format or context."
+   ],
+   "correct": 0,
+   "explanation": "Bad format: Data does not match the expected representation; ease of detection depends on the format.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-022",
+   "lecture": 12,
+   "section": "Data validation categories",
+   "kind": "application",
+   "question": "An application expects YYYY-MM-DD but receives 31/12/2026. Which problem is illustrated?",
+   "options": [
+    "Restricted characters",
+    "Bad format",
+    "Out-of-range value",
+    "Invalid enumerated value"
+   ],
+   "correct": 1,
+   "explanation": "Bad format: Data does not match the expected representation; ease of detection depends on the format.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-023",
+   "lecture": 12,
+   "section": "Data validation categories",
+   "kind": "recall",
+   "question": "Which description best fits Out-of-range value?",
+   "options": [
+    "A string contains a character disallowed by its format or context.",
+    "The input exceeds a permitted size or storage capacity.",
+    "A value of an otherwise valid type lies outside allowed limits.",
+    "A value is not a member of a permitted set of choices."
+   ],
+   "correct": 2,
+   "explanation": "Out-of-range value: A value of an otherwise valid type lies outside allowed limits.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-024",
+   "lecture": 12,
+   "section": "Data validation categories",
+   "kind": "application",
+   "question": "A zero-based index is -1. Which data problem is this?",
+   "options": [
+    "Invalid enumerated value",
+    "Restricted characters",
+    "Oversized data",
+    "Out-of-range value"
+   ],
+   "correct": 3,
+   "explanation": "Out-of-range value: A value of an otherwise valid type lies outside allowed limits.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-025",
+   "lecture": 12,
+   "section": "Data validation categories",
+   "kind": "recall",
+   "question": "Which description best fits Invalid enumerated value?",
+   "options": [
+    "A value is not a member of a permitted set of choices.",
+    "A string contains a character disallowed by its format or context.",
+    "The input exceeds a permitted size or storage capacity.",
+    "Internal structural invariants of a complex representation are violated."
+   ],
+   "correct": 0,
+   "explanation": "Invalid enumerated value: A value is not a member of a permitted set of choices.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-026",
+   "lecture": 12,
+   "section": "Data validation categories",
+   "kind": "application",
+   "question": "The only allowed answers are Yes and No, but the incoming answer is Maybe. What check fails?",
+   "options": [
+    "Corrupted data structure",
+    "Invalid enumerated value",
+    "Restricted characters",
+    "Oversized data"
+   ],
+   "correct": 1,
+   "explanation": "Invalid enumerated value: A value is not a member of a permitted set of choices.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-027",
+   "lecture": 12,
+   "section": "Data validation categories",
+   "kind": "recall",
+   "question": "Which description best fits Restricted characters?",
+   "options": [
+    "Internal structural invariants of a complex representation are violated.",
+    "An object reference has no referent; simple null checking can detect it.",
+    "A string contains a character disallowed by its format or context.",
+    "The input exceeds a permitted size or storage capacity."
+   ],
+   "correct": 2,
+   "explanation": "Restricted characters: A string contains a character disallowed by its format or context.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-028",
+   "lecture": 12,
+   "section": "Data validation categories",
+   "kind": "application",
+   "question": "An identifier permits only letters and digits, but an underscore is provided. Which validation category applies?",
+   "options": [
+    "Oversized data",
+    "Corrupted data structure",
+    "Null reference",
+    "Restricted characters"
+   ],
+   "correct": 3,
+   "explanation": "Restricted characters: A string contains a character disallowed by its format or context.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-029",
+   "lecture": 12,
+   "section": "Data validation categories",
+   "kind": "recall",
+   "question": "Which description best fits Oversized data?",
+   "options": [
+    "The input exceeds a permitted size or storage capacity.",
+    "Internal structural invariants of a complex representation are violated.",
+    "An object reference has no referent; simple null checking can detect it.",
+    "A non-null but invalid reference, such as an uninitialized pointer in C; often difficult to detect."
+   ],
+   "correct": 0,
+   "explanation": "Oversized data: The input exceeds a permitted size or storage capacity.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-030",
+   "lecture": 12,
+   "section": "Data validation categories",
+   "kind": "application",
+   "question": "A line contains 500 characters when the allowed maximum is 100. Which problem is this?",
+   "options": [
+    "Bad pointer",
+    "Oversized data",
+    "Corrupted data structure",
+    "Null reference"
+   ],
+   "correct": 1,
+   "explanation": "Oversized data: The input exceeds a permitted size or storage capacity.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-031",
+   "lecture": 12,
+   "section": "Data validation categories",
+   "kind": "recall",
+   "question": "Which description best fits Corrupted data structure?",
+   "options": [
+    "A non-null but invalid reference, such as an uninitialized pointer in C; often difficult to detect.",
+    "Data does not match the expected representation; ease of detection depends on the format.",
+    "Internal structural invariants of a complex representation are violated.",
+    "An object reference has no referent; simple null checking can detect it."
+   ],
+   "correct": 2,
+   "explanation": "Corrupted data structure: Internal structural invariants of a complex representation are violated.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-032",
+   "lecture": 12,
+   "section": "Data validation categories",
+   "kind": "application",
+   "question": "A supposedly terminated singly linked list has a tail whose next pointer is not null. Which problem is this?",
+   "options": [
+    "Null reference",
+    "Bad pointer",
+    "Bad format",
+    "Corrupted data structure"
+   ],
+   "correct": 3,
+   "explanation": "Corrupted data structure: Internal structural invariants of a complex representation are violated.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-033",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "recall",
+   "question": "Which description best fits Abort / shutdown?",
+   "options": [
+    "Stop execution when continuing cannot safely be justified.",
+    "Defer handling of a failure to the invoking code.",
+    "Transfer control to an appropriate handler, potentially in a caller farther up the call chain.",
+    "Record an event for later investigation in a persistent or retrievable destination."
+   ],
+   "correct": 0,
+   "explanation": "Abort / shutdown: Stop execution when continuing cannot safely be justified.",
+   "source": "Lecture 12, PDF page(s) 10"
+  },
+  {
+   "id": "L12-034",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "application",
+   "question": "A critical internal invariant fails and there is no safe recovery path. Which recovery mechanism is appropriate?",
+   "options": [
+    "Logging",
+    "Abort / shutdown",
+    "Return to caller",
+    "Exceptions"
+   ],
+   "correct": 1,
+   "explanation": "Abort / shutdown: Stop execution when continuing cannot safely be justified.",
+   "source": "Lecture 12, PDF page(s) 10"
+  },
+  {
+   "id": "L12-035",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "recall",
+   "question": "Which description best fits Return to caller?",
+   "options": [
+    "Record an event for later investigation in a persistent or retrievable destination.",
+    "Report the problem directly to a user through a dialog or console.",
+    "Defer handling of a failure to the invoking code.",
+    "Transfer control to an appropriate handler, potentially in a caller farther up the call chain."
+   ],
+   "correct": 2,
+   "explanation": "Return to caller: Defer handling of a failure to the invoking code.",
+   "source": "Lecture 12, PDF page(s) 10"
+  },
+  {
+   "id": "L12-036",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "application",
+   "question": "A low-level routine cannot proceed and returns failure so its caller decides whether to retry. Which recovery approach is used?",
+   "options": [
+    "Exceptions",
+    "Logging",
+    "Error message",
+    "Return to caller"
+   ],
+   "correct": 3,
+   "explanation": "Return to caller: Defer handling of a failure to the invoking code.",
+   "source": "Lecture 12, PDF page(s) 10"
+  },
+  {
+   "id": "L12-037",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "recall",
+   "question": "Which description best fits Exceptions?",
+   "options": [
+    "Transfer control to an appropriate handler, potentially in a caller farther up the call chain.",
+    "Record an event for later investigation in a persistent or retrievable destination.",
+    "Report the problem directly to a user through a dialog or console.",
+    "Reserve a particular return value to tell the calling code an operation failed."
+   ],
+   "correct": 0,
+   "explanation": "Exceptions: Transfer control to an appropriate handler, potentially in a caller farther up the call chain.",
+   "source": "Lecture 12, PDF page(s) 10,22"
+  },
+  {
+   "id": "L12-038",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "application",
+   "question": "A parser signals an error by throwing an object, and a higher-level import handler catches it. Which recovery mechanism is used?",
+   "options": [
+    "Return error code",
+    "Exceptions",
+    "Logging",
+    "Error message"
+   ],
+   "correct": 1,
+   "explanation": "Exceptions: Transfer control to an appropriate handler, potentially in a caller farther up the call chain.",
+   "source": "Lecture 12, PDF page(s) 10,22"
+  },
+  {
+   "id": "L12-039",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "recall",
+   "question": "Which description best fits Logging?",
+   "options": [
+    "Reserve a particular return value to tell the calling code an operation failed.",
+    "A Boolean condition expressing an assumption that should always hold; when enabled, failure raises AssertionError in Java.",
+    "Record an event for later investigation in a persistent or retrievable destination.",
+    "Report the problem directly to a user through a dialog or console."
+   ],
+   "correct": 2,
+   "explanation": "Logging: Record an event for later investigation in a persistent or retrievable destination.",
+   "source": "Lecture 12, PDF page(s) 10"
+  },
+  {
+   "id": "L12-040",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "application",
+   "question": "A server writes a timestamped error record for the administrator to review tomorrow. Which reporting mechanism is used?",
+   "options": [
+    "Error message",
+    "Return error code",
+    "Assertion",
+    "Logging"
+   ],
+   "correct": 3,
+   "explanation": "Logging: Record an event for later investigation in a persistent or retrievable destination.",
+   "source": "Lecture 12, PDF page(s) 10"
+  },
+  {
+   "id": "L12-041",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "recall",
+   "question": "Which description best fits Error message?",
+   "options": [
+    "Report the problem directly to a user through a dialog or console.",
+    "Reserve a particular return value to tell the calling code an operation failed.",
+    "A Boolean condition expressing an assumption that should always hold; when enabled, failure raises AssertionError in Java.",
+    "A condition required before a block or method executes correctly."
+   ],
+   "correct": 0,
+   "explanation": "Error message: Report the problem directly to a user through a dialog or console.",
+   "source": "Lecture 12, PDF page(s) 10"
+  },
+  {
+   "id": "L12-042",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "application",
+   "question": "A dialog informs the user that the requested file cannot be opened. Which reporting mechanism is most directly illustrated?",
+   "options": [
+    "Precondition",
+    "Error message",
+    "Return error code",
+    "Assertion"
+   ],
+   "correct": 1,
+   "explanation": "Error message: Report the problem directly to a user through a dialog or console.",
+   "source": "Lecture 12, PDF page(s) 10"
+  },
+  {
+   "id": "L12-043",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "recall",
+   "question": "Which description best fits Return error code?",
+   "options": [
+    "A condition required before a block or method executes correctly.",
+    "A condition that should hold after correct execution provided the preconditions held.",
+    "Reserve a particular return value to tell the calling code an operation failed.",
+    "A Boolean condition expressing an assumption that should always hold; when enabled, failure raises AssertionError in Java."
+   ],
+   "correct": 2,
+   "explanation": "Return error code: Reserve a particular return value to tell the calling code an operation failed.",
+   "source": "Lecture 12, PDF page(s) 10,20"
+  },
+  {
+   "id": "L12-044",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "application",
+   "question": "A C function returns -1 to its caller to indicate failure. Which reporting mechanism is illustrated?",
+   "options": [
+    "Assertion",
+    "Precondition",
+    "Postcondition",
+    "Return error code"
+   ],
+   "correct": 3,
+   "explanation": "Return error code: Reserve a particular return value to tell the calling code an operation failed.",
+   "source": "Lecture 12, PDF page(s) 10,20"
+  },
+  {
+   "id": "L12-045",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "recall",
+   "question": "Which description best fits Assertion?",
+   "options": [
+    "A Boolean condition expressing an assumption that should always hold; when enabled, failure raises AssertionError in Java.",
+    "A condition required before a block or method executes correctly.",
+    "A condition that should hold after correct execution provided the preconditions held.",
+    "Stop execution when continuing cannot safely be justified."
+   ],
+   "correct": 0,
+   "explanation": "Assertion: A Boolean condition expressing an assumption that should always hold; when enabled, failure raises AssertionError in Java.",
+   "source": "Lecture 12, PDF page(s) 11-12,15"
+  },
+  {
+   "id": "L12-046",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "application",
+   "question": "A developer checks an internal linked-list invariant during development and expects execution to stop if it is false. What mechanism is appropriate?",
+   "options": [
+    "Abort / shutdown",
+    "Assertion",
+    "Precondition",
+    "Postcondition"
+   ],
+   "correct": 1,
+   "explanation": "Assertion: A Boolean condition expressing an assumption that should always hold; when enabled, failure raises AssertionError in Java.",
+   "source": "Lecture 12, PDF page(s) 11-12,15"
+  },
+  {
+   "id": "L12-047",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "recall",
+   "question": "Which description best fits Precondition?",
+   "options": [
+    "Stop execution when continuing cannot safely be justified.",
+    "Defer handling of a failure to the invoking code.",
+    "A condition required before a block or method executes correctly.",
+    "A condition that should hold after correct execution provided the preconditions held."
+   ],
+   "correct": 2,
+   "explanation": "Precondition: A condition required before a block or method executes correctly.",
+   "source": "Lecture 12, PDF page(s) 16"
+  },
+  {
+   "id": "L12-048",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "application",
+   "question": "A max routine requires a non-null, nonempty array before it reads arr[0]. What kind of contract condition is this?",
+   "options": [
+    "Postcondition",
+    "Abort / shutdown",
+    "Return to caller",
+    "Precondition"
+   ],
+   "correct": 3,
+   "explanation": "Precondition: A condition required before a block or method executes correctly.",
+   "source": "Lecture 12, PDF page(s) 16"
+  },
+  {
+   "id": "L12-049",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "recall",
+   "question": "Which description best fits Postcondition?",
+   "options": [
+    "A condition that should hold after correct execution provided the preconditions held.",
+    "Stop execution when continuing cannot safely be justified.",
+    "Defer handling of a failure to the invoking code.",
+    "Transfer control to an appropriate handler, potentially in a caller farther up the call chain."
+   ],
+   "correct": 0,
+   "explanation": "Postcondition: A condition that should hold after correct execution provided the preconditions held.",
+   "source": "Lecture 12, PDF page(s) 16"
+  },
+  {
+   "id": "L12-050",
+   "lecture": 12,
+   "section": "Recovery, reporting and assertions",
+   "kind": "application",
+   "question": "After max finishes on a valid array, the returned value is at least as large as every element and occurs in the array. What kind of contract condition is this?",
+   "options": [
+    "Exceptions",
+    "Postcondition",
+    "Abort / shutdown",
+    "Return to caller"
+   ],
+   "correct": 1,
+   "explanation": "Postcondition: A condition that should hold after correct execution provided the preconditions held.",
+   "source": "Lecture 12, PDF page(s) 16"
+  },
+  {
+   "id": "L12-051",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "recall",
+   "question": "Which description best fits try block?",
+   "options": [
+    "Optional cleanup code executed after the try/catch in ordinary control flow whether or not an exception occurs.",
+    "Explicitly raises a Throwable object during execution.",
+    "Contains the ordinary path of execution that is protected by associated handlers.",
+    "Contains a handler selected for a compatible thrown exception."
+   ],
+   "correct": 2,
+   "explanation": "try block: Contains the ordinary path of execution that is protected by associated handlers.",
+   "source": "Lecture 12, PDF page(s) 24"
+  },
+  {
+   "id": "L12-052",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "application",
+   "question": "A developer places file-reading statements inside the block whose exceptions will be handled. Which block is this?",
+   "options": [
+    "catch block",
+    "finally block",
+    "throw statement",
+    "try block"
+   ],
+   "correct": 3,
+   "explanation": "try block: Contains the ordinary path of execution that is protected by associated handlers.",
+   "source": "Lecture 12, PDF page(s) 24"
+  },
+  {
+   "id": "L12-053",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "recall",
+   "question": "Which description best fits catch block?",
+   "options": [
+    "Contains a handler selected for a compatible thrown exception.",
+    "Optional cleanup code executed after the try/catch in ordinary control flow whether or not an exception occurs.",
+    "Explicitly raises a Throwable object during execution.",
+    "A method declaration indicates checked exceptions that may escape to its caller."
+   ],
+   "correct": 0,
+   "explanation": "catch block: Contains a handler selected for a compatible thrown exception.",
+   "source": "Lecture 12, PDF page(s) 24"
+  },
+  {
+   "id": "L12-054",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "application",
+   "question": "A program catches an IOException and displays a retry prompt. Which part of the construct performs that response?",
+   "options": [
+    "throws declaration",
+    "catch block",
+    "finally block",
+    "throw statement"
+   ],
+   "correct": 1,
+   "explanation": "catch block: Contains a handler selected for a compatible thrown exception.",
+   "source": "Lecture 12, PDF page(s) 24"
+  },
+  {
+   "id": "L12-055",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "recall",
+   "question": "Which description best fits finally block?",
+   "options": [
+    "A method declaration indicates checked exceptions that may escape to its caller.",
+    "Search for a compatible handler up the active call chain in reverse call order.",
+    "Optional cleanup code executed after the try/catch in ordinary control flow whether or not an exception occurs.",
+    "Explicitly raises a Throwable object during execution."
+   ],
+   "correct": 2,
+   "explanation": "finally block: Optional cleanup code executed after the try/catch in ordinary control flow whether or not an exception occurs.",
+   "source": "Lecture 12, PDF page(s) 24"
+  },
+  {
+   "id": "L12-056",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "application",
+   "question": "A file must be closed on both successful reads and handled exceptions. Which optional block is intended for this cleanup?",
+   "options": [
+    "throw statement",
+    "throws declaration",
+    "Propagation",
+    "finally block"
+   ],
+   "correct": 3,
+   "explanation": "finally block: Optional cleanup code executed after the try/catch in ordinary control flow whether or not an exception occurs.",
+   "source": "Lecture 12, PDF page(s) 24"
+  },
+  {
+   "id": "L12-057",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "recall",
+   "question": "Which description best fits throw statement?",
+   "options": [
+    "Explicitly raises a Throwable object during execution.",
+    "A method declaration indicates checked exceptions that may escape to its caller.",
+    "Search for a compatible handler up the active call chain in reverse call order.",
+    "Represents an error type and may carry additional diagnostic information, such as a message or cause."
+   ],
+   "correct": 0,
+   "explanation": "throw statement: Explicitly raises a Throwable object during execution.",
+   "source": "Lecture 12, PDF page(s) 24,29"
+  },
+  {
+   "id": "L12-058",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "application",
+   "question": "The code executes throw new IllegalArgumentException(\"invalid index\"); which language mechanism explicitly initiates propagation?",
+   "options": [
+    "Exception object",
+    "throw statement",
+    "throws declaration",
+    "Propagation"
+   ],
+   "correct": 1,
+   "explanation": "throw statement: Explicitly raises a Throwable object during execution.",
+   "source": "Lecture 12, PDF page(s) 24,29"
+  },
+  {
+   "id": "L12-059",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "recall",
+   "question": "Which description best fits throws declaration?",
+   "options": [
+    "Represents an error type and may carry additional diagnostic information, such as a message or cause.",
+    "Contains the ordinary path of execution that is protected by associated handlers.",
+    "A method declaration indicates checked exceptions that may escape to its caller.",
+    "Search for a compatible handler up the active call chain in reverse call order."
+   ],
+   "correct": 2,
+   "explanation": "throws declaration: A method declaration indicates checked exceptions that may escape to its caller.",
+   "source": "Lecture 12, PDF page(s) 28"
+  },
+  {
+   "id": "L12-060",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "application",
+   "question": "A Java method delegates to a method that can throw IOException and chooses not to catch it. What clause can declare this checked exception?",
+   "options": [
+    "Propagation",
+    "Exception object",
+    "try block",
+    "throws declaration"
+   ],
+   "correct": 3,
+   "explanation": "throws declaration: A method declaration indicates checked exceptions that may escape to its caller.",
+   "source": "Lecture 12, PDF page(s) 28"
+  },
+  {
+   "id": "L12-061",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "recall",
+   "question": "Which description best fits Propagation?",
+   "options": [
+    "Search for a compatible handler up the active call chain in reverse call order.",
+    "Represents an error type and may carry additional diagnostic information, such as a message or cause.",
+    "Contains the ordinary path of execution that is protected by associated handlers.",
+    "Contains a handler selected for a compatible thrown exception."
+   ],
+   "correct": 0,
+   "explanation": "Propagation: Search for a compatible handler up the active call chain in reverse call order.",
+   "source": "Lecture 12, PDF page(s) 22,26"
+  },
+  {
+   "id": "L12-062",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "application",
+   "question": "A method has no matching handler, so execution unwinds to the caller and searches there. What process is occurring?",
+   "options": [
+    "catch block",
+    "Propagation",
+    "Exception object",
+    "try block"
+   ],
+   "correct": 1,
+   "explanation": "Propagation: Search for a compatible handler up the active call chain in reverse call order.",
+   "source": "Lecture 12, PDF page(s) 22,26"
+  },
+  {
+   "id": "L12-063",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "recall",
+   "question": "Which description best fits Exception object?",
+   "options": [
+    "Contains a handler selected for a compatible thrown exception.",
+    "Optional cleanup code executed after the try/catch in ordinary control flow whether or not an exception occurs.",
+    "Represents an error type and may carry additional diagnostic information, such as a message or cause.",
+    "Contains the ordinary path of execution that is protected by associated handlers."
+   ],
+   "correct": 2,
+   "explanation": "Exception object: Represents an error type and may carry additional diagnostic information, such as a message or cause.",
+   "source": "Lecture 12, PDF page(s) 23"
+  },
+  {
+   "id": "L12-064",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "application",
+   "question": "A handler examines the received error's message to identify the invalid file. What object carries this information?",
+   "options": [
+    "try block",
+    "catch block",
+    "finally block",
+    "Exception object"
+   ],
+   "correct": 3,
+   "explanation": "Exception object: Represents an error type and may carry additional diagnostic information, such as a message or cause.",
+   "source": "Lecture 12, PDF page(s) 23"
+  },
+  {
+   "id": "L12-065",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "list",
+   "question": "Which pair gives the two goals of defensive programming?",
+   "options": [
+    "Robustness and correctness",
+    "Abstraction and inheritance",
+    "Recovery and logging",
+    "Testing and deployment"
+   ],
+   "correct": 0,
+   "explanation": "Robustness aims to keep software operating safely; correctness aims to avoid inaccurate results.",
+   "source": "Lecture 12, PDF page(s) 4,8"
+  },
+  {
+   "id": "L12-066",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "list",
+   "question": "Which pair gives the two pillars of defensive programming?",
+   "options": [
+    "Try and catch",
+    "Data validation and error handling",
+    "Robustness and correctness",
+    "Assertions and return codes"
+   ],
+   "correct": 1,
+   "explanation": "Validation detects problems; handling determines how to respond.",
+   "source": "Lecture 12, PDF page(s) 8"
+  },
+  {
+   "id": "L12-067",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "list",
+   "question": "Which list gives the three general routes by which data enters your code?",
+   "options": [
+    "Assertions, exceptions, unit tests",
+    "Inheritance, aggregation, composition",
+    "External sources, method parameters, method return values",
+    "Compiler warnings, comments, deployment"
+   ],
+   "correct": 2,
+   "explanation": "External sources, incoming arguments and returned results are all data boundaries.",
+   "source": "Lecture 12, PDF page(s) 6"
+  },
+  {
+   "id": "L12-068",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "list",
+   "question": "Which set best describes the three rules of defensive programming?",
+   "options": [
+    "Always catch Throwable; always retry; always ignore invalid data",
+    "Log every line; forbid null everywhere; disable tests",
+    "Accept all input; compute anyway; report success",
+    "Do not propagate errors through bad data; do not corrupt your own state; validate data before use"
+   ],
+   "correct": 3,
+   "explanation": "Avoid garbage-in/garbage-out and state corruption by checking incoming data before relying on it.",
+   "source": "Lecture 12, PDF page(s) 7"
+  },
+  {
+   "id": "L12-069",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "list",
+   "question": "Which list describes the three validation activities?",
+   "options": [
+    "Understand what can go wrong; build checks into the code; limit assumptions",
+    "Write an error dialog; abort; deploy",
+    "Catch all exceptions; hide errors; use defaults",
+    "Design UML; add inheritance; use a factory"
+   ],
+   "correct": 0,
+   "explanation": "Validation concerns recognizing problems, not merely responding afterward.",
+   "source": "Lecture 12, PDF page(s) 8"
+  },
+  {
+   "id": "L12-070",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "list",
+   "question": "Which list identifies four data problems the lecture treats as easy to detect?",
+   "options": [
+    "Slow response, missing feature, coupling, cohesion",
+    "Null reference, out-of-range value, invalid enumerated value, oversized input",
+    "Uninitialized C pointer, arbitrary heap corruption, every format issue, every invalid graph",
+    "Incomplete requirements, design flaws, integration failure, bad documentation"
+   ],
+   "correct": 1,
+   "explanation": "Explicit checks easily detect the four listed input problems; arbitrary pointer corruption is harder.",
+   "source": "Lecture 12, PDF page(s) 9"
+  },
+  {
+   "id": "L12-071",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "application",
+   "question": "When invalid data prevents a computation from continuing, which two concerns should error handling address?",
+   "options": [
+    "Compilation and linking",
+    "Abstraction and encapsulation",
+    "Recovery and reporting",
+    "Inheritance and polymorphism"
+   ],
+   "correct": 2,
+   "explanation": "Recovery moves to a safe state; reporting communicates or records what happened.",
+   "source": "Lecture 12, PDF page(s) 10"
+  },
+  {
+   "id": "L12-072",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "list",
+   "question": "Which set lists the three recovery mechanisms?",
+   "options": [
+    "Logging, error dialog, return code",
+    "Assertions, log files, severity",
+    "Validation, requirements, design",
+    "Abort, return to caller, exceptions"
+   ],
+   "correct": 3,
+   "explanation": "The three mechanisms describe how execution recovers or stops.",
+   "source": "Lecture 12, PDF page(s) 10"
+  },
+  {
+   "id": "L12-073",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "list",
+   "question": "Which list contains the four reporting mechanisms?",
+   "options": [
+    "No reporting, return error code, logging, error message",
+    "Abort, return to caller, throw, catch",
+    "Input, process, output, deployment",
+    "Validation, recovery, correction, testing"
+   ],
+   "correct": 0,
+   "explanation": "Reporting may be omitted if appropriate, or conveyed through codes, records or user-visible messages.",
+   "source": "Lecture 12, PDF page(s) 10"
+  },
+  {
+   "id": "L12-074",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "application",
+   "question": "Which Java statement checks that head is non-null and includes an optional message?",
+   "options": [
+    "throws head != null : \"List is empty\";",
+    "assert head != null : \"List is empty\";",
+    "assert(head = null, \"List is empty\");",
+    "throw head != null;"
+   ],
+   "correct": 1,
+   "explanation": "Java assertion syntax is assert condition : message; assertions must be enabled to execute.",
+   "source": "Lecture 12, PDF page(s) 12,15"
+  },
+  {
+   "id": "L12-075",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "application",
+   "question": "With assertions enabled, what occurs when assert false; executes?",
+   "options": [
+    "A checked IOException is thrown",
+    "The program automatically retries",
+    "An AssertionError is thrown",
+    "The condition is silently ignored"
+   ],
+   "correct": 2,
+   "explanation": "AssertionError is a Java Error, not an ordinary checked Exception.",
+   "source": "Lecture 12, PDF page(s) 12"
+  },
+  {
+   "id": "L12-076",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "application",
+   "question": "Why should assertions not be the sole validation of a user's mailbox number?",
+   "options": [
+    "Assertions always prompt for replacement input",
+    "Assertions cannot contain comparisons",
+    "All Java assertions are enabled by default",
+    "User input may legitimately be invalid, and assertions may be disabled; normal validation and recovery are needed"
+   ],
+   "correct": 3,
+   "explanation": "Use ordinary validation for expected invalid input and assertions for internal assumptions.",
+   "source": "Lecture 12, PDF page(s) 15,17"
+  },
+  {
+   "id": "L12-077",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "application",
+   "question": "Which JVM option explicitly enables assertions?",
+   "options": [
+    "-ea",
+    "-Xmx",
+    "-version",
+    "-cp"
+   ],
+   "correct": 0,
+   "explanation": "The -ea switch enables assertion checking.",
+   "source": "Lecture 12, PDF page(s) 15"
+  },
+  {
+   "id": "L12-078",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "application",
+   "question": "A function's contract requires n >= 0 and guarantees a result >= 0. Which interpretation is correct?",
+   "options": [
+    "Both are always checked by the compiler",
+    "The first is a precondition; the second is a postcondition",
+    "The first is a postcondition; the second is a precondition",
+    "Both are return codes"
+   ],
+   "correct": 1,
+   "explanation": "The caller supplies a valid n; successful execution meets the guarantee.",
+   "source": "Lecture 12, PDF page(s) 16"
+  },
+  {
+   "id": "L12-079",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "list",
+   "question": "Which list summarizes limitations of return codes?",
+   "options": [
+    "Require Java syntax; cannot be negative; cannot be null; must be objects",
+    "Automatically unwind; select catch handlers; always enforce the contract; guarantee recovery",
+    "May be ignored; limited diagnostic data; mix ordinary and error code; no automatic propagation",
+    "Always abort; always log; always retry; never use a caller"
+   ],
+   "correct": 2,
+   "explanation": "Return codes require explicit checking and forwarding.",
+   "source": "Lecture 12, PDF page(s) 19-21"
+  },
+  {
+   "id": "L12-080",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "list",
+   "question": "Which list gives advantages of exceptions relative to simple error codes?",
+   "options": [
+    "Guaranteed recovery, no overhead, no testing, universal language support",
+    "Silent failures, hidden diagnostics, no handlers, no propagation",
+    "Automatic correct output, no validation, no caller, no stack",
+    "Distinct error types, diagnostic information, separated error handlers, propagation"
+   ],
+   "correct": 3,
+   "explanation": "Exceptions can carry diagnostic state and transfer control to an appropriate handler.",
+   "source": "Lecture 12, PDF page(s) 23-24"
+  },
+  {
+   "id": "L12-081",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "list",
+   "question": "Which are the three named components of Java's exception-handling construct?",
+   "options": [
+    "try, catch, finally",
+    "throw, throws, return",
+    "if, else, switch",
+    "class, extends, implements"
+   ],
+   "correct": 0,
+   "explanation": "The finally component is optional; try is associated with catch and/or finally.",
+   "source": "Lecture 12, PDF page(s) 24"
+  },
+  {
+   "id": "L12-082",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "application",
+   "question": "For a list of size n with zero-based indexing, which validation rule rejects every invalid index?",
+   "options": [
+    "Reject when index <= 0 or index >= n",
+    "Reject when index < 0 or index >= n",
+    "Reject when index < 0 or index > n",
+    "Reject only when index == n"
+   ],
+   "correct": 1,
+   "explanation": "Zero is valid when the list is nonempty, and n is always outside the list.",
+   "source": "Lecture 12, PDF page(s) 25"
+  },
+  {
+   "id": "L12-083",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "application",
+   "question": "A calls B, B calls C, and C throws a checked E. C and B have no compatible handler, but A does. Where is E handled?",
+   "options": [
+    "B's next normal statement",
+    "Every catch block in all three methods",
+    "A's compatible catch block",
+    "The statement after the throw in C"
+   ],
+   "correct": 2,
+   "explanation": "The active call chain unwinds until a compatible handler is found.",
+   "source": "Lecture 12, PDF page(s) 26-27"
+  },
+  {
+   "id": "L12-084",
+   "lecture": 12,
+   "section": "Exception handling mechanics",
+   "kind": "application",
+   "question": "Which statement about Java exception declarations is accurate?",
+   "options": [
+    "Every Throwable must be declared regardless of type",
+    "No checked exception needs declaration",
+    "Only finally blocks declare exceptions",
+    "An uncaught checked exception must be declared or handled; RuntimeException subclasses and Error need not be declared"
+   ],
+   "correct": 3,
+   "explanation": "The lecture's broad throws rule applies to checked exceptions, not unchecked ones.",
+   "source": "Lecture 12, PDF page(s) 28"
+  }
+ ]
+}

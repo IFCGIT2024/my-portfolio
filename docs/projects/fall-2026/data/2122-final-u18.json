@@ -1,0 +1,229 @@
+{
+ "lecture": 18,
+ "questions": [
+  {
+   "id": "U18-001",
+   "lecture": 18,
+   "section": "Struct-array locality exercise",
+   "kind": "application",
+   "question": "point contains int vel[3] followed by int acc[3], with four-byte ints and no extra padding. How many bytes does one point occupy?",
+   "options": [
+    "6",
+    "24",
+    "48",
+    "12"
+   ],
+   "correct": 1,
+   "explanation": "Six ints × four bytes=24 bytes.",
+   "source": "Lecture 15 handout · Locality exercise, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 69–69"
+  },
+  {
+   "id": "U18-002",
+   "lecture": 18,
+   "section": "Struct-array locality exercise",
+   "kind": "application",
+   "question": "clear1 visits all vel components and then all acc components for each point before advancing to the next. What are its first six byte offsets from the array base?",
+   "options": [
+    "0,24,48,72,96,120",
+    "0,1,2,3,4,5",
+    "0,4,8,12,16,20",
+    "0,12,4,16,8,20"
+   ],
+   "correct": 2,
+   "explanation": "All six ints in the first point are visited sequentially.",
+   "source": "Lecture 15 handout · Locality exercise, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 69–69"
+  },
+  {
+   "id": "U18-003",
+   "lecture": 18,
+   "section": "Struct-array locality exercise",
+   "kind": "application",
+   "question": "clear2 visits vel[j] then acc[j] for each j within a point. What are the first six byte offsets?",
+   "options": [
+    "0,24,48,72,96,120",
+    "12,16,20,0,4,8",
+    "0,4,8,12,16,20",
+    "0,12,4,16,8,20"
+   ],
+   "correct": 3,
+   "explanation": "vel begins at zero, acc at byte 12; alternate the matching components.",
+   "source": "Lecture 15 handout · Locality exercise, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 69–69"
+  },
+  {
+   "id": "U18-004",
+   "lecture": 18,
+   "section": "Struct-array locality exercise",
+   "kind": "application",
+   "question": "clear3 visits vel[0] of every point before other components. What is the byte stride between consecutive accesses in that inner loop?",
+   "options": [
+    "24",
+    "12",
+    "4",
+    "3"
+   ],
+   "correct": 0,
+   "explanation": "Move one complete struct per iteration.",
+   "source": "Lecture 15 handout · Locality exercise, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 69–69"
+  },
+  {
+   "id": "U18-005",
+   "lecture": 18,
+   "section": "Struct-array locality exercise",
+   "kind": "list",
+   "question": "According to the locality handout's qualitative model, rank clear1 (contiguous fields), clear2 (interleaved fields within each point), clear3 (one component across points).",
+   "options": [
+    "clear3, clear2, clear1 from best to worst",
+    "clear1, clear2, clear3 from best to worst spatial locality",
+    "All orders are guaranteed identical under every cache model",
+    "clear2, clear3, clear1 from best to worst"
+   ],
+   "correct": 1,
+   "explanation": "The first uses consecutive bytes; the third has a full-struct stride. Exact misses require a cache model.",
+   "source": "Lecture 15 handout · Locality exercise, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 69–69"
+  },
+  {
+   "id": "U18-006",
+   "lecture": 18,
+   "section": "Struct-array locality exercise",
+   "kind": "application",
+   "question": "All three clearing routines write six ints per point. What information is missing if we want exact cache misses rather than a qualitative ranking?",
+   "options": [
+    "Only the source variable name",
+    "Only whether the code has comments",
+    "Cache geometry, start state, base alignment and mapping/write policies",
+    "Only how many fields a point has"
+   ],
+   "correct": 2,
+   "explanation": "Access pattern alone does not uniquely determine cache behavior.",
+   "source": "Lecture 15 handout · Locality exercise, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 69–69"
+  },
+  {
+   "id": "U18-007",
+   "lecture": 18,
+   "section": "Locality trace variants",
+   "kind": "application",
+   "question": "For point p[1000] containing int vel[3],acc[3], what are the byte offsets of p[2].vel[0] and p[2].acc[0] from p?",
+   "options": [
+    "48, 52",
+    "60, 48",
+    "8, 20",
+    "48, 60"
+   ],
+   "correct": 3,
+   "explanation": "Each point occupies 24 bytes; vel offset 0 and acc offset 12.",
+   "source": "Lecture 15 handout · Locality exercise, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 69–69"
+  },
+  {
+   "id": "U18-008",
+   "lecture": 18,
+   "section": "Locality trace variants",
+   "kind": "application",
+   "question": "For point p[1000] containing int vel[3],acc[3], what are the byte offsets of p[3].vel[0] and p[3].acc[0] from p?",
+   "options": [
+    "72, 84",
+    "12, 24",
+    "72, 76",
+    "84, 72"
+   ],
+   "correct": 0,
+   "explanation": "Each point occupies 24 bytes; vel offset 0 and acc offset 12.",
+   "source": "Lecture 15 handout · Locality exercise, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 69–69"
+  },
+  {
+   "id": "U18-009",
+   "lecture": 18,
+   "section": "Locality trace variants",
+   "kind": "application",
+   "question": "For point p[1000] containing int vel[3],acc[3], what are the byte offsets of p[4].vel[0] and p[4].acc[0] from p?",
+   "options": [
+    "16, 28",
+    "108, 96",
+    "96, 108",
+    "96, 100"
+   ],
+   "correct": 2,
+   "explanation": "Each point occupies 24 bytes; vel offset 0 and acc offset 12.",
+   "source": "Lecture 15 handout · Locality exercise, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 69–69"
+  },
+  {
+   "id": "U18-010",
+   "lecture": 18,
+   "section": "Locality trace variants",
+   "kind": "application",
+   "question": "For point p[1000] containing int vel[3],acc[3], what are the byte offsets of p[5].vel[0] and p[5].acc[0] from p?",
+   "options": [
+    "120, 124",
+    "132, 120",
+    "20, 32",
+    "120, 132"
+   ],
+   "correct": 3,
+   "explanation": "Each point occupies 24 bytes; vel offset 0 and acc offset 12.",
+   "source": "Lecture 15 handout · Locality exercise, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 69–69"
+  },
+  {
+   "id": "U18-011",
+   "lecture": 18,
+   "section": "Locality trace variants",
+   "kind": "application",
+   "question": "For point p[1000] containing int vel[3],acc[3], what are the byte offsets of p[6].vel[0] and p[6].acc[0] from p?",
+   "options": [
+    "144, 148",
+    "156, 144",
+    "144, 156",
+    "24, 36"
+   ],
+   "correct": 2,
+   "explanation": "Each point occupies 24 bytes; vel offset 0 and acc offset 12.",
+   "source": "Lecture 15 handout · Locality exercise, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 69–69"
+  },
+  {
+   "id": "U18-012",
+   "lecture": 18,
+   "section": "Locality trace variants",
+   "kind": "application",
+   "question": "For point p[1000] containing int vel[3],acc[3], what are the byte offsets of p[7].vel[0] and p[7].acc[0] from p?",
+   "options": [
+    "28, 40",
+    "180, 168",
+    "168, 180",
+    "168, 172"
+   ],
+   "correct": 2,
+   "explanation": "Each point occupies 24 bytes; vel offset 0 and acc offset 12.",
+   "source": "Lecture 15 handout · Locality exercise, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 69–69"
+  },
+  {
+   "id": "U18-013",
+   "lecture": 18,
+   "section": "Locality trace variants",
+   "kind": "application",
+   "question": "For point p[1000] containing int vel[3],acc[3], what are the byte offsets of p[8].vel[0] and p[8].acc[0] from p?",
+   "options": [
+    "192, 204",
+    "32, 44",
+    "192, 196",
+    "204, 192"
+   ],
+   "correct": 0,
+   "explanation": "Each point occupies 24 bytes; vel offset 0 and acc offset 12.",
+   "source": "Lecture 15 handout · Locality exercise, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 69–69"
+  },
+  {
+   "id": "U18-014",
+   "lecture": 18,
+   "section": "Locality trace variants",
+   "kind": "application",
+   "question": "For point p[1000] containing int vel[3],acc[3], what are the byte offsets of p[9].vel[0] and p[9].acc[0] from p?",
+   "options": [
+    "216, 220",
+    "228, 216",
+    "36, 48",
+    "216, 228"
+   ],
+   "correct": 3,
+   "explanation": "Each point occupies 24 bytes; vel offset 0 and acc offset 12.",
+   "source": "Lecture 15 handout · Locality exercise, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 69–69"
+  }
+ ]
+}

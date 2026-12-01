@@ -1,0 +1,101 @@
+{
+ "lecture": 7,
+ "questions": [
+  {
+   "id": "U07-001",
+   "lecture": 7,
+   "section": "Information hiding and opaque pointers",
+   "kind": "recall",
+   "question": "In PublicAPIStruct with int pub_1, int pub_2 and void *opaque, what does opaque represent?",
+   "options": [
+    "A built-in C object type with automatic type checking",
+    "An automatic deep copy of all private fields",
+    "An address of an internal object whose representation is hidden from the client",
+    "An integer containing both public fields"
+   ],
+   "correct": 2,
+   "explanation": "void * stores an object address but does not reveal the pointee layout.",
+   "source": "Lecture 7 handout · Information hiding, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 37–37"
+  },
+  {
+   "id": "U07-002",
+   "lecture": 7,
+   "section": "Information hiding and opaque pointers",
+   "kind": "application",
+   "question": "Before evaluating mystruct->opaque, which condition must be checked?",
+   "options": [
+    "sizeof(mystruct)==0",
+    "pub_1 must equal pub_2",
+    "mystruct != NULL",
+    "mystruct->opaque != NULL before checking mystruct"
+   ],
+   "correct": 2,
+   "explanation": "Dereferencing the outer pointer requires a valid object.",
+   "source": "Lecture 7 handout · Information hiding, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 37–37"
+  },
+  {
+   "id": "U07-003",
+   "lecture": 7,
+   "section": "Information hiding and opaque pointers",
+   "kind": "application",
+   "question": "After confirming mystruct is valid, what additional check is needed before using its internal pointer?",
+   "options": [
+    "Only check the size of mystruct's pointer.",
+    "Free opaque before reading it.",
+    "Cast any integer to void * and dereference it.",
+    "Check mystruct->opaque is non-null and rely on the documented valid-object contract."
+   ],
+   "correct": 3,
+   "explanation": "The outer object and inner object are separate; a null check is not a complete type/lifetime guarantee.",
+   "source": "Lecture 7 handout · Information hiding, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 37–37"
+  },
+  {
+   "id": "U07-004",
+   "lecture": 7,
+   "section": "Information hiding and opaque pointers",
+   "kind": "list",
+   "question": "Which pair of roles describes the information-hiding example?",
+   "options": [
+    "Public integers are directly interpretable; opaque pointer is interpreted by the implementation.",
+    "All public fields are inaccessible; opaque is a public node definition.",
+    "Public ints are heap addresses; opaque is a static integer.",
+    "Both clients and implementation must know every private field offset."
+   ],
+   "correct": 0,
+   "explanation": "The public API exposes only what clients need.",
+   "source": "Lecture 7 handout · Information hiding, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 37–37"
+  },
+  {
+   "id": "U07-005",
+   "lecture": 7,
+   "section": "Information hiding and opaque pointers",
+   "kind": "application",
+   "question": "A client has a void *handle from an opaque API and wants to access a field of the hidden struct. Why should it call the API instead?",
+   "options": [
+    "void * can never hold an object address.",
+    "A void pointer always has a known dynamic struct type.",
+    "The client does not have the representation contract; implementation can change it.",
+    "The compiler automatically looks up the hidden field."
+   ],
+   "correct": 2,
+   "explanation": "C opaque pointers hide representation by API discipline, not automatic runtime checking.",
+   "source": "Lecture 7 handout · Information hiding, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 37–37"
+  },
+  {
+   "id": "U07-006",
+   "lecture": 7,
+   "section": "Information hiding and opaque pointers",
+   "kind": "application",
+   "question": "Which operation is legal for a void * holding an address of an int object, assuming the address remains valid?",
+   "options": [
+    "Convert to int * and dereference the converted pointer.",
+    "Add a byte offset to void * in strictly portable C99.",
+    "Read arbitrary hidden struct fields without their declaration.",
+    "Dereference void * directly as a complete object."
+   ],
+   "correct": 0,
+   "explanation": "Conversion back to the original object-pointer type preserves access; void is an incomplete type.",
+   "source": "Lecture 7 handout · Information hiding, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 37–37"
+  }
+ ]
+}

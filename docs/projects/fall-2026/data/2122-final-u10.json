@@ -1,0 +1,1029 @@
+{
+ "lecture": 10,
+ "questions": [
+  {
+   "id": "U10-001",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "list",
+   "question": "Which items belong to an instruction set architecture rather than a particular cache implementation?",
+   "options": [
+    "Cache size, manufacturer price, power consumption",
+    "Programmer-visible registers, legal instructions, and their effects",
+    "Heap capacity, monitor size, source indentation",
+    "File names, C variable names, compiler flags"
+   ],
+   "correct": 1,
+   "explanation": "ISA defines programmer-visible state and instruction behavior.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 1-4 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-002",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "recall",
+   "question": "What is the maximum x86 instruction length?",
+   "options": [
+    "15 bytes",
+    "64 bytes",
+    "4 bytes",
+    "8 bytes"
+   ],
+   "correct": 0,
+   "explanation": "The earlier slide's 8-byte maximum is incorrect.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 2 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-003",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "application",
+   "question": "Which item is a microarchitecture property rather than part of x86-64 ISA?",
+   "options": [
+    "The name %rax",
+    "The existence of mov instructions",
+    "The semantics of addq",
+    "L1 cache capacity"
+   ],
+   "correct": 3,
+   "explanation": "Cache capacities vary by processor.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 3 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-004",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "list",
+   "question": "What state should you track during a course assembly trace?",
+   "options": [
+    "Registers, memory, flags and instruction pointer",
+    "Only the stack pointer",
+    "Only variable names and source lines",
+    "Only the value returned from main"
+   ],
+   "correct": 0,
+   "explanation": "Control and data state both matter.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 5-6 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-005",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "recall",
+   "question": "What does a general-purpose register holding an address contain?",
+   "options": [
+    "A copy of every variable on stack",
+    "The numeric address, not automatically the bytes stored there",
+    "The whole referenced memory block",
+    "The C type declaration"
+   ],
+   "correct": 1,
+   "explanation": "A load through the address is a separate operation.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-006",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "list",
+   "question": "Which names designate bits 0–7, 8–15, 0–15, 0–31 of %rax, in order?",
+   "options": [
+    "%al, %ah, %ax, %eax",
+    "%rax, %r8, %rsp, %rip",
+    "%ax, %eax, %al, %ah",
+    "%ah, %al, %eax, %ax"
+   ],
+   "correct": 0,
+   "explanation": "These register names overlap parts of rax.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 9-10 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-007",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "recall",
+   "question": "Which register is the low 32-bit portion of %r8?",
+   "options": [
+    "%r8w",
+    "%r8b",
+    "%eax",
+    "%r8d"
+   ],
+   "correct": 3,
+   "explanation": "The d suffix denotes the 32-bit part.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 9 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-008",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "application",
+   "question": "%rax begins 0x12345678FFFFFFFF. movl $1,%eax executes. What is %rax?",
+   "options": [
+    "0x12345678FFFFFF01",
+    "0x1234567800000001",
+    "0x0000000000000001",
+    "0xFFFFFFFF00000001"
+   ],
+   "correct": 2,
+   "explanation": "A 32-bit general-register write zeroes the upper 32 bits.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 10 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-009",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "list",
+   "question": "In AT&T syntax, $7, %rax and (%rax) represent what respectively?",
+   "options": [
+    "All memory operands",
+    "Immediate, register value, memory operand",
+    "Memory, immediate, register value",
+    "Register, memory, immediate"
+   ],
+   "correct": 1,
+   "explanation": "Dollar prefix is immediate; parentheses indicate address calculation for memory access.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 11-13 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-010",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "application",
+   "question": "At byte address 0x40059e, three instruction bytes encode movq %rax,(%rbx). What are next instruction address and data width?",
+   "options": [
+    "0x4005a6, 3 bytes",
+    "0x4005a1, 3 bytes",
+    "0x40059f, 8 bytes",
+    "0x4005a1, 8 bytes"
+   ],
+   "correct": 3,
+   "explanation": "Instruction length and memory-transfer width differ.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 14-16 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-011",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "application",
+   "question": "sumstore must preserve destination pointer in caller-saved %rdx across a call to plus. Why save %rbx and copy %rdx there?",
+   "options": [
+    "rbx is the return-value register.",
+    "push copies the sum into memory automatically.",
+    "rbx is callee-saved; save its original value and use it across the nested call.",
+    "rdx is guaranteed to survive every call."
+   ],
+   "correct": 2,
+   "explanation": "The nested callee may overwrite rdx, but must preserve rbx.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-012",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "recall",
+   "question": "Which pair of commands shows decoded instructions and raw bytes respectively in gdb for sumstore?",
+   "options": [
+    "gcc sumstore; make clean",
+    "disassemble sumstore; x/14xb sumstore",
+    "ls sumstore; cat sumstore",
+    "print %rax; free sumstore"
+   ],
+   "correct": 1,
+   "explanation": "The x command examines memory, while disassemble decodes instructions.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 17 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-013",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "list",
+   "question": "What widths do AT&T movb, movw, movl, movq select?",
+   "options": [
+    "1, 2, 4, 8 bytes",
+    "1, 4, 8, 16 bytes",
+    "8, 16, 32, 64 bytes",
+    "All 8 bytes"
+   ],
+   "correct": 0,
+   "explanation": "Suffixes select operation width, not C type names.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 18-19 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-014",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "application",
+   "question": "What does movq (%rax),%rdx do?",
+   "options": [
+    "Stores rdx at address rax.",
+    "Copies rax's address value into rdx without a load.",
+    "Loads bytes at rdx into rax.",
+    "Loads eight bytes at address rax into rdx."
+   ],
+   "correct": 3,
+   "explanation": "AT&T source comes first, destination second.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 20 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-015",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "application",
+   "question": "How can an ordinary movq copy eight bytes from one memory address to another?",
+   "options": [
+    "Load into a register, then store that register.",
+    "Change both pointer values to the same address.",
+    "Use lea to copy the bytes.",
+    "Use movq (%rdi),(%rsi) as an ordinary instruction."
+   ],
+   "correct": 0,
+   "explanation": "Ordinary mov does not allow two explicit memory operands.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 20 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-016",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "application",
+   "question": "%rbp=0x1000. Which address is read by movq 8(%rbp),%rdx?",
+   "options": [
+    "0x1040",
+    "0x1008",
+    "0x0FF8",
+    "0x1001"
+   ],
+   "correct": 1,
+   "explanation": "Displacement is bytes, not a count of qwords.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 21 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-017",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "application",
+   "question": "swap loads *xp=123 into rax and *yp=456 into rdx, then executes movq %rdx,(%rdi) where rdi=xp. What is *xp now?",
+   "options": [
+    "456",
+    "The address of yp",
+    "123",
+    "Undefined because movq cannot store"
+   ],
+   "correct": 0,
+   "explanation": "The first store overwrites xp but rax still holds its old value.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 22-28 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-018",
+   "lecture": 10,
+   "section": "Machine state, operands and registers",
+   "kind": "application",
+   "question": "After both loads in swap, which instructions complete the swap for xp in rdi and yp in rsi?",
+   "options": [
+    "movq %rax,(%rdi); movq %rdx,(%rsi)",
+    "movq %rdi,%rax; movq %rsi,%rdx",
+    "leaq (%rdi),%rax; leaq (%rsi),%rdx",
+    "movq %rdx,(%rdi); movq %rax,(%rsi)"
+   ],
+   "correct": 3,
+   "explanation": "Store the saved opposite values.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 22-28 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-019",
+   "lecture": 10,
+   "section": "Effective addresses and arithmetic",
+   "kind": "list",
+   "question": "Which list contains the legal scale factors in x86 addressing D(base,index,scale)?",
+   "options": [
+    "1, 2, 4, 8",
+    "Any positive integer",
+    "2, 4, 8, 16",
+    "1, 2, 3, 4"
+   ],
+   "correct": 0,
+   "explanation": "The effective address is displacement + base + index×scale.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-020",
+   "lecture": 10,
+   "section": "Effective addresses and arithmetic",
+   "kind": "application",
+   "question": "%rdx=0x100, %rcx=4 and memory at 0x110 contains 8. What does leaq (%rdx,%rcx,4),%rax produce?",
+   "options": [
+    "0x110",
+    "0x104",
+    "0x410",
+    "8"
+   ],
+   "correct": 0,
+   "explanation": "lea computes the effective address without reading memory.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 30-32 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-021",
+   "lecture": 10,
+   "section": "Effective addresses and arithmetic",
+   "kind": "application",
+   "question": "With the same explicit state, %rdx=0x100, %rcx=4 and eight-byte memory value 8 at 0x110, what does movq (%rdx,%rcx,4),%rbx produce?",
+   "options": [
+    "0x104",
+    "0x410",
+    "0x110",
+    "8"
+   ],
+   "correct": 3,
+   "explanation": "movq loads the value from the computed address.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 30-32 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-022",
+   "lecture": 10,
+   "section": "Effective addresses and arithmetic",
+   "kind": "application",
+   "question": "Which instruction computes 9*x from x in rdi without loading memory?",
+   "options": [
+    "leaq (%rdi,%rdi,8),%rax",
+    "leaq (,%rdi,9),%rax",
+    "movq (%rdi,%rdi,8),%rax",
+    "leaq (,%rdi,8),%rax"
+   ],
+   "correct": 0,
+   "explanation": "Base x plus index x×8; scale 9 is illegal.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 31,36 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-023",
+   "lecture": 10,
+   "section": "Effective addresses and arithmetic",
+   "kind": "application",
+   "question": "An assembly routine computes rax=x+y+z, rcx=4+2*x, then imulq %rcx,%rax. Which expression does it return, assuming representable arithmetic?",
+   "options": [
+    "(x+y+z)*5*y",
+    "48*y",
+    "(x+y+z)*(4+2*x)",
+    "x+y+z+4+2*x"
+   ],
+   "correct": 2,
+   "explanation": "Follow the actual instructions even if the slide's printed C differs.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 33 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-024",
+   "lecture": 10,
+   "section": "Effective addresses and arithmetic",
+   "kind": "application",
+   "question": "What is the effective address of 42(%rsi,%rax,2)?",
+   "options": [
+    "rsi+2*rax+42 bytes",
+    "rsi+rax+2*42",
+    "rsi+2*rax+42 qwords",
+    "42*rsi+2*rax"
+   ],
+   "correct": 0,
+   "explanation": "Displacement 42 is decimal bytes; scale multiplies index.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 34-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-025",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=100, rcx=3, and the eight-byte value 700 at address 105, what enters rax after leaq 2(%rdi,%rcx,1),%rax? (All numbers decimal.)",
+   "options": [
+    "103",
+    "102",
+    "700",
+    "105"
+   ],
+   "correct": 3,
+   "explanation": "Effective address=100+3×1+2=105. lea returns the address.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-026",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=116, rcx=4, and the eight-byte value 701 at address 127, what enters rax after movq 3(%rdi,%rcx,2),%rax? (All numbers decimal.)",
+   "options": [
+    "701",
+    "127",
+    "123",
+    "124"
+   ],
+   "correct": 0,
+   "explanation": "Effective address=116+4×2+3=127. movq loads the eight-byte value there.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-027",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=132, rcx=5, and the eight-byte value 702 at address 156, what enters rax after leaq 4(%rdi,%rcx,4),%rax? (All numbers decimal.)",
+   "options": [
+    "702",
+    "152",
+    "156",
+    "141"
+   ],
+   "correct": 2,
+   "explanation": "Effective address=132+5×4+4=156. lea returns the address.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-028",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=148, rcx=6, and the eight-byte value 703 at address 201, what enters rax after movq 5(%rdi,%rcx,8),%rax? (All numbers decimal.)",
+   "options": [
+    "703",
+    "159",
+    "196",
+    "201"
+   ],
+   "correct": 0,
+   "explanation": "Effective address=148+6×8+5=201. movq loads the eight-byte value there.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-029",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=164, rcx=7, and the eight-byte value 704 at address 177, what enters rax after leaq 6(%rdi,%rcx,1),%rax? (All numbers decimal.)",
+   "options": [
+    "704",
+    "170",
+    "171",
+    "177"
+   ],
+   "correct": 3,
+   "explanation": "Effective address=164+7×1+6=177. lea returns the address.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-030",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=180, rcx=8, and the eight-byte value 705 at address 203, what enters rax after movq 7(%rdi,%rcx,2),%rax? (All numbers decimal.)",
+   "options": [
+    "203",
+    "196",
+    "705",
+    "195"
+   ],
+   "correct": 2,
+   "explanation": "Effective address=180+8×2+7=203. movq loads the eight-byte value there.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-031",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=196, rcx=9, and the eight-byte value 706 at address 240, what enters rax after leaq 8(%rdi,%rcx,4),%rax? (All numbers decimal.)",
+   "options": [
+    "240",
+    "706",
+    "213",
+    "232"
+   ],
+   "correct": 0,
+   "explanation": "Effective address=196+9×4+8=240. lea returns the address.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-032",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=212, rcx=10, and the eight-byte value 707 at address 301, what enters rax after movq 9(%rdi,%rcx,8),%rax? (All numbers decimal.)",
+   "options": [
+    "301",
+    "292",
+    "231",
+    "707"
+   ],
+   "correct": 3,
+   "explanation": "Effective address=212+10×8+9=301. movq loads the eight-byte value there.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-033",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=228, rcx=11, and the eight-byte value 708 at address 249, what enters rax after leaq 10(%rdi,%rcx,1),%rax? (All numbers decimal.)",
+   "options": [
+    "249",
+    "239",
+    "238",
+    "708"
+   ],
+   "correct": 0,
+   "explanation": "Effective address=228+11×1+10=249. lea returns the address.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-034",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=244, rcx=12, and the eight-byte value 709 at address 279, what enters rax after movq 11(%rdi,%rcx,2),%rax? (All numbers decimal.)",
+   "options": [
+    "279",
+    "268",
+    "709",
+    "267"
+   ],
+   "correct": 2,
+   "explanation": "Effective address=244+12×2+11=279. movq loads the eight-byte value there.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-035",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=260, rcx=13, and the eight-byte value 710 at address 324, what enters rax after leaq 12(%rdi,%rcx,4),%rax? (All numbers decimal.)",
+   "options": [
+    "324",
+    "710",
+    "285",
+    "312"
+   ],
+   "correct": 0,
+   "explanation": "Effective address=260+13×4+12=324. lea returns the address.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-036",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=276, rcx=14, and the eight-byte value 711 at address 401, what enters rax after movq 13(%rdi,%rcx,8),%rax? (All numbers decimal.)",
+   "options": [
+    "401",
+    "388",
+    "303",
+    "711"
+   ],
+   "correct": 3,
+   "explanation": "Effective address=276+14×8+13=401. movq loads the eight-byte value there.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-037",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=292, rcx=15, and the eight-byte value 712 at address 321, what enters rax after leaq 14(%rdi,%rcx,1),%rax? (All numbers decimal.)",
+   "options": [
+    "321",
+    "307",
+    "306",
+    "712"
+   ],
+   "correct": 0,
+   "explanation": "Effective address=292+15×1+14=321. lea returns the address.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-038",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=308, rcx=16, and the eight-byte value 713 at address 355, what enters rax after movq 15(%rdi,%rcx,2),%rax? (All numbers decimal.)",
+   "options": [
+    "355",
+    "340",
+    "713",
+    "339"
+   ],
+   "correct": 2,
+   "explanation": "Effective address=308+16×2+15=355. movq loads the eight-byte value there.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-039",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=324, rcx=17, and the eight-byte value 714 at address 408, what enters rax after leaq 16(%rdi,%rcx,4),%rax? (All numbers decimal.)",
+   "options": [
+    "357",
+    "714",
+    "408",
+    "392"
+   ],
+   "correct": 2,
+   "explanation": "Effective address=324+17×4+16=408. lea returns the address.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-040",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=340, rcx=18, and the eight-byte value 715 at address 501, what enters rax after movq 17(%rdi,%rcx,8),%rax? (All numbers decimal.)",
+   "options": [
+    "715",
+    "375",
+    "501",
+    "484"
+   ],
+   "correct": 0,
+   "explanation": "Effective address=340+18×8+17=501. movq loads the eight-byte value there.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-041",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=356, rcx=19, and the eight-byte value 716 at address 393, what enters rax after leaq 18(%rdi,%rcx,1),%rax? (All numbers decimal.)",
+   "options": [
+    "374",
+    "393",
+    "716",
+    "375"
+   ],
+   "correct": 1,
+   "explanation": "Effective address=356+19×1+18=393. lea returns the address.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-042",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=372, rcx=20, and the eight-byte value 717 at address 431, what enters rax after movq 19(%rdi,%rcx,2),%rax? (All numbers decimal.)",
+   "options": [
+    "717",
+    "412",
+    "411",
+    "431"
+   ],
+   "correct": 0,
+   "explanation": "Effective address=372+20×2+19=431. movq loads the eight-byte value there.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-043",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=388, rcx=21, and the eight-byte value 718 at address 492, what enters rax after leaq 20(%rdi,%rcx,4),%rax? (All numbers decimal.)",
+   "options": [
+    "718",
+    "429",
+    "472",
+    "492"
+   ],
+   "correct": 3,
+   "explanation": "Effective address=388+21×4+20=492. lea returns the address.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-044",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=404, rcx=22, and the eight-byte value 719 at address 601, what enters rax after movq 21(%rdi,%rcx,8),%rax? (All numbers decimal.)",
+   "options": [
+    "719",
+    "447",
+    "601",
+    "580"
+   ],
+   "correct": 0,
+   "explanation": "Effective address=404+22×8+21=601. movq loads the eight-byte value there.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-045",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=420, rcx=23, and the eight-byte value 720 at address 465, what enters rax after leaq 22(%rdi,%rcx,1),%rax? (All numbers decimal.)",
+   "options": [
+    "442",
+    "465",
+    "720",
+    "443"
+   ],
+   "correct": 1,
+   "explanation": "Effective address=420+23×1+22=465. lea returns the address.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-046",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=436, rcx=24, and the eight-byte value 721 at address 507, what enters rax after movq 23(%rdi,%rcx,2),%rax? (All numbers decimal.)",
+   "options": [
+    "721",
+    "484",
+    "483",
+    "507"
+   ],
+   "correct": 0,
+   "explanation": "Effective address=436+24×2+23=507. movq loads the eight-byte value there.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-047",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=452, rcx=25, and the eight-byte value 722 at address 576, what enters rax after leaq 24(%rdi,%rcx,4),%rax? (All numbers decimal.)",
+   "options": [
+    "722",
+    "501",
+    "552",
+    "576"
+   ],
+   "correct": 3,
+   "explanation": "Effective address=452+25×4+24=576. lea returns the address.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-048",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=468, rcx=26, and the eight-byte value 723 at address 701, what enters rax after movq 25(%rdi,%rcx,8),%rax? (All numbers decimal.)",
+   "options": [
+    "723",
+    "519",
+    "701",
+    "676"
+   ],
+   "correct": 0,
+   "explanation": "Effective address=468+26×8+25=701. movq loads the eight-byte value there.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-049",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=484, rcx=27, and the eight-byte value 724 at address 537, what enters rax after leaq 26(%rdi,%rcx,1),%rax? (All numbers decimal.)",
+   "options": [
+    "724",
+    "537",
+    "510",
+    "511"
+   ],
+   "correct": 1,
+   "explanation": "Effective address=484+27×1+26=537. lea returns the address.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-050",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=500, rcx=28, and the eight-byte value 725 at address 583, what enters rax after movq 27(%rdi,%rcx,2),%rax? (All numbers decimal.)",
+   "options": [
+    "583",
+    "555",
+    "556",
+    "725"
+   ],
+   "correct": 3,
+   "explanation": "Effective address=500+28×2+27=583. movq loads the eight-byte value there.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-051",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=516, rcx=29, and the eight-byte value 726 at address 660, what enters rax after leaq 28(%rdi,%rcx,4),%rax? (All numbers decimal.)",
+   "options": [
+    "660",
+    "632",
+    "573",
+    "726"
+   ],
+   "correct": 0,
+   "explanation": "Effective address=516+29×4+28=660. lea returns the address.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-052",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "Given rdi=532, rcx=30, and the eight-byte value 727 at address 801, what enters rax after movq 29(%rdi,%rcx,8),%rax? (All numbers decimal.)",
+   "options": [
+    "801",
+    "727",
+    "772",
+    "591"
+   ],
+   "correct": 1,
+   "explanation": "Effective address=532+30×8+29=801. movq loads the eight-byte value there.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-053",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "rax begins 0x123456789ABCDEFF. Execute movb $32,%al. What is the final rax?",
+   "options": [
+    "0x123456789ABCDE20",
+    "0x123456789ABCDEFF",
+    "0x0000000000000020",
+    "0x123456789ABC20FF"
+   ],
+   "correct": 0,
+   "explanation": "Writing al modifies only the least significant byte.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 9-10 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-054",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "rax begins 0x123456789ABCDEFF. Execute movb $33,%al. What is the final rax?",
+   "options": [
+    "0x0000000000000021",
+    "0x123456789ABCDEFF",
+    "0x123456789ABC21FF",
+    "0x123456789ABCDE21"
+   ],
+   "correct": 3,
+   "explanation": "Writing al modifies only the least significant byte.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 9-10 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-055",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "rax begins 0x123456789ABCDEFF. Execute movb $34,%al. What is the final rax?",
+   "options": [
+    "0x123456789ABCDEFF",
+    "0x123456789ABC22FF",
+    "0x123456789ABCDE22",
+    "0x0000000000000022"
+   ],
+   "correct": 2,
+   "explanation": "Writing al modifies only the least significant byte.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 9-10 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-056",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "rax begins 0x123456789ABCDEFF. Execute movb $35,%al. What is the final rax?",
+   "options": [
+    "0x0000000000000023",
+    "0x123456789ABCDE23",
+    "0x123456789ABC23FF",
+    "0x123456789ABCDEFF"
+   ],
+   "correct": 1,
+   "explanation": "Writing al modifies only the least significant byte.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 9-10 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-057",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "rax begins 0x123456789ABCDEFF. Execute movb $36,%al. What is the final rax?",
+   "options": [
+    "0x123456789ABCDE24",
+    "0x123456789ABCDEFF",
+    "0x0000000000000024",
+    "0x123456789ABC24FF"
+   ],
+   "correct": 0,
+   "explanation": "Writing al modifies only the least significant byte.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 9-10 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-058",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "rax begins 0x123456789ABCDEFF. Execute movb $37,%al. What is the final rax?",
+   "options": [
+    "0x0000000000000025",
+    "0x123456789ABCDEFF",
+    "0x123456789ABC25FF",
+    "0x123456789ABCDE25"
+   ],
+   "correct": 3,
+   "explanation": "Writing al modifies only the least significant byte.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 9-10 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-059",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "rax begins 0x123456789ABCDEFF. Execute movb $38,%al. What is the final rax?",
+   "options": [
+    "0x123456789ABCDEFF",
+    "0x123456789ABC26FF",
+    "0x123456789ABCDE26",
+    "0x0000000000000026"
+   ],
+   "correct": 2,
+   "explanation": "Writing al modifies only the least significant byte.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 9-10 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-060",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "rax begins 0x123456789ABCDEFF. Execute movb $39,%al. What is the final rax?",
+   "options": [
+    "0x123456789ABCDEFF",
+    "0x123456789ABC27FF",
+    "0x123456789ABCDE27",
+    "0x0000000000000027"
+   ],
+   "correct": 2,
+   "explanation": "Writing al modifies only the least significant byte.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 9-10 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-061",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "rax begins 0x123456789ABCDEFF. Execute movb $40,%al. What is the final rax?",
+   "options": [
+    "0x123456789ABCDEFF",
+    "0x123456789ABC28FF",
+    "0x0000000000000028",
+    "0x123456789ABCDE28"
+   ],
+   "correct": 3,
+   "explanation": "Writing al modifies only the least significant byte.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 9-10 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-062",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "rax begins 0x123456789ABCDEFF. Execute movb $41,%al. What is the final rax?",
+   "options": [
+    "0x123456789ABCDE29",
+    "0x123456789ABCDEFF",
+    "0x0000000000000029",
+    "0x123456789ABC29FF"
+   ],
+   "correct": 0,
+   "explanation": "Writing al modifies only the least significant byte.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 9-10 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-063",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "rax begins 0x123456789ABCDEFF. Execute movb $42,%al. What is the final rax?",
+   "options": [
+    "0x000000000000002A",
+    "0x123456789ABCDE2A",
+    "0x123456789ABC2AFF",
+    "0x123456789ABCDEFF"
+   ],
+   "correct": 1,
+   "explanation": "Writing al modifies only the least significant byte.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 9-10 · CSCI 2122 Exam Workbook pp. 43–47"
+  },
+  {
+   "id": "U10-064",
+   "lecture": 10,
+   "section": "Address calculation and register traces",
+   "kind": "application",
+   "question": "rax begins 0x123456789ABCDEFF. Execute movb $43,%al. What is the final rax?",
+   "options": [
+    "0x123456789ABCDEFF",
+    "0x123456789ABC2BFF",
+    "0x123456789ABCDE2B",
+    "0x000000000000002B"
+   ],
+   "correct": 2,
+   "explanation": "Writing al modifies only the least significant byte.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 9-10 · CSCI 2122 Exam Workbook pp. 43–47"
+  }
+ ]
+}

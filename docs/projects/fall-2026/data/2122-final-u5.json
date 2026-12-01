@@ -1,0 +1,357 @@
+{
+ "lecture": 5,
+ "questions": [
+  {
+   "id": "U05-001",
+   "lecture": 5,
+   "section": "Modules, linkage and headers",
+   "kind": "recall",
+   "question": "What does a C module provide to another translation unit?",
+   "options": [
+    "Only a fully linked executable",
+    "A guarantee that no headers are needed",
+    "All private local variables",
+    "A public interface of declarations while hiding implementation details"
+   ],
+   "correct": 3,
+   "explanation": "Clients compile against compatible declarations; implementation lives in the source file.",
+   "source": "Lecture 7 · Program organization, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-002",
+   "lecture": 5,
+   "section": "Modules, linkage and headers",
+   "kind": "list",
+   "question": "Which distinctions must you track for a C name and object?",
+   "options": [
+    "Scope, linkage, storage duration",
+    "Address, hex digit, bit offset",
+    "Tag, set, cache line",
+    "Compiler, debugger, register"
+   ],
+   "correct": 0,
+   "explanation": "Scope is visibility; linkage associates declarations; duration is lifetime.",
+   "source": "Lecture 7 · Program organization, source PDF p. 3-4 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-003",
+   "lecture": 5,
+   "section": "Modules, linkage and headers",
+   "kind": "application",
+   "question": "Two separate .c files each define static void helper(void). Will the helper names alone cause a multiple external-definition link error?",
+   "options": [
+    "Yes, every function name must be unique across the entire program.",
+    "No, because neither function is compiled.",
+    "No, each has internal linkage.",
+    "Yes, static creates external linkage."
+   ],
+   "correct": 2,
+   "explanation": "File-scope static makes each definition private to its translation unit.",
+   "source": "Lecture 7 · Program organization, source PDF p. 4-5 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-004",
+   "lecture": 5,
+   "section": "Modules, linkage and headers",
+   "kind": "recall",
+   "question": "Does a typedef declaration by itself allocate an object?",
+   "options": [
+    "Yes, it allocates a stack frame.",
+    "It always allocates heap memory.",
+    "No, it creates a type alias.",
+    "Yes, it allocates an int."
+   ],
+   "correct": 2,
+   "explanation": "The alias names a type; a separate object declaration can reserve storage.",
+   "source": "Lecture 7 · Program organization, source PDF p. 4 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-005",
+   "lecture": 5,
+   "section": "Modules, linkage and headers",
+   "kind": "application",
+   "question": "Two separately compiled .c files define the same non-static external function. What error typically appears?",
+   "options": [
+    "An include-guard warning only",
+    "An automatic choice of the faster function",
+    "A runtime null-pointer exception",
+    "Multiple-definition link error"
+   ],
+   "correct": 3,
+   "explanation": "External definitions must be unique for the linked program.",
+   "source": "Lecture 7 · Program organization, source PDF p. 5-6 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-006",
+   "lecture": 5,
+   "section": "Modules, linkage and headers",
+   "kind": "recall",
+   "question": "What does extern int counter; normally contribute without an initializer?",
+   "options": [
+    "A declaration of an object defined elsewhere",
+    "An independent local counter initialized every call",
+    "An allocation of a node",
+    "An instruction to link libc automatically"
+   ],
+   "correct": 0,
+   "explanation": "The compiler knows the type; a definition must be supplied when used.",
+   "source": "Lecture 7 · Program organization, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-007",
+   "lecture": 5,
+   "section": "Modules, linkage and headers",
+   "kind": "application",
+   "question": "Which is the correct C standard-library declaration shape for strcpy?",
+   "options": [
+    "void strcpy(char *src, char *dest);",
+    "char strcpy(char dest, char src);",
+    "char *strcpy(char *dest, const char *src);",
+    "int strcpy(const char *dest, char *src);"
+   ],
+   "correct": 2,
+   "explanation": "strcpy copies a terminated source string and returns the destination pointer.",
+   "source": "Lecture 7 · Program organization, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-008",
+   "lecture": 5,
+   "section": "Modules, linkage and headers",
+   "kind": "application",
+   "question": "A function returns the address of int x declared without static inside the function. Why is it unsafe to dereference later?",
+   "options": [
+    "The automatic object's lifetime ended at return.",
+    "Returning a pointer copies the whole object.",
+    "A local int always lives in static storage.",
+    "Local names always have external linkage."
+   ],
+   "correct": 0,
+   "explanation": "A copied address does not extend object lifetime.",
+   "source": "Lecture 7 · Program organization, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-009",
+   "lecture": 5,
+   "section": "Modules, linkage and headers",
+   "kind": "application",
+   "question": "A function has static int count; then returns ++count on each call. What do its first three calls return?",
+   "options": [
+    "1, 1, 1",
+    "Indeterminate values every call",
+    "0, 0, 0",
+    "1, 2, 3"
+   ],
+   "correct": 3,
+   "explanation": "The static local begins at zero and persists across invocations.",
+   "source": "Lecture 7 · Program organization, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-010",
+   "lecture": 5,
+   "section": "Modules, linkage and headers",
+   "kind": "list",
+   "question": "Which roles correctly describe stack.h, stack.c and user.c?",
+   "options": [
+    "Header: all function definitions; implementation: only includes; client: allocates every private node",
+    "All three must contain identical global definitions",
+    "Header: public declarations/types; implementation: definitions/private details; client: includes header and calls API",
+    "Header: linked machine code; implementation: executable; client: linker"
+   ],
+   "correct": 2,
+   "explanation": "The module boundary separates interface from implementation.",
+   "source": "Lecture 7 · Program organization, source PDF p. 9 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-011",
+   "lecture": 5,
+   "section": "Modules, linkage and headers",
+   "kind": "recall",
+   "question": "Why use typedef void *stack_t as an opaque handle?",
+   "options": [
+    "Clients can store and pass the handle without knowing the internal representation.",
+    "It lets clients dereference all private members safely.",
+    "It automatically validates runtime types.",
+    "It makes every object immutable."
+   ],
+   "correct": 0,
+   "explanation": "The implementation converts the handle to its real type; the abstraction is an API convention.",
+   "source": "Lecture 7 · Program organization, source PDF p. 10,16-17 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-012",
+   "lecture": 5,
+   "section": "Modules, linkage and headers",
+   "kind": "application",
+   "question": "stack.h and queue.h both include node.h, which defines the same struct. What stops repeated inclusion in one translation unit?",
+   "options": [
+    "A duplicate external definition in every source file",
+    "Declaring every member static",
+    "A Makefile clean target",
+    "An include guard in node.h"
+   ],
+   "correct": 3,
+   "explanation": "A guard prevents repeated preprocessing of the same contents.",
+   "source": "Lecture 7 · Program organization, source PDF p. 11-12 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-013",
+   "lecture": 5,
+   "section": "Modules, linkage and headers",
+   "kind": "list",
+   "question": "Which directive sequence is a typical include guard?",
+   "options": [
+    "#ifndef NODE_H; #define NODE_H; header contents; #endif",
+    "#if NODE_H; #include NODE_H; #if NODE_H",
+    "#define NODE_H; #ifndef NODE_H; #endif; contents",
+    "#include NODE_H; #endif; #define NODE_H; #ifndef"
+   ],
+   "correct": 0,
+   "explanation": "Guard macros are tested and set before the protected contents; each directive is on its own line.",
+   "source": "Lecture 7 · Program organization, source PDF p. 12 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-014",
+   "lecture": 5,
+   "section": "Modules, linkage and headers",
+   "kind": "application",
+   "question": "Does a header guard prevent an external function defined in that header from being defined in two .c files?",
+   "options": [
+    "Yes; macro state is shared across all compiler invocations.",
+    "No; because guards are illegal in C99.",
+    "No; each translation unit preprocesses separately.",
+    "Yes; guards suppress all linker errors."
+   ],
+   "correct": 2,
+   "explanation": "A guard solves repeated inclusion within a translation unit, not duplicated external definitions across units.",
+   "source": "Lecture 7 · Program organization, source PDF p. 12 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-015",
+   "lecture": 5,
+   "section": "Build dependencies and opaque stacks",
+   "kind": "application",
+   "question": "A rule for process.o accidentally compiles context.c instead of process.c. What should its recipe use?",
+   "options": [
+    "Compile process.c to process.o.",
+    "Compile context.c again without -c.",
+    "Link process.h into the executable.",
+    "Delete the object dependency."
+   ],
+   "correct": 0,
+   "explanation": "The source used in the recipe must match the object target.",
+   "source": "Lecture 7 · Program organization, source PDF p. 13-15 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-016",
+   "lecture": 5,
+   "section": "Build dependencies and opaque stacks",
+   "kind": "recall",
+   "question": "When does make ordinarily rebuild a target with file prerequisites?",
+   "options": [
+    "Every time regardless of timestamps",
+    "Never when a header changes",
+    "Only when the target source is renamed",
+    "When it is missing or older than a prerequisite"
+   ],
+   "correct": 3,
+   "explanation": "Make considers prerequisite dependencies and modification times.",
+   "source": "Lecture 7 · Program organization, source PDF p. 14 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-017",
+   "lecture": 5,
+   "section": "Build dependencies and opaque stacks",
+   "kind": "application",
+   "question": "Given main.o: main.c context.h, context.o: context.c context.h, process.o: process.c context.h, prio_q.o: prio_q.c prioq.h, which objects rebuild after editing only context.h?",
+   "options": [
+    "main.o, context.o, process.o",
+    "context.o only",
+    "All four necessarily",
+    "prio_q.o only"
+   ],
+   "correct": 0,
+   "explanation": "The first three explicitly depend on the edited header; the fourth does not in this example.",
+   "source": "Lecture 7 · Program organization, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-018",
+   "lecture": 5,
+   "section": "Build dependencies and opaque stacks",
+   "kind": "application",
+   "question": "A stack implementation stores its top node pointer in a heap-allocated slot. Which allocation is needed for that slot?",
+   "options": [
+    "malloc(sizeof(struct node)) necessarily",
+    "malloc(1)",
+    "malloc(sizeof(struct node *))",
+    "malloc(sizeof(int))"
+   ],
+   "correct": 2,
+   "explanation": "The slot holds a pointer, not the entire node; its size is eight bytes here.",
+   "source": "Lecture 7 · Program organization, source PDF p. 16-17 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-019",
+   "lecture": 5,
+   "section": "Build dependencies and opaque stacks",
+   "kind": "application",
+   "question": "A function alloc_node is used only inside stack.c. How should it be declared at file scope to hide its name from other translation units?",
+   "options": [
+    "static",
+    "extern",
+    "typedef",
+    "volatile"
+   ],
+   "correct": 0,
+   "explanation": "File-scope static gives internal linkage.",
+   "source": "Lecture 7 · Program organization, source PDF p. 18 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-020",
+   "lecture": 5,
+   "section": "Build dependencies and opaque stacks",
+   "kind": "list",
+   "question": "Which steps implement pop for a nonempty node stack with caller-owned payload?",
+   "options": [
+    "Advance top twice; free payload always; return null; clear stack",
+    "Free top; read freed node; advance top; return freed pointer",
+    "Save payload and node; advance top; free old node; return saved payload",
+    "Save only top's address; free entire stack; return that freed node"
+   ],
+   "correct": 2,
+   "explanation": "Preserve needed values and links before deallocation.",
+   "source": "Lecture 7 · Program organization, source PDF p. 19 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-021",
+   "lecture": 5,
+   "section": "Build dependencies and opaque stacks",
+   "kind": "application",
+   "question": "Why is one file-scope static top insufficient for two independently mutable stacks?",
+   "options": [
+    "Static variables are recreated on each call.",
+    "The linker automatically duplicates the static variable for each client call.",
+    "Both clients would operate on the same state instead of distinct handles.",
+    "C cannot allocate two objects of the same type."
+   ],
+   "correct": 2,
+   "explanation": "Each stack needs its own representation/handle.",
+   "source": "Lecture 7 · Program organization, source PDF p. 20 · CSCI 2122 Exam Workbook pp. 33–35"
+  },
+  {
+   "id": "U05-022",
+   "lecture": 5,
+   "section": "Build dependencies and opaque stacks",
+   "kind": "list",
+   "question": "Which list correctly pairs four module mechanisms with their roles?",
+   "options": [
+    "Headers declare API; static hides file-local names; guards prevent repeated inclusion; prerequisites drive rebuilds",
+    "Headers hide all API; static means public; guards prevent every link error; make ignores headers",
+    "Headers are executable; static means automatic; guards are runtime tests; make compiles only headers",
+    "Headers run code; static allocates heap; guards link objects; prerequisites define types"
+   ],
+   "correct": 0,
+   "explanation": "These mechanisms solve distinct organization problems.",
+   "source": "Lecture 7 · Program organization, source PDF p. 21 · CSCI 2122 Exam Workbook pp. 33–35"
+  }
+ ]
+}

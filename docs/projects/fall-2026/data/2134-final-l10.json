@@ -8,12 +8,12 @@
    "kind": "recall",
    "question": "Which description best fits Bad code?",
    "options": [
-    "Incorrect computation or control conditions, often hard to avoid.",
-    "Avoidable development practices such as inadequate requirements, integration, version control and testing.",
     "Easily detectable and correctable faults such as warnings, style violations, and inadequate documentation.",
+    "Avoidable development practices such as inadequate requirements, integration, version control and testing.",
+    "Incorrect computation or control conditions, often hard to avoid.",
     "Assumptions about inputs, parameters, returns or resources are not justified."
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Bad code: Easily detectable and correctable faults such as warnings, style violations, and inadequate documentation.",
    "source": "Lecture 10, PDF page(s) 4-7"
   },
@@ -24,12 +24,12 @@
    "kind": "application",
    "question": "A method compiles but has a warning and violates the style guide. Which generic error category is most direct?",
    "options": [
-    "Bad assumptions / poor robustness",
     "Logic errors",
+    "Bad code",
     "Faulty processes",
-    "Bad code"
+    "Bad assumptions / poor robustness"
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Bad code: Easily detectable and correctable faults such as warnings, style violations, and inadequate documentation.",
    "source": "Lecture 10, PDF page(s) 4-7"
   },
@@ -41,9 +41,9 @@
    "question": "Which description best fits Bad assumptions / poor robustness?",
    "options": [
     "Assumptions about inputs, parameters, returns or resources are not justified.",
-    "Incorrect computation or control conditions, often hard to avoid.",
     "Avoidable development practices such as inadequate requirements, integration, version control and testing.",
-    "Errors peculiar to an application area, such as security, user interface, or concurrency."
+    "Errors peculiar to an application area, such as security, user interface, or concurrency.",
+    "Incorrect computation or control conditions, often hard to avoid."
    ],
    "correct": 0,
    "explanation": "Bad assumptions / poor robustness: Assumptions about inputs, parameters, returns or resources are not justified.",
@@ -56,12 +56,12 @@
    "kind": "application",
    "question": "A function crashes whenever a caller passes an empty array. Which category best explains the missing input assumption?",
    "options": [
-    "Domain-specific errors",
     "Bad assumptions / poor robustness",
-    "Logic errors",
-    "Faulty processes"
+    "Faulty processes",
+    "Domain-specific errors",
+    "Logic errors"
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "Bad assumptions / poor robustness: Assumptions about inputs, parameters, returns or resources are not justified.",
    "source": "Lecture 10, PDF page(s) 6,12"
   },
@@ -88,12 +88,12 @@
    "kind": "application",
    "question": "A valid grade of exactly 80 is classified incorrectly because the comparator excludes 80. Which category applies?",
    "options": [
-    "Faulty processes",
     "Domain-specific errors",
+    "Logic errors",
     "Compiler warnings",
-    "Logic errors"
+    "Faulty processes"
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Logic errors: Incorrect computation or control conditions, often hard to avoid.",
    "source": "Lecture 10, PDF page(s) 6,18"
   },
@@ -105,9 +105,9 @@
    "question": "Which description best fits Faulty processes?",
    "options": [
     "Avoidable development practices such as inadequate requirements, integration, version control and testing.",
-    "Errors peculiar to an application area, such as security, user interface, or concurrency.",
     "Diagnostics indicating technically accepted but potentially error-prone code; review and resolve them.",
-    "Easily detectable and correctable faults such as warnings, style violations, and inadequate documentation."
+    "Easily detectable and correctable faults such as warnings, style violations, and inadequate documentation.",
+    "Errors peculiar to an application area, such as security, user interface, or concurrency."
    ],
    "correct": 0,
    "explanation": "Faulty processes: Avoidable development practices such as inadequate requirements, integration, version control and testing.",
@@ -120,12 +120,12 @@
    "kind": "application",
    "question": "The team has no integration schedule and almost no documentation. Which generic category best fits?",
    "options": [
-    "Bad code",
     "Faulty processes",
-    "Domain-specific errors",
-    "Compiler warnings"
+    "Compiler warnings",
+    "Bad code",
+    "Domain-specific errors"
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "Faulty processes: Avoidable development practices such as inadequate requirements, integration, version control and testing.",
    "source": "Lecture 10, PDF page(s) 6,25"
   },
@@ -153,11 +153,11 @@
    "question": "A race condition occurs when two threads access shared state. Which broader category identifies concurrency-specific faults?",
    "options": [
     "Compiler warnings",
-    "Bad code",
     "Bad assumptions / poor robustness",
-    "Domain-specific errors"
+    "Domain-specific errors",
+    "Bad code"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Domain-specific errors: Errors peculiar to an application area, such as security, user interface, or concurrency.",
    "source": "Lecture 10, PDF page(s) 6"
   },
@@ -168,12 +168,12 @@
    "kind": "recall",
    "question": "Which description best fits Compiler warnings?",
    "options": [
-    "Diagnostics indicating technically accepted but potentially error-prone code; review and resolve them.",
-    "Easily detectable and correctable faults such as warnings, style violations, and inadequate documentation.",
     "Assumptions about inputs, parameters, returns or resources are not justified.",
-    "Incorrect computation or control conditions, often hard to avoid."
+    "Incorrect computation or control conditions, often hard to avoid.",
+    "Easily detectable and correctable faults such as warnings, style violations, and inadequate documentation.",
+    "Diagnostics indicating technically accepted but potentially error-prone code; review and resolve them."
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "Compiler warnings: Diagnostics indicating technically accepted but potentially error-prone code; review and resolve them.",
    "source": "Lecture 10, PDF page(s) 8-11"
   },
@@ -200,12 +200,12 @@
    "kind": "recall",
    "question": "Which description best fits Null input?",
    "options": [
-    "Do not assume a user will provide a value of the requested type.",
     "A correctly typed value must also lie in the legal domain.",
-    "A reference points to no object; check it before dereferencing.",
-    "Check that an array contains enough elements before accessing them."
+    "Check that an array contains enough elements before accessing them.",
+    "Do not assume a user will provide a value of the requested type.",
+    "A reference points to no object; check it before dereferencing."
    ],
-   "correct": 2,
+   "correct": 3,
    "explanation": "Null input: A reference points to no object; check it before dereferencing.",
    "source": "Lecture 10, PDF page(s) 13"
   },
@@ -217,11 +217,11 @@
    "question": "A maximum-finding routine evaluates arr[0] when arr is null. Which missing check is required first?",
    "options": [
     "Length assumption",
-    "Input type assumption",
     "Input range assumption",
-    "Null input"
+    "Null input",
+    "Input type assumption"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Null input: A reference points to no object; check it before dereferencing.",
    "source": "Lecture 10, PDF page(s) 13"
   },
@@ -232,12 +232,12 @@
    "kind": "recall",
    "question": "Which description best fits Length assumption?",
    "options": [
-    "Check that an array contains enough elements before accessing them.",
     "Do not assume a user will provide a value of the requested type.",
+    "The environment may not provide the memory or other resources requested.",
     "A correctly typed value must also lie in the legal domain.",
-    "The environment may not provide the memory or other resources requested."
+    "Check that an array contains enough elements before accessing them."
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "Length assumption: Check that an array contains enough elements before accessing them.",
    "source": "Lecture 10, PDF page(s) 13-14"
   },
@@ -264,12 +264,12 @@
    "kind": "recall",
    "question": "Which description best fits Input type assumption?",
    "options": [
-    "The environment may not provide the memory or other resources requested.",
     "Document the conditions callers and implementations can rely on, without assuming more.",
-    "Do not assume a user will provide a value of the requested type.",
-    "A correctly typed value must also lie in the legal domain."
+    "A correctly typed value must also lie in the legal domain.",
+    "The environment may not provide the memory or other resources requested.",
+    "Do not assume a user will provide a value of the requested type."
    ],
-   "correct": 2,
+   "correct": 3,
    "explanation": "Input type assumption: Do not assume a user will provide a value of the requested type.",
    "source": "Lecture 10, PDF page(s) 15"
   },
@@ -280,12 +280,12 @@
    "kind": "application",
    "question": "A Scanner expects an integer but the user types hello. Which assumption failed?",
    "options": [
-    "Input range assumption",
-    "Resource assumption",
     "Method specification",
-    "Input type assumption"
+    "Input type assumption",
+    "Input range assumption",
+    "Resource assumption"
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Input type assumption: Do not assume a user will provide a value of the requested type.",
    "source": "Lecture 10, PDF page(s) 15"
   },
@@ -296,12 +296,12 @@
    "kind": "recall",
    "question": "Which description best fits Input range assumption?",
    "options": [
-    "A correctly typed value must also lie in the legal domain.",
-    "The environment may not provide the memory or other resources requested.",
     "Document the conditions callers and implementations can rely on, without assuming more.",
-    "A reference points to no object; check it before dereferencing."
+    "A reference points to no object; check it before dereferencing.",
+    "The environment may not provide the memory or other resources requested.",
+    "A correctly typed value must also lie in the legal domain."
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "Input range assumption: A correctly typed value must also lie in the legal domain.",
    "source": "Lecture 10, PDF page(s) 15"
   },
@@ -312,12 +312,12 @@
    "kind": "application",
    "question": "A mailbox list has 10 entries and the user enters 10 for a zero-based index. Which check is missing?",
    "options": [
-    "Null input",
-    "Input range assumption",
     "Resource assumption",
-    "Method specification"
+    "Method specification",
+    "Input range assumption",
+    "Null input"
    ],
-   "correct": 1,
+   "correct": 2,
    "explanation": "Input range assumption: A correctly typed value must also lie in the legal domain.",
    "source": "Lecture 10, PDF page(s) 15"
   },
@@ -328,12 +328,12 @@
    "kind": "recall",
    "question": "Which description best fits Resource assumption?",
    "options": [
-    "A reference points to no object; check it before dereferencing.",
-    "Check that an array contains enough elements before accessing them.",
     "The environment may not provide the memory or other resources requested.",
-    "Document the conditions callers and implementations can rely on, without assuming more."
+    "Document the conditions callers and implementations can rely on, without assuming more.",
+    "A reference points to no object; check it before dereferencing.",
+    "Check that an array contains enough elements before accessing them."
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Resource assumption: The environment may not provide the memory or other resources requested.",
    "source": "Lecture 10, PDF page(s) 16"
   },
@@ -344,12 +344,12 @@
    "kind": "application",
    "question": "An allocation requests roughly four billion bytes of int data and fails. Which kind of assumption was unjustified?",
    "options": [
-    "Method specification",
     "Null input",
-    "Length assumption",
-    "Resource assumption"
+    "Method specification",
+    "Resource assumption",
+    "Length assumption"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Resource assumption: The environment may not provide the memory or other resources requested.",
    "source": "Lecture 10, PDF page(s) 16"
   },
@@ -376,12 +376,12 @@
    "kind": "application",
    "question": "A caller guesses that a method never returns null even though its documented contract allows null. What should govern the caller's expectations?",
    "options": [
-    "Input type assumption",
-    "Method specification",
     "Null input",
-    "Length assumption"
+    "Length assumption",
+    "Method specification",
+    "Input type assumption"
    ],
-   "correct": 1,
+   "correct": 2,
    "explanation": "Method specification: Document the conditions callers and implementations can rely on, without assuming more.",
    "source": "Lecture 10, PDF page(s) 17"
   },
@@ -392,12 +392,12 @@
    "kind": "recall",
    "question": "Which description best fits Incorrect comparator?",
    "options": [
-    "An index or loop bound is one too high or low.",
-    "A Boolean expression evaluates a dangerous operation before the guard that would protect it.",
     "A relational test uses the wrong operator, particularly at a threshold.",
-    "For Java objects, == compares references; equals can compare logical values when implemented appropriately."
+    "For Java objects, == compares references; equals can compare logical values when implemented appropriately.",
+    "An index or loop bound is one too high or low.",
+    "A Boolean expression evaluates a dangerous operation before the guard that would protect it."
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Incorrect comparator: A relational test uses the wrong operator, particularly at a threshold.",
    "source": "Lecture 10, PDF page(s) 19"
   },
@@ -408,12 +408,12 @@
    "kind": "application",
    "question": "A passing score begins at 60, but the code tests score > 60. What specific logic error is this?",
    "options": [
-    "Reference versus value equality",
     "Off-by-one error",
-    "Incorrect condition order",
-    "Incorrect comparator"
+    "Reference versus value equality",
+    "Incorrect comparator",
+    "Incorrect condition order"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Incorrect comparator: A relational test uses the wrong operator, particularly at a threshold.",
    "source": "Lecture 10, PDF page(s) 19"
   },
@@ -440,12 +440,12 @@
    "kind": "application",
    "question": "Two different String objects have identical contents, but contains() returns false when it uses ==. What is the central mistake?",
    "options": [
-    "Incorrect loop increment",
-    "Reference versus value equality",
     "Off-by-one error",
-    "Incorrect condition order"
+    "Incorrect condition order",
+    "Reference versus value equality",
+    "Incorrect loop increment"
    ],
-   "correct": 1,
+   "correct": 2,
    "explanation": "Reference versus value equality: For Java objects, == compares references; equals can compare logical values when implemented appropriately.",
    "source": "Lecture 10, PDF page(s) 20"
   },
@@ -457,11 +457,11 @@
    "question": "Which description best fits Off-by-one error?",
    "options": [
     "The loop advances the wrong variable or by the wrong amount.",
-    "A required case or restriction is missing from a Boolean decision.",
     "An index or loop bound is one too high or low.",
-    "A Boolean expression evaluates a dangerous operation before the guard that would protect it."
+    "A Boolean expression evaluates a dangerous operation before the guard that would protect it.",
+    "A required case or restriction is missing from a Boolean decision."
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "Off-by-one error: An index or loop bound is one too high or low.",
    "source": "Lecture 10, PDF page(s) 21"
   },
@@ -473,8 +473,8 @@
    "question": "A loop accesses arr[i+1] when i equals arr.length-1. What error is exposed?",
    "options": [
     "Incorrect condition order",
-    "Incorrect loop increment",
     "Forgotten condition",
+    "Incorrect loop increment",
     "Off-by-one error"
    ],
    "correct": 3,
@@ -488,12 +488,12 @@
    "kind": "recall",
    "question": "Which description best fits Incorrect condition order?",
    "options": [
-    "A Boolean expression evaluates a dangerous operation before the guard that would protect it.",
     "The loop advances the wrong variable or by the wrong amount.",
-    "A required case or restriction is missing from a Boolean decision.",
-    "A variable retains an old value when a new computation requires a fresh initialization."
+    "A Boolean expression evaluates a dangerous operation before the guard that would protect it.",
+    "A variable retains an old value when a new computation requires a fresh initialization.",
+    "A required case or restriction is missing from a Boolean decision."
    ],
-   "correct": 0,
+   "correct": 1,
    "explanation": "Incorrect condition order: A Boolean expression evaluates a dangerous operation before the guard that would protect it.",
    "source": "Lecture 10, PDF page(s) 22"
   },
@@ -504,12 +504,12 @@
    "kind": "application",
    "question": "A recursive list method checks n.next before checking whether n is null. What flaw makes the empty-list case crash?",
    "options": [
-    "Uninitialized reused variable",
-    "Incorrect condition order",
     "Incorrect loop increment",
-    "Forgotten condition"
+    "Forgotten condition",
+    "Uninitialized reused variable",
+    "Incorrect condition order"
    ],
-   "correct": 1,
+   "correct": 3,
    "explanation": "Incorrect condition order: A Boolean expression evaluates a dangerous operation before the guard that would protect it.",
    "source": "Lecture 10, PDF page(s) 22"
   },
@@ -520,12 +520,12 @@
    "kind": "recall",
    "question": "Which description best fits Incorrect loop increment?",
    "options": [
-    "A variable retains an old value when a new computation requires a fresh initialization.",
-    "Another person inspects code to detect errors and misunderstandings.",
     "The loop advances the wrong variable or by the wrong amount.",
-    "A required case or restriction is missing from a Boolean decision."
+    "A required case or restriction is missing from a Boolean decision.",
+    "Another person inspects code to detect errors and misunderstandings.",
+    "A variable retains an old value when a new computation requires a fresh initialization."
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Incorrect loop increment: The loop advances the wrong variable or by the wrong amount.",
    "source": "Lecture 10, PDF page(s) 18"
   },
@@ -537,8 +537,8 @@
    "question": "A loop is meant to advance i but updates j instead. Which category identifies the faulty operation?",
    "options": [
     "Forgotten condition",
-    "Uninitialized reused variable",
     "Technical review",
+    "Uninitialized reused variable",
     "Incorrect loop increment"
    ],
    "correct": 3,
@@ -552,12 +552,12 @@
    "kind": "recall",
    "question": "Which description best fits Forgotten condition?",
    "options": [
-    "A required case or restriction is missing from a Boolean decision.",
     "A variable retains an old value when a new computation requires a fresh initialization.",
-    "Another person inspects code to detect errors and misunderstandings.",
-    "A relational test uses the wrong operator, particularly at a threshold."
+    "A required case or restriction is missing from a Boolean decision.",
+    "A relational test uses the wrong operator, particularly at a threshold.",
+    "Another person inspects code to detect errors and misunderstandings."
    ],
-   "correct": 0,
+   "correct": 1,
    "explanation": "Forgotten condition: A required case or restriction is missing from a Boolean decision.",
    "source": "Lecture 10, PDF page(s) 18"
   },
@@ -568,12 +568,12 @@
    "kind": "application",
    "question": "A range guard rejects negative indexes but forgets to reject indexes beyond the final element. What kind of logical omission is this?",
    "options": [
-    "Incorrect comparator",
-    "Forgotten condition",
     "Uninitialized reused variable",
-    "Technical review"
+    "Technical review",
+    "Incorrect comparator",
+    "Forgotten condition"
    ],
-   "correct": 1,
+   "correct": 3,
    "explanation": "Forgotten condition: A required case or restriction is missing from a Boolean decision.",
    "source": "Lecture 10, PDF page(s) 18"
   },
@@ -584,12 +584,12 @@
    "kind": "recall",
    "question": "Which description best fits Uninitialized reused variable?",
    "options": [
-    "A relational test uses the wrong operator, particularly at a threshold.",
-    "For Java objects, == compares references; equals can compare logical values when implemented appropriately.",
     "A variable retains an old value when a new computation requires a fresh initialization.",
-    "Another person inspects code to detect errors and misunderstandings."
+    "Another person inspects code to detect errors and misunderstandings.",
+    "For Java objects, == compares references; equals can compare logical values when implemented appropriately.",
+    "A relational test uses the wrong operator, particularly at a threshold."
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Uninitialized reused variable: A variable retains an old value when a new computation requires a fresh initialization.",
    "source": "Lecture 10, PDF page(s) 18"
   },
@@ -616,12 +616,12 @@
    "kind": "recall",
    "question": "Which description best fits Technical review?",
    "options": [
-    "Another person inspects code to detect errors and misunderstandings.",
     "A relational test uses the wrong operator, particularly at a threshold.",
-    "For Java objects, == compares references; equals can compare logical values when implemented appropriately.",
-    "An index or loop bound is one too high or low."
+    "Another person inspects code to detect errors and misunderstandings.",
+    "An index or loop bound is one too high or low.",
+    "For Java objects, == compares references; equals can compare logical values when implemented appropriately."
    ],
-   "correct": 0,
+   "correct": 1,
    "explanation": "Technical review: Another person inspects code to detect errors and misunderstandings.",
    "source": "Lecture 10, PDF page(s) 23-24"
   },
@@ -632,12 +632,12 @@
    "kind": "application",
    "question": "A colleague notices a missing boundary condition while reading a method without running it. Which technique was used?",
    "options": [
-    "Off-by-one error",
     "Technical review",
-    "Incorrect comparator",
-    "Reference versus value equality"
+    "Reference versus value equality",
+    "Off-by-one error",
+    "Incorrect comparator"
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "Technical review: Another person inspects code to detect errors and misunderstandings.",
    "source": "Lecture 10, PDF page(s) 23-24"
   },
@@ -664,12 +664,12 @@
    "kind": "application",
    "question": "A team cannot determine whether its output meets the customer's needs because expected behavior is undocumented. Which process issue dominates?",
    "options": [
-    "Incomplete design",
     "Infrequent integration",
+    "Poor requirements",
     "Insufficient version control",
-    "Poor requirements"
+    "Incomplete design"
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Poor requirements: Incomplete understanding of what must be built leads to changes, testing uncertainty and client conflict.",
    "source": "Lecture 10, PDF page(s) 25-26"
   },
@@ -681,9 +681,9 @@
    "question": "Which description best fits Incomplete design?",
    "options": [
     "Lack of high-level architecture, components, interactions or APIs makes task division and integration difficult.",
-    "Waiting too long to combine work increases later debugging and integration effort.",
     "Inconsistent commits or backups undermine the ability to track and recover work.",
-    "Failure to exercise the software adequately leads to more debugging and lower quality."
+    "Failure to exercise the software adequately leads to more debugging and lower quality.",
+    "Waiting too long to combine work increases later debugging and integration effort."
    ],
    "correct": 0,
    "explanation": "Incomplete design: Lack of high-level architecture, components, interactions or APIs makes task division and integration difficult.",
@@ -696,12 +696,12 @@
    "kind": "application",
    "question": "Two programmers build incompatible components because their shared interface was never designed. What process problem is most direct?",
    "options": [
-    "Insufficient testing",
     "Incomplete design",
-    "Infrequent integration",
-    "Insufficient version control"
+    "Insufficient version control",
+    "Insufficient testing",
+    "Infrequent integration"
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "Incomplete design: Lack of high-level architecture, components, interactions or APIs makes task division and integration difficult.",
    "source": "Lecture 10, PDF page(s) 27"
   },
@@ -728,12 +728,12 @@
    "kind": "application",
    "question": "Two branches are combined only at the end of a semester, revealing many incompatibilities. Which practice caused this risk?",
    "options": [
-    "Insufficient version control",
     "Insufficient testing",
+    "Infrequent integration",
     "Insufficient documentation",
-    "Infrequent integration"
+    "Insufficient version control"
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Infrequent integration: Waiting too long to combine work increases later debugging and integration effort.",
    "source": "Lecture 10, PDF page(s) 28-29"
   },
@@ -745,9 +745,9 @@
    "question": "Which description best fits Insufficient version control?",
    "options": [
     "Inconsistent commits or backups undermine the ability to track and recover work.",
-    "Failure to exercise the software adequately leads to more debugging and lower quality.",
     "Missing descriptions undermine testability, comprehension and maintainability.",
-    "Require a task to reach acceptable quality before allowing work to progress to the next task."
+    "Require a task to reach acceptable quality before allowing work to progress to the next task.",
+    "Failure to exercise the software adequately leads to more debugging and lower quality."
    ],
    "correct": 0,
    "explanation": "Insufficient version control: Inconsistent commits or backups undermine the ability to track and recover work.",
@@ -760,12 +760,12 @@
    "kind": "application",
    "question": "A developer loses days of work because no recent commit was made. Which process issue is most direct?",
    "options": [
-    "Gating",
     "Insufficient version control",
-    "Insufficient testing",
-    "Insufficient documentation"
+    "Insufficient documentation",
+    "Gating",
+    "Insufficient testing"
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "Insufficient version control: Inconsistent commits or backups undermine the ability to track and recover work.",
    "source": "Lecture 10, PDF page(s) 28-29"
   },
@@ -776,12 +776,12 @@
    "kind": "recall",
    "question": "Which description best fits Insufficient testing?",
    "options": [
-    "Require a task to reach acceptable quality before allowing work to progress to the next task.",
-    "Incomplete understanding of what must be built leads to changes, testing uncertainty and client conflict.",
     "Failure to exercise the software adequately leads to more debugging and lower quality.",
+    "Incomplete understanding of what must be built leads to changes, testing uncertainty and client conflict.",
+    "Require a task to reach acceptable quality before allowing work to progress to the next task.",
     "Missing descriptions undermine testability, comprehension and maintainability."
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Insufficient testing: Failure to exercise the software adequately leads to more debugging and lower quality.",
    "source": "Lecture 10, PDF page(s) 30"
   },
@@ -793,11 +793,11 @@
    "question": "A team ships after exercising only the normal input path; invalid inputs fail in production. Which quality activity was neglected?",
    "options": [
     "Insufficient documentation",
-    "Gating",
+    "Insufficient testing",
     "Poor requirements",
-    "Insufficient testing"
+    "Gating"
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Insufficient testing: Failure to exercise the software adequately leads to more debugging and lower quality.",
    "source": "Lecture 10, PDF page(s) 30"
   },
@@ -808,12 +808,12 @@
    "kind": "recall",
    "question": "Which description best fits Insufficient documentation?",
    "options": [
-    "Missing descriptions undermine testability, comprehension and maintainability.",
     "Require a task to reach acceptable quality before allowing work to progress to the next task.",
+    "Lack of high-level architecture, components, interactions or APIs makes task division and integration difficult.",
     "Incomplete understanding of what must be built leads to changes, testing uncertainty and client conflict.",
-    "Lack of high-level architecture, components, interactions or APIs makes task division and integration difficult."
+    "Missing descriptions undermine testability, comprehension and maintainability."
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "Insufficient documentation: Missing descriptions undermine testability, comprehension and maintainability.",
    "source": "Lecture 10, PDF page(s) 30"
   },
@@ -824,9 +824,9 @@
    "kind": "application",
    "question": "A replacement developer cannot identify the expected results of a method from its documentation. Which process deficiency is most direct?",
    "options": [
-    "Incomplete design",
-    "Insufficient documentation",
     "Gating",
+    "Insufficient documentation",
+    "Incomplete design",
     "Poor requirements"
    ],
    "correct": 1,
@@ -840,12 +840,12 @@
    "kind": "recall",
    "question": "Which description best fits Gating?",
    "options": [
+    "Incomplete understanding of what must be built leads to changes, testing uncertainty and client conflict.",
     "Lack of high-level architecture, components, interactions or APIs makes task division and integration difficult.",
     "Waiting too long to combine work increases later debugging and integration effort.",
-    "Require a task to reach acceptable quality before allowing work to progress to the next task.",
-    "Incomplete understanding of what must be built leads to changes, testing uncertainty and client conflict."
+    "Require a task to reach acceptable quality before allowing work to progress to the next task."
    ],
-   "correct": 2,
+   "correct": 3,
    "explanation": "Gating: Require a task to reach acceptable quality before allowing work to progress to the next task.",
    "source": "Lecture 10, PDF page(s) 30"
   },
@@ -857,40 +857,40 @@
    "question": "A manager refuses to advance an implementation until adequate tests and documentation are completed. What process technique is this?",
    "options": [
     "Poor requirements",
-    "Incomplete design",
     "Infrequent integration",
-    "Gating"
+    "Gating",
+    "Incomplete design"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Gating: Require a task to reach acceptable quality before allowing work to progress to the next task.",
    "source": "Lecture 10, PDF page(s) 30"
   },
   {
    "id": "L10-055",
    "lecture": 10,
-   "section": "Development process",
-   "kind": "application",
+   "section": "Error categories and bad code",
+   "kind": "list",
    "question": "Which list contains the four generic mistake categories?",
    "options": [
-    "Bad code; bad assumptions / poor robustness; logic errors; faulty processes",
     "Security errors; UI errors; concurrency errors; deployment",
+    "Requirements; design; implementation; deployment",
     "Syntax; semantics; inheritance; polymorphism",
-    "Requirements; design; implementation; deployment"
+    "Bad code; bad assumptions / poor robustness; logic errors; faulty processes"
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "The four generic categories are distinct from the domain-specific examples.",
    "source": "Lecture 10, PDF page(s) 6"
   },
   {
    "id": "L10-056",
    "lecture": 10,
-   "section": "Development process",
-   "kind": "application",
+   "section": "Error categories and bad code",
+   "kind": "list",
    "question": "Which set contains all three examples of bad code?",
    "options": [
-    "Polymorphism, inheritance, abstraction",
-    "Compiler warnings, style violations, missing documentation",
     "Null checks, unit tests, clear naming",
+    "Compiler warnings, style violations, missing documentation",
+    "Polymorphism, inheritance, abstraction",
     "Incomplete design, deployment, logging"
    ],
    "correct": 1,
@@ -900,160 +900,160 @@
   {
    "id": "L10-057",
    "lecture": 10,
-   "section": "Development process",
+   "section": "Error categories and bad code",
    "kind": "application",
    "question": "In C, a and b are both 0. Why does if (a = b) not perform the intended equality test?",
    "options": [
+    "It compares the variables and evaluates true",
     "It produces a nonzero value for equality",
     "It compares their addresses",
-    "It assigns b to a and tests the assigned value, which is zero",
-    "It compares the variables and evaluates true"
+    "It assigns b to a and tests the assigned value, which is zero"
    ],
-   "correct": 2,
+   "correct": 3,
    "explanation": "Use == for equality; an integer assignment in a condition evaluates to the assigned integer.",
    "source": "Lecture 10, PDF page(s) 9"
   },
   {
    "id": "L10-058",
    "lecture": 10,
-   "section": "Development process",
+   "section": "Error categories and bad code",
    "kind": "application",
    "question": "A local int a is assigned only inside if (b == c), then returned. How should a C implementation avoid returning an uninitialized value when the condition is false?",
    "options": [
     "Change a to an object reference",
-    "Remove the return statement",
     "Use an equality operator in place of the assignment",
-    "Initialize a to a specified valid default before the branch"
+    "Initialize a to a specified valid default before the branch",
+    "Remove the return statement"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "A known initial value covers the path that does not enter the branch; choose it according to the contract.",
    "source": "Lecture 10, PDF page(s) 10"
   },
   {
    "id": "L10-059",
    "lecture": 10,
-   "section": "Development process",
-   "kind": "application",
+   "section": "Error categories and bad code",
+   "kind": "list",
    "question": "Which pair describes two common Java compiler warnings?",
    "options": [
-    "Deprecated API use; unchecked or unsafe operations",
     "Missing semicolon; missing closing brace",
+    "Uncaught checked exception; incompatible assignment",
     "Invalid access to a private member; unknown class name",
-    "Uncaught checked exception; incompatible assignment"
+    "Deprecated API use; unchecked or unsafe operations"
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "Deprecated APIs and unchecked generic operations can compile with warnings.",
    "source": "Lecture 10, PDF page(s) 11"
   },
   {
    "id": "L10-060",
    "lecture": 10,
-   "section": "Development process",
-   "kind": "application",
+   "section": "Bad assumptions and boundary cases",
+   "kind": "list",
    "question": "Which list best describes how to avoid bad assumptions?",
    "options": [
-    "Use assertions for every user input; hide the specification; omit boundary tests",
     "Specify assumptions; avoid extra assumptions; validate invariant assumptions; understand boundaries and specifications",
+    "Catch all exceptions; use global variables; ignore warnings; remove contracts",
     "Assume valid input; skip checks; rely on compiler; test normal cases",
-    "Catch all exceptions; use global variables; ignore warnings; remove contracts"
+    "Use assertions for every user input; hide the specification; omit boundary tests"
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "Understand the method contract and boundary conditions; use appropriate validation.",
    "source": "Lecture 10, PDF page(s) 17"
   },
   {
    "id": "L10-061",
    "lecture": 10,
-   "section": "Development process",
-   "kind": "application",
+   "section": "Error categories and bad code",
+   "kind": "list",
    "question": "Which list contains only examples of logic errors?",
    "options": [
     "Deprecated API, code style, incomplete design, missing comments",
-    "Abstraction, encapsulation, inheritance, polymorphism",
     "Off-by-one, incorrect comparator, incorrect increment, forgotten condition",
-    "Missing documentation, insufficient version control, infrequent integration, poor requirements"
+    "Missing documentation, insufficient version control, infrequent integration, poor requirements",
+    "Abstraction, encapsulation, inheritance, polymorphism"
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "Logic errors concern incorrect execution decisions or state.",
    "source": "Lecture 10, PDF page(s) 18"
   },
   {
    "id": "L10-062",
    "lecture": 10,
-   "section": "Development process",
+   "section": "Logic errors and diagnosis",
    "kind": "application",
    "question": "A grade of 80 qualifies for A-. Which test set best exposes the comparator bug in percentage > 80?",
    "options": [
-    "0, 1, 2",
     "81, 85, 99",
-    "50, 60, 70",
-    "79, 80, 81"
+    "79, 80, 81",
+    "0, 1, 2",
+    "50, 60, 70"
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Test immediately below, at and above the boundary.",
    "source": "Lecture 10, PDF page(s) 19"
   },
   {
    "id": "L10-063",
    "lecture": 10,
-   "section": "Development process",
+   "section": "Logic errors and diagnosis",
    "kind": "application",
    "question": "A test inserts String s = new String(\"hello\") and calls contains(s). Why might a broken == comparison pass?",
    "options": [
-    "The same object reference is supplied to both calls",
-    "Java always compares string contents with ==",
     "The String constructor guarantees interning",
+    "Java always compares string contents with ==",
+    "The same object reference is supplied to both calls",
     "equals must always return false for objects"
    ],
-   "correct": 0,
+   "correct": 2,
    "explanation": "Use distinct objects with equal contents to catch identity-based comparison.",
    "source": "Lecture 10, PDF page(s) 20"
   },
   {
    "id": "L10-064",
    "lecture": 10,
-   "section": "Development process",
+   "section": "Logic errors and diagnosis",
    "kind": "application",
    "question": "A loop compares adjacent array elements at indexes i and i+1. Which upper-bound condition is safe?",
    "options": [
-    "i <= arr.length",
     "i < arr.length - 1",
+    "i < arr.length",
     "i <= arr.length - 1",
-    "i < arr.length"
+    "i <= arr.length"
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "The largest safe i is length-2.",
    "source": "Lecture 10, PDF page(s) 21"
   },
   {
    "id": "L10-065",
    "lecture": 10,
-   "section": "Development process",
+   "section": "Logic errors and diagnosis",
    "kind": "application",
    "question": "A list node n can be null. Which short-circuit test safely detects an empty list or a one-node list?",
    "options": [
     "Check both with a non-short-circuit OR",
-    "Check n.next only",
     "Check n == null first, then OR with n.next == null",
-    "Check n.next == null first, then OR with n == null"
+    "Check n.next == null first, then OR with n == null",
+    "Check n.next only"
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "Java short-circuit OR skips the dereference if n is null.",
    "source": "Lecture 10, PDF page(s) 22"
   },
   {
    "id": "L10-066",
    "lecture": 10,
-   "section": "Development process",
-   "kind": "application",
+   "section": "Logic errors and diagnosis",
+   "kind": "list",
    "question": "Which set best supports diagnosing logic errors?",
    "options": [
+    "Debugger and variable inspection; boundary-focused unit tests; assertions of assumptions; technical reviews",
     "Compiler warnings alone; deleting failed tests; hiding output; skipping reviews",
     "Refactoring before reproducing; guessing; ignoring the contract; random changes",
-    "Only normal-input tests; no debugger; no reviews; no checks",
-    "Debugger and variable inspection; boundary-focused unit tests; assertions of assumptions; technical reviews"
+    "Only normal-input tests; no debugger; no reviews; no checks"
    ],
-   "correct": 3,
+   "correct": 0,
    "explanation": "The lecture recommends complementary tools, not a single technique.",
    "source": "Lecture 10, PDF page(s) 23-24"
   },
@@ -1064,12 +1064,12 @@
    "kind": "application",
    "question": "Which high-level design elements should be decided before implementation proceeds?",
    "options": [
-    "Architecture; major components; component interactions; interfaces/APIs",
-    "Every local variable; exact line numbers; all comments; every loop",
     "Final deployment date; developer names; IDE theme; keyboard shortcuts",
+    "Every local variable; exact line numbers; all comments; every loop",
+    "Architecture; major components; component interactions; interfaces/APIs",
     "Only the user interface colors"
    ],
-   "correct": 0,
+   "correct": 2,
    "explanation": "High-level design coordinates components while implementation details can evolve.",
    "source": "Lecture 10, PDF page(s) 26-27"
   },
@@ -1080,14 +1080,46 @@
    "kind": "application",
    "question": "What does the course's approximate 80% requirements guideline mean?",
    "options": [
-    "Only test 80% of features",
     "Complete most requirements before design and allocate time for remaining requirements and changes",
+    "Implement 80% of the code before asking the client",
     "Stop eliciting requirements permanently at 80%",
-    "Implement 80% of the code before asking the client"
+    "Only test 80% of features"
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "The figure is a planning guideline, not a guarantee of stable requirements.",
    "source": "Lecture 10, PDF page(s) 26"
+  },
+  {
+   "id": "L10-069",
+   "lecture": 10,
+   "section": "Error categories and bad code",
+   "kind": "application",
+   "question": "The lecture uses Therac-25, Ariane 5 and the 737 MAX as examples of consequences of software defects. What general lesson connects them?",
+   "options": [
+    "Software defects and unjustified assumptions can have serious financial or safety consequences",
+    "Testing guarantees that every critical system is safe",
+    "Reusing existing code eliminates the need to verify its assumptions",
+    "Only syntax errors ever cause significant failures"
+   ],
+   "correct": 0,
+   "explanation": "The examples motivate learning from mistakes, robust design and careful verification rather than assuming that failures are harmless.",
+   "source": "Lecture 10, PDF page(s) 5"
+  },
+  {
+   "id": "L10-070",
+   "lecture": 10,
+   "section": "Bad assumptions and boundary cases",
+   "kind": "application",
+   "question": "A method contract explicitly allows a null return. The caller currently uses result.length immediately. Defensive programming requires validating assumptions; what is the appropriate change?",
+   "options": [
+    "Check for null and handle the documented failure before using result.length",
+    "Ignore the documented behavior and catch every Throwable",
+    "Add an assertion that the return can never be null without changing the contract",
+    "Change result.length to result.length + 1"
+   ],
+   "correct": 0,
+   "explanation": "The caller must respect the documented possibility of null and choose a recovery path.",
+   "source": "Lecture 10, PDF page(s) 12,17"
   }
  ]
 }

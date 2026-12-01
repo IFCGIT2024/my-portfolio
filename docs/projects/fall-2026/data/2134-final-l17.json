@@ -8,12 +8,12 @@
    "kind": "recall",
    "question": "Which description best fits Preconditions cannot be strengthened?",
    "options": [
-    "A subtype must provide at least the guarantees promised by its supertype.",
     "A subtype must preserve valid-state constraints promised by the supertype.",
     "New or changed subtype methods must not permit state changes the base type's contract disallows over time.",
-    "A subtype must accept all inputs and starting states promised by its supertype's contract."
+    "A subtype must accept all inputs and starting states promised by its supertype's contract.",
+    "A subtype must provide at least the guarantees promised by its supertype."
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Preconditions cannot be strengthened: A subtype must accept all inputs and starting states promised by its supertype's contract.",
    "source": "Lecture 17, PDF page(s) 5"
   },
@@ -25,8 +25,8 @@
    "question": "A parent method accepts any nonnegative amount, but its child requires amounts over 100. Which LSP contract rule is broken?",
    "options": [
     "Preconditions cannot be strengthened",
-    "Postconditions cannot be weakened",
     "Preserve invariants",
+    "Postconditions cannot be weakened",
     "History constraint"
    ],
    "correct": 0,
@@ -40,12 +40,12 @@
    "kind": "recall",
    "question": "Which description best fits Postconditions cannot be weakened?",
    "options": [
-    "An inherited method is implemented in a way that breaks its documented behavior.",
     "A subtype must provide at least the guarantees promised by its supertype.",
-    "A subtype must preserve valid-state constraints promised by the supertype.",
-    "New or changed subtype methods must not permit state changes the base type's contract disallows over time."
+    "An inherited method is implemented in a way that breaks its documented behavior.",
+    "New or changed subtype methods must not permit state changes the base type's contract disallows over time.",
+    "A subtype must preserve valid-state constraints promised by the supertype."
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "Postconditions cannot be weakened: A subtype must provide at least the guarantees promised by its supertype.",
    "source": "Lecture 17, PDF page(s) 5"
   },
@@ -56,12 +56,12 @@
    "kind": "application",
    "question": "A parent promises to return a non-null collection on success; the child sometimes returns null for valid inputs. Which LSP contract rule is broken?",
    "options": [
-    "History constraint",
-    "Incompatible override",
     "Postconditions cannot be weakened",
-    "Preserve invariants"
+    "Preserve invariants",
+    "History constraint",
+    "Incompatible override"
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Postconditions cannot be weakened: A subtype must provide at least the guarantees promised by its supertype.",
    "source": "Lecture 17, PDF page(s) 5"
   },
@@ -72,12 +72,12 @@
    "kind": "recall",
    "question": "Which description best fits Preserve invariants?",
    "options": [
-    "New or changed subtype methods must not permit state changes the base type's contract disallows over time.",
-    "An inherited method is implemented in a way that breaks its documented behavior.",
     "Clients must distinguish subtypes to work around incompatible behavior, often indicating a faulty hierarchy.",
-    "A subtype must preserve valid-state constraints promised by the supertype."
+    "A subtype must preserve valid-state constraints promised by the supertype.",
+    "An inherited method is implemented in a way that breaks its documented behavior.",
+    "New or changed subtype methods must not permit state changes the base type's contract disallows over time."
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Preserve invariants: A subtype must preserve valid-state constraints promised by the supertype.",
    "source": "Lecture 17, PDF page(s) 5"
   },
@@ -89,8 +89,8 @@
    "question": "A superclass promises a balance never becomes negative; a subtype's ordinary operation leaves it negative. Which contract rule is violated?",
    "options": [
     "Preserve invariants",
-    "History constraint",
     "Incompatible override",
+    "History constraint",
     "Type-checking code smell"
    ],
    "correct": 0,
@@ -104,12 +104,12 @@
    "kind": "recall",
    "question": "Which description best fits History constraint?",
    "options": [
-    "An override always throws an exception for an operation that the supertype promises to support.",
     "New or changed subtype methods must not permit state changes the base type's contract disallows over time.",
-    "An inherited method is implemented in a way that breaks its documented behavior.",
-    "Clients must distinguish subtypes to work around incompatible behavior, often indicating a faulty hierarchy."
+    "An override always throws an exception for an operation that the supertype promises to support.",
+    "Clients must distinguish subtypes to work around incompatible behavior, often indicating a faulty hierarchy.",
+    "An inherited method is implemented in a way that breaks its documented behavior."
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "History constraint: New or changed subtype methods must not permit state changes the base type's contract disallows over time.",
    "source": "Lecture 17, PDF page(s) 5"
   },
@@ -120,12 +120,12 @@
    "kind": "application",
    "question": "A base object promises its identifier is immutable after construction; the subclass adds a method that changes it. Which contract rule is violated?",
    "options": [
-    "Type-checking code smell",
-    "Unconditionally unsupported operation",
     "History constraint",
-    "Incompatible override"
+    "Incompatible override",
+    "Type-checking code smell",
+    "Unconditionally unsupported operation"
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "History constraint: New or changed subtype methods must not permit state changes the base type's contract disallows over time.",
    "source": "Lecture 17, PDF page(s) 5"
   },
@@ -136,12 +136,12 @@
    "kind": "recall",
    "question": "Which description best fits Incompatible override?",
    "options": [
-    "Clients must distinguish subtypes to work around incompatible behavior, often indicating a faulty hierarchy.",
-    "An override always throws an exception for an operation that the supertype promises to support.",
     "Move operations that not all subtypes can support into narrower abstractions that actually promise those operations.",
-    "An inherited method is implemented in a way that breaks its documented behavior."
+    "An inherited method is implemented in a way that breaks its documented behavior.",
+    "An override always throws an exception for an operation that the supertype promises to support.",
+    "Clients must distinguish subtypes to work around incompatible behavior, often indicating a faulty hierarchy."
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Incompatible override: An inherited method is implemented in a way that breaks its documented behavior.",
    "source": "Lecture 17, PDF page(s) 6"
   },
@@ -152,12 +152,12 @@
    "kind": "application",
    "question": "LinkedList.append promises to add at the end, but SortedLinkedList.append inserts at a sorted position. Which kind of behavioral conflict occurs?",
    "options": [
+    "Refine the hierarchy",
     "Incompatible override",
     "Type-checking code smell",
-    "Unconditionally unsupported operation",
-    "Refine the hierarchy"
+    "Unconditionally unsupported operation"
    ],
-   "correct": 0,
+   "correct": 1,
    "explanation": "Incompatible override: An inherited method is implemented in a way that breaks its documented behavior.",
    "source": "Lecture 17, PDF page(s) 6"
   },
@@ -168,9 +168,9 @@
    "kind": "recall",
    "question": "Which description best fits Type-checking code smell?",
    "options": [
-    "A subtype must accept all inputs and starting states promised by its supertype's contract.",
-    "Clients must distinguish subtypes to work around incompatible behavior, often indicating a faulty hierarchy.",
     "An override always throws an exception for an operation that the supertype promises to support.",
+    "Clients must distinguish subtypes to work around incompatible behavior, often indicating a faulty hierarchy.",
+    "A subtype must accept all inputs and starting states promised by its supertype's contract.",
     "Move operations that not all subtypes can support into narrower abstractions that actually promise those operations."
    ],
    "correct": 1,
@@ -184,12 +184,12 @@
    "kind": "application",
    "question": "Before calling a promised operation, client code must use instanceof to exclude a subtype whose operation fails. Which symptom is illustrated?",
    "options": [
-    "Refine the hierarchy",
     "Preconditions cannot be strengthened",
     "Type-checking code smell",
-    "Unconditionally unsupported operation"
+    "Unconditionally unsupported operation",
+    "Refine the hierarchy"
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "Type-checking code smell: Clients must distinguish subtypes to work around incompatible behavior, often indicating a faulty hierarchy.",
    "source": "Lecture 17, PDF page(s) 7"
   },
@@ -201,11 +201,11 @@
    "question": "Which description best fits Unconditionally unsupported operation?",
    "options": [
     "Move operations that not all subtypes can support into narrower abstractions that actually promise those operations.",
-    "A subtype must accept all inputs and starting states promised by its supertype's contract.",
+    "An override always throws an exception for an operation that the supertype promises to support.",
     "A subtype must provide at least the guarantees promised by its supertype.",
-    "An override always throws an exception for an operation that the supertype promises to support."
+    "A subtype must accept all inputs and starting states promised by its supertype's contract."
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Unconditionally unsupported operation: An override always throws an exception for an operation that the supertype promises to support.",
    "source": "Lecture 17, PDF page(s) 7"
   },
@@ -216,12 +216,12 @@
    "kind": "application",
    "question": "A subclass's required append() always throws UnsupportedOperationException even though the supertype promises a successful append on valid inputs. Which code smell is directly present?",
    "options": [
+    "Postconditions cannot be weakened",
     "Unconditionally unsupported operation",
     "Refine the hierarchy",
-    "Preconditions cannot be strengthened",
-    "Postconditions cannot be weakened"
+    "Preconditions cannot be strengthened"
    ],
-   "correct": 0,
+   "correct": 1,
    "explanation": "Unconditionally unsupported operation: An override always throws an exception for an operation that the supertype promises to support.",
    "source": "Lecture 17, PDF page(s) 7"
   },
@@ -232,9 +232,9 @@
    "kind": "recall",
    "question": "Which description best fits Refine the hierarchy?",
    "options": [
-    "A subtype must preserve valid-state constraints promised by the supertype.",
-    "Move operations that not all subtypes can support into narrower abstractions that actually promise those operations.",
     "A subtype must accept all inputs and starting states promised by its supertype's contract.",
+    "Move operations that not all subtypes can support into narrower abstractions that actually promise those operations.",
+    "A subtype must preserve valid-state constraints promised by the supertype.",
     "A subtype must provide at least the guarantees promised by its supertype."
    ],
    "correct": 1,
@@ -248,10 +248,10 @@
    "kind": "application",
    "question": "Bicycle cannot start an engine, so Vehicle exposes move() while PoweredVehicle adds engine methods. Which correction restores the shared contract?",
    "options": [
-    "Postconditions cannot be weakened",
     "Preserve invariants",
+    "Preconditions cannot be strengthened",
     "Refine the hierarchy",
-    "Preconditions cannot be strengthened"
+    "Postconditions cannot be weakened"
    ],
    "correct": 2,
    "explanation": "Refine the hierarchy: Move operations that not all subtypes can support into narrower abstractions that actually promise those operations.",
@@ -265,11 +265,11 @@
    "question": "Which description best fits Interface segregation?",
    "options": [
     "An interface contains methods that are outside the client-specific purpose of its abstraction.",
-    "Mutual or cyclic dependencies can be a warning sign of excessive interface coupling.",
+    "Clients depend on small focused operation sets instead of a single bloated interface.",
     "One implementation can provide several independent contracts while individual clients select only the capabilities needed.",
-    "Clients depend on small focused operation sets instead of a single bloated interface."
+    "Mutual or cyclic dependencies can be a warning sign of excessive interface coupling."
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Interface segregation: Clients depend on small focused operation sets instead of a single bloated interface.",
    "source": "Lecture 17, PDF page(s) 13"
   },
@@ -280,12 +280,12 @@
    "kind": "application",
    "question": "A printer-only device need not expose fax() or scan(), so each capability gets its own interface. Which principle directly motivates the change?",
    "options": [
+    "Multiple focused interfaces",
     "Interface segregation",
     "Unrelated interface operations",
-    "Dependency cycles",
-    "Multiple focused interfaces"
+    "Dependency cycles"
    ],
-   "correct": 0,
+   "correct": 1,
    "explanation": "Interface segregation: Clients depend on small focused operation sets instead of a single bloated interface.",
    "source": "Lecture 17, PDF page(s) 13"
   },
@@ -296,9 +296,9 @@
    "kind": "recall",
    "question": "Which description best fits Unrelated interface operations?",
    "options": [
-    "Clients depend on small focused operation sets instead of a single bloated interface.",
-    "An interface contains methods that are outside the client-specific purpose of its abstraction.",
     "Mutual or cyclic dependencies can be a warning sign of excessive interface coupling.",
+    "An interface contains methods that are outside the client-specific purpose of its abstraction.",
+    "Clients depend on small focused operation sets instead of a single bloated interface.",
     "One implementation can provide several independent contracts while individual clients select only the capabilities needed."
    ],
    "correct": 1,
@@ -328,12 +328,12 @@
    "kind": "recall",
    "question": "Which description best fits Dependency cycles?",
    "options": [
-    "One implementation can provide several independent contracts while individual clients select only the capabilities needed.",
     "Clients depend on small focused operation sets instead of a single bloated interface.",
-    "An interface contains methods that are outside the client-specific purpose of its abstraction.",
-    "Mutual or cyclic dependencies can be a warning sign of excessive interface coupling."
+    "One implementation can provide several independent contracts while individual clients select only the capabilities needed.",
+    "Mutual or cyclic dependencies can be a warning sign of excessive interface coupling.",
+    "An interface contains methods that are outside the client-specific purpose of its abstraction."
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Dependency cycles: Mutual or cyclic dependencies can be a warning sign of excessive interface coupling.",
    "source": "Lecture 17, PDF page(s) 14"
   },
@@ -344,12 +344,12 @@
    "kind": "application",
    "question": "Modules form a cycle because one broad shared API makes them depend on each other's capabilities. Which structural smell should be investigated?",
    "options": [
-    "Dependency cycles",
-    "Multiple focused interfaces",
     "Interface segregation",
-    "Unrelated interface operations"
+    "Unrelated interface operations",
+    "Dependency cycles",
+    "Multiple focused interfaces"
    ],
-   "correct": 0,
+   "correct": 2,
    "explanation": "Dependency cycles: Mutual or cyclic dependencies can be a warning sign of excessive interface coupling.",
    "source": "Lecture 17, PDF page(s) 14"
   },
@@ -360,12 +360,12 @@
    "kind": "recall",
    "question": "Which description best fits Multiple focused interfaces?",
    "options": [
-    "Mutual or cyclic dependencies can be a warning sign of excessive interface coupling.",
-    "One implementation can provide several independent contracts while individual clients select only the capabilities needed.",
     "Clients depend on small focused operation sets instead of a single bloated interface.",
-    "An interface contains methods that are outside the client-specific purpose of its abstraction."
+    "An interface contains methods that are outside the client-specific purpose of its abstraction.",
+    "One implementation can provide several independent contracts while individual clients select only the capabilities needed.",
+    "Mutual or cyclic dependencies can be a warning sign of excessive interface coupling."
    ],
-   "correct": 1,
+   "correct": 2,
    "explanation": "Multiple focused interfaces: One implementation can provide several independent contracts while individual clients select only the capabilities needed.",
    "source": "Lecture 17, PDF page(s) 16"
   },
@@ -377,11 +377,11 @@
    "question": "An AllInOnePrinter implements IPrinter, IFax and IScanner, but a basic Printer implements only IPrinter. Which design arrangement is shown?",
    "options": [
     "Unrelated interface operations",
-    "Dependency cycles",
     "Multiple focused interfaces",
+    "Dependency cycles",
     "Interface segregation"
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "Multiple focused interfaces: One implementation can provide several independent contracts while individual clients select only the capabilities needed.",
    "source": "Lecture 17, PDF page(s) 16"
   },
@@ -392,12 +392,12 @@
    "kind": "recall",
    "question": "Which description best fits Depend on abstractions?",
    "options": [
-    "Use an abstract data-type interface for fields, parameters and return values when the implementation is not needed.",
     "The client and low-level implementation both depend on a stable interface even though execution may flow from client to implementation.",
-    "Too many concrete-class dependencies, inheritance from concrete types or direct reliance on protected fields can make implementation changes propagate.",
-    "High-level classes depend on interfaces or abstract classes, and concrete details implement those abstractions."
+    "Use an abstract data-type interface for fields, parameters and return values when the implementation is not needed.",
+    "High-level classes depend on interfaces or abstract classes, and concrete details implement those abstractions.",
+    "Too many concrete-class dependencies, inheritance from concrete types or direct reliance on protected fields can make implementation changes propagate."
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Depend on abstractions: High-level classes depend on interfaces or abstract classes, and concrete details implement those abstractions.",
    "source": "Lecture 17, PDF page(s) 17"
   },
@@ -408,12 +408,12 @@
    "kind": "application",
    "question": "A high-level service accepts an IMailer rather than constructing a concrete MailGun service internally. Which design principle is applied?",
    "options": [
-    "Depend on abstractions",
-    "Program to an ADT",
     "Inverted dependency direction",
-    "Concrete dependency code smell"
+    "Concrete dependency code smell",
+    "Depend on abstractions",
+    "Program to an ADT"
    ],
-   "correct": 0,
+   "correct": 2,
    "explanation": "Depend on abstractions: High-level classes depend on interfaces or abstract classes, and concrete details implement those abstractions.",
    "source": "Lecture 17, PDF page(s) 17"
   },
@@ -424,12 +424,12 @@
    "kind": "recall",
    "question": "Which description best fits Program to an ADT?",
    "options": [
-    "Use an interface for saving/loading objects and avoid exposing the stored object's concrete representation unnecessarily.",
-    "Use an abstract data-type interface for fields, parameters and return values when the implementation is not needed.",
     "The client and low-level implementation both depend on a stable interface even though execution may flow from client to implementation.",
-    "Too many concrete-class dependencies, inheritance from concrete types or direct reliance on protected fields can make implementation changes propagate."
+    "Too many concrete-class dependencies, inheritance from concrete types or direct reliance on protected fields can make implementation changes propagate.",
+    "Use an abstract data-type interface for fields, parameters and return values when the implementation is not needed.",
+    "Use an interface for saving/loading objects and avoid exposing the stored object's concrete representation unnecessarily."
    ],
-   "correct": 1,
+   "correct": 2,
    "explanation": "Program to an ADT: Use an abstract data-type interface for fields, parameters and return values when the implementation is not needed.",
    "source": "Lecture 17, PDF page(s) 18"
   },
@@ -441,11 +441,11 @@
    "question": "A merge method needs list operations, so its signature returns List and accepts List rather than LinkedList. Which design practice is illustrated?",
    "options": [
     "Concrete dependency code smell",
-    "Persistence abstraction",
     "Program to an ADT",
+    "Persistence abstraction",
     "Inverted dependency direction"
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "Program to an ADT: Use an abstract data-type interface for fields, parameters and return values when the implementation is not needed.",
    "source": "Lecture 17, PDF page(s) 18"
   },
@@ -456,12 +456,12 @@
    "kind": "recall",
    "question": "Which description best fits Inverted dependency direction?",
    "options": [
-    "Too many concrete-class dependencies, inheritance from concrete types or direct reliance on protected fields can make implementation changes propagate.",
     "Use an interface for saving/loading objects and avoid exposing the stored object's concrete representation unnecessarily.",
-    "Keep fields private and expose the intended operations instead of allowing database code to assign public fields directly.",
-    "The client and low-level implementation both depend on a stable interface even though execution may flow from client to implementation."
+    "Too many concrete-class dependencies, inheritance from concrete types or direct reliance on protected fields can make implementation changes propagate.",
+    "The client and low-level implementation both depend on a stable interface even though execution may flow from client to implementation.",
+    "Keep fields private and expose the intended operations instead of allowing database code to assign public fields directly."
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Inverted dependency direction: The client and low-level implementation both depend on a stable interface even though execution may flow from client to implementation.",
    "source": "Lecture 17, PDF page(s) 19"
   },
@@ -472,12 +472,12 @@
    "kind": "application",
    "question": "Class A invokes K, implemented by B; B references K while A no longer references B directly. What relationship has been achieved?",
    "options": [
-    "Inverted dependency direction",
-    "Concrete dependency code smell",
     "Persistence abstraction",
-    "Encapsulate user state"
+    "Encapsulate user state",
+    "Concrete dependency code smell",
+    "Inverted dependency direction"
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "Inverted dependency direction: The client and low-level implementation both depend on a stable interface even though execution may flow from client to implementation.",
    "source": "Lecture 17, PDF page(s) 19"
   },
@@ -488,12 +488,12 @@
    "kind": "recall",
    "question": "Which description best fits Concrete dependency code smell?",
    "options": [
-    "The lecture's starting DIP level: classes interact through interfaces or abstractions.",
-    "Too many concrete-class dependencies, inheritance from concrete types or direct reliance on protected fields can make implementation changes propagate.",
     "Use an interface for saving/loading objects and avoid exposing the stored object's concrete representation unnecessarily.",
-    "Keep fields private and expose the intended operations instead of allowing database code to assign public fields directly."
+    "Keep fields private and expose the intended operations instead of allowing database code to assign public fields directly.",
+    "The lecture's starting DIP level: classes interact through interfaces or abstractions.",
+    "Too many concrete-class dependencies, inheritance from concrete types or direct reliance on protected fields can make implementation changes propagate."
    ],
-   "correct": 1,
+   "correct": 3,
    "explanation": "Concrete dependency code smell: Too many concrete-class dependencies, inheritance from concrete types or direct reliance on protected fields can make implementation changes propagate.",
    "source": "Lecture 17, PDF page(s) 20"
   },
@@ -504,12 +504,12 @@
    "kind": "application",
    "question": "An orchestrator declares a concrete email vendor as a field and accesses its internal state. Which DIP warning is most directly illustrated?",
    "options": [
-    "Encapsulate user state",
     "Minimum isolation",
-    "Concrete dependency code smell",
-    "Persistence abstraction"
+    "Persistence abstraction",
+    "Encapsulate user state",
+    "Concrete dependency code smell"
    ],
-   "correct": 2,
+   "correct": 3,
    "explanation": "Concrete dependency code smell: Too many concrete-class dependencies, inheritance from concrete types or direct reliance on protected fields can make implementation changes propagate.",
    "source": "Lecture 17, PDF page(s) 20"
   },
@@ -536,12 +536,12 @@
    "kind": "application",
    "question": "A User delegates storage to an IUserPersistence parameter rather than creating Database itself. Which design improvement is shown?",
    "options": [
-    "Persistence abstraction",
-    "Encapsulate user state",
     "Minimum isolation",
-    "Medium isolation"
+    "Medium isolation",
+    "Encapsulate user state",
+    "Persistence abstraction"
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "Persistence abstraction: Use an interface for saving/loading objects and avoid exposing the stored object's concrete representation unnecessarily.",
    "source": "Lecture 17, PDF page(s) 21-23"
   },
@@ -552,12 +552,12 @@
    "kind": "recall",
    "question": "Which description best fits Encapsulate user state?",
    "options": [
-    "The lecture's extreme level additionally restricts member types to abstractions, avoids overriding implemented methods and uses creational patterns for member variables.",
-    "Keep fields private and expose the intended operations instead of allowing database code to assign public fields directly.",
     "The lecture's starting DIP level: classes interact through interfaces or abstractions.",
-    "Use abstractions for interactions, avoid extending concrete classes, and use creational patterns."
+    "Use abstractions for interactions, avoid extending concrete classes, and use creational patterns.",
+    "The lecture's extreme level additionally restricts member types to abstractions, avoids overriding implemented methods and uses creational patterns for member variables.",
+    "Keep fields private and expose the intended operations instead of allowing database code to assign public fields directly."
    ],
-   "correct": 1,
+   "correct": 3,
    "explanation": "Encapsulate user state: Keep fields private and expose the intended operations instead of allowing database code to assign public fields directly.",
    "source": "Lecture 17, PDF page(s) 22-23"
   },
@@ -568,12 +568,12 @@
    "kind": "application",
    "question": "A persistence component must call user.setEmail rather than write user.email directly. What change protects the representation?",
    "options": [
-    "Medium isolation",
     "Full isolation",
-    "Encapsulate user state",
-    "Minimum isolation"
+    "Medium isolation",
+    "Minimum isolation",
+    "Encapsulate user state"
    ],
-   "correct": 2,
+   "correct": 3,
    "explanation": "Encapsulate user state: Keep fields private and expose the intended operations instead of allowing database code to assign public fields directly.",
    "source": "Lecture 17, PDF page(s) 22-23"
   },
@@ -600,12 +600,12 @@
    "kind": "application",
    "question": "A team starts introducing interfaces between interacting classes but still subclasses some concrete classes. Which level of the lecture's DIP spectrum is targeted?",
    "options": [
-    "Minimum isolation",
-    "Medium isolation",
     "Full isolation",
-    "Depend on abstractions"
+    "Depend on abstractions",
+    "Medium isolation",
+    "Minimum isolation"
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "Minimum isolation: The lecture's starting DIP level: classes interact through interfaces or abstractions.",
    "source": "Lecture 17, PDF page(s) 24"
   },
@@ -616,12 +616,12 @@
    "kind": "recall",
    "question": "Which description best fits Medium isolation?",
    "options": [
-    "Use an abstract data-type interface for fields, parameters and return values when the implementation is not needed.",
-    "Use abstractions for interactions, avoid extending concrete classes, and use creational patterns.",
     "The lecture's extreme level additionally restricts member types to abstractions, avoids overriding implemented methods and uses creational patterns for member variables.",
-    "High-level classes depend on interfaces or abstract classes, and concrete details implement those abstractions."
+    "High-level classes depend on interfaces or abstract classes, and concrete details implement those abstractions.",
+    "Use an abstract data-type interface for fields, parameters and return values when the implementation is not needed.",
+    "Use abstractions for interactions, avoid extending concrete classes, and use creational patterns."
    ],
-   "correct": 1,
+   "correct": 3,
    "explanation": "Medium isolation: Use abstractions for interactions, avoid extending concrete classes, and use creational patterns.",
    "source": "Lecture 17, PDF page(s) 24"
   },
@@ -633,11 +633,11 @@
    "question": "A team introduces factories and forbids subclassing concrete classes, on top of interface-mediated interactions. Which level is this?",
    "options": [
     "Depend on abstractions",
-    "Program to an ADT",
     "Medium isolation",
-    "Full isolation"
+    "Full isolation",
+    "Program to an ADT"
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "Medium isolation: Use abstractions for interactions, avoid extending concrete classes, and use creational patterns.",
    "source": "Lecture 17, PDF page(s) 24"
   },
@@ -648,12 +648,12 @@
    "kind": "recall",
    "question": "Which description best fits Full isolation?",
    "options": [
-    "High-level classes depend on interfaces or abstract classes, and concrete details implement those abstractions.",
-    "Use an abstract data-type interface for fields, parameters and return values when the implementation is not needed.",
     "The client and low-level implementation both depend on a stable interface even though execution may flow from client to implementation.",
-    "The lecture's extreme level additionally restricts member types to abstractions, avoids overriding implemented methods and uses creational patterns for member variables."
+    "The lecture's extreme level additionally restricts member types to abstractions, avoids overriding implemented methods and uses creational patterns for member variables.",
+    "Use an abstract data-type interface for fields, parameters and return values when the implementation is not needed.",
+    "High-level classes depend on interfaces or abstract classes, and concrete details implement those abstractions."
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Full isolation: The lecture's extreme level additionally restricts member types to abstractions, avoids overriding implemented methods and uses creational patterns for member variables.",
    "source": "Lecture 17, PDF page(s) 24"
   },
@@ -676,55 +676,55 @@
   {
    "id": "L17-043",
    "lecture": 17,
-   "section": "DIP and dependency direction",
+   "section": "LSP contracts and violations",
    "kind": "list",
    "question": "Which four contract rules must a subtype respect under LSP?",
    "options": [
-    "Validate input; log errors; catch exceptions; deploy",
     "Do not strengthen preconditions; do not weaken postconditions; preserve invariants; respect history constraints",
-    "Strengthen preconditions; weaken postconditions; ignore invariants; permit arbitrary state changes",
-    "Use private variables; remove constructors; prohibit polymorphism; avoid all interfaces"
+    "Use private variables; remove constructors; prohibit polymorphism; avoid all interfaces",
+    "Validate input; log errors; catch exceptions; deploy",
+    "Strengthen preconditions; weaken postconditions; ignore invariants; permit arbitrary state changes"
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "The subtype must fulfill all obligations that a supertype client is entitled to rely on.",
    "source": "Lecture 17, PDF page(s) 5"
   },
   {
    "id": "L17-044",
    "lecture": 17,
-   "section": "DIP and dependency direction",
+   "section": "LSP contracts and violations",
    "kind": "application",
    "question": "Base contract: accepts values from 0 through 100. Which subtype acceptance range does not strengthen the precondition?",
    "options": [
-    "Only values from 0 through 99",
-    "Only even values between 0 and 100",
     "All values from -10 through 100",
-    "Only values from 1 through 100"
+    "Only values from 1 through 100",
+    "Only values from 0 through 99",
+    "Only even values between 0 and 100"
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "A weaker precondition can accept more inputs; all original valid inputs remain valid.",
    "source": "Lecture 17, PDF page(s) 5-7"
   },
   {
    "id": "L17-045",
    "lecture": 17,
-   "section": "DIP and dependency direction",
+   "section": "LSP contracts and violations",
    "kind": "application",
    "question": "Base method guarantees a nonnegative result on valid inputs. Which subtype guarantee is not weaker?",
    "options": [
-    "Result may be any integer",
-    "Result is sometimes null",
     "No guarantee about the result",
-    "Result is always at least 10 on valid inputs"
+    "Result is always at least 10 on valid inputs",
+    "Result is sometimes null",
+    "Result may be any integer"
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "A stronger postcondition can give additional guarantees without breaking existing callers.",
    "source": "Lecture 17, PDF page(s) 5"
   },
   {
    "id": "L17-046",
    "lecture": 17,
-   "section": "DIP and dependency direction",
+   "section": "LSP contracts and violations",
    "kind": "application",
    "question": "Why is a SortedLinkedList subtype problematic if its parent append contract guarantees insertion at the end?",
    "options": [
@@ -740,64 +740,64 @@
   {
    "id": "L17-047",
    "lecture": 17,
-   "section": "DIP and dependency direction",
+   "section": "LSP contracts and violations",
    "kind": "list",
    "question": "A nonmotorized Bicycle should be usable wherever Vehicle is expected. Which set of operations belongs on a common Vehicle abstraction?",
    "options": [
-    "Every possible subclass-specific operation",
     "move(), with engine operations reserved for PoweredVehicle",
-    "startEngine() and stopEngine() for every vehicle",
-    "Only methods used by Car and never by Bicycle"
+    "Only methods used by Car and never by Bicycle",
+    "Every possible subclass-specific operation",
+    "startEngine() and stopEngine() for every vehicle"
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "The shared abstraction should promise only behavior that all valid subtypes can satisfy.",
    "source": "Lecture 17, PDF page(s) 8-11"
   },
   {
    "id": "L17-048",
    "lecture": 17,
-   "section": "DIP and dependency direction",
+   "section": "LSP contracts and violations",
    "kind": "list",
    "question": "Which two principles can both be implicated when a printer must implement a promised fax operation that it cannot support?",
    "options": [
     "SRP and no other principle in any situation",
-    "None, because the methods compile",
     "ISP and potentially LSP, if the fax contract promises supported behavior",
-    "OCP and only OCP"
+    "OCP and only OCP",
+    "None, because the methods compile"
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "ISP addresses the unnecessary dependency; LSP is implicated when a required behavioral contract is broken.",
    "source": "Lecture 17, PDF page(s) 7,14-16"
   },
   {
    "id": "L17-049",
    "lecture": 17,
-   "section": "DIP and dependency direction",
+   "section": "ISP and client-specific interfaces",
    "kind": "application",
    "question": "Which operations match the lecture's separate Queue and Stack interfaces?",
    "options": [
-    "Queue: prepend and removeFirst; Stack: append and removeFirst",
     "Both require only append",
+    "Queue: append and removeFirst; Stack: prepend and removeFirst",
     "Both require fax, scan and print",
-    "Queue: append and removeFirst; Stack: prepend and removeFirst"
+    "Queue: prepend and removeFirst; Stack: append and removeFirst"
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "The separate contracts distinguish FIFO queue insertion from LIFO stack insertion.",
    "source": "Lecture 17, PDF page(s) 14"
   },
   {
    "id": "L17-050",
    "lecture": 17,
-   "section": "DIP and dependency direction",
+   "section": "ISP and client-specific interfaces",
    "kind": "list",
    "question": "Which list contains the three focused interfaces in the smart-printer redesign?",
    "options": [
-    "IPrinter, IFax, IScanner",
     "ISmartDevice, IUser, IUserPersistence",
-    "List, Queue, Comparable",
-    "Car, Bicycle, Vehicle"
+    "Car, Bicycle, Vehicle",
+    "IPrinter, IFax, IScanner",
+    "List, Queue, Comparable"
    ],
-   "correct": 0,
+   "correct": 2,
    "explanation": "Each interface describes one capability; a class can implement several.",
    "source": "Lecture 17, PDF page(s) 15-16"
   },
@@ -824,10 +824,10 @@
    "kind": "list",
    "question": "Which list includes the lecture's three DIP code smells?",
    "options": [
-    "High cohesion; factory patterns; limited fan-out",
     "Strong validation; logging; regression testing",
+    "Small interfaces; private fields; meaningful names",
     "Many concrete classes and few abstractions; inheritance from concrete classes; dependence on protected superclass fields",
-    "Small interfaces; private fields; meaningful names"
+    "High cohesion; factory patterns; limited fan-out"
    ],
    "correct": 2,
    "explanation": "The three smells suggest dependence on implementation details.",
@@ -841,11 +841,11 @@
    "question": "An e-commerce service changes email delivery providers. Which design avoids changing its order orchestration logic?",
    "options": [
     "Add a provider-name branch in every order method",
-    "Make every email provider field public",
     "Copy the whole service for each provider",
-    "Inject or otherwise supply an implementation of a mail-sending interface"
+    "Inject or otherwise supply an implementation of a mail-sending interface",
+    "Make every email provider field public"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Depending on a stable interface lets implementations be substituted.",
    "source": "Lecture 17, PDF page(s) 20"
   },
@@ -856,12 +856,12 @@
    "kind": "application",
    "question": "What is the additional improvement when persistence methods accept IUser rather than concrete User?",
    "options": [
-    "The persistence component also depends on the user abstraction rather than a specific user class",
     "User must have public fields",
-    "The database must directly instantiate User in all methods",
-    "All persistence methods become static"
+    "All persistence methods become static",
+    "The persistence component also depends on the user abstraction rather than a specific user class",
+    "The database must directly instantiate User in all methods"
    ],
-   "correct": 0,
+   "correct": 2,
    "explanation": "Both directions of collaboration can avoid concrete implementation dependencies.",
    "source": "Lecture 17, PDF page(s) 21-23"
   },
@@ -872,9 +872,9 @@
    "kind": "list",
    "question": "Which set is the medium DIP isolation level described in the course?",
    "options": [
-    "All members must be abstract types and implemented methods may never be overridden",
-    "Interact via abstractions; do not subclass concrete classes; use creational patterns",
     "Interact only through concrete classes; subclass freely; never use factories",
+    "Interact via abstractions; do not subclass concrete classes; use creational patterns",
+    "All members must be abstract types and implemented methods may never be overridden",
     "Only declare all primitive variables public"
    ],
    "correct": 1,
@@ -888,14 +888,46 @@
    "kind": "application",
    "question": "Which practice distinguishes full isolation from the medium level in the lecture's spectrum?",
    "options": [
-    "Avoid subclassing concrete classes",
     "Use creational patterns",
+    "Classes interact via abstractions",
     "No method should override an already implemented method",
-    "Classes interact via abstractions"
+    "Avoid subclassing concrete classes"
    ],
    "correct": 2,
    "explanation": "The latter three are already present at medium isolation; this extra restriction is part of the lecture's extreme approach, not a universal Java requirement.",
    "source": "Lecture 17, PDF page(s) 24"
+  },
+  {
+   "id": "L17-057",
+   "lecture": 17,
+   "section": "LSP contracts and violations",
+   "kind": "application",
+   "question": "A rental service promises a Car but supplies an unpowered bicycle because both can be called vehicles. Which contract problem does the analogy illustrate?",
+   "options": [
+    "A broad category label does not guarantee that a specific behavioral contract can be satisfied",
+    "All subclasses must be instantiated through concrete references",
+    "An interface cannot expose movement behavior",
+    "A class with more methods always has better cohesion"
+   ],
+   "correct": 0,
+   "explanation": "LSP is about behavioral substitutability, not superficial membership in a broad category.",
+   "source": "Lecture 17, PDF page(s) 4-5"
+  },
+  {
+   "id": "L17-058",
+   "lecture": 17,
+   "section": "ISP and client-specific interfaces",
+   "kind": "application",
+   "question": "A device's control panel contains controls for options that the particular model does not provide. What is the software-interface analogy?",
+   "options": [
+    "Every subclass must inherit all imaginable functionality",
+    "All interfaces must contain exactly one method",
+    "Clients should not be forced to depend on operations irrelevant to their capabilities",
+    "Every class should have public instance variables"
+   ],
+   "correct": 2,
+   "explanation": "ISP calls for client-specific contracts, not necessarily exactly one method.",
+   "source": "Lecture 17, PDF page(s) 12-16"
   }
  ]
 }

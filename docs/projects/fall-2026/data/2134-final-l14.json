@@ -8,12 +8,12 @@
    "kind": "recall",
    "question": "Which description best fits Software evolution?",
    "options": [
-    "The future cost incurred by leaving problems unresolved today.",
-    "Improve internal code structure and make it easier to understand or modify without changing observable functionality.",
     "Managed changes improve software quality, remove useless code, fix defects or reduce complexity.",
+    "Improve internal code structure and make it easier to understand or modify without changing observable functionality.",
+    "The future cost incurred by leaving problems unresolved today.",
     "Unmanaged changes, hacks, shortcuts and undocumented workarounds degrade quality over time."
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Software evolution: Managed changes improve software quality, remove useless code, fix defects or reduce complexity.",
    "source": "Lecture 14, PDF page(s) 5-6"
   },
@@ -24,12 +24,12 @@
    "kind": "application",
    "question": "A team removes unused methods and simplifies a module while retaining needed behavior. What broader quality trend is this?",
    "options": [
-    "Software devolution",
     "Technical debt",
     "Refactoring",
-    "Software evolution"
+    "Software evolution",
+    "Software devolution"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Software evolution: Managed changes improve software quality, remove useless code, fix defects or reduce complexity.",
    "source": "Lecture 14, PDF page(s) 5-6"
   },
@@ -41,9 +41,9 @@
    "question": "Which description best fits Software devolution?",
    "options": [
     "Unmanaged changes, hacks, shortcuts and undocumented workarounds degrade quality over time.",
-    "The future cost incurred by leaving problems unresolved today.",
+    "Correct a defect that causes behavior to differ from the intended specification.",
     "Improve internal code structure and make it easier to understand or modify without changing observable functionality.",
-    "Correct a defect that causes behavior to differ from the intended specification."
+    "The future cost incurred by leaving problems unresolved today."
    ],
    "correct": 0,
    "explanation": "Software devolution: Unmanaged changes, hacks, shortcuts and undocumented workarounds degrade quality over time.",
@@ -56,12 +56,12 @@
    "kind": "application",
    "question": "An accumulation of quick fixes makes a once-simple program brittle. What trend does this represent?",
    "options": [
+    "Refactoring",
     "Bug fixing",
     "Software devolution",
-    "Technical debt",
-    "Refactoring"
+    "Technical debt"
    ],
-   "correct": 1,
+   "correct": 2,
    "explanation": "Software devolution: Unmanaged changes, hacks, shortcuts and undocumented workarounds degrade quality over time.",
    "source": "Lecture 14, PDF page(s) 5-7"
   },
@@ -72,12 +72,12 @@
    "kind": "recall",
    "question": "Which description best fits Technical debt?",
    "options": [
-    "Correct a defect that causes behavior to differ from the intended specification.",
-    "Introduce new observable capabilities rather than merely reorganizing existing implementation.",
     "The future cost incurred by leaving problems unresolved today.",
+    "Introduce new observable capabilities rather than merely reorganizing existing implementation.",
+    "Correct a defect that causes behavior to differ from the intended specification.",
     "Improve internal code structure and make it easier to understand or modify without changing observable functionality."
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Technical debt: The future cost incurred by leaving problems unresolved today.",
    "source": "Lecture 14, PDF page(s) 7"
   },
@@ -88,12 +88,12 @@
    "kind": "application",
    "question": "A temporary workaround saves time now but creates additional maintenance work for future developers. What concept describes this cost?",
    "options": [
-    "Refactoring",
     "Bug fixing",
     "Adding features",
-    "Technical debt"
+    "Technical debt",
+    "Refactoring"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Technical debt: The future cost incurred by leaving problems unresolved today.",
    "source": "Lecture 14, PDF page(s) 7"
   },
@@ -105,9 +105,9 @@
    "question": "Which description best fits Refactoring?",
    "options": [
     "Improve internal code structure and make it easier to understand or modify without changing observable functionality.",
-    "Correct a defect that causes behavior to differ from the intended specification.",
+    "A warning sign of a possible design or implementation quality problem, not necessarily an observed functional defect.",
     "Introduce new observable capabilities rather than merely reorganizing existing implementation.",
-    "A warning sign of a possible design or implementation quality problem, not necessarily an observed functional defect."
+    "Correct a defect that causes behavior to differ from the intended specification."
    ],
    "correct": 0,
    "explanation": "Refactoring: Improve internal code structure and make it easier to understand or modify without changing observable functionality.",
@@ -120,12 +120,12 @@
    "kind": "application",
    "question": "A developer renames unclear variables and extracts methods while preserving the same behavior. Which activity is this?",
    "options": [
+    "Adding features",
     "Code smell",
     "Refactoring",
-    "Bug fixing",
-    "Adding features"
+    "Bug fixing"
    ],
-   "correct": 1,
+   "correct": 2,
    "explanation": "Refactoring: Improve internal code structure and make it easier to understand or modify without changing observable functionality.",
    "source": "Lecture 14, PDF page(s) 8-10"
   },
@@ -137,11 +137,11 @@
    "question": "Which description best fits Bug fixing?",
    "options": [
     "A warning sign of a possible design or implementation quality problem, not necessarily an observed functional defect.",
-    "Managed changes improve software quality, remove useless code, fix defects or reduce complexity.",
     "Correct a defect that causes behavior to differ from the intended specification.",
+    "Managed changes improve software quality, remove useless code, fix defects or reduce complexity.",
     "Introduce new observable capabilities rather than merely reorganizing existing implementation."
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "Bug fixing: Correct a defect that causes behavior to differ from the intended specification.",
    "source": "Lecture 14, PDF page(s) 10"
   },
@@ -153,11 +153,11 @@
    "question": "A program used to classify 80 incorrectly; changing the comparator now produces the correct grade. Which activity changes faulty behavior?",
    "options": [
     "Adding features",
-    "Code smell",
     "Software evolution",
-    "Bug fixing"
+    "Bug fixing",
+    "Code smell"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Bug fixing: Correct a defect that causes behavior to differ from the intended specification.",
    "source": "Lecture 14, PDF page(s) 10"
   },
@@ -168,12 +168,12 @@
    "kind": "recall",
    "question": "Which description best fits Adding features?",
    "options": [
-    "Introduce new observable capabilities rather than merely reorganizing existing implementation.",
     "A warning sign of a possible design or implementation quality problem, not necessarily an observed functional defect.",
+    "Unmanaged changes, hacks, shortcuts and undocumented workarounds degrade quality over time.",
     "Managed changes improve software quality, remove useless code, fix defects or reduce complexity.",
-    "Unmanaged changes, hacks, shortcuts and undocumented workarounds degrade quality over time."
+    "Introduce new observable capabilities rather than merely reorganizing existing implementation."
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "Adding features: Introduce new observable capabilities rather than merely reorganizing existing implementation.",
    "source": "Lecture 14, PDF page(s) 10"
   },
@@ -200,12 +200,12 @@
    "kind": "recall",
    "question": "Which description best fits Code smell?",
    "options": [
-    "Unmanaged changes, hacks, shortcuts and undocumented workarounds degrade quality over time.",
     "The future cost incurred by leaving problems unresolved today.",
-    "A warning sign of a possible design or implementation quality problem, not necessarily an observed functional defect.",
-    "Managed changes improve software quality, remove useless code, fix defects or reduce complexity."
+    "Managed changes improve software quality, remove useless code, fix defects or reduce complexity.",
+    "Unmanaged changes, hacks, shortcuts and undocumented workarounds degrade quality over time.",
+    "A warning sign of a possible design or implementation quality problem, not necessarily an observed functional defect."
    ],
-   "correct": 2,
+   "correct": 3,
    "explanation": "Code smell: A warning sign of a possible design or implementation quality problem, not necessarily an observed functional defect.",
    "source": "Lecture 14, PDF page(s) 11-13"
   },
@@ -217,11 +217,11 @@
    "question": "A method works correctly but contains 400 lines, many parameters and repeated logic. What category of warning signs does this illustrate?",
    "options": [
     "Software evolution",
-    "Software devolution",
     "Technical debt",
-    "Code smell"
+    "Code smell",
+    "Software devolution"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Code smell: A warning sign of a possible design or implementation quality problem, not necessarily an observed functional defect.",
    "source": "Lecture 14, PDF page(s) 11-13"
   },
@@ -232,12 +232,12 @@
    "kind": "recall",
    "question": "Which description best fits Introduce intermediate variable?",
    "options": [
-    "Give a meaningful name to a subexpression of a complex calculation.",
     "Replace one variable used for different purposes with separate single-purpose variables.",
+    "Give a meaningful name to a literal whose significance would otherwise be obscure.",
     "Preserve a parameter's original meaning by introducing a separate local working variable.",
-    "Give a meaningful name to a literal whose significance would otherwise be obscure."
+    "Give a meaningful name to a subexpression of a complex calculation."
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "Introduce intermediate variable: Give a meaningful name to a subexpression of a complex calculation.",
    "source": "Lecture 14, PDF page(s) 15"
   },
@@ -264,12 +264,12 @@
    "kind": "recall",
    "question": "Which description best fits Split multiuse variable?",
    "options": [
-    "Give a meaningful name to a literal whose significance would otherwise be obscure.",
     "Replace a misleading or vague identifier with a name reflecting its purpose.",
-    "Replace one variable used for different purposes with separate single-purpose variables.",
-    "Preserve a parameter's original meaning by introducing a separate local working variable."
+    "Preserve a parameter's original meaning by introducing a separate local working variable.",
+    "Give a meaningful name to a literal whose significance would otherwise be obscure.",
+    "Replace one variable used for different purposes with separate single-purpose variables."
    ],
-   "correct": 2,
+   "correct": 3,
    "explanation": "Split multiuse variable: Replace one variable used for different purposes with separate single-purpose variables.",
    "source": "Lecture 14, PDF page(s) 16"
   },
@@ -281,11 +281,11 @@
    "question": "A variable named x holds a count in one part of a routine and a price later. Which change clarifies its two roles?",
    "options": [
     "Use a local instead of reassigning a parameter",
-    "Replace magic number with named constant",
     "Rename variable",
-    "Split multiuse variable"
+    "Split multiuse variable",
+    "Replace magic number with named constant"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Split multiuse variable: Replace one variable used for different purposes with separate single-purpose variables.",
    "source": "Lecture 14, PDF page(s) 16"
   },
@@ -296,12 +296,12 @@
    "kind": "recall",
    "question": "Which description best fits Use a local instead of reassigning a parameter?",
    "options": [
-    "Preserve a parameter's original meaning by introducing a separate local working variable.",
-    "Give a meaningful name to a literal whose significance would otherwise be obscure.",
     "Replace a misleading or vague identifier with a name reflecting its purpose.",
-    "Give a meaningful name to a subexpression of a complex calculation."
+    "Give a meaningful name to a subexpression of a complex calculation.",
+    "Give a meaningful name to a literal whose significance would otherwise be obscure.",
+    "Preserve a parameter's original meaning by introducing a separate local working variable."
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "Use a local instead of reassigning a parameter: Preserve a parameter's original meaning by introducing a separate local working variable.",
    "source": "Lecture 14, PDF page(s) 16-17"
   },
@@ -312,12 +312,12 @@
    "kind": "application",
    "question": "A search method receives head, then creates Node current = head and advances current instead. Which data-level improvement is this?",
    "options": [
-    "Introduce intermediate variable",
-    "Use a local instead of reassigning a parameter",
     "Replace magic number with named constant",
-    "Rename variable"
+    "Rename variable",
+    "Use a local instead of reassigning a parameter",
+    "Introduce intermediate variable"
    ],
-   "correct": 1,
+   "correct": 2,
    "explanation": "Use a local instead of reassigning a parameter: Preserve a parameter's original meaning by introducing a separate local working variable.",
    "source": "Lecture 14, PDF page(s) 16-17"
   },
@@ -329,11 +329,11 @@
    "question": "Which description best fits Replace magic number with named constant?",
    "options": [
     "Give a meaningful name to a subexpression of a complex calculation.",
-    "Replace one variable used for different purposes with separate single-purpose variables.",
     "Give a meaningful name to a literal whose significance would otherwise be obscure.",
-    "Replace a misleading or vague identifier with a name reflecting its purpose."
+    "Replace a misleading or vague identifier with a name reflecting its purpose.",
+    "Replace one variable used for different purposes with separate single-purpose variables."
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "Replace magic number with named constant: Give a meaningful name to a literal whose significance would otherwise be obscure.",
    "source": "Lecture 14, PDF page(s) 16"
   },
@@ -344,12 +344,12 @@
    "kind": "application",
    "question": "A simulation uses NO_BOT_SCORE rather than the unexplained literal 2000. Which refactoring was performed?",
    "options": [
-    "Rename variable",
     "Introduce intermediate variable",
-    "Split multiuse variable",
-    "Replace magic number with named constant"
+    "Replace magic number with named constant",
+    "Rename variable",
+    "Split multiuse variable"
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Replace magic number with named constant: Give a meaningful name to a literal whose significance would otherwise be obscure.",
    "source": "Lecture 14, PDF page(s) 16"
   },
@@ -376,12 +376,12 @@
    "kind": "application",
    "question": "A generic loop identifier in a complex method is renamed districtIndex. Which technique is most direct?",
    "options": [
-    "Use a local instead of reassigning a parameter",
-    "Rename variable",
     "Introduce intermediate variable",
-    "Split multiuse variable"
+    "Split multiuse variable",
+    "Rename variable",
+    "Use a local instead of reassigning a parameter"
    ],
-   "correct": 1,
+   "correct": 2,
    "explanation": "Rename variable: Replace a misleading or vague identifier with a name reflecting its purpose.",
    "source": "Lecture 14, PDF page(s) 16"
   },
@@ -393,11 +393,11 @@
    "question": "Which description best fits Decompose complex Boolean expression?",
    "options": [
     "Move identical statements from separate branches into a shared location if behavior is preserved.",
-    "Exit a loop directly once its termination condition is met instead of managing an unnecessary flag.",
     "Separate a complicated condition into named Boolean expressions while preserving evaluation order and side effects.",
-    "Move a complex test to a well-named Boolean-returning method."
+    "Move a complex test to a well-named Boolean-returning method.",
+    "Exit a loop directly once its termination condition is met instead of managing an unnecessary flag."
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "Decompose complex Boolean expression: Separate a complicated condition into named Boolean expressions while preserving evaluation order and side effects.",
    "source": "Lecture 14, PDF page(s) 18"
   },
@@ -408,12 +408,12 @@
    "kind": "application",
    "question": "A compound safety condition is broken into meaningful checks, each evaluated only when safe. Which statement-level technique is this?",
    "options": [
-    "Extract Boolean function",
     "Consolidate duplicated conditional fragments",
-    "Replace loop-control flag with break",
-    "Decompose complex Boolean expression"
+    "Decompose complex Boolean expression",
+    "Extract Boolean function",
+    "Replace loop-control flag with break"
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Decompose complex Boolean expression: Separate a complicated condition into named Boolean expressions while preserving evaluation order and side effects.",
    "source": "Lecture 14, PDF page(s) 18"
   },
@@ -440,12 +440,12 @@
    "kind": "application",
    "question": "A long eligibility condition is replaced by a call to isEligible(customer). Which transformation is used?",
    "options": [
-    "Early return",
-    "Extract Boolean function",
     "Consolidate duplicated conditional fragments",
-    "Replace loop-control flag with break"
+    "Replace loop-control flag with break",
+    "Extract Boolean function",
+    "Early return"
    ],
-   "correct": 1,
+   "correct": 2,
    "explanation": "Extract Boolean function: Move a complex test to a well-named Boolean-returning method.",
    "source": "Lecture 14, PDF page(s) 18"
   },
@@ -456,12 +456,12 @@
    "kind": "recall",
    "question": "Which description best fits Consolidate duplicated conditional fragments?",
    "options": [
-    "Return immediately once the result is known rather than storing it and navigating unnecessary nested branches.",
-    "Separate a complicated condition into named Boolean expressions while preserving evaluation order and side effects.",
     "Move identical statements from separate branches into a shared location if behavior is preserved.",
-    "Exit a loop directly once its termination condition is met instead of managing an unnecessary flag."
+    "Exit a loop directly once its termination condition is met instead of managing an unnecessary flag.",
+    "Return immediately once the result is known rather than storing it and navigating unnecessary nested branches.",
+    "Separate a complicated condition into named Boolean expressions while preserving evaluation order and side effects."
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Consolidate duplicated conditional fragments: Move identical statements from separate branches into a shared location if behavior is preserved.",
    "source": "Lecture 14, PDF page(s) 19"
   },
@@ -488,12 +488,12 @@
    "kind": "recall",
    "question": "Which description best fits Replace loop-control flag with break?",
    "options": [
-    "Exit a loop directly once its termination condition is met instead of managing an unnecessary flag.",
     "Return immediately once the result is known rather than storing it and navigating unnecessary nested branches.",
-    "Separate a complicated condition into named Boolean expressions while preserving evaluation order and side effects.",
-    "Move a complex test to a well-named Boolean-returning method."
+    "Exit a loop directly once its termination condition is met instead of managing an unnecessary flag.",
+    "Move a complex test to a well-named Boolean-returning method.",
+    "Separate a complicated condition into named Boolean expressions while preserving evaluation order and side effects."
    ],
-   "correct": 0,
+   "correct": 1,
    "explanation": "Replace loop-control flag with break: Exit a loop directly once its termination condition is met instead of managing an unnecessary flag.",
    "source": "Lecture 14, PDF page(s) 20"
   },
@@ -504,12 +504,12 @@
    "kind": "application",
    "question": "A search stops with break immediately when the current node matches the target. Which transformation simplified control flow?",
    "options": [
-    "Extract Boolean function",
-    "Replace loop-control flag with break",
     "Early return",
-    "Decompose complex Boolean expression"
+    "Decompose complex Boolean expression",
+    "Extract Boolean function",
+    "Replace loop-control flag with break"
    ],
-   "correct": 1,
+   "correct": 3,
    "explanation": "Replace loop-control flag with break: Exit a loop directly once its termination condition is met instead of managing an unnecessary flag.",
    "source": "Lecture 14, PDF page(s) 20"
   },
@@ -520,12 +520,12 @@
    "kind": "recall",
    "question": "Which description best fits Early return?",
    "options": [
-    "Move a complex test to a well-named Boolean-returning method.",
-    "Move identical statements from separate branches into a shared location if behavior is preserved.",
     "Return immediately once the result is known rather than storing it and navigating unnecessary nested branches.",
-    "Separate a complicated condition into named Boolean expressions while preserving evaluation order and side effects."
+    "Separate a complicated condition into named Boolean expressions while preserving evaluation order and side effects.",
+    "Move identical statements from separate branches into a shared location if behavior is preserved.",
+    "Move a complex test to a well-named Boolean-returning method."
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Early return: Return immediately once the result is known rather than storing it and navigating unnecessary nested branches.",
    "source": "Lecture 14, PDF page(s) 21"
   },
@@ -552,12 +552,12 @@
    "kind": "recall",
    "question": "Which description best fits Extract method?",
    "options": [
-    "Move a coherent block of code into a separately named routine called from the original method.",
     "Drop an argument that is not used unless required by an inherited or implemented contract.",
-    "Keep queries from changing state, and separate state-changing commands from property retrieval.",
-    "Combine nearly identical methods into one method with an argument selecting the intended variation."
+    "Combine nearly identical methods into one method with an argument selecting the intended variation.",
+    "Move a coherent block of code into a separately named routine called from the original method.",
+    "Keep queries from changing state, and separate state-changing commands from property retrieval."
    ],
-   "correct": 0,
+   "correct": 2,
    "explanation": "Extract method: Move a coherent block of code into a separately named routine called from the original method.",
    "source": "Lecture 14, PDF page(s) 22"
   },
@@ -568,12 +568,12 @@
    "kind": "application",
    "question": "A duplicate-checking routine delegates the counting of equal items to count(item). Which method-level technique is used?",
    "options": [
-    "Parameterize similar routines",
-    "Extract method",
     "Remove unused parameter",
-    "Separate query and modification"
+    "Separate query and modification",
+    "Parameterize similar routines",
+    "Extract method"
    ],
-   "correct": 1,
+   "correct": 3,
    "explanation": "Extract method: Move a coherent block of code into a separately named routine called from the original method.",
    "source": "Lecture 14, PDF page(s) 22"
   },
@@ -584,12 +584,12 @@
    "kind": "recall",
    "question": "Which description best fits Remove unused parameter?",
    "options": [
-    "Combine nearly identical methods into one method with an argument selecting the intended variation.",
-    "Use a refactoring tool to update a declaration and its references consistently rather than editing one occurrence manually.",
     "Drop an argument that is not used unless required by an inherited or implemented contract.",
-    "Keep queries from changing state, and separate state-changing commands from property retrieval."
+    "Keep queries from changing state, and separate state-changing commands from property retrieval.",
+    "Use a refactoring tool to update a declaration and its references consistently rather than editing one occurrence manually.",
+    "Combine nearly identical methods into one method with an argument selecting the intended variation."
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Remove unused parameter: Drop an argument that is not used unless required by an inherited or implemented contract.",
    "source": "Lecture 14, PDF page(s) 23"
   },
@@ -601,8 +601,8 @@
    "question": "A private method accepts a debug flag it never reads; callers and signature are updated to omit it. Which routine-level action is this?",
    "options": [
     "Separate query and modification",
-    "Parameterize similar routines",
     "IDE-assisted rename",
+    "Parameterize similar routines",
     "Remove unused parameter"
    ],
    "correct": 3,
@@ -616,12 +616,12 @@
    "kind": "recall",
    "question": "Which description best fits Separate query and modification?",
    "options": [
-    "Keep queries from changing state, and separate state-changing commands from property retrieval.",
     "Combine nearly identical methods into one method with an argument selecting the intended variation.",
-    "Use a refactoring tool to update a declaration and its references consistently rather than editing one occurrence manually.",
-    "Move a coherent block of code into a separately named routine called from the original method."
+    "Keep queries from changing state, and separate state-changing commands from property retrieval.",
+    "Move a coherent block of code into a separately named routine called from the original method.",
+    "Use a refactoring tool to update a declaration and its references consistently rather than editing one occurrence manually."
    ],
-   "correct": 0,
+   "correct": 1,
    "explanation": "Separate query and modification: Keep queries from changing state, and separate state-changing commands from property retrieval.",
    "source": "Lecture 14, PDF page(s) 23"
   },
@@ -632,12 +632,12 @@
    "kind": "application",
    "question": "A getBalance() method also increments a fee. Splitting the retrieval from the fee operation applies which principle?",
    "options": [
+    "IDE-assisted rename",
     "Extract method",
     "Separate query and modification",
-    "Parameterize similar routines",
-    "IDE-assisted rename"
+    "Parameterize similar routines"
    ],
-   "correct": 1,
+   "correct": 2,
    "explanation": "Separate query and modification: Keep queries from changing state, and separate state-changing commands from property retrieval.",
    "source": "Lecture 14, PDF page(s) 23"
   },
@@ -649,11 +649,11 @@
    "question": "Which description best fits Parameterize similar routines?",
    "options": [
     "Move a coherent block of code into a separately named routine called from the original method.",
-    "Drop an argument that is not used unless required by an inherited or implemented contract.",
     "Combine nearly identical methods into one method with an argument selecting the intended variation.",
+    "Drop an argument that is not used unless required by an inherited or implemented contract.",
     "Use a refactoring tool to update a declaration and its references consistently rather than editing one occurrence manually."
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "Parameterize similar routines: Combine nearly identical methods into one method with an argument selecting the intended variation.",
    "source": "Lecture 14, PDF page(s) 23"
   },
@@ -664,12 +664,12 @@
    "kind": "application",
    "question": "Methods printRedReport() and printBlueReport() differ only by color; they become printReport(Color color). Which action is this?",
    "options": [
-    "IDE-assisted rename",
     "Extract method",
     "Remove unused parameter",
-    "Parameterize similar routines"
+    "Parameterize similar routines",
+    "IDE-assisted rename"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Parameterize similar routines: Combine nearly identical methods into one method with an argument selecting the intended variation.",
    "source": "Lecture 14, PDF page(s) 23"
   },
@@ -681,9 +681,9 @@
    "question": "Which description best fits IDE-assisted rename?",
    "options": [
     "Use a refactoring tool to update a declaration and its references consistently rather than editing one occurrence manually.",
-    "Move a coherent block of code into a separately named routine called from the original method.",
+    "Keep queries from changing state, and separate state-changing commands from property retrieval.",
     "Drop an argument that is not used unless required by an inherited or implemented contract.",
-    "Keep queries from changing state, and separate state-changing commands from property retrieval."
+    "Move a coherent block of code into a separately named routine called from the original method."
    ],
    "correct": 0,
    "explanation": "IDE-assisted rename: Use a refactoring tool to update a declaration and its references consistently rather than editing one occurrence manually.",
@@ -696,12 +696,12 @@
    "kind": "application",
    "question": "A class changes names and its references are updated automatically by the IDE's refactor command. Which tool-assisted transformation occurred?",
    "options": [
+    "Remove unused parameter",
     "Separate query and modification",
     "IDE-assisted rename",
-    "Extract method",
-    "Remove unused parameter"
+    "Extract method"
    ],
-   "correct": 1,
+   "correct": 2,
    "explanation": "IDE-assisted rename: Use a refactoring tool to update a declaration and its references consistently rather than editing one occurrence manually.",
    "source": "Lecture 14, PDF page(s) 24-26"
   },
@@ -712,12 +712,12 @@
    "kind": "recall",
    "question": "Which description best fits Save and commit baseline?",
    "options": [
-    "Record additional improvements for later rather than starting multiple changes at once.",
-    "Rerun previously passing tests after a change to detect unintended behavioral differences.",
     "Ensure the current code is committed and pushed before beginning structural changes.",
+    "Rerun previously passing tests after a change to detect unintended behavioral differences.",
+    "Record additional improvements for later rather than starting multiple changes at once.",
     "Perform one small refactoring at a time so regressions are easier to locate and undo."
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Save and commit baseline: Ensure the current code is committed and pushed before beginning structural changes.",
    "source": "Lecture 14, PDF page(s) 27"
   },
@@ -728,12 +728,12 @@
    "kind": "application",
    "question": "Before touching a working implementation, a developer records its known-good state in Git. Which safety measure is this?",
    "options": [
-    "Small isolated changes",
     "Refactoring backlog",
     "Regression testing",
-    "Save and commit baseline"
+    "Save and commit baseline",
+    "Small isolated changes"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Save and commit baseline: Ensure the current code is committed and pushed before beginning structural changes.",
    "source": "Lecture 14, PDF page(s) 27"
   },
@@ -745,9 +745,9 @@
    "question": "Which description best fits Small isolated changes?",
    "options": [
     "Perform one small refactoring at a time so regressions are easier to locate and undo.",
-    "Record additional improvements for later rather than starting multiple changes at once.",
+    "Inspect modifications and warnings, particularly after more substantial structural edits.",
     "Rerun previously passing tests after a change to detect unintended behavioral differences.",
-    "Inspect modifications and warnings, particularly after more substantial structural edits."
+    "Record additional improvements for later rather than starting multiple changes at once."
    ],
    "correct": 0,
    "explanation": "Small isolated changes: Perform one small refactoring at a time so regressions are easier to locate and undo.",
@@ -760,12 +760,12 @@
    "kind": "application",
    "question": "A developer extracts only one method, tests it and commits before starting another extraction. Which safety strategy is illustrated?",
    "options": [
+    "Regression testing",
     "Review changes",
     "Small isolated changes",
-    "Refactoring backlog",
-    "Regression testing"
+    "Refactoring backlog"
    ],
-   "correct": 1,
+   "correct": 2,
    "explanation": "Small isolated changes: Perform one small refactoring at a time so regressions are easier to locate and undo.",
    "source": "Lecture 14, PDF page(s) 27"
   },
@@ -776,12 +776,12 @@
    "kind": "recall",
    "question": "Which description best fits Refactoring backlog?",
    "options": [
-    "Inspect modifications and warnings, particularly after more substantial structural edits.",
-    "Improve the code as features and fixes are made rather than deferring all cleanup until the end.",
     "Record additional improvements for later rather than starting multiple changes at once.",
+    "Improve the code as features and fixes are made rather than deferring all cleanup until the end.",
+    "Inspect modifications and warnings, particularly after more substantial structural edits.",
     "Rerun previously passing tests after a change to detect unintended behavioral differences."
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Refactoring backlog: Record additional improvements for later rather than starting multiple changes at once.",
    "source": "Lecture 14, PDF page(s) 27"
   },
@@ -792,12 +792,12 @@
    "kind": "application",
    "question": "While renaming fields, a developer discovers a bad interface and writes it down to address later. Which planning device is used?",
    "options": [
-    "Regression testing",
-    "Review changes",
     "Incremental refactoring",
-    "Refactoring backlog"
+    "Refactoring backlog",
+    "Regression testing",
+    "Review changes"
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Refactoring backlog: Record additional improvements for later rather than starting multiple changes at once.",
    "source": "Lecture 14, PDF page(s) 27"
   },
@@ -808,12 +808,12 @@
    "kind": "recall",
    "question": "Which description best fits Regression testing?",
    "options": [
-    "Rerun previously passing tests after a change to detect unintended behavioral differences.",
-    "Inspect modifications and warnings, particularly after more substantial structural edits.",
     "Improve the code as features and fixes are made rather than deferring all cleanup until the end.",
-    "Ensure the current code is committed and pushed before beginning structural changes."
+    "Ensure the current code is committed and pushed before beginning structural changes.",
+    "Inspect modifications and warnings, particularly after more substantial structural edits.",
+    "Rerun previously passing tests after a change to detect unintended behavioral differences."
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "Regression testing: Rerun previously passing tests after a change to detect unintended behavioral differences.",
    "source": "Lecture 14, PDF page(s) 28"
   },
@@ -825,11 +825,11 @@
    "question": "After a rename and extraction, the developer runs the original unit-test suite. Which safety check is this?",
    "options": [
     "Save and commit baseline",
-    "Regression testing",
     "Review changes",
+    "Regression testing",
     "Incremental refactoring"
    ],
-   "correct": 1,
+   "correct": 2,
    "explanation": "Regression testing: Rerun previously passing tests after a change to detect unintended behavioral differences.",
    "source": "Lecture 14, PDF page(s) 28"
   },
@@ -840,12 +840,12 @@
    "kind": "recall",
    "question": "Which description best fits Review changes?",
    "options": [
-    "Ensure the current code is committed and pushed before beginning structural changes.",
     "Perform one small refactoring at a time so regressions are easier to locate and undo.",
-    "Inspect modifications and warnings, particularly after more substantial structural edits.",
-    "Improve the code as features and fixes are made rather than deferring all cleanup until the end."
+    "Ensure the current code is committed and pushed before beginning structural changes.",
+    "Improve the code as features and fixes are made rather than deferring all cleanup until the end.",
+    "Inspect modifications and warnings, particularly after more substantial structural edits."
    ],
-   "correct": 2,
+   "correct": 3,
    "explanation": "Review changes: Inspect modifications and warnings, particularly after more substantial structural edits.",
    "source": "Lecture 14, PDF page(s) 28"
   },
@@ -856,12 +856,12 @@
    "kind": "application",
    "question": "A colleague reviews the diff for errors introduced by a large extraction. Which safety measure is illustrated?",
    "options": [
-    "Incremental refactoring",
-    "Save and commit baseline",
     "Small isolated changes",
-    "Review changes"
+    "Review changes",
+    "Incremental refactoring",
+    "Save and commit baseline"
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Review changes: Inspect modifications and warnings, particularly after more substantial structural edits.",
    "source": "Lecture 14, PDF page(s) 28"
   },
@@ -872,12 +872,12 @@
    "kind": "recall",
    "question": "Which description best fits Incremental refactoring?",
    "options": [
-    "Improve the code as features and fixes are made rather than deferring all cleanup until the end.",
-    "Ensure the current code is committed and pushed before beginning structural changes.",
     "Perform one small refactoring at a time so regressions are easier to locate and undo.",
-    "Record additional improvements for later rather than starting multiple changes at once."
+    "Record additional improvements for later rather than starting multiple changes at once.",
+    "Ensure the current code is committed and pushed before beginning structural changes.",
+    "Improve the code as features and fixes are made rather than deferring all cleanup until the end."
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "Incremental refactoring: Improve the code as features and fixes are made rather than deferring all cleanup until the end.",
    "source": "Lecture 14, PDF page(s) 29"
   },
@@ -900,109 +900,109 @@
   {
    "id": "L14-057",
    "lecture": 14,
-   "section": "Safe refactoring workflow",
+   "section": "Evolution and refactoring",
    "kind": "list",
    "question": "Which three aspects of software change during a project?",
    "options": [
-    "Only compiler flags, test framework, operating system",
     "Only deployment, maintenance, licensing",
-    "Requirements, design, implementation",
-    "Only comments, formatting, variable names"
+    "Only compiler flags, test framework, operating system",
+    "Only comments, formatting, variable names",
+    "Requirements, design, implementation"
    ],
-   "correct": 2,
+   "correct": 3,
    "explanation": "Clients, technical understanding and implementation constraints can all evolve.",
    "source": "Lecture 14, PDF page(s) 5"
   },
   {
    "id": "L14-058",
    "lecture": 14,
-   "section": "Safe refactoring workflow",
+   "section": "Evolution and refactoring",
    "kind": "list",
    "question": "Which list represents software devolution?",
    "options": [
-    "Removing unused code, reducing complexity, correcting bugs, improving code",
-    "Running regression tests, writing documentation, reviewing changes, committing often",
     "Creating abstractions, avoiding duplication, maintaining contracts, testing boundaries",
-    "Band-aid fixes, shortcuts, poorly planned design, undocumented changes, hacks"
+    "Band-aid fixes, shortcuts, poorly planned design, undocumented changes, hacks",
+    "Removing unused code, reducing complexity, correcting bugs, improving code",
+    "Running regression tests, writing documentation, reviewing changes, committing often"
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Unmanaged shortcuts degrade software quality.",
    "source": "Lecture 14, PDF page(s) 6"
   },
   {
    "id": "L14-059",
    "lecture": 14,
-   "section": "Safe refactoring workflow",
+   "section": "Evolution and refactoring",
    "kind": "list",
    "question": "Which list contains the six levels of refactoring?",
    "options": [
-    "Data, statement, routine, class implementation, class interface, system",
-    "Input, processing, output, storage, logging, deployment",
     "Class, object, package, compiler, linker, runtime",
-    "Analysis, design, implementation, testing, deployment, maintenance"
+    "Analysis, design, implementation, testing, deployment, maintenance",
+    "Input, processing, output, storage, logging, deployment",
+    "Data, statement, routine, class implementation, class interface, system"
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "The levels range from local data use to system organization.",
    "source": "Lecture 14, PDF page(s) 14"
   },
   {
    "id": "L14-060",
    "lecture": 14,
-   "section": "Safe refactoring workflow",
+   "section": "Evolution and refactoring",
    "kind": "list",
    "question": "Which list contains only code smells?",
    "options": [
-    "Documentation, inheritance, testing, maintainability",
     "Duplicated code, overly long methods, public data members, unnecessary middleman objects",
     "Clear variable names, high cohesion, regression tests, narrow interfaces",
-    "Correct boundaries, independent tests, named constants, explicit contracts"
+    "Correct boundaries, independent tests, named constants, explicit contracts",
+    "Documentation, inheritance, testing, maintainability"
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "A smell suggests investigating structural quality rather than proving a bug.",
    "source": "Lecture 14, PDF page(s) 12-13"
   },
   {
    "id": "L14-061",
    "lecture": 14,
-   "section": "Safe refactoring workflow",
+   "section": "Evolution and refactoring",
    "kind": "application",
    "question": "A method calls another object's methods far more than its own and a class change forces parallel changes elsewhere. Which diagnosis fits both observations?",
    "options": [
-    "The normal purpose of low coupling",
-    "Evidence that regression testing is unnecessary",
     "Code smells indicating misplaced responsibilities or coupling",
-    "Proof that all output is incorrect"
+    "Proof that all output is incorrect",
+    "The normal purpose of low coupling",
+    "Evidence that regression testing is unnecessary"
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Both symptoms invite design review and possible refactoring.",
    "source": "Lecture 14, PDF page(s) 12-13"
   },
   {
    "id": "L14-062",
    "lecture": 14,
-   "section": "Safe refactoring workflow",
+   "section": "Statement-level refactoring",
    "kind": "application",
    "question": "The original condition uses short-circuit null checks before calling b.getHeight(). A refactor evaluates b.getHeight() unconditionally in a temporary Boolean. What is wrong?",
    "options": [
-    "It always improves correctness regardless of null",
     "It is illegal to use Boolean variables in Java",
-    "It changes only formatting",
-    "It can dereference null earlier, so it does not preserve behavior"
+    "It always improves correctness regardless of null",
+    "It can dereference null earlier, so it does not preserve behavior",
+    "It changes only formatting"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Preserving evaluation order matters; a refactor must not introduce a NullPointerException.",
    "source": "Lecture 14, PDF page(s) 18"
   },
   {
    "id": "L14-063",
    "lecture": 14,
-   "section": "Safe refactoring workflow",
+   "section": "Routine and class-level refactoring",
    "kind": "application",
    "question": "When may an otherwise unused parameter need to remain?",
    "options": [
     "When a method overrides an inherited method or fulfills an interface signature",
-    "Whenever the parameter has a long name",
     "Whenever the compiler has no warning",
+    "Whenever the parameter has a long name",
     "Whenever the parameter is a primitive"
    ],
    "correct": 0,
@@ -1016,12 +1016,12 @@
    "kind": "list",
    "question": "Which list describes the first six safe-refactoring practices?",
    "options": [
-    "Only plan; never commit; only test at the end; never revert; avoid review; make huge changes",
     "Commit baseline; small changes; one at a time; plan steps; keep backlog; commit often",
     "Make all changes together; skip tests; ignore warnings; delete old commits; add features; deploy immediately",
-    "Rename all classes; remove comments; add globals; omit backups; postpone review; ignore branches"
+    "Rename all classes; remove comments; add globals; omit backups; postpone review; ignore branches",
+    "Only plan; never commit; only test at the end; never revert; avoid review; make huge changes"
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "Small recoverable steps and checkpoints are the core of working with a net.",
    "source": "Lecture 14, PDF page(s) 27"
   },
@@ -1033,9 +1033,9 @@
    "question": "Which list captures the additional safe-refactoring practices?",
    "options": [
     "Use exceptions; validate input; catch late; log; return codes",
-    "Design classes; choose verbs; assign responsibilities; add collaborators; deploy",
+    "Ignore warnings; skip tests; stop reviews; always refactor everything; delete history",
     "Follow warnings; regression test; add needed white-box tests; review changes; adjust approach for size",
-    "Ignore warnings; skip tests; stop reviews; always refactor everything; delete history"
+    "Design classes; choose verbs; assign responsibilities; add collaborators; deploy"
    ],
    "correct": 2,
    "explanation": "Testing and reviewing reduce risk, especially when refactoring changes implementation paths.",
@@ -1048,14 +1048,46 @@
    "kind": "application",
    "question": "When should incremental refactoring occur?",
    "options": [
-    "Only after all implementation and deployment are complete",
     "Before any understanding of the original behavior",
-    "Only if the compiler refuses to build",
-    "When adding methods/classes, fixing defects, touching maintenance code, or improving error-prone complex modules"
+    "Only after all implementation and deployment are complete",
+    "When adding methods/classes, fixing defects, touching maintenance code, or improving error-prone complex modules",
+    "Only if the compiler refuses to build"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Treat changes as opportunities to improve structure, with refactoring separated from functionality changes.",
    "source": "Lecture 14, PDF page(s) 29"
+  },
+  {
+   "id": "L14-067",
+   "lecture": 14,
+   "section": "Evolution and refactoring",
+   "kind": "application",
+   "question": "A team wants to improve badly tangled code that already provides the correct required features. What distinguishes refactoring from replacing its features?",
+   "options": [
+    "Improve structure while preserving observable behavior",
+    "Rewrite requirements and change all output",
+    "Remove features to make the code shorter",
+    "Fix every existing defect and call all changes refactoring"
+   ],
+   "correct": 0,
+   "explanation": "Refactoring deliberately separates structural improvement from functionality changes.",
+   "source": "Lecture 14, PDF page(s) 4-8"
+  },
+  {
+   "id": "L14-068",
+   "lecture": 14,
+   "section": "Safe refactoring workflow",
+   "kind": "application",
+   "question": "A method extraction changes the internal branch structure but must preserve behavior. Existing black-box tests pass. What additional action may be appropriate for white-box testing?",
+   "options": [
+    "Alter expected outputs to match any new behavior",
+    "Stop reviewing because extraction is always risk-free",
+    "Delete all tests because they passed",
+    "Add or update tests to exercise the newly organized internal paths"
+   ],
+   "correct": 3,
+   "explanation": "Regression tests protect behavior, while white-box tests may need to cover changed internal execution paths.",
+   "source": "Lecture 14, PDF page(s) 23,27-28"
   }
  ]
 }

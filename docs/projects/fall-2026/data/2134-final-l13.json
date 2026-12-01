@@ -8,12 +8,12 @@
    "kind": "recall",
    "question": "Which description best fits Throw early?",
    "options": [
-    "Handle an exception at a level that has sufficient information and authority to respond appropriately.",
     "Use normal conditional checks for anticipated input cases rather than exceptions as a routine substitute for if.",
+    "Raise an exception immediately when the error is detected instead of recording a flag and delaying it.",
     "Do not catch an error and silently discard it; diagnose or handle the actual issue.",
-    "Raise an exception immediately when the error is detected instead of recording a flag and delaying it."
+    "Handle an exception at a level that has sufficient information and authority to respond appropriately."
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Throw early: Raise an exception immediately when the error is detected instead of recording a flag and delaying it.",
    "source": "Lecture 13, PDF page(s) 11"
   },
@@ -24,12 +24,12 @@
    "kind": "application",
    "question": "A method discovers invalid state halfway through processing. It throws immediately rather than continuing to its end. Which practice is demonstrated?",
    "options": [
-    "Throw early",
-    "Catch late",
     "Ordinary conditional validation",
+    "Catch late",
+    "Throw early",
     "Do not swallow exceptions"
    ],
-   "correct": 0,
+   "correct": 2,
    "explanation": "Throw early: Raise an exception immediately when the error is detected instead of recording a flag and delaying it.",
    "source": "Lecture 13, PDF page(s) 11"
   },
@@ -40,12 +40,12 @@
    "kind": "recall",
    "question": "Which description best fits Catch late?",
    "options": [
+    "Do not catch an error and silently discard it; diagnose or handle the actual issue.",
     "Prefer meaningful existing types unless none describes the failure or carries needed information.",
     "Handle an exception at a level that has sufficient information and authority to respond appropriately.",
-    "Use normal conditional checks for anticipated input cases rather than exceptions as a routine substitute for if.",
-    "Do not catch an error and silently discard it; diagnose or handle the actual issue."
+    "Use normal conditional checks for anticipated input cases rather than exceptions as a routine substitute for if."
    ],
-   "correct": 1,
+   "correct": 2,
    "explanation": "Catch late: Handle an exception at a level that has sufficient information and authority to respond appropriately.",
    "source": "Lecture 13, PDF page(s) 11"
   },
@@ -57,9 +57,9 @@
    "question": "A low-level reader cannot decide how to recover, so it lets the importer handle the failure. Which practice is this?",
    "options": [
     "Do not swallow exceptions",
-    "Reuse standard exception classes",
+    "Ordinary conditional validation",
     "Catch late",
-    "Ordinary conditional validation"
+    "Reuse standard exception classes"
    ],
    "correct": 2,
    "explanation": "Catch late: Handle an exception at a level that has sufficient information and authority to respond appropriately.",
@@ -72,12 +72,12 @@
    "kind": "recall",
    "question": "Which description best fits Ordinary conditional validation?",
    "options": [
-    "Do not catch an error and silently discard it; diagnose or handle the actual issue.",
     "Prefer meaningful existing types unless none describes the failure or carries needed information.",
+    "Use normal conditional checks for anticipated input cases rather than exceptions as a routine substitute for if.",
     "A language-supported fallback for unhandled exceptions, useful for logging and notifying users or developers.",
-    "Use normal conditional checks for anticipated input cases rather than exceptions as a routine substitute for if."
+    "Do not catch an error and silently discard it; diagnose or handle the actual issue."
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Ordinary conditional validation: Use normal conditional checks for anticipated input cases rather than exceptions as a routine substitute for if.",
    "source": "Lecture 13, PDF page(s) 12"
   },
@@ -88,12 +88,12 @@
    "kind": "application",
    "question": "A mailbox prompt uses hasNextInt(), consumes an invalid token and asks again. Which practice avoids unnecessary exceptions?",
    "options": [
-    "Ordinary conditional validation",
-    "Do not swallow exceptions",
     "Reuse standard exception classes",
+    "Do not swallow exceptions",
+    "Ordinary conditional validation",
     "Global uncaught-exception handler"
    ],
-   "correct": 0,
+   "correct": 2,
    "explanation": "Ordinary conditional validation: Use normal conditional checks for anticipated input cases rather than exceptions as a routine substitute for if.",
    "source": "Lecture 13, PDF page(s) 12"
   },
@@ -104,12 +104,12 @@
    "kind": "recall",
    "question": "Which description best fits Do not swallow exceptions?",
    "options": [
+    "A language-supported fallback for unhandled exceptions, useful for logging and notifying users or developers.",
     "Catch the narrowest appropriate error type rather than a broad type that also catches unrelated failures.",
     "Do not catch an error and silently discard it; diagnose or handle the actual issue.",
-    "Prefer meaningful existing types unless none describes the failure or carries needed information.",
-    "A language-supported fallback for unhandled exceptions, useful for logging and notifying users or developers."
+    "Prefer meaningful existing types unless none describes the failure or carries needed information."
    ],
-   "correct": 1,
+   "correct": 2,
    "explanation": "Do not swallow exceptions: Do not catch an error and silently discard it; diagnose or handle the actual issue.",
    "source": "Lecture 13, PDF page(s) 13"
   },
@@ -121,11 +121,11 @@
    "question": "A developer writes catch (Throwable e) with an empty body and then continues. Which best practice is violated?",
    "options": [
     "Global uncaught-exception handler",
-    "Specific exception handlers",
     "Do not swallow exceptions",
-    "Reuse standard exception classes"
+    "Reuse standard exception classes",
+    "Specific exception handlers"
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "Do not swallow exceptions: Do not catch an error and silently discard it; diagnose or handle the actual issue.",
    "source": "Lecture 13, PDF page(s) 13"
   },
@@ -136,12 +136,12 @@
    "kind": "recall",
    "question": "Which description best fits Reuse standard exception classes?",
    "options": [
-    "A language-supported fallback for unhandled exceptions, useful for logging and notifying users or developers.",
     "Catch the narrowest appropriate error type rather than a broad type that also catches unrelated failures.",
+    "Prefer meaningful existing types unless none describes the failure or carries needed information.",
     "Include enough error-related information to understand the failure and support future debugging.",
-    "Prefer meaningful existing types unless none describes the failure or carries needed information."
+    "A language-supported fallback for unhandled exceptions, useful for logging and notifying users or developers."
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Reuse standard exception classes: Prefer meaningful existing types unless none describes the failure or carries needed information.",
    "source": "Lecture 13, PDF page(s) 15"
   },
@@ -152,12 +152,12 @@
    "kind": "application",
    "question": "An argument is outside a documented range and IllegalArgumentException already expresses the problem. Which practice avoids unnecessary complexity?",
    "options": [
-    "Reuse standard exception classes",
     "Global uncaught-exception handler",
-    "Specific exception handlers",
-    "Diagnostic context"
+    "Diagnostic context",
+    "Reuse standard exception classes",
+    "Specific exception handlers"
    ],
-   "correct": 0,
+   "correct": 2,
    "explanation": "Reuse standard exception classes: Prefer meaningful existing types unless none describes the failure or carries needed information.",
    "source": "Lecture 13, PDF page(s) 15"
   },
@@ -184,10 +184,10 @@
    "kind": "application",
    "question": "A Java application sets Thread.setDefaultUncaughtExceptionHandler(handler) to record uncaught thread errors. Which mechanism is this?",
    "options": [
-    "Diagnostic context",
     "Throw early",
+    "Specific exception handlers",
     "Global uncaught-exception handler",
-    "Specific exception handlers"
+    "Diagnostic context"
    ],
    "correct": 2,
    "explanation": "Global uncaught-exception handler: A language-supported fallback for unhandled exceptions, useful for logging and notifying users or developers.",
@@ -201,11 +201,11 @@
    "question": "Which description best fits Specific exception handlers?",
    "options": [
     "Include enough error-related information to understand the failure and support future debugging.",
-    "Raise an exception immediately when the error is detected instead of recording a flag and delaying it.",
     "Handle an exception at a level that has sufficient information and authority to respond appropriately.",
-    "Catch the narrowest appropriate error type rather than a broad type that also catches unrelated failures."
+    "Catch the narrowest appropriate error type rather than a broad type that also catches unrelated failures.",
+    "Raise an exception immediately when the error is detected instead of recording a flag and delaying it."
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Specific exception handlers: Catch the narrowest appropriate error type rather than a broad type that also catches unrelated failures.",
    "source": "Lecture 13, PDF page(s) 18"
   },
@@ -216,12 +216,12 @@
    "kind": "application",
    "question": "A reader only knows how to recover from malformed input, so it catches InputMismatchException rather than Throwable. Which practice is this?",
    "options": [
-    "Specific exception handlers",
     "Diagnostic context",
-    "Throw early",
-    "Catch late"
+    "Catch late",
+    "Specific exception handlers",
+    "Throw early"
    ],
-   "correct": 0,
+   "correct": 2,
    "explanation": "Specific exception handlers: Catch the narrowest appropriate error type rather than a broad type that also catches unrelated failures.",
    "source": "Lecture 13, PDF page(s) 18"
   },
@@ -232,9 +232,9 @@
    "kind": "recall",
    "question": "Which description best fits Diagnostic context?",
    "options": [
-    "Use normal conditional checks for anticipated input cases rather than exceptions as a routine substitute for if.",
-    "Include enough error-related information to understand the failure and support future debugging.",
     "Raise an exception immediately when the error is detected instead of recording a flag and delaying it.",
+    "Include enough error-related information to understand the failure and support future debugging.",
+    "Use normal conditional checks for anticipated input cases rather than exceptions as a routine substitute for if.",
     "Handle an exception at a level that has sufficient information and authority to respond appropriately."
    ],
    "correct": 1,
@@ -248,10 +248,10 @@
    "kind": "application",
    "question": "A handler records the failed operation and exception message rather than printing only Error. What best practice is illustrated?",
    "options": [
-    "Catch late",
     "Ordinary conditional validation",
+    "Throw early",
     "Diagnostic context",
-    "Throw early"
+    "Catch late"
    ],
    "correct": 2,
    "explanation": "Diagnostic context: Include enough error-related information to understand the failure and support future debugging.",
@@ -265,11 +265,11 @@
    "question": "Which description best fits Log?",
    "options": [
     "Usually text-based, intended for human review by users or developers.",
-    "Records starting state, inputs and timing so a session can be replayed; often binary.",
     "Date/time of the event and a description of the event.",
-    "A chronological record of important program events that can be inspected later."
+    "A chronological record of important program events that can be inspected later.",
+    "Records starting state, inputs and timing so a session can be replayed; often binary."
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Log: A chronological record of important program events that can be inspected later.",
    "source": "Lecture 13, PDF page(s) 19"
   },
@@ -280,12 +280,12 @@
    "kind": "application",
    "question": "A service records logins, errors and completed actions with timestamps. What artifact is produced?",
    "options": [
-    "Log",
     "Informational log",
-    "Replay log",
-    "Required log fields"
+    "Required log fields",
+    "Log",
+    "Replay log"
    ],
-   "correct": 0,
+   "correct": 2,
    "explanation": "Log: A chronological record of important program events that can be inspected later.",
    "source": "Lecture 13, PDF page(s) 19"
   },
@@ -296,9 +296,9 @@
    "kind": "recall",
    "question": "Which description best fits Informational log?",
    "options": [
-    "Process name, severity and associated event information augment the required fields.",
-    "Usually text-based, intended for human review by users or developers.",
     "Records starting state, inputs and timing so a session can be replayed; often binary.",
+    "Usually text-based, intended for human review by users or developers.",
+    "Process name, severity and associated event information augment the required fields.",
     "Date/time of the event and a description of the event."
    ],
    "correct": 1,
@@ -313,11 +313,11 @@
    "question": "A maintainer reads a sequence of timestamped warnings to understand an incident. Which type of log is intended for this?",
    "options": [
     "Required log fields",
-    "Recommended log fields",
     "Informational log",
+    "Recommended log fields",
     "Replay log"
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "Informational log: Usually text-based, intended for human review by users or developers.",
    "source": "Lecture 13, PDF page(s) 21"
   },
@@ -328,12 +328,12 @@
    "kind": "recall",
    "question": "Which description best fits Replay log?",
    "options": [
-    "Date/time of the event and a description of the event.",
     "Process name, severity and associated event information augment the required fields.",
-    "Configure the logging facility to emit events at or above the chosen minimum level.",
-    "Records starting state, inputs and timing so a session can be replayed; often binary."
+    "Date/time of the event and a description of the event.",
+    "Records starting state, inputs and timing so a session can be replayed; often binary.",
+    "Configure the logging facility to emit events at or above the chosen minimum level."
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Replay log: Records starting state, inputs and timing so a session can be replayed; often binary.",
    "source": "Lecture 13, PDF page(s) 21"
   },
@@ -345,9 +345,9 @@
    "question": "A tester reproduces a reported session by rerunning the recorded user inputs against the initial state. Which log type is required?",
    "options": [
     "Replay log",
-    "Required log fields",
+    "Severity threshold",
     "Recommended log fields",
-    "Severity threshold"
+    "Required log fields"
    ],
    "correct": 0,
    "explanation": "Replay log: Records starting state, inputs and timing so a session can be replayed; often binary.",
@@ -360,12 +360,12 @@
    "kind": "recall",
    "question": "Which description best fits Required log fields?",
    "options": [
-    "A structured format such as JSON, XML, CSV, SQL or key-value pairs that tools can process.",
     "Date/time of the event and a description of the event.",
     "Process name, severity and associated event information augment the required fields.",
-    "Configure the logging facility to emit events at or above the chosen minimum level."
+    "Configure the logging facility to emit events at or above the chosen minimum level.",
+    "A structured format such as JSON, XML, CSV, SQL or key-value pairs that tools can process."
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "Required log fields: Date/time of the event and a description of the event.",
    "source": "Lecture 13, PDF page(s) 22"
   },
@@ -377,11 +377,11 @@
    "question": "A record includes only process name, severity and a request ID. What category of fields is missing?",
    "options": [
     "Severity threshold",
-    "Machine-parseable log format",
     "Required log fields",
+    "Machine-parseable log format",
     "Recommended log fields"
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "Required log fields: Date/time of the event and a description of the event.",
    "source": "Lecture 13, PDF page(s) 22"
   },
@@ -392,12 +392,12 @@
    "kind": "recall",
    "question": "Which description best fits Recommended log fields?",
    "options": [
-    "Configure the logging facility to emit events at or above the chosen minimum level.",
     "A structured format such as JSON, XML, CSV, SQL or key-value pairs that tools can process.",
-    "Use a maintained logging facility, such as java.util.logging, for consistency and less custom code.",
-    "Process name, severity and associated event information augment the required fields."
+    "Configure the logging facility to emit events at or above the chosen minimum level.",
+    "Process name, severity and associated event information augment the required fields.",
+    "Use a maintained logging facility, such as java.util.logging, for consistency and less custom code."
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Recommended log fields: Process name, severity and associated event information augment the required fields.",
    "source": "Lecture 13, PDF page(s) 22"
   },
@@ -409,9 +409,9 @@
    "question": "A record already has a timestamp and description; adding the process name, severity and relevant context provides which category of fields?",
    "options": [
     "Recommended log fields",
-    "Severity threshold",
+    "Existing logging library",
     "Machine-parseable log format",
-    "Existing logging library"
+    "Severity threshold"
    ],
    "correct": 0,
    "explanation": "Recommended log fields: Process name, severity and associated event information augment the required fields.",
@@ -424,12 +424,12 @@
    "kind": "recall",
    "question": "Which description best fits Severity threshold?",
    "options": [
-    "A chronological record of important program events that can be inspected later.",
     "Configure the logging facility to emit events at or above the chosen minimum level.",
     "A structured format such as JSON, XML, CSV, SQL or key-value pairs that tools can process.",
-    "Use a maintained logging facility, such as java.util.logging, for consistency and less custom code."
+    "Use a maintained logging facility, such as java.util.logging, for consistency and less custom code.",
+    "A chronological record of important program events that can be inspected later."
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "Severity threshold: Configure the logging facility to emit events at or above the chosen minimum level.",
    "source": "Lecture 13, PDF page(s) 23"
   },
@@ -440,12 +440,12 @@
    "kind": "application",
    "question": "Code records all candidate events with levels, but production configuration suppresses debugging events. Which mechanism controls output?",
    "options": [
-    "Existing logging library",
-    "Log",
     "Severity threshold",
+    "Log",
+    "Existing logging library",
     "Machine-parseable log format"
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Severity threshold: Configure the logging facility to emit events at or above the chosen minimum level.",
    "source": "Lecture 13, PDF page(s) 23"
   },
@@ -456,12 +456,12 @@
    "kind": "recall",
    "question": "Which description best fits Machine-parseable log format?",
    "options": [
+    "A structured format such as JSON, XML, CSV, SQL or key-value pairs that tools can process.",
     "Use a maintained logging facility, such as java.util.logging, for consistency and less custom code.",
     "A chronological record of important program events that can be inspected later.",
-    "Usually text-based, intended for human review by users or developers.",
-    "A structured format such as JSON, XML, CSV, SQL or key-value pairs that tools can process."
+    "Usually text-based, intended for human review by users or developers."
    ],
-   "correct": 3,
+   "correct": 0,
    "explanation": "Machine-parseable log format: A structured format such as JSON, XML, CSV, SQL or key-value pairs that tools can process.",
    "source": "Lecture 13, PDF page(s) 24"
   },
@@ -472,12 +472,12 @@
    "kind": "application",
    "question": "An administrator wants to automatically query error records using structured fields. Which logging property helps?",
    "options": [
-    "Machine-parseable log format",
     "Existing logging library",
     "Log",
-    "Informational log"
+    "Informational log",
+    "Machine-parseable log format"
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "Machine-parseable log format: A structured format such as JSON, XML, CSV, SQL or key-value pairs that tools can process.",
    "source": "Lecture 13, PDF page(s) 24"
   },
@@ -488,12 +488,12 @@
    "kind": "recall",
    "question": "Which description best fits Existing logging library?",
    "options": [
-    "Records starting state, inputs and timing so a session can be replayed; often binary.",
-    "Use a maintained logging facility, such as java.util.logging, for consistency and less custom code.",
     "A chronological record of important program events that can be inspected later.",
-    "Usually text-based, intended for human review by users or developers."
+    "Usually text-based, intended for human review by users or developers.",
+    "Records starting state, inputs and timing so a session can be replayed; often binary.",
+    "Use a maintained logging facility, such as java.util.logging, for consistency and less custom code."
    ],
-   "correct": 1,
+   "correct": 3,
    "explanation": "Existing logging library: Use a maintained logging facility, such as java.util.logging, for consistency and less custom code.",
    "source": "Lecture 13, PDF page(s) 25"
   },
@@ -504,12 +504,12 @@
    "kind": "application",
    "question": "A Java developer wants reliable severity filtering and configurable output without implementing a logging framework. Which approach is recommended?",
    "options": [
-    "Informational log",
     "Replay log",
-    "Existing logging library",
-    "Log"
+    "Informational log",
+    "Log",
+    "Existing logging library"
    ],
-   "correct": 2,
+   "correct": 3,
    "explanation": "Existing logging library: Use a maintained logging facility, such as java.util.logging, for consistency and less custom code.",
    "source": "Lecture 13, PDF page(s) 25"
   },
@@ -521,8 +521,8 @@
    "question": "Which description best fits Barricade?",
    "options": [
     "Perform strong validation when data enters a module through public methods.",
-    "Private or protected methods used only inside a module can rely on the validated-data contract established at the boundary.",
     "Transform validated external formats into representations that internal algorithms expect.",
+    "Private or protected methods used only inside a module can rely on the validated-data contract established at the boundary.",
     "A validation boundary separating untrusted input-facing code from internal code that can assume validated data."
    ],
    "correct": 3,
@@ -536,12 +536,12 @@
    "kind": "application",
    "question": "A module's public methods validate all incoming records before forwarding normalized data to private helpers. What design technique is this?",
    "options": [
-    "Barricade",
-    "Public API validation",
     "Trusted internal helpers",
-    "Conversion to internal representation"
+    "Conversion to internal representation",
+    "Public API validation",
+    "Barricade"
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "Barricade: A validation boundary separating untrusted input-facing code from internal code that can assume validated data.",
    "source": "Lecture 13, PDF page(s) 27-28"
   },
@@ -552,12 +552,12 @@
    "kind": "recall",
    "question": "Which description best fits Public API validation?",
    "options": [
-    "A design pattern providing a simplified boundary/interface to a subsystem; the lecture relates barricades to it.",
-    "Perform strong validation when data enters a module through public methods.",
     "Private or protected methods used only inside a module can rely on the validated-data contract established at the boundary.",
-    "Transform validated external formats into representations that internal algorithms expect."
+    "Transform validated external formats into representations that internal algorithms expect.",
+    "A design pattern providing a simplified boundary/interface to a subsystem; the lecture relates barricades to it.",
+    "Perform strong validation when data enters a module through public methods."
    ],
-   "correct": 1,
+   "correct": 3,
    "explanation": "Public API validation: Perform strong validation when data enters a module through public methods.",
    "source": "Lecture 13, PDF page(s) 28"
   },
@@ -568,12 +568,12 @@
    "kind": "application",
    "question": "A client invokes a public operation with an invalid quantity. At which level should the module reject it?",
    "options": [
-    "Conversion to internal representation",
     "Façade pattern",
-    "Public API validation",
-    "Trusted internal helpers"
+    "Conversion to internal representation",
+    "Trusted internal helpers",
+    "Public API validation"
    ],
-   "correct": 2,
+   "correct": 3,
    "explanation": "Public API validation: Perform strong validation when data enters a module through public methods.",
    "source": "Lecture 13, PDF page(s) 28"
   },
@@ -585,8 +585,8 @@
    "question": "Which description best fits Trusted internal helpers?",
    "options": [
     "Transform validated external formats into representations that internal algorithms expect.",
-    "A design pattern providing a simplified boundary/interface to a subsystem; the lecture relates barricades to it.",
     "Places where data crosses from one subsystem or environment into another, such as UI/business logic, OS/internal code or client/server.",
+    "A design pattern providing a simplified boundary/interface to a subsystem; the lecture relates barricades to it.",
     "Private or protected methods used only inside a module can rely on the validated-data contract established at the boundary."
    ],
    "correct": 3,
@@ -600,12 +600,12 @@
    "kind": "application",
    "question": "A private helper receives normalized values only through a validated public API. Which responsibility can avoid redundant boundary checks?",
    "options": [
-    "Trusted internal helpers",
     "Conversion to internal representation",
     "Façade pattern",
-    "Natural boundaries"
+    "Natural boundaries",
+    "Trusted internal helpers"
    ],
-   "correct": 0,
+   "correct": 3,
    "explanation": "Trusted internal helpers: Private or protected methods used only inside a module can rely on the validated-data contract established at the boundary.",
    "source": "Lecture 13, PDF page(s) 28"
   },
@@ -617,11 +617,11 @@
    "question": "Which description best fits Conversion to internal representation?",
    "options": [
     "A validation boundary separating untrusted input-facing code from internal code that can assume validated data.",
-    "Transform validated external formats into representations that internal algorithms expect.",
+    "Places where data crosses from one subsystem or environment into another, such as UI/business logic, OS/internal code or client/server.",
     "A design pattern providing a simplified boundary/interface to a subsystem; the lecture relates barricades to it.",
-    "Places where data crosses from one subsystem or environment into another, such as UI/business logic, OS/internal code or client/server."
+    "Transform validated external formats into representations that internal algorithms expect."
    ],
-   "correct": 1,
+   "correct": 3,
    "explanation": "Conversion to internal representation: Transform validated external formats into representations that internal algorithms expect.",
    "source": "Lecture 13, PDF page(s) 29"
   },
@@ -633,11 +633,11 @@
    "question": "A parser transforms a valid textual list into a list of typed objects. Which barricade activity is illustrated?",
    "options": [
     "Natural boundaries",
-    "Barricade",
     "Conversion to internal representation",
-    "Façade pattern"
+    "Façade pattern",
+    "Barricade"
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "Conversion to internal representation: Transform validated external formats into representations that internal algorithms expect.",
    "source": "Lecture 13, PDF page(s) 29"
   },
@@ -648,12 +648,12 @@
    "kind": "recall",
    "question": "Which description best fits Façade pattern?",
    "options": [
-    "Places where data crosses from one subsystem or environment into another, such as UI/business logic, OS/internal code or client/server.",
     "A validation boundary separating untrusted input-facing code from internal code that can assume validated data.",
+    "A design pattern providing a simplified boundary/interface to a subsystem; the lecture relates barricades to it.",
     "Perform strong validation when data enters a module through public methods.",
-    "A design pattern providing a simplified boundary/interface to a subsystem; the lecture relates barricades to it."
+    "Places where data crosses from one subsystem or environment into another, such as UI/business logic, OS/internal code or client/server."
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Façade pattern: A design pattern providing a simplified boundary/interface to a subsystem; the lecture relates barricades to it.",
    "source": "Lecture 13, PDF page(s) 30"
   },
@@ -680,12 +680,12 @@
    "kind": "recall",
    "question": "Which description best fits Natural boundaries?",
    "options": [
-    "Private or protected methods used only inside a module can rely on the validated-data contract established at the boundary.",
     "Places where data crosses from one subsystem or environment into another, such as UI/business logic, OS/internal code or client/server.",
-    "A validation boundary separating untrusted input-facing code from internal code that can assume validated data.",
-    "Perform strong validation when data enters a module through public methods."
+    "Perform strong validation when data enters a module through public methods.",
+    "Private or protected methods used only inside a module can rely on the validated-data contract established at the boundary.",
+    "A validation boundary separating untrusted input-facing code from internal code that can assume validated data."
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "Natural boundaries: Places where data crosses from one subsystem or environment into another, such as UI/business logic, OS/internal code or client/server.",
    "source": "Lecture 13, PDF page(s) 31"
   },
@@ -697,34 +697,34 @@
    "question": "A web server validates an incoming client request before passing it to its business logic. What kind of architectural boundary motivates a barricade?",
    "options": [
     "Public API validation",
-    "Trusted internal helpers",
     "Natural boundaries",
-    "Barricade"
+    "Barricade",
+    "Trusted internal helpers"
    ],
-   "correct": 2,
+   "correct": 1,
    "explanation": "Natural boundaries: Places where data crosses from one subsystem or environment into another, such as UI/business logic, OS/internal code or client/server.",
    "source": "Lecture 13, PDF page(s) 31"
   },
   {
    "id": "L13-045",
    "lecture": 13,
-   "section": "Barricades and boundaries",
+   "section": "Exception best practices",
    "kind": "application",
    "question": "Which phrase captures the two timing rules for exceptions?",
    "options": [
-    "Throw late, catch early",
     "Throw and swallow immediately",
+    "Throw early, catch late",
     "Catch everything, throw nothing",
-    "Throw early, catch late"
+    "Throw late, catch early"
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Detect and signal promptly; recover where the code can actually deal with the problem.",
    "source": "Lecture 13, PDF page(s) 11"
   },
   {
    "id": "L13-046",
    "lecture": 13,
-   "section": "Barricades and boundaries",
+   "section": "Exception best practices",
    "kind": "list",
    "question": "Which two conditions can justify creating a custom exception class?",
    "options": [
@@ -740,77 +740,77 @@
   {
    "id": "L13-047",
    "lecture": 13,
-   "section": "Barricades and boundaries",
+   "section": "Exception best practices",
    "kind": "list",
    "question": "Which list describes useful duties of a global uncaught-exception handler?",
    "options": [
-    "Catch only successful requests; remove messages; delete stack traces; restart all callers",
     "Handle uncaught errors, inform users, log diagnostics, notify developers",
-    "Guarantee the failed thread resumes; hide all logs; ignore exceptions; bypass testing",
-    "Validate all normal inputs; rewrite requirements; compile the code; call every method"
+    "Validate all normal inputs; rewrite requirements; compile the code; call every method",
+    "Catch only successful requests; remove messages; delete stack traces; restart all callers",
+    "Guarantee the failed thread resumes; hide all logs; ignore exceptions; bypass testing"
    ],
-   "correct": 1,
+   "correct": 0,
    "explanation": "A fallback records and reports unhandled failures; it does not magically resume the failed computation.",
    "source": "Lecture 13, PDF page(s) 16"
   },
   {
    "id": "L13-048",
    "lecture": 13,
-   "section": "Barricades and boundaries",
+   "section": "Logging",
    "kind": "list",
    "question": "Which set contains four possible log destinations?",
    "options": [
-    "UML diagram, abstract class, interface, superclass",
-    "try, catch, finally, throw",
     "File, database, console/terminal, network location",
-    "Constructor, exception, array, loop"
+    "Constructor, exception, array, loop",
+    "UML diagram, abstract class, interface, superclass",
+    "try, catch, finally, throw"
    ],
-   "correct": 2,
+   "correct": 0,
    "explanation": "Any suitable retrievable storage can hold logs; console output is less permanent.",
    "source": "Lecture 13, PDF page(s) 20"
   },
   {
    "id": "L13-049",
    "lecture": 13,
-   "section": "Barricades and boundaries",
+   "section": "Logging",
    "kind": "list",
    "question": "Which three items are especially necessary for a replay log?",
    "options": [
-    "Only severity, process name, message",
-    "Class name, collaborators, responsibilities",
     "Requirements, architecture, deployment",
-    "Initial system state, input to the system, timing of each input"
+    "Initial system state, input to the system, timing of each input",
+    "Class name, collaborators, responsibilities",
+    "Only severity, process name, message"
    ],
-   "correct": 3,
+   "correct": 1,
    "explanation": "Replay requires sufficient information to reconstruct a session.",
    "source": "Lecture 13, PDF page(s) 21"
   },
   {
    "id": "L13-050",
    "lecture": 13,
-   "section": "Barricades and boundaries",
+   "section": "Logging",
    "kind": "list",
    "question": "Which two informational-log fields are designated required in the lecture?",
    "options": [
-    "Date/time and event description",
     "Severity and process name",
-    "Process name and associated data",
-    "Severity and thread ID"
+    "Severity and thread ID",
+    "Date/time and event description",
+    "Process name and associated data"
    ],
-   "correct": 0,
+   "correct": 2,
    "explanation": "The other fields are recommended to add context.",
    "source": "Lecture 13, PDF page(s) 22"
   },
   {
    "id": "L13-051",
    "lecture": 13,
-   "section": "Barricades and boundaries",
+   "section": "Logging",
    "kind": "list",
    "question": "A logging facility uses a WARNING minimum severity. Which two ordinary Java levels should pass, assuming the handler also permits them?",
    "options": [
-    "CONFIG and FINEST",
-    "WARNING and SEVERE",
     "INFO and CONFIG",
+    "WARNING and SEVERE",
+    "CONFIG and FINEST",
     "FINE and FINER"
    ],
    "correct": 1,
@@ -820,14 +820,14 @@
   {
    "id": "L13-052",
    "lecture": 13,
-   "section": "Barricades and boundaries",
+   "section": "Logging",
    "kind": "list",
    "question": "Which list includes all six logging best practices?",
    "options": [
-    "Use no severity; log only bugs; omit context; store locally only; implement new logger; delete records",
     "Always use console; avoid structured formats; no context; never log warnings; no central access; no library",
+    "Use binary only; log no timestamps; catch all errors; create a logger from scratch; ignore users; hide files",
     "Readable/parseable messages; levels/types; log more than debugging; event location/context; accessible central logs; reuse a logging system",
-    "Use binary only; log no timestamps; catch all errors; create a logger from scratch; ignore users; hide files"
+    "Use no severity; log only bugs; omit context; store locally only; implement new logger; delete records"
    ],
    "correct": 2,
    "explanation": "These six recommendations make logs useful to humans and machines, with consistent and accessible output.",
@@ -841,11 +841,11 @@
    "question": "Why not validate every datum in every method?",
    "options": [
     "Validation is never useful",
-    "Private methods are immune to bugs",
     "A barricade guarantees software has no defects",
-    "Repeated validation increases code, work and execution cost; validated boundaries can reduce duplication"
+    "Repeated validation increases code, work and execution cost; validated boundaries can reduce duplication",
+    "Private methods are immune to bugs"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Boundary validation balances robustness with the costs of repeated checking.",
    "source": "Lecture 13, PDF page(s) 27-28"
   },
@@ -856,12 +856,12 @@
    "kind": "list",
    "question": "Which set contains three main activities of a barricade?",
    "options": [
-    "Validate data, convert to internal representation, pass safe data to internal code",
     "Log every method, allocate memory, compile code",
-    "Throw an exception, always abort, disable all checks",
-    "Store raw input, bypass checks, mutate internal state"
+    "Store raw input, bypass checks, mutate internal state",
+    "Validate data, convert to internal representation, pass safe data to internal code",
+    "Throw an exception, always abort, disable all checks"
    ],
-   "correct": 0,
+   "correct": 2,
    "explanation": "Validate and normalize before crossing into trusted internal processing.",
    "source": "Lecture 13, PDF page(s) 29"
   },
@@ -888,10 +888,10 @@
    "kind": "list",
    "question": "Which three examples are natural boundaries for barricades?",
    "options": [
-    "Subclass/superclass in every situation; each loop iteration; each integer literal",
     "Every pair of methods regardless of trust",
+    "Two consecutive local additions; two comments; two declarations",
     "UI/business logic; OS/internal code; client/server",
-    "Two consecutive local additions; two comments; two declarations"
+    "Subclass/superclass in every situation; each loop iteration; each integer literal"
    ],
    "correct": 2,
    "explanation": "Use barricades where data actually crosses a trust or representation boundary.",
@@ -900,34 +900,130 @@
   {
    "id": "L13-057",
    "lecture": 13,
-   "section": "Barricades and boundaries",
+   "section": "Exception best practices",
    "kind": "application",
    "question": "A Scanner receives a non-integer token in a loop. After rejecting it, what is essential to make progress on the next iteration?",
    "options": [
     "Call nextInt repeatedly without consuming it",
-    "Treat it as a valid index",
     "Disable assertions",
-    "Consume or otherwise discard the invalid token"
+    "Consume or otherwise discard the invalid token",
+    "Treat it as a valid index"
    ],
-   "correct": 3,
+   "correct": 2,
    "explanation": "Scanner may leave an offending token unread after a mismatch; rejecting it without advancing can repeat the same failure.",
    "source": "Lecture 13, PDF page(s) 12"
   },
   {
    "id": "L13-058",
    "lecture": 13,
-   "section": "Barricades and boundaries",
+   "section": "Logging",
    "kind": "application",
    "question": "What is the practical advantage of wiring a global exception handler to an existing Logger?",
    "options": [
-    "Uncaught failures can be recorded with severity and diagnostic information",
     "It makes every exception checked",
-    "It prevents all null values",
-    "It replaces the need for normal error recovery"
+    "It replaces the need for normal error recovery",
+    "Uncaught failures can be recorded with severity and diagnostic information",
+    "It prevents all null values"
    ],
-   "correct": 0,
+   "correct": 2,
    "explanation": "A logger provides an investigation record even for unanticipated uncaught errors.",
    "source": "Lecture 13, PDF page(s) 25-26"
+  },
+  {
+   "id": "L13-059",
+   "lecture": 13,
+   "section": "Exception best practices",
+   "kind": "application",
+   "question": "Data validation detects violated assumptions and error handling responds. A malformed record is detected, the application moves to a safe state, and an event is recorded. Which two responsibilities belong to the handling step?",
+   "options": [
+    "Recovery and reporting",
+    "Parsing and inheritance",
+    "Requirements and design",
+    "Logging and polymorphism only"
+   ],
+   "correct": 0,
+   "explanation": "Recovery restores or maintains safe execution; reporting communicates what happened.",
+   "source": "Lecture 13, PDF page(s) 4-5"
+  },
+  {
+   "id": "L13-060",
+   "lecture": 13,
+   "section": "Exception best practices",
+   "kind": "application",
+   "question": "A calls B, B calls C, and C throws an exception. C has no matching catch, B has a matching catch, and A also has one. Which handler executes first?",
+   "options": [
+    "C's next ordinary statement",
+    "A's matching catch first",
+    "B's matching catch",
+    "Both A's and B's catches automatically"
+   ],
+   "correct": 2,
+   "explanation": "The search follows active calls outward, stopping at the nearest compatible handler unless the exception is rethrown.",
+   "source": "Lecture 13, PDF page(s) 6-9"
+  },
+  {
+   "id": "L13-061",
+   "lecture": 13,
+   "section": "Exception best practices",
+   "kind": "application",
+   "question": "A try block throws an IOException and its catch handler completes normally. A finally block releases a resource. In ordinary Java control flow, when does that cleanup run?",
+   "options": [
+    "Never, because catch already ran",
+    "After the matching catch, before continuing beyond the construct",
+    "Only if the exception is uncaught",
+    "Only before entering try"
+   ],
+   "correct": 1,
+   "explanation": "Finally is intended for cleanup on both success and exception paths.",
+   "source": "Lecture 13, PDF page(s) 7-9"
+  },
+  {
+   "id": "L13-062",
+   "lecture": 13,
+   "section": "Exception best practices",
+   "kind": "application",
+   "question": "A program receives n and attempts to allocate new int[n][n][n]. Even a valid positive n can exceed available memory. Which general concern should the design address?",
+   "options": [
+    "Resource limitations and a safe failure or fallback strategy",
+    "Only whether n has the correct variable name",
+    "Only whether the array is public",
+    "Only Java syntax, since positive dimensions guarantee sufficient memory"
+   ],
+   "correct": 0,
+   "explanation": "Avoid unjustified allocation assumptions. OutOfMemoryError is an Error and is not necessarily safely recoverable.",
+   "source": "Lecture 13, PDF page(s) 10"
+  },
+  {
+   "id": "L13-063",
+   "lecture": 13,
+   "section": "Exception best practices",
+   "kind": "application",
+   "question": "The lecture contrasts Java's recommendation to use ordinary conditional checks for expected input with Python's common exception-oriented idioms. What should you take away?",
+   "options": [
+    "All Python exceptions are free",
+    "Python never has performance constraints",
+    "Every Java conditional should be replaced with an exception",
+    "The suitable style depends on language conventions, the cost model and the situation; do not treat normal control flow as an exception by default in this Java course"
+   ],
+   "correct": 3,
+   "explanation": "The course emphasizes Java practices; the performance characteristics of exception handling depend on language and runtime.",
+   "source": "Lecture 13, PDF page(s) 14"
+  },
+  {
+   "id": "L13-064",
+   "lecture": 13,
+   "section": "Logging",
+   "kind": "application",
+   "question": "In java.util.logging, which component normally sends LogRecords to a destination such as a file or console, optionally formatting them?",
+   "options": [
+    "The exception's throws clause",
+    "The Java compiler",
+    "Handler",
+    "An abstract class named Student"
+   ],
+   "correct": 2,
+   "explanation": "A Logger produces LogRecords, and handlers process/output them using filtering and formatting as configured.",
+   "source": "Lecture 13, PDF page(s) 25"
   }
  ]
 }

@@ -1,0 +1,773 @@
+{
+ "lecture": 2,
+ "questions": [
+  {
+   "id": "U02-001",
+   "lecture": 2,
+   "section": "Bitwise operations and masks",
+   "kind": "application",
+   "question": "An int array starts at 0x100. On Timberlea, what address does &a[3] designate?",
+   "options": [
+    "0x10C",
+    "0x103",
+    "0x130",
+    "0x104"
+   ],
+   "correct": 0,
+   "explanation": "Three elements of four bytes give a 12-byte displacement.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 3 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-002",
+   "lecture": 2,
+   "section": "Bitwise operations and masks",
+   "kind": "application",
+   "question": "int y is a scalar at 0x100. Is &y+3 valid C pointer arithmetic?",
+   "options": [
+    "Yes; it advances by three bytes.",
+    "Yes; every int points to an array.",
+    "Yes; every stack address is valid.",
+    "No; it exceeds the one-past position of a scalar."
+   ],
+   "correct": 3,
+   "explanation": "A scalar acts as a one-element array for pointer arithmetic.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 3 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-003",
+   "lecture": 2,
+   "section": "Bitwise operations and masks",
+   "kind": "list",
+   "question": "Which sequence changes one bit of an ordinary byte-addressed object?",
+   "options": [
+    "Locate byte; shift array; set all bits; skip write-back",
+    "Compute Boolean; allocate memory; move address; return",
+    "Locate byte; load byte; modify with mask; write result back",
+    "Address individual bit; replace all bytes; discard result; free"
+   ],
+   "correct": 2,
+   "explanation": "A read-modify-write preserves unrelated bits.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 4 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-004",
+   "lecture": 2,
+   "section": "Bitwise operations and masks",
+   "kind": "recall",
+   "question": "Which expression is De Morgan's identity for the complement of x|y?",
+   "options": [
+    "(~x)|(~y)",
+    "x^y",
+    "(~x)&(~y)",
+    "x&y"
+   ],
+   "correct": 2,
+   "explanation": "The complement of OR is the AND of complements.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-005",
+   "lecture": 2,
+   "section": "Bitwise operations and masks",
+   "kind": "list",
+   "question": "Which operators implement intersection, union, symmetric difference, and complement in order?",
+   "options": [
+    "&, |, ^, ~",
+    "&&, ||, !, +",
+    "|, &, ~, ^",
+    "^, ~, &, |"
+   ],
+   "correct": 0,
+   "explanation": "They operate on corresponding integer bits.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-006",
+   "lecture": 2,
+   "section": "Bitwise operations and masks",
+   "kind": "application",
+   "question": "What is the int expression 0x69 << 4 before narrowing to a byte?",
+   "options": [
+    "0x06",
+    "0x69",
+    "0x90",
+    "0x690"
+   ],
+   "correct": 3,
+   "explanation": "0x90 is the low byte, not the full int result.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 7 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-007",
+   "lecture": 2,
+   "section": "Bitwise operations and masks",
+   "kind": "application",
+   "question": "Evaluate !0x41, !!0x41, !0 in order.",
+   "options": [
+    "0xBE, 0x41, 0xFF",
+    "0, 0, 1",
+    "0, 1, 1",
+    "1, 0, 0"
+   ],
+   "correct": 2,
+   "explanation": "Logical operators produce int 0 or 1.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 7 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-008",
+   "lecture": 2,
+   "section": "Bitwise operations and masks",
+   "kind": "application",
+   "question": "For an 8-bit pattern 10100010, what is the logical right shift by 3?",
+   "options": [
+    "11110100",
+    "00010100",
+    "01010000",
+    "00010000"
+   ],
+   "correct": 1,
+   "explanation": "Logical shift zero-fills. Arithmetic sign-fill produces 11110100.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-009",
+   "lecture": 2,
+   "section": "Bitwise operations and masks",
+   "kind": "recall",
+   "question": "For a 32-bit unsigned int, which shift count is already undefined in C?",
+   "options": [
+    "32",
+    "1",
+    "31",
+    "0"
+   ],
+   "correct": 0,
+   "explanation": "Count must be nonnegative and strictly below the promoted width.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-010",
+   "lecture": 2,
+   "section": "Bitwise operations and masks",
+   "kind": "application",
+   "question": "Which expression extracts bit i of unsigned b as a normalized 0 or 1? Assume i is valid.",
+   "options": [
+    "b & (1u << i) without normalization",
+    "b ^ (1u << i)",
+    "(b >> i) & 1u",
+    "b | (1u << i)"
+   ],
+   "correct": 2,
+   "explanation": "Shift the bit to position zero, then mask.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 9-11 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-011",
+   "lecture": 2,
+   "section": "Bitwise operations and masks",
+   "kind": "list",
+   "question": "Which pair sets and clears bit i while preserving other bits, respectively?",
+   "options": [
+    "x ^= (1u<<i); x ^= (1u<<i);",
+    "x = (1u<<i); x = 0;",
+    "x &= (1u<<i); x |= ~(1u<<i);",
+    "x |= (1u<<i); x &= ~(1u<<i);"
+   ],
+   "correct": 3,
+   "explanation": "OR sets, AND-complement clears; store the result.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 13-15 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-012",
+   "lecture": 2,
+   "section": "Bitwise operations and masks",
+   "kind": "application",
+   "question": "Which positions does mask 0xCC select?",
+   "options": [
+    "7, 6, 3, 2",
+    "3, 2, 1, 0",
+    "7, 6, 5, 4",
+    "7, 5, 3, 1"
+   ],
+   "correct": 0,
+   "explanation": "CC is 11001100.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 14 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-013",
+   "lecture": 2,
+   "section": "Bitwise operations and masks",
+   "kind": "application",
+   "question": "unsigned x=17; x |= 1u<<3; x &= ~(1u<<4); What is x?",
+   "options": [
+    "25",
+    "9",
+    "1",
+    "17"
+   ],
+   "correct": 1,
+   "explanation": "17 becomes 25, then 9.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-014",
+   "lecture": 2,
+   "section": "Bitwise operations and masks",
+   "kind": "application",
+   "question": "Which expression extracts the low byte of 0x876543?",
+   "options": [
+    "x ^ 0xFFu",
+    "x >> 8",
+    "x & 0xFFu",
+    "x | 0xFFu"
+   ],
+   "correct": 2,
+   "explanation": "AND by FF keeps the low eight bits.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 16 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-015",
+   "lecture": 2,
+   "section": "Bitwise operations and masks",
+   "kind": "application",
+   "question": "Which expression implements XOR using AND, OR and complement?",
+   "options": [
+    "(x & y) | (~x & ~y)",
+    "(x | y) & (x & y)",
+    "(~x | ~y)",
+    "(x & ~y) | (~x & y)"
+   ],
+   "correct": 3,
+   "explanation": "Exactly one operand must have a one.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 16 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-016",
+   "lecture": 2,
+   "section": "Bitwise operations and masks",
+   "kind": "application",
+   "question": "A wordlink chain begins with ahoy. Which ordering uses ahoy, swimming, whales, yellow once each, matching last to next first character?",
+   "options": [
+    "ahoy, yellow, whales, swimming",
+    "ahoy, swimming, whales, yellow",
+    "ahoy, whales, yellow, swimming",
+    "ahoy, yellow, swimming, whales"
+   ],
+   "correct": 0,
+   "explanation": "y links to yellow, w to whales, s to swimming.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 17 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-017",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x69 & 0x55 (retain low byte).",
+   "options": [
+    "0x7D",
+    "0x41",
+    "0x96",
+    "0x3C"
+   ],
+   "correct": 1,
+   "explanation": "01101001 & 01010101 gives 01000001 = 0x41.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-018",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x7A | 0x6C (retain low byte).",
+   "options": [
+    "0x16",
+    "0x85",
+    "0x7E",
+    "0x68"
+   ],
+   "correct": 2,
+   "explanation": "01111010 | 01101100 gives 01111110 = 0x7E.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-019",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x8B ^ 0x83 (retain low byte).",
+   "options": [
+    "0x8B",
+    "0x74",
+    "0x83",
+    "0x08"
+   ],
+   "correct": 3,
+   "explanation": "10001011 ^ 10000011 gives 00001000 = 0x08.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-020",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate ~0x9C (retain low byte).",
+   "options": [
+    "0x98",
+    "0x9E",
+    "0x06",
+    "0x63"
+   ],
+   "correct": 3,
+   "explanation": "10011100 complemented gives 01100011 = 0x63.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-021",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0xAD & 0xB1 (retain low byte).",
+   "options": [
+    "0xA1",
+    "0x52",
+    "0x1C",
+    "0xBD"
+   ],
+   "correct": 0,
+   "explanation": "10101101 & 10110001 gives 10100001 = 0xA1.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-022",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0xBE | 0xC8 (retain low byte).",
+   "options": [
+    "0x88",
+    "0xFE",
+    "0x41",
+    "0x76"
+   ],
+   "correct": 1,
+   "explanation": "10111110 | 11001000 gives 11111110 = 0xFE.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-023",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0xCF ^ 0xDF (retain low byte).",
+   "options": [
+    "0x10",
+    "0xDF",
+    "0xCF",
+    "0x30"
+   ],
+   "correct": 0,
+   "explanation": "11001111 ^ 11011111 gives 00010000 = 0x10.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-024",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate ~0xE0 (retain low byte).",
+   "options": [
+    "0xE0",
+    "0xF6",
+    "0x16",
+    "0x1F"
+   ],
+   "correct": 3,
+   "explanation": "11100000 complemented gives 00011111 = 0x1F.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-025",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0xF1 & 0x0D (retain low byte).",
+   "options": [
+    "0xFC",
+    "0x0E",
+    "0x01",
+    "0xFD"
+   ],
+   "correct": 2,
+   "explanation": "11110001 & 00001101 gives 00000001 = 0x01.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-026",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x02 | 0x24 (retain low byte).",
+   "options": [
+    "0x00",
+    "0x26",
+    "0x02",
+    "0xFD"
+   ],
+   "correct": 1,
+   "explanation": "00000010 | 00100100 gives 00100110 = 0x26.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-027",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x13 ^ 0x3B (retain low byte).",
+   "options": [
+    "0x28",
+    "0x3B",
+    "0x13",
+    "0xEC"
+   ],
+   "correct": 0,
+   "explanation": "00010011 ^ 00111011 gives 00101000 = 0x28.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-028",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate ~0x24 (retain low byte).",
+   "options": [
+    "0x00",
+    "0x76",
+    "0x24",
+    "0xDB"
+   ],
+   "correct": 3,
+   "explanation": "00100100 complemented gives 11011011 = 0xDB.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-029",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x35 & 0x69 (retain low byte).",
+   "options": [
+    "0x5C",
+    "0xCA",
+    "0x21",
+    "0x7D"
+   ],
+   "correct": 2,
+   "explanation": "00110101 & 01101001 gives 00100001 = 0x21.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-030",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x46 | 0x80 (retain low byte).",
+   "options": [
+    "0xC6",
+    "0x00",
+    "0xB9",
+    "0x46"
+   ],
+   "correct": 0,
+   "explanation": "01000110 | 10000000 gives 11000110 = 0xC6.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-031",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x57 ^ 0x97 (retain low byte).",
+   "options": [
+    "0x17",
+    "0xA8",
+    "0xC0",
+    "0xD7"
+   ],
+   "correct": 2,
+   "explanation": "01010111 ^ 10010111 gives 11000000 = 0xC0.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-032",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate ~0x68 (retain low byte).",
+   "options": [
+    "0xEE",
+    "0xC6",
+    "0x97",
+    "0x28"
+   ],
+   "correct": 2,
+   "explanation": "01101000 complemented gives 10010111 = 0x97.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-033",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x79 & 0xC5 (retain low byte).",
+   "options": [
+    "0xBC",
+    "0x86",
+    "0xFD",
+    "0x41"
+   ],
+   "correct": 3,
+   "explanation": "01111001 & 11000101 gives 01000001 = 0x41.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-034",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x8A | 0xDC (retain low byte).",
+   "options": [
+    "0xDE",
+    "0x88",
+    "0x56",
+    "0x75"
+   ],
+   "correct": 0,
+   "explanation": "10001010 | 11011100 gives 11011110 = 0xDE.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-035",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x9B ^ 0xF3 (retain low byte).",
+   "options": [
+    "0x93",
+    "0x64",
+    "0x68",
+    "0xFB"
+   ],
+   "correct": 2,
+   "explanation": "10011011 ^ 11110011 gives 01101000 = 0x68.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-036",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate ~0xAC (retain low byte).",
+   "options": [
+    "0x53",
+    "0xAE",
+    "0xA6",
+    "0x08"
+   ],
+   "correct": 0,
+   "explanation": "10101100 complemented gives 01010011 = 0x53.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-037",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0xBD & 0x21 (retain low byte).",
+   "options": [
+    "0x9C",
+    "0x42",
+    "0xBD",
+    "0x21"
+   ],
+   "correct": 3,
+   "explanation": "10111101 & 00100001 gives 00100001 = 0x21.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-038",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0xCE | 0x38 (retain low byte).",
+   "options": [
+    "0xFE",
+    "0x08",
+    "0xF6",
+    "0x31"
+   ],
+   "correct": 0,
+   "explanation": "11001110 | 00111000 gives 11111110 = 0xFE.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-039",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0xDF ^ 0x4F (retain low byte).",
+   "options": [
+    "0x4F",
+    "0x20",
+    "0x90",
+    "0xDF"
+   ],
+   "correct": 2,
+   "explanation": "11011111 ^ 01001111 gives 10010000 = 0x90.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-040",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate ~0xF0 (retain low byte).",
+   "options": [
+    "0x60",
+    "0x0F",
+    "0x96",
+    "0xF6"
+   ],
+   "correct": 1,
+   "explanation": "11110000 complemented gives 00001111 = 0x0F.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-041",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x01 & 0x7D (retain low byte).",
+   "options": [
+    "0x01",
+    "0x7C",
+    "0x7D",
+    "0xFE"
+   ],
+   "correct": 0,
+   "explanation": "00000001 & 01111101 gives 00000001 = 0x01.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-042",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x12 | 0x94 (retain low byte).",
+   "options": [
+    "0x10",
+    "0x86",
+    "0xED",
+    "0x96"
+   ],
+   "correct": 3,
+   "explanation": "00010010 | 10010100 gives 10010110 = 0x96.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-043",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x23 ^ 0xAB (retain low byte).",
+   "options": [
+    "0x88",
+    "0xDC",
+    "0xAB",
+    "0x23"
+   ],
+   "correct": 0,
+   "explanation": "00100011 ^ 10101011 gives 10001000 = 0x88.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-044",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate ~0x34 (retain low byte).",
+   "options": [
+    "0x34",
+    "0xCB",
+    "0x00",
+    "0xF6"
+   ],
+   "correct": 1,
+   "explanation": "00110100 complemented gives 11001011 = 0xCB.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-045",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x45 & 0xD9 (retain low byte).",
+   "options": [
+    "0x41",
+    "0x9C",
+    "0xDD",
+    "0xBA"
+   ],
+   "correct": 0,
+   "explanation": "01000101 & 11011001 gives 01000001 = 0x41.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-046",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x56 | 0xF0 (retain low byte).",
+   "options": [
+    "0x50",
+    "0xA6",
+    "0xA9",
+    "0xF6"
+   ],
+   "correct": 3,
+   "explanation": "01010110 | 11110000 gives 11110110 = 0xF6.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-047",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate 0x67 ^ 0x07 (retain low byte).",
+   "options": [
+    "0x60",
+    "0x98",
+    "0x67",
+    "0x07"
+   ],
+   "correct": 0,
+   "explanation": "01100111 ^ 00000111 gives 01100000 = 0x60.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  },
+  {
+   "id": "U02-048",
+   "lecture": 2,
+   "section": "Bitwise calculations",
+   "kind": "application",
+   "question": "At width 8, calculate ~0x78 (retain low byte).",
+   "options": [
+    "0x18",
+    "0x87",
+    "0x66",
+    "0x7E"
+   ],
+   "correct": 1,
+   "explanation": "01111000 complemented gives 10000111 = 0x87.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+  }
+ ]
+}

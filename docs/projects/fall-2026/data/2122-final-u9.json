@@ -1,0 +1,469 @@
+{
+ "lecture": 9,
+ "questions": [
+  {
+   "id": "U09-001",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "list",
+   "question": "Which objects must be distinguished in a linked list?",
+   "options": [
+    "Only source and destination registers",
+    "Only two strings",
+    "Only array and index",
+    "Header, nodes, payloads, links"
+   ],
+   "correct": 3,
+   "explanation": "Header holds endpoints; nodes hold links and payloads with separate lifetimes.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 1-2 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-002",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "application",
+   "question": "What are head and tail in an empty doubly linked list?",
+   "options": [
+    "Both NULL",
+    "Both uninitialized",
+    "head NULL, tail non-null necessarily",
+    "head points to tail's address"
+   ],
+   "correct": 0,
+   "explanation": "No active node exists.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 3 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-003",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "application",
+   "question": "What invariant holds for a singleton list?",
+   "options": [
+    "head and tail distinct",
+    "head==tail and both node links are NULL",
+    "tail->prev points to itself",
+    "head->next points to itself"
+   ],
+   "correct": 1,
+   "explanation": "The sole node is both endpoints.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 3 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-004",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "list",
+   "question": "Insert X between P and Q. Which four links change?",
+   "options": [
+    "P.next=Q; Q.prev=P; X.next=NULL; X.prev=NULL",
+    "X.next=X; X.prev=X; head=P; tail=Q",
+    "X.prev=P; X.next=Q; P.next=X; Q.prev=X",
+    "X.prev=Q; X.next=P; P.prev=X; Q.next=X"
+   ],
+   "correct": 2,
+   "explanation": "Connect both directions.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 4 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-005",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "application",
+   "question": "Removing X between P and Q requires which neighbor updates?",
+   "options": [
+    "P.next=NULL and Q.prev=NULL always",
+    "X.next=P and X.prev=Q only",
+    "P.prev=Q and Q.next=P",
+    "P.next=Q and Q.prev=P"
+   ],
+   "correct": 3,
+   "explanation": "Reconnect surviving neighbors before freeing.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-006",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "application",
+   "question": "Removing the only node leaves which endpoints?",
+   "options": [
+    "head=NULL and tail=NULL",
+    "head points to freed node",
+    "tail remains removed node",
+    "head=tail=uninitialized pointer"
+   ],
+   "correct": 0,
+   "explanation": "Restore empty invariant.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-007",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "application",
+   "question": "Which loop condition traverses every node including tail and empty list?",
+   "options": [
+    "while (p->next != NULL) without checking p",
+    "while (p != tail)",
+    "while (p != NULL)",
+    "while (p == NULL)"
+   ],
+   "correct": 2,
+   "explanation": "Test pointer before accessing fields.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-008",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "application",
+   "question": "Complexity of valid array indexing versus walking k links from head?",
+   "options": [
+    "Both O(1) for arbitrary k",
+    "Both O(k²)",
+    "Array O(1); list O(k)",
+    "Array O(k); list O(1)"
+   ],
+   "correct": 2,
+   "explanation": "Array addressing is scaled arithmetic.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 7 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-009",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "application",
+   "question": "Inside typedef struct ll_node { ... } ll_node_t;, what member can point to another node before alias exists?",
+   "options": [
+    "struct ll_node next;",
+    "void next;",
+    "ll_node_t next;",
+    "struct ll_node *next;"
+   ],
+   "correct": 3,
+   "explanation": "The tag is available; pointer avoids recursive embedding.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 8-10 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-010",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "application",
+   "question": "Why save node->next before freeing node?",
+   "options": [
+    "free automatically returns next.",
+    "Saving next duplicates list.",
+    "Reading node->next afterward uses deallocated storage.",
+    "free moves next into header."
+   ],
+   "correct": 2,
+   "explanation": "Retain next live address first.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 9 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-011",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "application",
+   "question": "Append X to nonempty list with old tail T. Which updates?",
+   "options": [
+    "X.prev=T; X.next=NULL; T.next=X; tail=X",
+    "X.next=T; X.prev=NULL; T.prev=X; head=X",
+    "T.next=NULL; X.next=head; tail unchanged",
+    "Only tail=X"
+   ],
+   "correct": 0,
+   "explanation": "Both reverse link and endpoint must agree.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 11 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-012",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "application",
+   "question": "Append first node X to empty list. Which update is correct?",
+   "options": [
+    "head=X and tail NULL",
+    "Both links point to X",
+    "tail=X and head NULL",
+    "head=tail=X with both links NULL"
+   ],
+   "correct": 3,
+   "explanation": "The first node is both endpoints.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 11 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-013",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "application",
+   "question": "Header stores only head and tail, not size. Complexity of ll_size by traversal?",
+   "options": [
+    "O(n)",
+    "O(log n)",
+    "O(n²)",
+    "O(1)"
+   ],
+   "correct": 0,
+   "explanation": "Count all nodes; maintained size could give O(1).",
+   "source": "Lecture 10 · Linked lists, source PDF p. 12 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-014",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "application",
+   "question": "What endpoint update is needed when inserting after current tail?",
+   "options": [
+    "Set head to inserted node.",
+    "Never update endpoints.",
+    "Set tail to inserted node.",
+    "Clear both endpoints."
+   ],
+   "correct": 2,
+   "explanation": "The inserted node is last.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 13 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-015",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "list",
+   "question": "Which practices support safe list implementation?",
+   "options": [
+    "Guard headers; define functions in .c; check allocation; initialize links",
+    "Definitions in every header; skip allocation checks; reuse freed links; omit guards",
+    "Only globals; never check endpoints; free borrowed payloads; no types",
+    "Expose freed nodes; ignore NULL; omit initialization; never test"
+   ],
+   "correct": 0,
+   "explanation": "Maintain consistent API and live initialized nodes.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 14 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-016",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "application",
+   "question": "List-based rmdup owns nodes and copied strings. What must be released?",
+   "options": [
+    "Only last string",
+    "All unrelated borrowed objects",
+    "Only header",
+    "Every owned string, node and allocated header"
+   ],
+   "correct": 3,
+   "explanation": "Release each owned allocation exactly once.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-017",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "application",
+   "question": "The API lists remove_first twice in compatible prototypes, although earlier requirements include both endpoints. What is careful interpretation?",
+   "options": [
+    "They allocate two nodes.",
+    "remove_last cannot be implemented.",
+    "Compatible duplicate declarations are legal; second may mean remove_last.",
+    "Always a multiple-definition error."
+   ],
+   "correct": 2,
+   "explanation": "The exact intended name is inferred.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 16 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-018",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "application",
+   "question": "Why maintain a free-list chain of detached nodes?",
+   "options": [
+    "Keep detached nodes in active count.",
+    "Make every removal O(n²).",
+    "Reuse node allocations for later insertions.",
+    "Retain every borrowed payload forever."
+   ],
+   "correct": 2,
+   "explanation": "Separate active and free chains and reset reused links.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 17 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-019",
+   "lecture": 9,
+   "section": "Doubly linked lists and traversal",
+   "kind": "application",
+   "question": "A list owns active and detached reusable nodes. Which chains must be released at destruction?",
+   "options": [
+    "Both active and free-list chains",
+    "Only active chain",
+    "Only free chain",
+    "Neither if header freed"
+   ],
+   "correct": 0,
+   "explanation": "Freeing header does not free nodes.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 17 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-020",
+   "lecture": 9,
+   "section": "List mutation drills",
+   "kind": "application",
+   "question": "List A1…A3 is doubly linked. Remove middle node A2. Which surviving nodes become immediate neighbors?",
+   "options": [
+    "A1 and A2",
+    "A2 and A3",
+    "A1 and A3",
+    "A1 and A4"
+   ],
+   "correct": 2,
+   "explanation": "Reconnect predecessor and successor.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 4-5,13 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-021",
+   "lecture": 9,
+   "section": "List mutation drills",
+   "kind": "application",
+   "question": "List A1…A4 is doubly linked. Remove middle node A3. Which surviving nodes become immediate neighbors?",
+   "options": [
+    "A1 and A5",
+    "A2 and A4",
+    "A3 and A4",
+    "A2 and A3"
+   ],
+   "correct": 1,
+   "explanation": "Reconnect predecessor and successor.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 4-5,13 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-022",
+   "lecture": 9,
+   "section": "List mutation drills",
+   "kind": "application",
+   "question": "List A1…A5 is doubly linked. Remove middle node A3. Which surviving nodes become immediate neighbors?",
+   "options": [
+    "A2 and A4",
+    "A1 and A6",
+    "A2 and A3",
+    "A3 and A4"
+   ],
+   "correct": 0,
+   "explanation": "Reconnect predecessor and successor.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 4-5,13 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-023",
+   "lecture": 9,
+   "section": "List mutation drills",
+   "kind": "application",
+   "question": "List A1…A6 is doubly linked. Remove middle node A4. Which surviving nodes become immediate neighbors?",
+   "options": [
+    "A4 and A5",
+    "A3 and A4",
+    "A1 and A7",
+    "A3 and A5"
+   ],
+   "correct": 3,
+   "explanation": "Reconnect predecessor and successor.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 4-5,13 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-024",
+   "lecture": 9,
+   "section": "List mutation drills",
+   "kind": "application",
+   "question": "List A1…A7 is doubly linked. Remove middle node A4. Which surviving nodes become immediate neighbors?",
+   "options": [
+    "A3 and A4",
+    "A4 and A5",
+    "A3 and A5",
+    "A1 and A8"
+   ],
+   "correct": 2,
+   "explanation": "Reconnect predecessor and successor.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 4-5,13 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-025",
+   "lecture": 9,
+   "section": "List mutation drills",
+   "kind": "application",
+   "question": "List A1…A8 is doubly linked. Remove middle node A5. Which surviving nodes become immediate neighbors?",
+   "options": [
+    "A1 and A9",
+    "A4 and A6",
+    "A5 and A6",
+    "A4 and A5"
+   ],
+   "correct": 1,
+   "explanation": "Reconnect predecessor and successor.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 4-5,13 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-026",
+   "lecture": 9,
+   "section": "List mutation drills",
+   "kind": "application",
+   "question": "List A1…A9 is doubly linked. Remove middle node A5. Which surviving nodes become immediate neighbors?",
+   "options": [
+    "A4 and A6",
+    "A1 and A10",
+    "A4 and A5",
+    "A5 and A6"
+   ],
+   "correct": 0,
+   "explanation": "Reconnect predecessor and successor.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 4-5,13 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-027",
+   "lecture": 9,
+   "section": "List mutation drills",
+   "kind": "application",
+   "question": "List A1…A10 is doubly linked. Remove middle node A6. Which surviving nodes become immediate neighbors?",
+   "options": [
+    "A6 and A7",
+    "A5 and A6",
+    "A1 and A11",
+    "A5 and A7"
+   ],
+   "correct": 3,
+   "explanation": "Reconnect predecessor and successor.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 4-5,13 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-028",
+   "lecture": 9,
+   "section": "List mutation drills",
+   "kind": "application",
+   "question": "List A1…A11 is doubly linked. Remove middle node A6. Which surviving nodes become immediate neighbors?",
+   "options": [
+    "A5 and A6",
+    "A6 and A7",
+    "A5 and A7",
+    "A1 and A12"
+   ],
+   "correct": 2,
+   "explanation": "Reconnect predecessor and successor.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 4-5,13 · CSCI 2122 Exam Workbook pp. 40–42"
+  },
+  {
+   "id": "U09-029",
+   "lecture": 9,
+   "section": "List mutation drills",
+   "kind": "application",
+   "question": "List A1…A12 is doubly linked. Remove middle node A7. Which surviving nodes become immediate neighbors?",
+   "options": [
+    "A1 and A13",
+    "A6 and A8",
+    "A7 and A8",
+    "A6 and A7"
+   ],
+   "correct": 1,
+   "explanation": "Reconnect predecessor and successor.",
+   "source": "Lecture 10 · Linked lists, source PDF p. 4-5,13 · CSCI 2122 Exam Workbook pp. 40–42"
+  }
+ ]
+}

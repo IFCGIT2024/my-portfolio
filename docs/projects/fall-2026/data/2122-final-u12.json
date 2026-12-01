@@ -1,0 +1,533 @@
+{
+ "lecture": 12,
+ "questions": [
+  {
+   "id": "U12-001",
+   "lecture": 12,
+   "section": "Loop shapes and reverse engineering",
+   "kind": "application",
+   "question": "What C loop is implemented by initializing count=0, adding x&1, shifting unsigned x right, then branching backward if the shifted x is nonzero?",
+   "options": [
+    "for(;x==0;) count++;",
+    "do { count=x; } while(x==0);",
+    "while(x) { x <<= 1; count++; }",
+    "do { count += x&1; x >>= 1; } while(x);"
+   ],
+   "correct": 3,
+   "explanation": "The branch occurs after the body; population count accumulates low bits.",
+   "source": "Assembly II supplement · Loops, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-002",
+   "lecture": 12,
+   "section": "Loop shapes and reverse engineering",
+   "kind": "application",
+   "question": "In dw_loop, x begins 2; y=x*x; n=2*x. The bottom-tested body adds y+1 to x and decrements n, repeating while n>0. What is returned?",
+   "options": [
+    "22",
+    "18",
+    "10",
+    "4"
+   ],
+   "correct": 0,
+   "explanation": "Initial y=4, n=4; add 5 four times to 2.",
+   "source": "Assembly II supplement · Loops, source PDF p. 2 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-003",
+   "lecture": 12,
+   "section": "Loop shapes and reverse engineering",
+   "kind": "application",
+   "question": "If p=&x, why may compiled code combine x+=y; (*p)++; into one lea rather than use a memory load?",
+   "options": [
+    "Dereferencing p changes y rather than x.",
+    "C requires x to be stored on the stack.",
+    "The compiler knows p aliases x and can keep x in a register.",
+    "lea always reads pointer targets."
+   ],
+   "correct": 2,
+   "explanation": "Known aliases can be optimized while preserving behavior.",
+   "source": "Assembly II supplement · Loops, source PDF p. 2 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-004",
+   "lecture": 12,
+   "section": "Loop shapes and reverse engineering",
+   "kind": "recall",
+   "question": "What is the purpose of the initial jump in a jump-to-middle while-loop translation?",
+   "options": [
+    "Reach the test before the first body, allowing zero iterations.",
+    "Always execute the body once.",
+    "Push a return address for recursion.",
+    "Skip the test on every iteration."
+   ],
+   "correct": 0,
+   "explanation": "The body may be placed earlier in machine-code order than the test.",
+   "source": "Assembly II supplement · Loops, source PDF p. 3-4 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-005",
+   "lecture": 12,
+   "section": "Loop shapes and reverse engineering",
+   "kind": "application",
+   "question": "Unsigned popcount using a top-tested while loop receives x=0. How many body executions occur?",
+   "options": [
+    "1",
+    "Undefined",
+    "64",
+    "0"
+   ],
+   "correct": 3,
+   "explanation": "The initial test is false; the do-while version would execute once.",
+   "source": "Assembly II supplement · Loops, source PDF p. 4 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-006",
+   "lecture": 12,
+   "section": "Loop shapes and reverse engineering",
+   "kind": "application",
+   "question": "A loop starts result=1, then while(a<b) multiplies result by a+b and increments a. For a=2,b=4 what is returned?",
+   "options": [
+    "42",
+    "24",
+    "6",
+    "1"
+   ],
+   "correct": 0,
+   "explanation": "Multiply by 6 then 7; stop at a=4.",
+   "source": "Assembly II supplement · Loops, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-007",
+   "lecture": 12,
+   "section": "Loop shapes and reverse engineering",
+   "kind": "application",
+   "question": "For result=1; while(a<b){result*=a+b; a++;}, what is returned when a=b=4?",
+   "options": [
+    "8",
+    "16",
+    "1",
+    "0"
+   ],
+   "correct": 2,
+   "explanation": "The initial condition is false, so the identity value remains.",
+   "source": "Assembly II supplement · Loops, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-008",
+   "lecture": 12,
+   "section": "Loop shapes and reverse engineering",
+   "kind": "application",
+   "question": "Which parameter changes in subq %rdi,%rsi when a is in rdi and b in rsi?",
+   "options": [
+    "a becomes b−a",
+    "Both become a−b",
+    "b becomes b−a",
+    "a becomes a−b"
+   ],
+   "correct": 2,
+   "explanation": "AT&T arithmetic modifies the second operand.",
+   "source": "Assembly II supplement · Loops, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-009",
+   "lecture": 12,
+   "section": "Loop shapes and reverse engineering",
+   "kind": "application",
+   "question": "A guarded loop starts result=b; while(b>0){result*=a; b-=a;} For a=2,b=5, what is result?",
+   "options": [
+    "10",
+    "80",
+    "20",
+    "40"
+   ],
+   "correct": 3,
+   "explanation": "b goes 5,3,1,−1; result goes 5,10,20,40.",
+   "source": "Assembly II supplement · Loops, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-010",
+   "lecture": 12,
+   "section": "Loop shapes and reverse engineering",
+   "kind": "list",
+   "question": "What are the four logical components of a typical for loop?",
+   "options": [
+    "Body, return, call, prologue",
+    "Load, store, compare, cache miss",
+    "Initialization, condition, body, update",
+    "Initialization, link, allocate, free"
+   ],
+   "correct": 2,
+   "explanation": "Initialize once, test before each body, update after each completed body.",
+   "source": "Assembly II supplement · Loops, source PDF p. 7 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-011",
+   "lecture": 12,
+   "section": "Loop shapes and reverse engineering",
+   "kind": "application",
+   "question": "A 64-iteration loop shifts result left, ORs in x&1, shifts unsigned x right, and decrements an independent counter. What does it compute?",
+   "options": [
+    "Unsigned x multiplied by 64",
+    "Population count only",
+    "The reversal of all 64 input bits",
+    "A zero-filled result for every input"
+   ],
+   "correct": 2,
+   "explanation": "Each low input bit becomes a high-to-low output bit.",
+   "source": "Assembly II supplement · Loops, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-012",
+   "lecture": 12,
+   "section": "Loop shapes and reverse engineering",
+   "kind": "application",
+   "question": "The bit-reversal loop shifts x, then subq $1,%rdx, then jne .Loop. Which value controls repetition?",
+   "options": [
+    "The shifted input in rdi",
+    "The low bit in rcx",
+    "The accumulated result in rax",
+    "The counter in rdx"
+   ],
+   "correct": 3,
+   "explanation": "subq is the last flag writer, and ZF reflects whether the counter reached zero.",
+   "source": "Assembly II supplement · Loops, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-013",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long r=1; long a=1, b=4; while(a<b){r*=a+b; a++;} What is r?",
+   "options": [
+    "210",
+    "211",
+    "209",
+    "30"
+   ],
+   "correct": 0,
+   "explanation": "The three factors are 5, 6, 7; product 210.",
+   "source": "Assembly II supplement · Loops, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-014",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long r=1; long a=2, b=5; while(a<b){r*=a+b; a++;} What is r?",
+   "options": [
+    "56",
+    "503",
+    "504",
+    "506"
+   ],
+   "correct": 2,
+   "explanation": "The three factors are 7, 8, 9; product 504.",
+   "source": "Assembly II supplement · Loops, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-015",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long r=1; long a=3, b=6; while(a<b){r*=a+b; a++;} What is r?",
+   "options": [
+    "990",
+    "90",
+    "993",
+    "989"
+   ],
+   "correct": 0,
+   "explanation": "The three factors are 9, 10, 11; product 990.",
+   "source": "Assembly II supplement · Loops, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-016",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long r=1; long a=4, b=7; while(a<b){r*=a+b; a++;} What is r?",
+   "options": [
+    "132",
+    "1715",
+    "1720",
+    "1716"
+   ],
+   "correct": 3,
+   "explanation": "The three factors are 11, 12, 13; product 1716.",
+   "source": "Assembly II supplement · Loops, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-017",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long r=1; long a=5, b=8; while(a<b){r*=a+b; a++;} What is r?",
+   "options": [
+    "2730",
+    "2735",
+    "2729",
+    "182"
+   ],
+   "correct": 0,
+   "explanation": "The three factors are 13, 14, 15; product 2730.",
+   "source": "Assembly II supplement · Loops, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-018",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long r=1; long a=6, b=9; while(a<b){r*=a+b; a++;} What is r?",
+   "options": [
+    "240",
+    "4079",
+    "4080",
+    "4086"
+   ],
+   "correct": 2,
+   "explanation": "The three factors are 15, 16, 17; product 4080.",
+   "source": "Assembly II supplement · Loops, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-019",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long r=1; long a=7, b=10; while(a<b){r*=a+b; a++;} What is r?",
+   "options": [
+    "5814",
+    "306",
+    "5821",
+    "5813"
+   ],
+   "correct": 0,
+   "explanation": "The three factors are 17, 18, 19; product 5814.",
+   "source": "Assembly II supplement · Loops, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-020",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long r=1; long a=8, b=11; while(a<b){r*=a+b; a++;} What is r?",
+   "options": [
+    "7988",
+    "380",
+    "7980",
+    "7979"
+   ],
+   "correct": 2,
+   "explanation": "The three factors are 19, 20, 21; product 7980.",
+   "source": "Assembly II supplement · Loops, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-021",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long r=1; long a=9, b=12; while(a<b){r*=a+b; a++;} What is r?",
+   "options": [
+    "10625",
+    "10626",
+    "462",
+    "10635"
+   ],
+   "correct": 1,
+   "explanation": "The three factors are 21, 22, 23; product 10626.",
+   "source": "Assembly II supplement · Loops, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-022",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long a=2, b=3, r=b; while(b>0){r*=a; b-=a;} What is the final pair (r,b)?",
+   "options": [
+    "12, -1",
+    "12, 1",
+    "24, -3",
+    "6, 1"
+   ],
+   "correct": 0,
+   "explanation": "The loop runs 2 times; multiply r by 2 each time and subtract 2 from b, leaving b=-1.",
+   "source": "Assembly II supplement · Loops, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-023",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long a=3, b=4, r=b; while(b>0){r*=a; b-=a;} What is the final pair (r,b)?",
+   "options": [
+    "12, 1",
+    "108, -5",
+    "36, 1",
+    "36, -2"
+   ],
+   "correct": 3,
+   "explanation": "The loop runs 2 times; multiply r by 3 each time and subtract 3 from b, leaving b=-2.",
+   "source": "Assembly II supplement · Loops, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-024",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long a=4, b=5, r=b; while(b>0){r*=a; b-=a;} What is the final pair (r,b)?",
+   "options": [
+    "80, 1",
+    "20, 1",
+    "80, -3",
+    "320, -7"
+   ],
+   "correct": 2,
+   "explanation": "The loop runs 2 times; multiply r by 4 each time and subtract 4 from b, leaving b=-3.",
+   "source": "Assembly II supplement · Loops, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-025",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long a=2, b=6, r=b; while(b>0){r*=a; b-=a;} What is the final pair (r,b)?",
+   "options": [
+    "24, 2",
+    "96, -2",
+    "48, 0",
+    "48, 2"
+   ],
+   "correct": 2,
+   "explanation": "The loop runs 3 times; multiply r by 2 each time and subtract 2 from b, leaving b=0.",
+   "source": "Assembly II supplement · Loops, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-026",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long a=3, b=7, r=b; while(b>0){r*=a; b-=a;} What is the final pair (r,b)?",
+   "options": [
+    "189, -2",
+    "189, 1",
+    "567, -5",
+    "63, 1"
+   ],
+   "correct": 0,
+   "explanation": "The loop runs 3 times; multiply r by 3 each time and subtract 3 from b, leaving b=-2.",
+   "source": "Assembly II supplement · Loops, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-027",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long a=4, b=8, r=b; while(b>0){r*=a; b-=a;} What is the final pair (r,b)?",
+   "options": [
+    "32, 4",
+    "512, -4",
+    "128, 4",
+    "128, 0"
+   ],
+   "correct": 3,
+   "explanation": "The loop runs 2 times; multiply r by 4 each time and subtract 4 from b, leaving b=0.",
+   "source": "Assembly II supplement · Loops, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-028",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long a=2, b=9, r=b; while(b>0){r*=a; b-=a;} What is the final pair (r,b)?",
+   "options": [
+    "288, 1",
+    "144, 1",
+    "288, -1",
+    "576, -3"
+   ],
+   "correct": 2,
+   "explanation": "The loop runs 5 times; multiply r by 2 each time and subtract 2 from b, leaving b=-1.",
+   "source": "Assembly II supplement · Loops, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-029",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long a=3, b=10, r=b; while(b>0){r*=a; b-=a;} What is the final pair (r,b)?",
+   "options": [
+    "2430, -5",
+    "810, -2",
+    "270, 1",
+    "810, 1"
+   ],
+   "correct": 1,
+   "explanation": "The loop runs 4 times; multiply r by 3 each time and subtract 3 from b, leaving b=-2.",
+   "source": "Assembly II supplement · Loops, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-030",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long a=4, b=11, r=b; while(b>0){r*=a; b-=a;} What is the final pair (r,b)?",
+   "options": [
+    "176, 3",
+    "2816, -5",
+    "704, 3",
+    "704, -1"
+   ],
+   "correct": 3,
+   "explanation": "The loop runs 3 times; multiply r by 4 each time and subtract 4 from b, leaving b=-1.",
+   "source": "Assembly II supplement · Loops, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-031",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long a=2, b=12, r=b; while(b>0){r*=a; b-=a;} What is the final pair (r,b)?",
+   "options": [
+    "768, 0",
+    "1536, -2",
+    "768, 2",
+    "384, 2"
+   ],
+   "correct": 0,
+   "explanation": "The loop runs 6 times; multiply r by 2 each time and subtract 2 from b, leaving b=0.",
+   "source": "Assembly II supplement · Loops, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-032",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long a=3, b=13, r=b; while(b>0){r*=a; b-=a;} What is the final pair (r,b)?",
+   "options": [
+    "9477, -5",
+    "3159, -2",
+    "1053, 1",
+    "3159, 1"
+   ],
+   "correct": 1,
+   "explanation": "The loop runs 5 times; multiply r by 3 each time and subtract 3 from b, leaving b=-2.",
+   "source": "Assembly II supplement · Loops, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 51–52"
+  },
+  {
+   "id": "U12-033",
+   "lecture": 12,
+   "section": "Loop execution drills",
+   "kind": "application",
+   "question": "long a=4, b=14, r=b; while(b>0){r*=a; b-=a;} What is the final pair (r,b)?",
+   "options": [
+    "3584, 2",
+    "896, 2",
+    "3584, -2",
+    "14336, -6"
+   ],
+   "correct": 2,
+   "explanation": "The loop runs 4 times; multiply r by 4 each time and subtract 4 from b, leaving b=-2.",
+   "source": "Assembly II supplement · Loops, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 51–52"
+  }
+ ]
+}

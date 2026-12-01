@@ -1,0 +1,775 @@
+{
+  "code": "CSCI 2122",
+  "title": "Systems Programming · Final exam review",
+  "expectedCount": 913,
+  "totalPages": 335,
+  "lectures": [
+    {
+      "lecture": 1,
+      "title": "Lecture 3 · Pointers and strings",
+      "pages": 19,
+      "workbookPages": "20–22",
+      "count": 47,
+      "kinds": {
+        "recall": 4,
+        "application": 39,
+        "list": 4
+      },
+      "uncovered": [],
+      "topics": [
+        "Addresses, aliases and pointer types",
+        "Arrays, strings and input",
+        "Pointer tracing and string sizes",
+        "C declarations and strings"
+      ],
+      "walkthroughs": [
+        {
+          "id": "address",
+          "title": "Follow one pointer",
+          "source": "Lecture 3 pp. 4–9"
+        },
+        {
+          "id": "aliases",
+          "title": "Rebind one alias",
+          "source": "Lecture 3 p. 9"
+        },
+        {
+          "id": "arrays",
+          "title": "Index an array",
+          "source": "Lecture 3 and Arrays pp. 3–8"
+        },
+        {
+          "id": "strings",
+          "title": "Find the end of a string",
+          "source": "Lecture 3 p. 17"
+        },
+        {
+          "id": "line-buffer",
+          "title": "Keep input between reads",
+          "source": "Lecture 3 pp. 17–19"
+        },
+        {
+          "id": "rmdup",
+          "title": "Keep the first occurrence of a line",
+          "source": "Lecture 3 p. 19"
+        }
+      ]
+    },
+    {
+      "lecture": 2,
+      "title": "Lecture 4 · Pointers and bit operations",
+      "pages": 17,
+      "workbookPages": "23–25",
+      "count": 52,
+      "kinds": {
+        "recall": 4,
+        "application": 45,
+        "list": 3
+      },
+      "uncovered": [],
+      "topics": [
+        "Bitwise operations and masks",
+        "Bitwise calculations",
+        "Pointers, bitwise and logical operations"
+      ],
+      "walkthroughs": [
+        {
+          "id": "address",
+          "title": "Follow one pointer",
+          "source": "Lecture 3 pp. 4–9"
+        },
+        {
+          "id": "arrays",
+          "title": "Index an array",
+          "source": "Lecture 3 and Arrays pp. 3–8"
+        },
+        {
+          "id": "shift",
+          "title": "Move a bit into position",
+          "source": "Lecture 4 pp. 7–8"
+        },
+        {
+          "id": "mask",
+          "title": "Select a bit with a mask",
+          "source": "Lecture 4 pp. 12–16"
+        },
+        {
+          "id": "modify",
+          "title": "Update one bit without disturbing its neighbors",
+          "source": "Lecture 6 pp. 15–18"
+        }
+      ]
+    },
+    {
+      "lecture": 3,
+      "title": "Lecture 5 · Integer manipulation",
+      "pages": 31,
+      "workbookPages": "26–29",
+      "count": 96,
+      "kinds": {
+        "recall": 8,
+        "application": 81,
+        "list": 7
+      },
+      "uncovered": [],
+      "topics": [
+        "Width, signedness and representation",
+        "Signed fields, casts and packing",
+        "Integer widths, promotions and bitfields"
+      ],
+      "walkthroughs": [
+        {
+          "id": "bits",
+          "title": "Read the width of a bit pattern",
+          "source": "Lecture 5 pp. 3–9"
+        },
+        {
+          "id": "signed",
+          "title": "Give the top bit a negative weight",
+          "source": "Lecture 5 pp. 4–9"
+        },
+        {
+          "id": "convert",
+          "title": "Widen or narrow a value",
+          "source": "Lecture 5 pp. 10–12"
+        },
+        {
+          "id": "promotions",
+          "title": "Choose the comparison type",
+          "source": "Lecture 5 p. 18"
+        },
+        {
+          "id": "unsigned-loop",
+          "title": "Test an empty unsigned range",
+          "source": "Lecture 5 p. 19"
+        },
+        {
+          "id": "cursor",
+          "title": "Read a field across a byte boundary",
+          "source": "Lecture 5 pp. 24–28"
+        },
+        {
+          "id": "pack",
+          "title": "Find the shortest signed field",
+          "source": "Lecture 5 pp. 29–31"
+        }
+      ]
+    },
+    {
+      "lecture": 4,
+      "title": "Lecture 6 · Bit manipulation",
+      "pages": 19,
+      "workbookPages": "30–32",
+      "count": 74,
+      "kinds": {
+        "recall": 3,
+        "application": 68,
+        "list": 3
+      },
+      "uncovered": [],
+      "topics": [
+        "Bitmaps and bitstream indexing",
+        "Byte indexing and cross-byte fields",
+        "Packed fields and masks"
+      ],
+      "walkthroughs": [
+        {
+          "id": "mask",
+          "title": "Select a bit with a mask",
+          "source": "Lecture 4 pp. 12–16"
+        },
+        {
+          "id": "modify",
+          "title": "Update one bit without disturbing its neighbors",
+          "source": "Lecture 6 pp. 15–18"
+        },
+        {
+          "id": "bit-order",
+          "title": "Locate a global bit in either order",
+          "source": "Lecture 6 pp. 9–16"
+        },
+        {
+          "id": "cursor",
+          "title": "Read a field across a byte boundary",
+          "source": "Lecture 5 pp. 24–28"
+        },
+        {
+          "id": "length-field",
+          "title": "Read a length-prefixed record",
+          "source": "Bitstream practice"
+        }
+      ]
+    },
+    {
+      "lecture": 5,
+      "title": "Lecture 7 · Program organization",
+      "pages": 21,
+      "workbookPages": "33–35",
+      "count": 25,
+      "kinds": {
+        "recall": 6,
+        "application": 13,
+        "list": 6
+      },
+      "uncovered": [],
+      "topics": [
+        "Modules, linkage and headers",
+        "Build dependencies and opaque stacks",
+        "Build stages and module boundaries"
+      ],
+      "walkthroughs": [
+        {
+          "id": "build",
+          "title": "Follow one source file through a build",
+          "source": "Lecture 7 pp. 3–6"
+        },
+        {
+          "id": "interface",
+          "title": "Expose declarations and hide helpers",
+          "source": "Lecture 7 pp. 6–11"
+        },
+        {
+          "id": "handle",
+          "title": "Use an opaque handle for each stack",
+          "source": "Lecture 7 pp. 16–18 and void-pointer handout"
+        },
+        {
+          "id": "make",
+          "title": "Follow a changed prerequisite",
+          "source": "Makefiles handout pp. 1–2"
+        }
+      ]
+    },
+    {
+      "lecture": 6,
+      "title": "Lecture 7 handout · Makefiles",
+      "pages": 3,
+      "workbookPages": "36–36",
+      "count": 24,
+      "kinds": {
+        "recall": 3,
+        "application": 19,
+        "list": 2
+      },
+      "uncovered": [],
+      "topics": [
+        "Makefiles and build commands",
+        "Dependency rebuild drills",
+        "Make variables"
+      ],
+      "walkthroughs": [
+        {
+          "id": "build",
+          "title": "Follow one source file through a build",
+          "source": "Lecture 7 pp. 3–6"
+        },
+        {
+          "id": "make",
+          "title": "Follow a changed prerequisite",
+          "source": "Makefiles handout pp. 1–2"
+        }
+      ]
+    },
+    {
+      "lecture": 7,
+      "title": "Lecture 7 handout · Information hiding",
+      "pages": 1,
+      "workbookPages": "37–37",
+      "count": 7,
+      "kinds": {
+        "recall": 1,
+        "application": 5,
+        "list": 1
+      },
+      "uncovered": [],
+      "topics": [
+        "Information hiding and opaque pointers",
+        "Opaque types"
+      ],
+      "walkthroughs": [
+        {
+          "id": "interface",
+          "title": "Expose declarations and hide helpers",
+          "source": "Lecture 7 pp. 6–11"
+        },
+        {
+          "id": "handle",
+          "title": "Use an opaque handle for each stack",
+          "source": "Lecture 7 pp. 16–18 and void-pointer handout"
+        }
+      ]
+    },
+    {
+      "lecture": 8,
+      "title": "Lecture 8 · Memory management",
+      "pages": 15,
+      "workbookPages": "38–39",
+      "count": 41,
+      "kinds": {
+        "recall": 2,
+        "application": 35,
+        "list": 4
+      },
+      "uncovered": [],
+      "topics": [
+        "Storage duration and allocation",
+        "Allocation and pair-count calculations",
+        "Allocation safety"
+      ],
+      "walkthroughs": [
+        {
+          "id": "struct",
+          "title": "Group fields into a struct",
+          "source": "Lecture 8 and Structs p. 3"
+        },
+        {
+          "id": "lifetime",
+          "title": "Track how long an object exists",
+          "source": "Lecture 8 pp. 9–12"
+        },
+        {
+          "id": "allocate",
+          "title": "Allocate the right number of bytes",
+          "source": "Lecture 8 pp. 10–15"
+        },
+        {
+          "id": "closest",
+          "title": "Visit each possible pair once",
+          "source": "Lecture 8 p. 15"
+        }
+      ]
+    },
+    {
+      "lecture": 9,
+      "title": "Lecture 10 · Linked lists",
+      "pages": 17,
+      "workbookPages": "40–42",
+      "count": 32,
+      "kinds": {
+        "recall": 1,
+        "application": 27,
+        "list": 4
+      },
+      "uncovered": [],
+      "topics": [
+        "Doubly linked lists and traversal",
+        "List mutation drills",
+        "List API and complexity"
+      ],
+      "walkthroughs": [
+        {
+          "id": "list",
+          "title": "Draw a list and its endpoints",
+          "source": "Linked lists pp. 3–6"
+        },
+        {
+          "id": "insert",
+          "title": "Insert without losing a neighbor",
+          "source": "Linked lists pp. 4, 11–13"
+        },
+        {
+          "id": "unlink",
+          "title": "Unlink a node at any position",
+          "source": "Linked lists p. 5"
+        },
+        {
+          "id": "ownership",
+          "title": "Release each owned object once",
+          "source": "Linked lists pp. 15–17"
+        },
+        {
+          "id": "list-rmdup",
+          "title": "Store distinct lines in owned nodes",
+          "source": "Linked lists p. 15"
+        }
+      ]
+    },
+    {
+      "lecture": 10,
+      "title": "Assembly I · Registers and addressing",
+      "pages": 36,
+      "workbookPages": "43–47",
+      "count": 68,
+      "kinds": {
+        "recall": 4,
+        "application": 56,
+        "list": 8
+      },
+      "uncovered": [],
+      "topics": [
+        "Machine state, operands and registers",
+        "Effective addresses and arithmetic",
+        "Address calculation and register traces",
+        "ISA and operands"
+      ],
+      "walkthroughs": [
+        {
+          "id": "operands",
+          "title": "Recall what an operand names",
+          "source": "Assembly I pp. 15–24"
+        },
+        {
+          "id": "lea",
+          "title": "Recall the address calculation",
+          "source": "Assembly I pp. 30–33"
+        }
+      ]
+    },
+    {
+      "lecture": 11,
+      "title": "Assembly II · Control flow",
+      "pages": 21,
+      "workbookPages": "48–50",
+      "count": 64,
+      "kinds": {
+        "recall": 3,
+        "application": 57,
+        "list": 4
+      },
+      "uncovered": [],
+      "topics": [
+        "Conditional flags and comparisons",
+        "Loop control",
+        "Flag and branch calculations",
+        "Conditional flags"
+      ],
+      "walkthroughs": [
+        {
+          "id": "flags",
+          "title": "Recall the last flag writer",
+          "source": "Assembly II pp. 5–12"
+        },
+        {
+          "id": "loop-recall",
+          "title": "Recall the loop’s entry test",
+          "source": "Loops pp. 5–8"
+        }
+      ]
+    },
+    {
+      "lecture": 12,
+      "title": "Assembly II supplement · Loops",
+      "pages": 8,
+      "workbookPages": "51–52",
+      "count": 36,
+      "kinds": {
+        "recall": 1,
+        "application": 33,
+        "list": 2
+      },
+      "uncovered": [],
+      "topics": [
+        "Loop shapes and reverse engineering",
+        "Loop execution drills",
+        "Loop recognition"
+      ],
+      "walkthroughs": [
+        {
+          "id": "loop-recall",
+          "title": "Recall the loop’s entry test",
+          "source": "Loops pp. 5–8"
+        }
+      ]
+    },
+    {
+      "lecture": 13,
+      "title": "Lecture 12 · Procedures",
+      "pages": 23,
+      "workbookPages": "53–55",
+      "count": 48,
+      "kinds": {
+        "recall": 5,
+        "application": 37,
+        "list": 6
+      },
+      "uncovered": [],
+      "topics": [
+        "Calling conventions and stack frames",
+        "Recursion and activation records",
+        "Stack and recursive-call tracing",
+        "Calling convention details"
+      ],
+      "walkthroughs": [
+        {
+          "id": "call",
+          "title": "Recall the return address",
+          "source": "Procedures pp. 4–12"
+        },
+        {
+          "id": "frames",
+          "title": "Count active calls",
+          "source": "Procedures p. 23"
+        }
+      ]
+    },
+    {
+      "lecture": 14,
+      "title": "Lecture 13 · Machine data and arrays",
+      "pages": 20,
+      "workbookPages": "56–58",
+      "count": 65,
+      "kinds": {
+        "recall": 2,
+        "application": 60,
+        "list": 3
+      },
+      "uncovered": [],
+      "topics": [
+        "Arrays and address calculation",
+        "Row pointers versus inline rows",
+        "Row-major address drills",
+        "Array representations"
+      ],
+      "walkthroughs": [
+        {
+          "id": "arrays",
+          "title": "Index an array",
+          "source": "Lecture 3 and Arrays pp. 3–8"
+        },
+        {
+          "id": "bounds",
+          "title": "Decide whether an element exists",
+          "source": "Arrays pp. 8, 15"
+        },
+        {
+          "id": "parameter-size",
+          "title": "Pass the length with an array",
+          "source": "Arrays p. 8"
+        },
+        {
+          "id": "rows",
+          "title": "Recover a row width from a stride",
+          "source": "Arrays pp. 10–15"
+        },
+        {
+          "id": "row-pointers",
+          "title": "Trace a pointer table",
+          "source": "Arrays pp. 16–19"
+        }
+      ]
+    },
+    {
+      "lecture": 15,
+      "title": "Lecture 14 · Machine data and structs",
+      "pages": 25,
+      "workbookPages": "59–62",
+      "count": 54,
+      "kinds": {
+        "recall": 3,
+        "application": 47,
+        "list": 4
+      },
+      "uncovered": [],
+      "topics": [
+        "Structs and machine layout",
+        "Alignment, padding and offsets",
+        "Struct layout calculations",
+        "Struct layout"
+      ],
+      "walkthroughs": [
+        {
+          "id": "struct",
+          "title": "Group fields into a struct",
+          "source": "Lecture 8 and Structs p. 3"
+        },
+        {
+          "id": "padding",
+          "title": "Place one struct field at a time",
+          "source": "Structs pp. 14–21"
+        },
+        {
+          "id": "offset-list",
+          "title": "Recover a list operation from offsets",
+          "source": "Structs pp. 22–25"
+        }
+      ]
+    },
+    {
+      "lecture": 16,
+      "title": "Handout · Inline assembly",
+      "pages": 8,
+      "workbookPages": "63–64",
+      "count": 29,
+      "kinds": {
+        "recall": 4,
+        "application": 22,
+        "list": 3
+      },
+      "uncovered": [],
+      "topics": [
+        "Extended asm operands and clobbers",
+        "Timestamp counter",
+        "Inline operand and counter drills",
+        "Extended assembly contract"
+      ],
+      "walkthroughs": [
+        {
+          "id": "inline",
+          "title": "Recall the compiler’s operand contract",
+          "source": "Inline assembly pp. 1–5"
+        },
+        {
+          "id": "counter",
+          "title": "Recall how two halves form a timestamp",
+          "source": "Inline assembly pp. 7–8"
+        }
+      ]
+    },
+    {
+      "lecture": 17,
+      "title": "Lecture 15 · Memory and locality",
+      "pages": 30,
+      "workbookPages": "65–68",
+      "count": 60,
+      "kinds": {
+        "recall": 10,
+        "application": 42,
+        "list": 8
+      },
+      "uncovered": [],
+      "topics": [
+        "Memory hierarchy and storage",
+        "Locality and cache performance",
+        "Stride and memory-time calculations",
+        "Memory technologies and performance"
+      ],
+      "walkthroughs": [
+        {
+          "id": "hierarchy",
+          "title": "Follow a block into cache",
+          "source": "Cache I pp. 5–16"
+        },
+        {
+          "id": "locality",
+          "title": "Rank loops by their inner stride",
+          "source": "Cache I pp. 16–21 and locality handout"
+        },
+        {
+          "id": "misses",
+          "title": "Classify a miss using a comparison cache",
+          "source": "Cache I p. 27 and Cache II p. 11"
+        },
+        {
+          "id": "amat",
+          "title": "Average the cost per memory reference",
+          "source": "Cache I pp. 28–29"
+        },
+        {
+          "id": "cpi",
+          "title": "Compare costs per instruction",
+          "source": "Cache I p. 30"
+        }
+      ]
+    },
+    {
+      "lecture": 18,
+      "title": "Lecture 15 handout · Locality exercise",
+      "pages": 1,
+      "workbookPages": "69–69",
+      "count": 15,
+      "kinds": {
+        "recall": 1,
+        "application": 13,
+        "list": 1
+      },
+      "uncovered": [],
+      "topics": [
+        "Struct-array locality exercise",
+        "Locality trace variants",
+        "Locality reasoning"
+      ],
+      "walkthroughs": [
+        {
+          "id": "locality",
+          "title": "Rank loops by their inner stride",
+          "source": "Cache I pp. 16–21 and locality handout"
+        }
+      ]
+    },
+    {
+      "lecture": 19,
+      "title": "Lecture 16 · Cache organization",
+      "pages": 20,
+      "workbookPages": "70–72",
+      "count": 76,
+      "kinds": {
+        "recall": 5,
+        "application": 65,
+        "list": 6
+      },
+      "uncovered": [],
+      "topics": [
+        "Cache geometry and address decoding",
+        "Associativity, replacement and writes",
+        "Address decomposition and cache traces",
+        "Mapping, capacity and writes"
+      ],
+      "walkthroughs": [
+        {
+          "id": "geometry",
+          "title": "Decide which bytes share a line",
+          "source": "Cache II pp. 3–4"
+        },
+        {
+          "id": "decode",
+          "title": "Split an address into tag, set and offset",
+          "source": "Cache II pp. 3–8"
+        },
+        {
+          "id": "direct",
+          "title": "Simulate a cold direct-mapped cache",
+          "source": "Cache II pp. 8–9"
+        },
+        {
+          "id": "ways",
+          "title": "Repeat the trace with two ways",
+          "source": "Cache II p. 16"
+        },
+        {
+          "id": "misses",
+          "title": "Classify a miss using a comparison cache",
+          "source": "Cache I p. 27 and Cache II p. 11"
+        },
+        {
+          "id": "writes",
+          "title": "Follow a store on a hit or miss",
+          "source": "Cache II p. 19"
+        },
+        {
+          "id": "locality",
+          "title": "Rank loops by their inner stride",
+          "source": "Cache I pp. 16–21 and locality handout"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Scope: our earlier CSCI 2122 Exam Workbook (73 pages; workbook pp. 19–72 review all 335 physical source pages across 19 lecture PDFs and handouts), CSCI 2122 Slide Audit, and the published Systems Lab walkthroughs. The original PDFs were not all independently reopened in this session; this bank is a new review based on the recovered prior walkthrough and audit.",
+    "All 335 source-page numbers appear in at least one question's source range. Ranges can cover related concepts; this traceability check does not prove every detail or official exam weighting is covered.",
+    "Course model: C99 ordinary C; GNU extended asm; Timberlea Linux x86-64 System V AMD64 ABI, AT&T source–destination order, 8-bit bytes, 4-byte int, 8-byte long and pointer unless a question states otherwise. Signed narrowing, plain char signedness and ABI layout are implementation-dependent. Windows calling conventions differ.",
+    "Earlier slide-audit distinctions are incorporated: pointer arithmetic and lifetime, signed versus unsigned widths, shift counts, mask precedence/write-back, function prototypes, Makefile rules, x86 instruction length, LEA versus MOV, register writes, branch/loop order, factorial at zero, array bounds, inline-asm constraints, cache geometry, and CPI versus AMAT units.",
+    "The bank includes authored conceptual and scenario questions plus computed numerical variants. Some variants intentionally repeat a skill with changed values. The 19 sections link to the original walkthrough lessons rather than duplicating their contents. No official exam key or weighting was supplied."
+  ],
+  "foundations": [
+    {
+      "id": "objects",
+      "title": "Start with a value",
+      "source": "Course model"
+    },
+    {
+      "id": "decisions",
+      "title": "Follow an if",
+      "source": "C foundations"
+    },
+    {
+      "id": "loops",
+      "title": "Trace a loop",
+      "source": "C foundations"
+    },
+    {
+      "id": "functions",
+      "title": "Pass a value to a function",
+      "source": "C foundations"
+    }
+  ]
+}

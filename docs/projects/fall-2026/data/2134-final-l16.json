@@ -1,0 +1,1109 @@
+{
+ "lecture": 16,
+ "questions": [
+  {
+   "id": "L16-001",
+   "lecture": 16,
+   "section": "Design goals, complexity and quality",
+   "kind": "recall",
+   "question": "Which description best fits Satisfy requirements?",
+   "options": [
+    "The design must support what the software is supposed to do.",
+    "Manage inherent complexity through abstraction, decomposition and encapsulation rather than expecting to eliminate it.",
+    "Accommodate changes in requirements with minimal corresponding implementation changes.",
+    "Make the design understandable and readable so changes can be made safely over time."
+   ],
+   "correct": 0,
+   "explanation": "Satisfy requirements: The design must support what the software is supposed to do.",
+   "source": "Lecture 16, PDF page(s) 4"
+  },
+  {
+   "id": "L16-002",
+   "lecture": 16,
+   "section": "Design goals, complexity and quality",
+   "kind": "application",
+   "question": "A beautiful architecture omits a required accessibility feature. Which fundamental goal has it missed?",
+   "options": [
+    "Maintainability",
+    "Satisfy requirements",
+    "Minimize complexity",
+    "Flexibility"
+   ],
+   "correct": 1,
+   "explanation": "Satisfy requirements: The design must support what the software is supposed to do.",
+   "source": "Lecture 16, PDF page(s) 4"
+  },
+  {
+   "id": "L16-003",
+   "lecture": 16,
+   "section": "Design goals, complexity and quality",
+   "kind": "recall",
+   "question": "Which description best fits Minimize complexity?",
+   "options": [
+    "Make the design understandable and readable so changes can be made safely over time.",
+    "Focus on essential operations and concepts rather than detailed implementation.",
+    "Manage inherent complexity through abstraction, decomposition and encapsulation rather than expecting to eliminate it.",
+    "Accommodate changes in requirements with minimal corresponding implementation changes."
+   ],
+   "correct": 2,
+   "explanation": "Minimize complexity: Manage inherent complexity through abstraction, decomposition and encapsulation rather than expecting to eliminate it.",
+   "source": "Lecture 16, PDF page(s) 4-5"
+  },
+  {
+   "id": "L16-004",
+   "lecture": 16,
+   "section": "Design goals, complexity and quality",
+   "kind": "application",
+   "question": "A system models a complicated real-world domain, so developers separate it into simpler parts. Which goal is directly targeted?",
+   "options": [
+    "Flexibility",
+    "Maintainability",
+    "Abstraction",
+    "Minimize complexity"
+   ],
+   "correct": 3,
+   "explanation": "Minimize complexity: Manage inherent complexity through abstraction, decomposition and encapsulation rather than expecting to eliminate it.",
+   "source": "Lecture 16, PDF page(s) 4-5"
+  },
+  {
+   "id": "L16-005",
+   "lecture": 16,
+   "section": "Design goals, complexity and quality",
+   "kind": "recall",
+   "question": "Which description best fits Flexibility?",
+   "options": [
+    "Accommodate changes in requirements with minimal corresponding implementation changes.",
+    "Make the design understandable and readable so changes can be made safely over time.",
+    "Focus on essential operations and concepts rather than detailed implementation.",
+    "Divide a complex problem or system into smaller, manageable parts."
+   ],
+   "correct": 0,
+   "explanation": "Flexibility: Accommodate changes in requirements with minimal corresponding implementation changes.",
+   "source": "Lecture 16, PDF page(s) 4,7"
+  },
+  {
+   "id": "L16-006",
+   "lecture": 16,
+   "section": "Design goals, complexity and quality",
+   "kind": "application",
+   "question": "A design makes adding a new supported data format straightforward without rewriting unrelated modules. Which goal is illustrated?",
+   "options": [
+    "Decomposition",
+    "Flexibility",
+    "Maintainability",
+    "Abstraction"
+   ],
+   "correct": 1,
+   "explanation": "Flexibility: Accommodate changes in requirements with minimal corresponding implementation changes.",
+   "source": "Lecture 16, PDF page(s) 4,7"
+  },
+  {
+   "id": "L16-007",
+   "lecture": 16,
+   "section": "Design goals, complexity and quality",
+   "kind": "recall",
+   "question": "Which description best fits Maintainability?",
+   "options": [
+    "Divide a complex problem or system into smaller, manageable parts.",
+    "Restrict access to implementation details so internal complexity is hidden behind an interface.",
+    "Make the design understandable and readable so changes can be made safely over time.",
+    "Focus on essential operations and concepts rather than detailed implementation."
+   ],
+   "correct": 2,
+   "explanation": "Maintainability: Make the design understandable and readable so changes can be made safely over time.",
+   "source": "Lecture 16, PDF page(s) 4,7"
+  },
+  {
+   "id": "L16-008",
+   "lecture": 16,
+   "section": "Design goals, complexity and quality",
+   "kind": "application",
+   "question": "New developers can quickly read and understand the code and safely repair defects. Which design goal is most directly demonstrated?",
+   "options": [
+    "Abstraction",
+    "Decomposition",
+    "Encapsulation",
+    "Maintainability"
+   ],
+   "correct": 3,
+   "explanation": "Maintainability: Make the design understandable and readable so changes can be made safely over time.",
+   "source": "Lecture 16, PDF page(s) 4,7"
+  },
+  {
+   "id": "L16-009",
+   "lecture": 16,
+   "section": "Design goals, complexity and quality",
+   "kind": "recall",
+   "question": "Which description best fits Abstraction?",
+   "options": [
+    "Focus on essential operations and concepts rather than detailed implementation.",
+    "Divide a complex problem or system into smaller, manageable parts.",
+    "Restrict access to implementation details so internal complexity is hidden behind an interface.",
+    "The design must support what the software is supposed to do."
+   ],
+   "correct": 0,
+   "explanation": "Abstraction: Focus on essential operations and concepts rather than detailed implementation.",
+   "source": "Lecture 16, PDF page(s) 4"
+  },
+  {
+   "id": "L16-010",
+   "lecture": 16,
+   "section": "Design goals, complexity and quality",
+   "kind": "application",
+   "question": "A user of a list understands add and get without needing to know its internal node representation. Which complexity-management technique is illustrated?",
+   "options": [
+    "Satisfy requirements",
+    "Abstraction",
+    "Decomposition",
+    "Encapsulation"
+   ],
+   "correct": 1,
+   "explanation": "Abstraction: Focus on essential operations and concepts rather than detailed implementation.",
+   "source": "Lecture 16, PDF page(s) 4"
+  },
+  {
+   "id": "L16-011",
+   "lecture": 16,
+   "section": "Design goals, complexity and quality",
+   "kind": "recall",
+   "question": "Which description best fits Decomposition?",
+   "options": [
+    "The design must support what the software is supposed to do.",
+    "Manage inherent complexity through abstraction, decomposition and encapsulation rather than expecting to eliminate it.",
+    "Divide a complex problem or system into smaller, manageable parts.",
+    "Restrict access to implementation details so internal complexity is hidden behind an interface."
+   ],
+   "correct": 2,
+   "explanation": "Decomposition: Divide a complex problem or system into smaller, manageable parts.",
+   "source": "Lecture 16, PDF page(s) 4"
+  },
+  {
+   "id": "L16-012",
+   "lecture": 16,
+   "section": "Design goals, complexity and quality",
+   "kind": "application",
+   "question": "Developers divide a large system into billing, inventory and delivery components. Which technique is being used?",
+   "options": [
+    "Encapsulation",
+    "Satisfy requirements",
+    "Minimize complexity",
+    "Decomposition"
+   ],
+   "correct": 3,
+   "explanation": "Decomposition: Divide a complex problem or system into smaller, manageable parts.",
+   "source": "Lecture 16, PDF page(s) 4"
+  },
+  {
+   "id": "L16-013",
+   "lecture": 16,
+   "section": "Design goals, complexity and quality",
+   "kind": "recall",
+   "question": "Which description best fits Encapsulation?",
+   "options": [
+    "Restrict access to implementation details so internal complexity is hidden behind an interface.",
+    "The design must support what the software is supposed to do.",
+    "Manage inherent complexity through abstraction, decomposition and encapsulation rather than expecting to eliminate it.",
+    "Accommodate changes in requirements with minimal corresponding implementation changes."
+   ],
+   "correct": 0,
+   "explanation": "Encapsulation: Restrict access to implementation details so internal complexity is hidden behind an interface.",
+   "source": "Lecture 16, PDF page(s) 4"
+  },
+  {
+   "id": "L16-014",
+   "lecture": 16,
+   "section": "Design goals, complexity and quality",
+   "kind": "application",
+   "question": "A class exposes deposit and withdraw but prevents clients from directly accessing its balance field. Which technique controls access?",
+   "options": [
+    "Flexibility",
+    "Encapsulation",
+    "Satisfy requirements",
+    "Minimize complexity"
+   ],
+   "correct": 1,
+   "explanation": "Encapsulation: Restrict access to implementation details so internal complexity is hidden behind an interface.",
+   "source": "Lecture 16, PDF page(s) 4"
+  },
+  {
+   "id": "L16-015",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "recall",
+   "question": "Which description best fits Loose coupling?",
+   "options": [
+    "Many classes use one class, often reflecting a broadly reusable service or abstraction.",
+    "Use the minimum amount of necessary code, avoiding unnecessary implementation.",
+    "Few or limited dependencies among classes or packages, reducing the ripple effects of changes.",
+    "One class directly uses relatively few other classes."
+   ],
+   "correct": 2,
+   "explanation": "Loose coupling: Few or limited dependencies among classes or packages, reducing the ripple effects of changes.",
+   "source": "Lecture 16, PDF page(s) 7,12"
+  },
+  {
+   "id": "L16-016",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "application",
+   "question": "A change inside one module requires no changes in its unrelated neighbors because their dependencies are limited. Which property describes those inter-module relationships?",
+   "options": [
+    "Low-to-medium fan-out",
+    "High fan-in",
+    "Leanness",
+    "Loose coupling"
+   ],
+   "correct": 3,
+   "explanation": "Loose coupling: Few or limited dependencies among classes or packages, reducing the ripple effects of changes.",
+   "source": "Lecture 16, PDF page(s) 7,12"
+  },
+  {
+   "id": "L16-017",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "recall",
+   "question": "Which description best fits Low-to-medium fan-out?",
+   "options": [
+    "One class directly uses relatively few other classes.",
+    "Many classes use one class, often reflecting a broadly reusable service or abstraction.",
+    "Use the minimum amount of necessary code, avoiding unnecessary implementation.",
+    "Organize the design into layers of responsibility or abstraction."
+   ],
+   "correct": 0,
+   "explanation": "Low-to-medium fan-out: One class directly uses relatively few other classes.",
+   "source": "Lecture 16, PDF page(s) 7"
+  },
+  {
+   "id": "L16-018",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "application",
+   "question": "A class collaborates with just three other classes instead of dozens. Which dependency-count criterion is improved?",
+   "options": [
+    "Stratification",
+    "Low-to-medium fan-out",
+    "High fan-in",
+    "Leanness"
+   ],
+   "correct": 1,
+   "explanation": "Low-to-medium fan-out: One class directly uses relatively few other classes.",
+   "source": "Lecture 16, PDF page(s) 7"
+  },
+  {
+   "id": "L16-019",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "recall",
+   "question": "Which description best fits High fan-in?",
+   "options": [
+    "Organize the design into layers of responsibility or abstraction.",
+    "Enable software to adapt to different platforms or operating environments.",
+    "Many classes use one class, often reflecting a broadly reusable service or abstraction.",
+    "Use the minimum amount of necessary code, avoiding unnecessary implementation."
+   ],
+   "correct": 2,
+   "explanation": "High fan-in: Many classes use one class, often reflecting a broadly reusable service or abstraction.",
+   "source": "Lecture 16, PDF page(s) 7"
+  },
+  {
+   "id": "L16-020",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "application",
+   "question": "Twenty distinct classes use the same general date utility. Which design characteristic measures this incoming use?",
+   "options": [
+    "Leanness",
+    "Stratification",
+    "Portability",
+    "High fan-in"
+   ],
+   "correct": 3,
+   "explanation": "High fan-in: Many classes use one class, often reflecting a broadly reusable service or abstraction.",
+   "source": "Lecture 16, PDF page(s) 7"
+  },
+  {
+   "id": "L16-021",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "recall",
+   "question": "Which description best fits Leanness?",
+   "options": [
+    "Use the minimum amount of necessary code, avoiding unnecessary implementation.",
+    "Organize the design into layers of responsibility or abstraction.",
+    "Enable software to adapt to different platforms or operating environments.",
+    "Make adding new behavior or capabilities straightforward."
+   ],
+   "correct": 0,
+   "explanation": "Leanness: Use the minimum amount of necessary code, avoiding unnecessary implementation.",
+   "source": "Lecture 16, PDF page(s) 7"
+  },
+  {
+   "id": "L16-022",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "application",
+   "question": "A team eliminates redundant scaffolding while preserving functionality. Which design characteristic is most direct?",
+   "options": [
+    "Extensibility",
+    "Leanness",
+    "Stratification",
+    "Portability"
+   ],
+   "correct": 1,
+   "explanation": "Leanness: Use the minimum amount of necessary code, avoiding unnecessary implementation.",
+   "source": "Lecture 16, PDF page(s) 7"
+  },
+  {
+   "id": "L16-023",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "recall",
+   "question": "Which description best fits Stratification?",
+   "options": [
+    "Make adding new behavior or capabilities straightforward.",
+    "The members and responsibilities of a class strongly relate to one central concept.",
+    "Organize the design into layers of responsibility or abstraction.",
+    "Enable software to adapt to different platforms or operating environments."
+   ],
+   "correct": 2,
+   "explanation": "Stratification: Organize the design into layers of responsibility or abstraction.",
+   "source": "Lecture 16, PDF page(s) 7"
+  },
+  {
+   "id": "L16-024",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "application",
+   "question": "A system separates presentation, business rules and persistence into levels. Which design property is this?",
+   "options": [
+    "Portability",
+    "Extensibility",
+    "High cohesion",
+    "Stratification"
+   ],
+   "correct": 3,
+   "explanation": "Stratification: Organize the design into layers of responsibility or abstraction.",
+   "source": "Lecture 16, PDF page(s) 7"
+  },
+  {
+   "id": "L16-025",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "recall",
+   "question": "Which description best fits Portability?",
+   "options": [
+    "Enable software to adapt to different platforms or operating environments.",
+    "Make adding new behavior or capabilities straightforward.",
+    "The members and responsibilities of a class strongly relate to one central concept.",
+    "A simple responsibility is scattered across too many methods or classes, requiring excessive coordination."
+   ],
+   "correct": 0,
+   "explanation": "Portability: Enable software to adapt to different platforms or operating environments.",
+   "source": "Lecture 16, PDF page(s) 7"
+  },
+  {
+   "id": "L16-026",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "application",
+   "question": "A program can move between supported operating systems with few changes. Which flexibility characteristic is emphasized?",
+   "options": [
+    "Fragmented low cohesion",
+    "Portability",
+    "Extensibility",
+    "High cohesion"
+   ],
+   "correct": 1,
+   "explanation": "Portability: Enable software to adapt to different platforms or operating environments.",
+   "source": "Lecture 16, PDF page(s) 7"
+  },
+  {
+   "id": "L16-027",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "recall",
+   "question": "Which description best fits Extensibility?",
+   "options": [
+    "A simple responsibility is scattered across too many methods or classes, requiring excessive coordination.",
+    "A method or class combines unrelated responsibilities, making its purpose unclear.",
+    "Make adding new behavior or capabilities straightforward.",
+    "The members and responsibilities of a class strongly relate to one central concept."
+   ],
+   "correct": 2,
+   "explanation": "Extensibility: Make adding new behavior or capabilities straightforward.",
+   "source": "Lecture 16, PDF page(s) 7"
+  },
+  {
+   "id": "L16-028",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "application",
+   "question": "A new report format is added through a new class without substantial changes to existing features. Which flexibility characteristic is demonstrated?",
+   "options": [
+    "High cohesion",
+    "Fragmented low cohesion",
+    "Overloaded low cohesion",
+    "Extensibility"
+   ],
+   "correct": 3,
+   "explanation": "Extensibility: Make adding new behavior or capabilities straightforward.",
+   "source": "Lecture 16, PDF page(s) 7"
+  },
+  {
+   "id": "L16-029",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "recall",
+   "question": "Which description best fits High cohesion?",
+   "options": [
+    "The members and responsibilities of a class strongly relate to one central concept.",
+    "A simple responsibility is scattered across too many methods or classes, requiring excessive coordination.",
+    "A method or class combines unrelated responsibilities, making its purpose unclear.",
+    "Few or limited dependencies among classes or packages, reducing the ripple effects of changes."
+   ],
+   "correct": 0,
+   "explanation": "High cohesion: The members and responsibilities of a class strongly relate to one central concept.",
+   "source": "Lecture 16, PDF page(s) 8-11"
+  },
+  {
+   "id": "L16-030",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "application",
+   "question": "All methods of a GradeRecord class concern storing and retrieving grades. Which internal class-quality property is high?",
+   "options": [
+    "Loose coupling",
+    "High cohesion",
+    "Fragmented low cohesion",
+    "Overloaded low cohesion"
+   ],
+   "correct": 1,
+   "explanation": "High cohesion: The members and responsibilities of a class strongly relate to one central concept.",
+   "source": "Lecture 16, PDF page(s) 8-11"
+  },
+  {
+   "id": "L16-031",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "recall",
+   "question": "Which description best fits Fragmented low cohesion?",
+   "options": [
+    "Few or limited dependencies among classes or packages, reducing the ripple effects of changes.",
+    "One class directly uses relatively few other classes.",
+    "A simple responsibility is scattered across too many methods or classes, requiring excessive coordination.",
+    "A method or class combines unrelated responsibilities, making its purpose unclear."
+   ],
+   "correct": 2,
+   "explanation": "Fragmented low cohesion: A simple responsibility is scattered across too many methods or classes, requiring excessive coordination.",
+   "source": "Lecture 16, PDF page(s) 9-10"
+  },
+  {
+   "id": "L16-032",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "application",
+   "question": "Calculating one simple total requires several tiny classes that each implement a disconnected fragment of the calculation. Which cohesion problem is most direct?",
+   "options": [
+    "Overloaded low cohesion",
+    "Loose coupling",
+    "Low-to-medium fan-out",
+    "Fragmented low cohesion"
+   ],
+   "correct": 3,
+   "explanation": "Fragmented low cohesion: A simple responsibility is scattered across too many methods or classes, requiring excessive coordination.",
+   "source": "Lecture 16, PDF page(s) 9-10"
+  },
+  {
+   "id": "L16-033",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "recall",
+   "question": "Which description best fits Overloaded low cohesion?",
+   "options": [
+    "A method or class combines unrelated responsibilities, making its purpose unclear.",
+    "Few or limited dependencies among classes or packages, reducing the ripple effects of changes.",
+    "One class directly uses relatively few other classes.",
+    "Many classes use one class, often reflecting a broadly reusable service or abstraction."
+   ],
+   "correct": 0,
+   "explanation": "Overloaded low cohesion: A method or class combines unrelated responsibilities, making its purpose unclear.",
+   "source": "Lecture 16, PDF page(s) 9-10"
+  },
+  {
+   "id": "L16-034",
+   "lecture": 16,
+   "section": "Characteristics and metrics of design",
+   "kind": "application",
+   "question": "One class manages customer data, renders web pages and generates invoices without delegation. Which internal class-quality problem is this?",
+   "options": [
+    "High fan-in",
+    "Overloaded low cohesion",
+    "Loose coupling",
+    "Low-to-medium fan-out"
+   ],
+   "correct": 1,
+   "explanation": "Overloaded low cohesion: A method or class combines unrelated responsibilities, making its purpose unclear.",
+   "source": "Lecture 16, PDF page(s) 9-10"
+  },
+  {
+   "id": "L16-035",
+   "lecture": 16,
+   "section": "SOLID principles and motivation",
+   "kind": "recall",
+   "question": "Which description best fits Single Responsibility Principle (SRP)?",
+   "options": [
+    "Subtypes must preserve the behavior expected of their supertype so that they can be substituted without breaking correctness.",
+    "Keep interfaces focused on clients so clients do not depend on operations they do not need.",
+    "A class represents one concept or has one reason to change; related methods can coexist.",
+    "Design software entities to be open for extension but closed for modification when adding supported behavior."
+   ],
+   "correct": 2,
+   "explanation": "Single Responsibility Principle (SRP): A class represents one concept or has one reason to change; related methods can coexist.",
+   "source": "Lecture 16, PDF page(s) 14-16"
+  },
+  {
+   "id": "L16-036",
+   "lecture": 16,
+   "section": "SOLID principles and motivation",
+   "kind": "application",
+   "question": "A class directly manages user records and also renders HTML for several display styles. Which principle most directly questions combining those responsibilities?",
+   "options": [
+    "Open/Closed Principle (OCP)",
+    "Liskov Substitution Principle (LSP)",
+    "Interface Segregation Principle (ISP)",
+    "Single Responsibility Principle (SRP)"
+   ],
+   "correct": 3,
+   "explanation": "Single Responsibility Principle (SRP): A class represents one concept or has one reason to change; related methods can coexist.",
+   "source": "Lecture 16, PDF page(s) 14-16"
+  },
+  {
+   "id": "L16-037",
+   "lecture": 16,
+   "section": "SOLID principles and motivation",
+   "kind": "recall",
+   "question": "Which description best fits Open/Closed Principle (OCP)?",
+   "options": [
+    "Design software entities to be open for extension but closed for modification when adding supported behavior.",
+    "Subtypes must preserve the behavior expected of their supertype so that they can be substituted without breaking correctness.",
+    "Keep interfaces focused on clients so clients do not depend on operations they do not need.",
+    "Higher-level modules should depend on abstractions rather than concrete implementation details."
+   ],
+   "correct": 0,
+   "explanation": "Open/Closed Principle (OCP): Design software entities to be open for extension but closed for modification when adding supported behavior.",
+   "source": "Lecture 16, PDF page(s) 14,21-26"
+  },
+  {
+   "id": "L16-038",
+   "lecture": 16,
+   "section": "SOLID principles and motivation",
+   "kind": "application",
+   "question": "Every new insurance policy product requires editing the same large conditional in InsurancePolicy. Which principle is most directly violated?",
+   "options": [
+    "Dependency Inversion Principle (DIP)",
+    "Open/Closed Principle (OCP)",
+    "Liskov Substitution Principle (LSP)",
+    "Interface Segregation Principle (ISP)"
+   ],
+   "correct": 1,
+   "explanation": "Open/Closed Principle (OCP): Design software entities to be open for extension but closed for modification when adding supported behavior.",
+   "source": "Lecture 16, PDF page(s) 14,21-26"
+  },
+  {
+   "id": "L16-039",
+   "lecture": 16,
+   "section": "SOLID principles and motivation",
+   "kind": "recall",
+   "question": "Which description best fits Liskov Substitution Principle (LSP)?",
+   "options": [
+    "Higher-level modules should depend on abstractions rather than concrete implementation details.",
+    "A class represents one concept or has one reason to change; related methods can coexist.",
+    "Subtypes must preserve the behavior expected of their supertype so that they can be substituted without breaking correctness.",
+    "Keep interfaces focused on clients so clients do not depend on operations they do not need."
+   ],
+   "correct": 2,
+   "explanation": "Liskov Substitution Principle (LSP): Subtypes must preserve the behavior expected of their supertype so that they can be substituted without breaking correctness.",
+   "source": "Lecture 16, PDF page(s) 14"
+  },
+  {
+   "id": "L16-040",
+   "lecture": 16,
+   "section": "SOLID principles and motivation",
+   "kind": "application",
+   "question": "A derived type cannot perform a required operation promised by its parent type. Which principle specifically governs behavioral substitution?",
+   "options": [
+    "Interface Segregation Principle (ISP)",
+    "Dependency Inversion Principle (DIP)",
+    "Single Responsibility Principle (SRP)",
+    "Liskov Substitution Principle (LSP)"
+   ],
+   "correct": 3,
+   "explanation": "Liskov Substitution Principle (LSP): Subtypes must preserve the behavior expected of their supertype so that they can be substituted without breaking correctness.",
+   "source": "Lecture 16, PDF page(s) 14"
+  },
+  {
+   "id": "L16-041",
+   "lecture": 16,
+   "section": "SOLID principles and motivation",
+   "kind": "recall",
+   "question": "Which description best fits Interface Segregation Principle (ISP)?",
+   "options": [
+    "Keep interfaces focused on clients so clients do not depend on operations they do not need.",
+    "Higher-level modules should depend on abstractions rather than concrete implementation details.",
+    "A class represents one concept or has one reason to change; related methods can coexist.",
+    "Design software entities to be open for extension but closed for modification when adding supported behavior."
+   ],
+   "correct": 0,
+   "explanation": "Interface Segregation Principle (ISP): Keep interfaces focused on clients so clients do not depend on operations they do not need.",
+   "source": "Lecture 16, PDF page(s) 14"
+  },
+  {
+   "id": "L16-042",
+   "lecture": 16,
+   "section": "SOLID principles and motivation",
+   "kind": "application",
+   "question": "A print-only client is forced to depend on scanning and faxing methods. Which principle directly addresses oversized interfaces?",
+   "options": [
+    "Open/Closed Principle (OCP)",
+    "Interface Segregation Principle (ISP)",
+    "Dependency Inversion Principle (DIP)",
+    "Single Responsibility Principle (SRP)"
+   ],
+   "correct": 1,
+   "explanation": "Interface Segregation Principle (ISP): Keep interfaces focused on clients so clients do not depend on operations they do not need.",
+   "source": "Lecture 16, PDF page(s) 14"
+  },
+  {
+   "id": "L16-043",
+   "lecture": 16,
+   "section": "SOLID principles and motivation",
+   "kind": "recall",
+   "question": "Which description best fits Dependency Inversion Principle (DIP)?",
+   "options": [
+    "Design software entities to be open for extension but closed for modification when adding supported behavior.",
+    "Subtypes must preserve the behavior expected of their supertype so that they can be substituted without breaking correctness.",
+    "Higher-level modules should depend on abstractions rather than concrete implementation details.",
+    "A class represents one concept or has one reason to change; related methods can coexist."
+   ],
+   "correct": 2,
+   "explanation": "Dependency Inversion Principle (DIP): Higher-level modules should depend on abstractions rather than concrete implementation details.",
+   "source": "Lecture 16, PDF page(s) 14"
+  },
+  {
+   "id": "L16-044",
+   "lecture": 16,
+   "section": "SOLID principles and motivation",
+   "kind": "application",
+   "question": "An order service directly depends on one particular database vendor's concrete class when a persistence abstraction would suffice. Which principle is most direct?",
+   "options": [
+    "Single Responsibility Principle (SRP)",
+    "Open/Closed Principle (OCP)",
+    "Liskov Substitution Principle (LSP)",
+    "Dependency Inversion Principle (DIP)"
+   ],
+   "correct": 3,
+   "explanation": "Dependency Inversion Principle (DIP): Higher-level modules should depend on abstractions rather than concrete implementation details.",
+   "source": "Lecture 16, PDF page(s) 14"
+  },
+  {
+   "id": "L16-045",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "recall",
+   "question": "Which description best fits Separate unrelated responsibilities?",
+   "options": [
+    "Move independent reasons for change into separate classes, coordinating them through appropriate methods.",
+    "Keep the user model's storage/validation responsibility separate from HTML formatting.",
+    "Use a suitable supertype or interface for an operation that should work with many concrete types.",
+    "Move subtype-specific behavior to implementations of a common method instead of checking concrete types in a central conditional."
+   ],
+   "correct": 0,
+   "explanation": "Separate unrelated responsibilities: Move independent reasons for change into separate classes, coordinating them through appropriate methods.",
+   "source": "Lecture 16, PDF page(s) 17-18"
+  },
+  {
+   "id": "L16-046",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "application",
+   "question": "An order class accepts web input, writes database records and sends emails. Which refactoring separates its unrelated roles?",
+   "options": [
+    "Replace type-based branching with polymorphism",
+    "Separate unrelated responsibilities",
+    "Separate presentation from data",
+    "Generalize a concrete parameter"
+   ],
+   "correct": 1,
+   "explanation": "Separate unrelated responsibilities: Move independent reasons for change into separate classes, coordinating them through appropriate methods.",
+   "source": "Lecture 16, PDF page(s) 17-18"
+  },
+  {
+   "id": "L16-047",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "recall",
+   "question": "Which description best fits Separate presentation from data?",
+   "options": [
+    "Move subtype-specific behavior to implementations of a common method instead of checking concrete types in a central conditional.",
+    "Move independent reasons for change into separate classes, coordinating them through appropriate methods.",
+    "Keep the user model's storage/validation responsibility separate from HTML formatting.",
+    "Use a suitable supertype or interface for an operation that should work with many concrete types."
+   ],
+   "correct": 2,
+   "explanation": "Separate presentation from data: Keep the user model's storage/validation responsibility separate from HTML formatting.",
+   "source": "Lecture 16, PDF page(s) 19-20"
+  },
+  {
+   "id": "L16-048",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "application",
+   "question": "A User model stores names and email addresses; different rendering formats should not force edits to its storage logic. Which separation addresses this?",
+   "options": [
+    "Generalize a concrete parameter",
+    "Replace type-based branching with polymorphism",
+    "Separate unrelated responsibilities",
+    "Separate presentation from data"
+   ],
+   "correct": 3,
+   "explanation": "Separate presentation from data: Keep the user model's storage/validation responsibility separate from HTML formatting.",
+   "source": "Lecture 16, PDF page(s) 19-20"
+  },
+  {
+   "id": "L16-049",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "recall",
+   "question": "Which description best fits Generalize a concrete parameter?",
+   "options": [
+    "Use a suitable supertype or interface for an operation that should work with many concrete types.",
+    "Move subtype-specific behavior to implementations of a common method instead of checking concrete types in a central conditional.",
+    "Move independent reasons for change into separate classes, coordinating them through appropriate methods.",
+    "Keep the user model's storage/validation responsibility separate from HTML formatting."
+   ],
+   "correct": 0,
+   "explanation": "Generalize a concrete parameter: Use a suitable supertype or interface for an operation that should work with many concrete types.",
+   "source": "Lecture 16, PDF page(s) 24"
+  },
+  {
+   "id": "L16-050",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "application",
+   "question": "An area calculator only accepts Rectangle[] even though future callers will use circles. Which first structural improvement avoids a rectangle-only API?",
+   "options": [
+    "Separate presentation from data",
+    "Generalize a concrete parameter",
+    "Replace type-based branching with polymorphism",
+    "Separate unrelated responsibilities"
+   ],
+   "correct": 1,
+   "explanation": "Generalize a concrete parameter: Use a suitable supertype or interface for an operation that should work with many concrete types.",
+   "source": "Lecture 16, PDF page(s) 24"
+  },
+  {
+   "id": "L16-051",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "recall",
+   "question": "Which description best fits Replace type-based branching with polymorphism?",
+   "options": [
+    "Keep the user model's storage/validation responsibility separate from HTML formatting.",
+    "Use a suitable supertype or interface for an operation that should work with many concrete types.",
+    "Move subtype-specific behavior to implementations of a common method instead of checking concrete types in a central conditional.",
+    "Move independent reasons for change into separate classes, coordinating them through appropriate methods."
+   ],
+   "correct": 2,
+   "explanation": "Replace type-based branching with polymorphism: Move subtype-specific behavior to implementations of a common method instead of checking concrete types in a central conditional.",
+   "source": "Lecture 16, PDF page(s) 25-26"
+  },
+  {
+   "id": "L16-052",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "application",
+   "question": "AreaCalculator checks instanceof Rectangle and instanceof Circle on each call; a new shape forces another branch. Which change removes the central type switch?",
+   "options": [
+    "Separate unrelated responsibilities",
+    "Separate presentation from data",
+    "Generalize a concrete parameter",
+    "Replace type-based branching with polymorphism"
+   ],
+   "correct": 3,
+   "explanation": "Replace type-based branching with polymorphism: Move subtype-specific behavior to implementations of a common method instead of checking concrete types in a central conditional.",
+   "source": "Lecture 16, PDF page(s) 25-26"
+  },
+  {
+   "id": "L16-053",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "list",
+   "question": "Which list gives the four major goals of good design?",
+   "options": [
+    "Satisfy requirements; minimize complexity; maximize flexibility; maximize maintainability",
+    "Minimize testing; maximize coupling; maximize complexity; avoid abstraction",
+    "Implement all methods; minimize classes; avoid requirements; add inheritance",
+    "Maximize lines of code; maximize fan-out; avoid extensions; minimize documentation"
+   ],
+   "correct": 0,
+   "explanation": "The goals are about delivering the required behavior while keeping the system manageable.",
+   "source": "Lecture 16, PDF page(s) 4"
+  },
+  {
+   "id": "L16-054",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "list",
+   "question": "Which three techniques does the lecture emphasize for reducing complexity?",
+   "options": [
+    "Inheritance, compilation, integration",
+    "Abstraction, decomposition, encapsulation",
+    "Deployment, maintenance, logging",
+    "Throw, catch, finally"
+   ],
+   "correct": 1,
+   "explanation": "These techniques help manage complexity by simplifying concepts, separating parts and hiding details.",
+   "source": "Lecture 16, PDF page(s) 4"
+  },
+  {
+   "id": "L16-055",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "list",
+   "question": "Which list contains the design characteristics under minimal complexity and reusability?",
+   "options": [
+    "Adaptability; extensibility; portability; readability; understandability; deployment",
+    "Requirements; design; implementation; testing; deployment; maintenance",
+    "Loose coupling; low-to-medium fan-out; leanness; stratification; standard techniques; high fan-in",
+    "High coupling; high fan-out; redundant code; no layers; custom techniques; low fan-in"
+   ],
+   "correct": 2,
+   "explanation": "Minimal complexity favors limited outgoing dependencies, lean layered code and standard techniques; high fan-in can indicate reuse.",
+   "source": "Lecture 16, PDF page(s) 7"
+  },
+  {
+   "id": "L16-056",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "list",
+   "question": "Which three properties characterize flexibility?",
+   "options": [
+    "Readability, understandability, leanness",
+    "Logging, exceptions, assertions",
+    "Inheritance, aggregation, nesting",
+    "Adaptability, extensibility, portability"
+   ],
+   "correct": 3,
+   "explanation": "Flexibility supports adapting, extending and moving software between environments.",
+   "source": "Lecture 16, PDF page(s) 7"
+  },
+  {
+   "id": "L16-057",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "list",
+   "question": "Which pair characterizes maintainability in the design checklist?",
+   "options": [
+    "Understandability and readability",
+    "High fan-out and high coupling",
+    "Strict gating and stable requirements",
+    "Inheritance and implementation"
+   ],
+   "correct": 0,
+   "explanation": "Readable, understandable code is easier to maintain.",
+   "source": "Lecture 16, PDF page(s) 7"
+  },
+  {
+   "id": "L16-058",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "application",
+   "question": "Which combination of cohesion and coupling is generally preferred?",
+   "options": [
+    "High cohesion and high coupling regardless of dependency impact",
+    "High cohesion and low coupling",
+    "Low cohesion and high coupling",
+    "Low cohesion and low coupling regardless of fragmentation"
+   ],
+   "correct": 1,
+   "explanation": "Prefer strongly related responsibilities within classes and limited dependencies between them.",
+   "source": "Lecture 16, PDF page(s) 8-13"
+  },
+  {
+   "id": "L16-059",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "list",
+   "question": "Which list correctly expands SOLID in order?",
+   "options": [
+    "Software Reliability; Open/Closed; Loose Coupling; Inheritance Segregation; Dependency Injection",
+    "Sequential; Object-oriented; Layered; Iterative; Design",
+    "Single Responsibility; Open/Closed; Liskov Substitution; Interface Segregation; Dependency Inversion",
+    "Single Responsibility; Object Composition; List Substitution; Interface Sharing; Data Integrity"
+   ],
+   "correct": 2,
+   "explanation": "SOLID names five design principles, not process phases or data types.",
+   "source": "Lecture 16, PDF page(s) 14"
+  },
+  {
+   "id": "L16-060",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "application",
+   "question": "What does the S in SOLID stand for?",
+   "options": [
+    "Substitution Principle",
+    "Software Reliability Principle",
+    "Sequential Responsibility Principle",
+    "Single Responsibility Principle"
+   ],
+   "correct": 3,
+   "explanation": "SRP concerns one central responsibility or reason to change.",
+   "source": "Lecture 16, PDF page(s) 14-16"
+  },
+  {
+   "id": "L16-061",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "application",
+   "question": "What does the O in SOLID stand for?",
+   "options": [
+    "Open/Closed Principle",
+    "Object Composition Principle",
+    "Object Creation Principle",
+    "Operational Consistency Principle"
+   ],
+   "correct": 0,
+   "explanation": "OCP favors extension without modifying stable existing logic.",
+   "source": "Lecture 16, PDF page(s) 14,21"
+  },
+  {
+   "id": "L16-062",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "application",
+   "question": "What does the L in SOLID stand for?",
+   "options": [
+    "List Segregation Principle",
+    "Liskov Substitution Principle",
+    "Low Coupling Principle",
+    "Layered Software Principle"
+   ],
+   "correct": 1,
+   "explanation": "LSP concerns preserving a supertype contract in subtypes.",
+   "source": "Lecture 16, PDF page(s) 14"
+  },
+  {
+   "id": "L16-063",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "application",
+   "question": "What does the I in SOLID stand for?",
+   "options": [
+    "Implementation Substitution Principle",
+    "Iterative Specification Principle",
+    "Interface Segregation Principle",
+    "Inheritance Simplification Principle"
+   ],
+   "correct": 2,
+   "explanation": "ISP favors small client-specific interfaces.",
+   "source": "Lecture 16, PDF page(s) 14"
+  },
+  {
+   "id": "L16-064",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "application",
+   "question": "What does the D in SOLID stand for?",
+   "options": [
+    "Data Integration Principle",
+    "Dependency Injection Principle",
+    "Design Implementation Principle",
+    "Dependency Inversion Principle"
+   ],
+   "correct": 3,
+   "explanation": "DIP is the principle; dependency injection is a possible technique for implementing it.",
+   "source": "Lecture 16, PDF page(s) 14"
+  },
+  {
+   "id": "L16-065",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "application",
+   "question": "A class has five private and public methods, all supporting one responsibility. Does the method count alone violate SRP?",
+   "options": [
+    "No; multiple related methods can support one responsibility",
+    "Yes; SRP requires exactly one public method",
+    "Yes; all private methods violate SRP",
+    "No; only because all classes automatically satisfy SRP"
+   ],
+   "correct": 0,
+   "explanation": "SRP is about related functionality and reasons to change, not the number of methods or visibility.",
+   "source": "Lecture 16, PDF page(s) 16"
+  },
+  {
+   "id": "L16-066",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "application",
+   "question": "A private method calculates an unrelated report inside a User class. Does making it private automatically resolve an SRP violation?",
+   "options": [
+    "No; because all private methods must be deleted",
+    "No; unrelated responsibilities remain unrelated regardless of visibility",
+    "Yes; SRP only considers public methods",
+    "Yes; private methods cannot influence design"
+   ],
+   "correct": 1,
+   "explanation": "Encapsulation can hide a detail, but cannot by itself unify unrelated responsibilities.",
+   "source": "Lecture 16, PDF page(s) 16-17"
+  },
+  {
+   "id": "L16-067",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "list",
+   "question": "Which three responsibilities appear together in the e-commerce SRP violation?",
+   "options": [
+    "Construct shapes, calculate area, compare angles",
+    "Design, test, deploy",
+    "Accept orders, save orders to a database, email customers",
+    "Validate indexes, throw exceptions, catch exceptions"
+   ],
+   "correct": 2,
+   "explanation": "The three functions depend on different external concerns and can change independently.",
+   "source": "Lecture 16, PDF page(s) 17"
+  },
+  {
+   "id": "L16-068",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "application",
+   "question": "What does open for extension and closed for modification mean in practice?",
+   "options": [
+    "Never fix defects or change requirements under any circumstances",
+    "Expose all fields and let every client modify the class",
+    "Prevent subclasses and interfaces from existing",
+    "Add new supported behavior by implementing or extending a stable abstraction, avoiding edits to existing core logic"
+   ],
+   "correct": 3,
+   "explanation": "OCP is a design goal for extension, not an absolute ban on maintenance.",
+   "source": "Lecture 16, PDF page(s) 21-23"
+  },
+  {
+   "id": "L16-069",
+   "lecture": 16,
+   "section": "SRP and OCP applications",
+   "kind": "application",
+   "question": "An IShape interface defines double area(). Rectangle and Circle implement it. What should an AreaCalculator do when a Triangle is added?",
+   "options": [
+    "Accept Triangle as IShape and sum its area() without a Triangle-specific branch",
+    "Change every previous shape implementation",
+    "Require Triangle to extend Rectangle",
+    "Cast each IShape to Circle before calculating"
+   ],
+   "correct": 0,
+   "explanation": "The stable calculator delegates shape-specific behavior to polymorphic implementations.",
+   "source": "Lecture 16, PDF page(s) 24-26"
+  }
+ ]
+}

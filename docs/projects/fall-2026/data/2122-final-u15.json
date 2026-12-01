@@ -1,0 +1,821 @@
+{
+ "lecture": 15,
+ "questions": [
+  {
+   "id": "U15-001",
+   "lecture": 15,
+   "section": "Structs and machine layout",
+   "kind": "recall",
+   "question": "Why is sizeof(struct T) used as the stride of an array of structs?",
+   "options": [
+    "It includes member data and any padding needed for alignment.",
+    "It counts only fields with nonzero values.",
+    "All structs have a stride of 8.",
+    "It always equals the sum of member sizes."
+   ],
+   "correct": 0,
+   "explanation": "The padded size keeps consecutive elements correctly aligned.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-002",
+   "lecture": 15,
+   "section": "Structs and machine layout",
+   "kind": "application",
+   "question": "For int sea[4][5], a claim says sea[4][-2] is valid because its raw byte address falls inside the full object. Why is the claim false?",
+   "options": [
+    "A negative index always means the last column.",
+    "Inline rows use two pointer loads.",
+    "The inner index is always unsigned.",
+    "The outer index 4 is outside the declared array and raw address coincidence does not make it valid."
+   ],
+   "correct": 3,
+   "explanation": "A strict C question must distinguish drawing arithmetic from defined indexing.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 2 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-003",
+   "lecture": 15,
+   "section": "Structs and machine layout",
+   "kind": "application",
+   "question": "P[M][N] and Q[N][M] are long arrays. Code uses P linear index 7*i+j and Q linear index 5*j+i. Recover M,N.",
+   "options": [
+    "8,7",
+    "8,5",
+    "5,7",
+    "7,5"
+   ],
+   "correct": 2,
+   "explanation": "The column counts are N=7 for P and M=5 for Q; final byte scale 8 is long size.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 3 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-004",
+   "lecture": 15,
+   "section": "Structs and machine layout",
+   "kind": "application",
+   "question": "struct Song a,b; a.length=213; Which object does this assignment modify?",
+   "options": [
+    "Both a and b",
+    "A separate pointer variable automatically",
+    "Only a's length field",
+    "Only the struct type definition"
+   ],
+   "correct": 2,
+   "explanation": "Each struct object owns its own member storage.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 4-5 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-005",
+   "lecture": 15,
+   "section": "Structs and machine layout",
+   "kind": "list",
+   "question": "What does struct rec r,*p,a[3]; declare?",
+   "options": [
+    "One struct object, one pointer, one array of three structs",
+    "Three pointers",
+    "One struct type and no objects",
+    "Three arrays of pointers"
+   ],
+   "correct": 0,
+   "explanation": "The declarator modifies each name separately.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-006",
+   "lecture": 15,
+   "section": "Structs and machine layout",
+   "kind": "application",
+   "question": "Under ordinary ABI alignment, sizeof(struct { int a[4]; long d; }) is what?",
+   "options": [
+    "32",
+    "16",
+    "20",
+    "24"
+   ],
+   "correct": 3,
+   "explanation": "Four ints occupy 16 bytes, followed by aligned 8-byte long.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-007",
+   "lecture": 15,
+   "section": "Structs and machine layout",
+   "kind": "application",
+   "question": "For struct rec {int a[4]; long i; struct rec *next;}, what are offsets of i,next and total size?",
+   "options": [
+    "16,20,28",
+    "0,8,24",
+    "16,24,32",
+    "4,8,16"
+   ],
+   "correct": 2,
+   "explanation": "The int array occupies 16 bytes; long and pointer each take eight.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-008",
+   "lecture": 15,
+   "section": "Structs and machine layout",
+   "kind": "application",
+   "question": "If struct rec *p points to an object r, which expression is equivalent to p->i?",
+   "options": [
+    "*p.i",
+    "&p.i",
+    "(*p).i",
+    "p.i"
+   ],
+   "correct": 2,
+   "explanation": "Parentheses are necessary because . binds tighter than unary *.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 7 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-009",
+   "lecture": 15,
+   "section": "Structs and machine layout",
+   "kind": "recall",
+   "question": "May a C compiler reorder ordinary struct members to eliminate padding?",
+   "options": [
+    "No; declaration order is preserved, although padding is permitted.",
+    "Yes, it always sorts by largest member first.",
+    "Yes, if optimization is enabled.",
+    "No, because padding is also forbidden."
+   ],
+   "correct": 0,
+   "explanation": "Offsets are ABI-dependent but member order follows the declaration.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 9 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-010",
+   "lecture": 15,
+   "section": "Structs and machine layout",
+   "kind": "application",
+   "question": "If field long i is at offset 16 in struct rec and rdi contains its struct pointer, which instruction returns i's value?",
+   "options": [
+    "movl 16(%rdi),%eax",
+    "movq (%rdi),%rax",
+    "movq 16(%rdi),%rax",
+    "leaq 16(%rdi),%rax"
+   ],
+   "correct": 2,
+   "explanation": "A long is eight bytes, and mov reads the value.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 10 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-011",
+   "lecture": 15,
+   "section": "Structs and machine layout",
+   "kind": "application",
+   "question": "If pointer member next is at offset 24, what is the type of &r->next for struct rec *r?",
+   "options": [
+    "long *",
+    "struct rec",
+    "struct rec *",
+    "struct rec **"
+   ],
+   "correct": 3,
+   "explanation": "Address-of a pointer member adds one level of indirection.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 11 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-012",
+   "lecture": 15,
+   "section": "Structs and machine layout",
+   "kind": "application",
+   "question": "An int array member a starts at offset 0; rdi points to struct and rsi contains index. Which instruction returns &r->a[index]?",
+   "options": [
+    "leaq (%rdi,%rsi,4),%rax",
+    "leaq (%rdi,%rsi,8),%rax",
+    "movl (%rdi,%rsi,4),%eax",
+    "movq (%rdi,%rsi,4),%rax"
+   ],
+   "correct": 0,
+   "explanation": "Address-of computes an address without reading the int.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 11-12 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-013",
+   "lecture": 15,
+   "section": "Structs and machine layout",
+   "kind": "application",
+   "question": "A linked node stores int a[4], int i at offset 16 and next at offset 24. Code writes val to a[i]. What must be true of i?",
+   "options": [
+    "0<=i<=4",
+    "0<=i<4",
+    "i must be a byte address",
+    "i is any signed int"
+   ],
+   "correct": 1,
+   "explanation": "Index i must name an existing element; sign-extending it does not validate bounds.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 13 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-014",
+   "lecture": 15,
+   "section": "Alignment, padding and offsets",
+   "kind": "list",
+   "question": "In the course ABI, which alignments in bytes match char, short, int/float, long/double/pointer?",
+   "options": [
+    "8,8,8,8",
+    "1,2,8,4",
+    "1,2,4,8",
+    "1,4,8,16"
+   ],
+   "correct": 2,
+   "explanation": "Use the specified ABI, not a universal C assumption.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 14 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-015",
+   "lecture": 15,
+   "section": "Alignment, padding and offsets",
+   "kind": "application",
+   "question": "Which condition indicates 8-byte alignment of byte address A?",
+   "options": [
+    "The highest three bits are zero.",
+    "A is an odd integer.",
+    "The low eight bits are zero necessarily.",
+    "The low three bits of A are zero."
+   ],
+   "correct": 3,
+   "explanation": "Alignment to 2^3 means A mod 8=0.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 14-15 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-016",
+   "lecture": 15,
+   "section": "Alignment, padding and offsets",
+   "kind": "application",
+   "question": "Layout struct S1 {char c; int i[2]; double v;} on the stated ABI. Which offsets and size are correct?",
+   "options": [
+    "c=0,i=4,v=16,size=24",
+    "c=0,i=1,v=9,size=17",
+    "c=0,i=8,v=16,size=24",
+    "c=0,i=4,v=12,size=20"
+   ],
+   "correct": 0,
+   "explanation": "Pad int array to alignment 4 and double to alignment 8, then round total to 8.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 16-17 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-017",
+   "lecture": 15,
+   "section": "Alignment, padding and offsets",
+   "kind": "application",
+   "question": "struct S2 {double v; int i[2]; char c;} has sizeof 24. What is the offset of a[1].c from array a?",
+   "options": [
+    "17",
+    "40",
+    "32",
+    "24"
+   ],
+   "correct": 1,
+   "explanation": "Element 1 starts at 24, c starts at 16 within it.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 18-20 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-018",
+   "lecture": 15,
+   "section": "Alignment, padding and offsets",
+   "kind": "list",
+   "question": "Which two standard C facilities verify struct member offsets and total stride?",
+   "options": [
+    "malloc and free",
+    "printf and scanf only",
+    "offsetof and sizeof",
+    "strlen and strcmp"
+   ],
+   "correct": 2,
+   "explanation": "offsetof gives member displacement; sizeof includes padding.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 19 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-019",
+   "lecture": 15,
+   "section": "Alignment, padding and offsets",
+   "kind": "application",
+   "question": "struct S3 {short i; float v; short j;}; size 12, j offset 8. What byte displacement locates a[idx].j?",
+   "options": [
+    "6*idx+2",
+    "4*idx+8",
+    "8*idx+12",
+    "12*idx+8"
+   ],
+   "correct": 3,
+   "explanation": "Stride is full padded struct size.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 21 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-020",
+   "lecture": 15,
+   "section": "Alignment, padding and offsets",
+   "kind": "application",
+   "question": "Under the stated ABI, how do struct {char a; int i; char b;} and struct {int i; char a,b;} compare in size?",
+   "options": [
+    "6 and 6 bytes",
+    "16 and 16 bytes",
+    "8 and 12 bytes",
+    "12 and 8 bytes"
+   ],
+   "correct": 3,
+   "explanation": "First has internal and trailing padding; second packs chars after int.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 22 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-021",
+   "lecture": 15,
+   "section": "Alignment, padding and offsets",
+   "kind": "application",
+   "question": "Reorder int i; short s[3]; char *c; float f; while keeping i first. Which order achieves size 24 on the course ABI?",
+   "options": [
+    "i,f,c,s",
+    "i,s,f,c with all fields tightly packed to 22",
+    "i,c,s,f",
+    "i,s,c,f"
+   ],
+   "correct": 0,
+   "explanation": "Place two 4-byte fields, an 8-byte pointer, six-byte short array, then round to 8. The first ordering is 24.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 23 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-022",
+   "lecture": 15,
+   "section": "Alignment, padding and offsets",
+   "kind": "application",
+   "question": "struct {int i,j,a[2]; int *p;} starts at rdi. Which instruction returns &r->a[1]?",
+   "options": [
+    "movl 12(%rdi),%eax",
+    "leaq 16(%rdi),%rax",
+    "leaq 12(%rdi),%rax",
+    "leaq 8(%rdi),%rax"
+   ],
+   "correct": 2,
+   "explanation": "Array starts at offset 8; index 1 adds 4.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 24 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-023",
+   "lecture": 15,
+   "section": "Alignment, padding and offsets",
+   "kind": "application",
+   "question": "Given struct node {long v; struct node *next;}, a loop initializes rax=0, repeatedly addq (%rdi),%rax; movq 8(%rdi),%rdi; and stops when rdi=NULL. What is it computing?",
+   "options": [
+    "Sum of the v fields of a linked list",
+    "Count of next-pointer addresses",
+    "Product of all fields",
+    "The address of the last node"
+   ],
+   "correct": 0,
+   "explanation": "The first operation adds the long value; the second advances to next.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 25 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-024",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "struct T { char a; int b; short c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "options": [
+    "4, 8, 16",
+    "5, 8, 12",
+    "1, 5, 7",
+    "4, 8, 12"
+   ],
+   "correct": 3,
+   "explanation": "Field offsets are 0, 4, 8; useful data ends at 10; round to alignment 4 for size 12.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 14-23 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-025",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "Using struct T { char a; int b; short c; }; what is byte offset of items[1].c from items under course ABI?",
+   "options": [
+    "20",
+    "12",
+    "24",
+    "15"
+   ],
+   "correct": 0,
+   "explanation": "sizeof(T)=12; offset(c)=8; 1×12+8=20.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-026",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "struct T { char a; long b; int c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "options": [
+    "1, 9, 13",
+    "9, 16, 24",
+    "8, 16, 24",
+    "8, 16, 32"
+   ],
+   "correct": 2,
+   "explanation": "Field offsets are 0, 8, 16; useful data ends at 20; round to alignment 8 for size 24.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 14-23 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-027",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "Using struct T { char a; long b; int c; }; what is byte offset of items[2].c from items under course ABI?",
+   "options": [
+    "64",
+    "42",
+    "48",
+    "56"
+   ],
+   "correct": 0,
+   "explanation": "sizeof(T)=24; offset(c)=16; 2×24+16=64.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-028",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "struct T { short a; char b; double c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "options": [
+    "2, 8, 24",
+    "3, 8, 16",
+    "2, 3, 11",
+    "2, 8, 16"
+   ],
+   "correct": 3,
+   "explanation": "Field offsets are 0, 2, 8; useful data ends at 16; round to alignment 8 for size 16.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 14-23 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-029",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "Using struct T { short a; char b; double c; }; what is byte offset of items[3].c from items under course ABI?",
+   "options": [
+    "48",
+    "40",
+    "56",
+    "41"
+   ],
+   "correct": 2,
+   "explanation": "sizeof(T)=16; offset(c)=8; 3×16+8=56.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-030",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "struct T { int a; char b; long c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "options": [
+    "4, 8, 24",
+    "4, 5, 13",
+    "4, 8, 16",
+    "5, 8, 16"
+   ],
+   "correct": 2,
+   "explanation": "Field offsets are 0, 4, 8; useful data ends at 16; round to alignment 8 for size 16.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 14-23 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-031",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "Using struct T { int a; char b; long c; }; what is byte offset of items[4].c from items under course ABI?",
+   "options": [
+    "48",
+    "72",
+    "60",
+    "64"
+   ],
+   "correct": 1,
+   "explanation": "sizeof(T)=16; offset(c)=8; 4×16+8=72.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-032",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "struct T { char a; short b; char c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "options": [
+    "2, 4, 6",
+    "3, 4, 6",
+    "2, 4, 8",
+    "1, 3, 4"
+   ],
+   "correct": 0,
+   "explanation": "Field offsets are 0, 2, 4; useful data ends at 5; round to alignment 2 for size 6.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 14-23 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-033",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "Using struct T { char a; short b; char c; }; what is byte offset of items[5].c from items under course ABI?",
+   "options": [
+    "24",
+    "30",
+    "26",
+    "34"
+   ],
+   "correct": 3,
+   "explanation": "sizeof(T)=6; offset(c)=4; 5×6+4=34.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-034",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "struct T { short a; long b; char c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "options": [
+    "8, 16, 32",
+    "2, 10, 11",
+    "8, 16, 24",
+    "9, 16, 24"
+   ],
+   "correct": 2,
+   "explanation": "Field offsets are 0, 8, 16; useful data ends at 17; round to alignment 8 for size 24.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 14-23 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-035",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "Using struct T { short a; long b; char c; }; what is byte offset of items[1].c from items under course ABI?",
+   "options": [
+    "48",
+    "40",
+    "27",
+    "24"
+   ],
+   "correct": 1,
+   "explanation": "sizeof(T)=24; offset(c)=16; 1×24+16=40.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-036",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "struct T { double a; char b; int c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "options": [
+    "8, 12, 16",
+    "9, 12, 16",
+    "8, 12, 24",
+    "8, 9, 13"
+   ],
+   "correct": 0,
+   "explanation": "Field offsets are 0, 8, 12; useful data ends at 16; round to alignment 8 for size 16.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 14-23 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-037",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "Using struct T { double a; char b; int c; }; what is byte offset of items[2].c from items under course ABI?",
+   "options": [
+    "38",
+    "40",
+    "32",
+    "44"
+   ],
+   "correct": 3,
+   "explanation": "sizeof(T)=16; offset(c)=12; 2×16+12=44.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-038",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "struct T { char a; char * b; short c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "options": [
+    "8, 16, 32",
+    "1, 9, 11",
+    "8, 16, 24",
+    "9, 16, 24"
+   ],
+   "correct": 2,
+   "explanation": "Field offsets are 0, 8, 16; useful data ends at 18; round to alignment 8 for size 24.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 14-23 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-039",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "Using struct T { char a; char * b; short c; }; what is byte offset of items[3].c from items under course ABI?",
+   "options": [
+    "96",
+    "88",
+    "49",
+    "72"
+   ],
+   "correct": 1,
+   "explanation": "sizeof(T)=24; offset(c)=16; 3×24+16=88.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-040",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "struct T { char a; double b; short c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "options": [
+    "9, 16, 24",
+    "8, 16, 24",
+    "1, 9, 11",
+    "8, 16, 32"
+   ],
+   "correct": 1,
+   "explanation": "Field offsets are 0, 8, 16; useful data ends at 18; round to alignment 8 for size 24.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 14-23 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-041",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "Using struct T { char a; double b; short c; }; what is byte offset of items[4].c from items under course ABI?",
+   "options": [
+    "96",
+    "60",
+    "112",
+    "88"
+   ],
+   "correct": 2,
+   "explanation": "sizeof(T)=24; offset(c)=16; 4×24+16=112.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-042",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "struct T { int a; short b; char c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "options": [
+    "4, 6, 7",
+    "5, 6, 8",
+    "4, 6, 12",
+    "4, 6, 8"
+   ],
+   "correct": 3,
+   "explanation": "Field offsets are 0, 4, 6; useful data ends at 7; round to alignment 4 for size 8.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 14-23 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-043",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "Using struct T { int a; short b; char c; }; what is byte offset of items[5].c from items under course ABI?",
+   "options": [
+    "46",
+    "40",
+    "38",
+    "41"
+   ],
+   "correct": 0,
+   "explanation": "sizeof(T)=8; offset(c)=6; 5×8+6=46.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-044",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "struct T { long a; char b; short c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "options": [
+    "9, 10, 16",
+    "8, 10, 16",
+    "8, 9, 11",
+    "8, 10, 24"
+   ],
+   "correct": 1,
+   "explanation": "Field offsets are 0, 8, 10; useful data ends at 12; round to alignment 8 for size 16.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 14-23 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-045",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "Using struct T { long a; char b; short c; }; what is byte offset of items[1].c from items under course ABI?",
+   "options": [
+    "16",
+    "21",
+    "26",
+    "34"
+   ],
+   "correct": 2,
+   "explanation": "sizeof(T)=16; offset(c)=10; 1×16+10=26.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-046",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "struct T { char a; int b; char c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "options": [
+    "1, 5, 6",
+    "5, 8, 12",
+    "4, 8, 16",
+    "4, 8, 12"
+   ],
+   "correct": 3,
+   "explanation": "Field offsets are 0, 4, 8; useful data ends at 9; round to alignment 4 for size 12.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 14-23 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-047",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "Using struct T { char a; int b; char c; }; what is byte offset of items[2].c from items under course ABI?",
+   "options": [
+    "32",
+    "28",
+    "24",
+    "20"
+   ],
+   "correct": 0,
+   "explanation": "sizeof(T)=12; offset(c)=8; 2×12+8=32.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-048",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "struct T { short a; int b; long c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "options": [
+    "2, 6, 14",
+    "5, 8, 16",
+    "4, 8, 16",
+    "4, 8, 24"
+   ],
+   "correct": 2,
+   "explanation": "Field offsets are 0, 4, 8; useful data ends at 16; round to alignment 8 for size 16.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 14-23 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-049",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "Using struct T { short a; int b; long c; }; what is byte offset of items[3].c from items under course ABI?",
+   "options": [
+    "48",
+    "50",
+    "56",
+    "40"
+   ],
+   "correct": 2,
+   "explanation": "sizeof(T)=16; offset(c)=8; 3×16+8=56.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-050",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "struct T { char * a; char b; int c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "options": [
+    "8, 12, 16",
+    "8, 12, 24",
+    "9, 12, 16",
+    "8, 9, 13"
+   ],
+   "correct": 0,
+   "explanation": "Field offsets are 0, 8, 12; useful data ends at 16; round to alignment 8 for size 16.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 14-23 · CSCI 2122 Exam Workbook pp. 59–62"
+  },
+  {
+   "id": "U15-051",
+   "lecture": 15,
+   "section": "Struct layout calculations",
+   "kind": "application",
+   "question": "Using struct T { char * a; char b; int c; }; what is byte offset of items[4].c from items under course ABI?",
+   "options": [
+    "64",
+    "68",
+    "84",
+    "76"
+   ],
+   "correct": 3,
+   "explanation": "sizeof(T)=16; offset(c)=12; 4×16+12=76.",
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
+  }
+ ]
+}

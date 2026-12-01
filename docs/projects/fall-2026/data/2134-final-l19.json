@@ -789,7 +789,7 @@
    "id": "L19-050",
    "lecture": 19,
    "section": "Architecture components",
-   "kind": "list",
+   "kind": "application",
    "question": "The architecture identifies Course, Student and Assessment and sketches their collaborations. Which area of architecture is being considered?",
    "options": [
     "Major classes",
@@ -1093,7 +1093,7 @@
    "id": "L19-069",
    "lecture": 19,
    "section": "Software development process",
-   "kind": "application",
+   "kind": "recall",
    "question": "What approximate portion of initial analysis does the iterative process guideline suggest completing before iterations begin?",
    "options": [
     "About 5%",
@@ -1157,7 +1157,7 @@
    "id": "L19-073",
    "lecture": 19,
    "section": "Software development process",
-   "kind": "application",
+   "kind": "recall",
    "question": "What is a major trade-off of iterative compared with sequential development?",
    "options": [
     "Less ability to accommodate change and more predictable planning in every case",
@@ -1221,8 +1221,8 @@
    "id": "L19-077",
    "lecture": 19,
    "section": "Requirements and problem definition",
-   "kind": "list",
-   "question": "Which list summarizes the functional requirements completeness checks?",
+   "kind": "application",
+   "question": "An order-entry specification only says “staff can place orders.” Which set of details would help an analyst complete its functional requirements?",
    "options": [
     "Security, throughput, memory, disk",
     "Naming, cohesion, coupling, design patterns",
@@ -1230,55 +1230,55 @@
     "User tasks, data used and produced, system inputs, system outputs"
    ],
    "correct": 3,
-   "explanation": "Functional checks focus on what the user and system do and the data involved.",
+   "explanation": "A useful specification identifies who does what, the information each task consumes and produces, and what crosses the system boundary.",
    "source": "Lecture 19, PDF page(s) 22"
   },
   {
    "id": "L19-078",
    "lecture": 19,
    "section": "Requirements and problem definition",
-   "kind": "list",
-   "question": "Which list identifies several quality criteria for requirements?",
+   "kind": "application",
+   "question": "Independent testers disagree about whether a requirement has been met, and no one knows which user requested it. Which pair of review questions addresses these issues directly?",
    "options": [
-    "Only interface names, classes and variables",
-    "Only memory, disk, speed, reliability",
-    "Specific code design; ambiguous terms; conflicts; no origin; no testing; no change planning",
-    "User language; consistency/trade-offs; appropriate detail; clarity; relevance/traceability; testability; likely changes"
+    "Which class owns the method, and which package declares it?",
+    "How much disk space is available, and which language is installed?",
+    "Does the design use delegation, and which methods are private?",
+    "Can an independent group test it, and can its origin be traced to a stakeholder need?"
    ],
    "correct": 3,
-   "explanation": "The quality checklist emphasizes clear, consistent, relevant and verifiable requirements rather than prescribing design.",
+   "explanation": "An observable acceptance condition makes the requirement testable. Recording the originating need makes it traceable. Both support a meaningful review with users.",
    "source": "Lecture 19, PDF page(s) 23"
   },
   {
    "id": "L19-079",
    "lecture": 19,
    "section": "Requirements and problem definition",
-   "kind": "list",
-   "question": "Which list contains nonfunctional requirements topics?",
+   "kind": "application",
+   "question": "A library system already specifies how to borrow and return books. Which suggested additions describe nonfunctional constraints on that service?",
    "options": [
-    "Add student; remove student; view grades; submit assignment",
-    "Try, catch, finally, throw",
-    "Nouns, verbs, classes, collaborators",
-    "Response time/throughput; security; reliability/recovery; resources; maintainability; success/failure criteria"
+    "Allow a borrower to reserve a book and cancel the reservation.",
+    "Let staff add a borrower and update the borrower’s address.",
+    "Generate a receipt and send the borrower a due-date reminder.",
+    "Search must respond within two seconds under the stated load, and authorized staff must be able to recover records after a failure."
    ],
    "correct": 3,
-   "explanation": "Nonfunctional requirements specify constraints and system qualities, not individual feature operations.",
+   "explanation": "Response time under a specified load and recovery guarantees describe qualities of the service. The other choices each add user-visible functions.",
    "source": "Lecture 19, PDF page(s) 24"
   },
   {
    "id": "L19-080",
    "lecture": 19,
    "section": "Requirements and problem definition",
-   "kind": "list",
-   "question": "Which list matches the complete-requirements checklist?",
+   "kind": "application",
+   "question": "A client would reject a system that satisfies every written requirement, because a necessary workflow was left out. One proposed requirement is impossible within the stated constraints. Which review actions fit?",
    "options": [
-    "Identify unknown areas; check acceptability if all requirements are met; eliminate impossible appeasement requirements",
-    "Set all requirements to immutable; omit client feedback; avoid testing",
-    "Hide incomplete areas; assume all requirements are possible; skip acceptance",
-    "Write all methods first; deploy; discover requirements later"
+    "Record the missing workflow, identify remaining unknowns, and resolve the infeasible requirement with the client.",
+    "Freeze scope immediately and treat the missing workflow as already completed.",
+    "Keep the infeasible requirement as a promise and omit known unknowns.",
+    "Replace the requirements with implementation details and skip acceptance review."
    ],
    "correct": 0,
-   "explanation": "Completeness includes acknowledging unknowns and ensuring the complete set describes an acceptable product.",
+   "explanation": "A complete, feasible set should describe a product the client would accept. Explicit gaps can be investigated, and infeasible promises need resolution.",
    "source": "Lecture 19, PDF page(s) 25"
   },
   {

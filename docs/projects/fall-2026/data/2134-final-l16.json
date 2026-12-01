@@ -622,7 +622,7 @@
     "Higher-level modules should depend on abstractions rather than concrete implementation details."
    ],
    "correct": 1,
-   "explanation": "Liskov Substitution Principle (LSP): Subtypes must preserve the behavior expected of their supertype so that they can be substituted without breaking correctness.",
+   "explanation": "Liskov Substitution Principle (LSP): Subtypes must preserve the behavior expected of their supertype so that they can be substituted without breaking correctness. Lecture 16 names the principle. Lecture 17, PDF pages 5-7, explains its behavior.",
    "source": "Lecture 16, PDF page(s) 14"
   },
   {
@@ -638,7 +638,7 @@
     "Interface Segregation Principle (ISP)"
    ],
    "correct": 1,
-   "explanation": "Liskov Substitution Principle (LSP): Subtypes must preserve the behavior expected of their supertype so that they can be substituted without breaking correctness.",
+   "explanation": "Liskov Substitution Principle (LSP): Subtypes must preserve the behavior expected of their supertype so that they can be substituted without breaking correctness. Lecture 16 names the principle. Lecture 17, PDF pages 5-7, explains its behavior.",
    "source": "Lecture 16, PDF page(s) 14"
   },
   {
@@ -654,7 +654,7 @@
     "Higher-level modules should depend on abstractions rather than concrete implementation details."
    ],
    "correct": 2,
-   "explanation": "Interface Segregation Principle (ISP): Keep interfaces focused on clients so clients do not depend on operations they do not need.",
+   "explanation": "Interface Segregation Principle (ISP): Keep interfaces focused on clients so clients do not depend on operations they do not need. Lecture 16 names the principle. Lecture 17, PDF pages 13-16, explains its behavior.",
    "source": "Lecture 16, PDF page(s) 14"
   },
   {
@@ -670,7 +670,7 @@
     "Dependency Inversion Principle (DIP)"
    ],
    "correct": 0,
-   "explanation": "Interface Segregation Principle (ISP): Keep interfaces focused on clients so clients do not depend on operations they do not need.",
+   "explanation": "Interface Segregation Principle (ISP): Keep interfaces focused on clients so clients do not depend on operations they do not need. Lecture 16 names the principle. Lecture 17, PDF pages 13-16, explains its behavior.",
    "source": "Lecture 16, PDF page(s) 14"
   },
   {
@@ -686,7 +686,7 @@
     "A class represents one concept or has one reason to change; related methods can coexist."
    ],
    "correct": 1,
-   "explanation": "Dependency Inversion Principle (DIP): Higher-level modules should depend on abstractions rather than concrete implementation details.",
+   "explanation": "Dependency Inversion Principle (DIP): Higher-level modules should depend on abstractions rather than concrete implementation details. Lecture 16 names the principle. Lecture 17, PDF pages 17-19, explains its behavior.",
    "source": "Lecture 16, PDF page(s) 14"
   },
   {
@@ -702,7 +702,7 @@
     "Single Responsibility Principle (SRP)"
    ],
    "correct": 1,
-   "explanation": "Dependency Inversion Principle (DIP): Higher-level modules should depend on abstractions rather than concrete implementation details.",
+   "explanation": "Dependency Inversion Principle (DIP): Higher-level modules should depend on abstractions rather than concrete implementation details. Lecture 16 names the principle. Lecture 17, PDF pages 17-19, explains its behavior.",
    "source": "Lecture 16, PDF page(s) 14"
   },
   {
@@ -758,12 +758,12 @@
    "lecture": 16,
    "section": "SRP and OCP applications",
    "kind": "application",
-   "question": "A User model stores names and email addresses; different rendering formats should not force edits to its storage logic. Which separation addresses this?",
+   "question": "A User model maintains names and email addresses. Which specific pair of responsibilities should be separated so adding a display format does not change the model?",
    "options": [
-    "Replace type-based branching with polymorphism",
-    "Separate unrelated responsibilities",
+    "Opening a repository and querying it",
+    "Computing order totals and sending receipts",
     "Separate presentation from data",
-    "Generalize a concrete parameter"
+    "Selecting a database and selecting a table"
    ],
    "correct": 2,
    "explanation": "Separate presentation from data: Keep the user model's storage/validation responsibility separate from HTML formatting.",
@@ -917,7 +917,7 @@
    "id": "L16-058",
    "lecture": 16,
    "section": "Characteristics and metrics of design",
-   "kind": "application",
+   "kind": "recall",
    "question": "Which combination of cohesion and coupling is generally preferred?",
    "options": [
     "High cohesion and high coupling regardless of dependency impact",
@@ -1077,7 +1077,7 @@
    "id": "L16-068",
    "lecture": 16,
    "section": "SOLID principles and motivation",
-   "kind": "application",
+   "kind": "recall",
    "question": "What does open for extension and closed for modification mean in practice?",
    "options": [
     "Expose all fields and let every client modify the class",
@@ -1110,7 +1110,7 @@
    "lecture": 16,
    "section": "Design goals, complexity and quality",
    "kind": "application",
-   "question": "A seemingly simple robot-control interface hides a large network of interacting software classes. Why does good design emphasize managing rather than eliminating complexity?",
+   "question": "A small application window is backed by many interacting classes. Why does good design emphasize managing complexity even when the interface looks simple?",
    "options": [
     "Adding more code always makes complexity disappear",
     "Complexity is only caused by compiler errors",

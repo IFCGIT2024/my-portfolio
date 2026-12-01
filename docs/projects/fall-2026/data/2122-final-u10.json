@@ -262,7 +262,7 @@
    "lecture": 10,
    "section": "Machine state, operands and registers",
    "kind": "application",
-   "question": "swap loads *xp=123 into rax and *yp=456 into rdx, then executes movq %rdx,(%rdi) where rdi=xp. What is *xp now?",
+   "question": "A swap routine loads *xp=123 into %rax and *yp=456 into %rdx. With xp in %rdi, what is *xp immediately after movq %rdx,(%rdi)?",
    "options": [
     "456",
     "The address of yp",
@@ -270,7 +270,7 @@
     "Undefined because movq cannot store"
    ],
    "correct": 0,
-   "explanation": "The first store overwrites xp but rax still holds its old value.",
+   "explanation": "The store writes 456 to the object at xp. The pointer in %rdi still contains xp, and the previous value 123 remains in %rax.",
    "source": "Assembly I · Registers and addressing, source PDF p. 22-28 · CSCI 2122 Exam Workbook pp. 43–47"
   },
   {
@@ -278,7 +278,7 @@
    "lecture": 10,
    "section": "Machine state, operands and registers",
    "kind": "application",
-   "question": "After both loads in swap, which instructions complete the swap for xp in rdi and yp in rsi?",
+   "question": "A swap routine holds xp in %rdi, yp in %rsi, the original *xp in %rax and the original *yp in %rdx. Which two stores finish the swap?",
    "options": [
     "movq %rax,(%rdi); movq %rdx,(%rsi)",
     "movq %rdi,%rax; movq %rsi,%rdx",
@@ -326,7 +326,7 @@
    "lecture": 10,
    "section": "Effective addresses and arithmetic",
    "kind": "application",
-   "question": "With the same explicit state, %rdx=0x100, %rcx=4 and eight-byte memory value 8 at 0x110, what does movq (%rdx,%rcx,4),%rbx produce?",
+   "question": "Given %rdx=0x100, %rcx=4 and eight-byte memory value 8 at 0x110, what does movq (%rdx,%rcx,4),%rbx produce?",
    "options": [
     "0x104",
     "0x410",
@@ -818,20 +818,20 @@
    "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
   },
   {
-   "id": "U10-052",
+   "id": "U10-052-R2",
    "lecture": 10,
    "section": "Address calculation and register traces",
    "kind": "application",
-   "question": "Given rdi=532, rcx=30, and the eight-byte value 727 at address 801, what enters rax after movq 29(%rdi,%rcx,8),%rax? (All numbers decimal.)",
+   "question": "AT&T movq (%rax),%rdx executes with %rax=4096, %rdx=12 and the eight-byte integer at address 4096 equal to 73. Which state changes?",
    "options": [
-    "801",
-    "727",
-    "772",
-    "591"
+    "%rax becomes 73; %rdx stays 12.",
+    "%rdx becomes 73; %rax and memory stay as they were.",
+    "Memory at 4096 becomes 12.",
+    "%rdx becomes 4096; the memory value is not read."
    ],
    "correct": 1,
-   "explanation": "Effective address=532+30×8+29=801. movq loads the eight-byte value there.",
-   "source": "Assembly I · Registers and addressing, source PDF p. 29-35 · CSCI 2122 Exam Workbook pp. 43–47"
+   "explanation": "Parentheses on the source select memory at the address in %rax. The destination register %rdx receives the loaded value.",
+   "source": "Assembly I · Registers and addressing, source PDF p. 18-21 · CSCI 2122 Exam Workbook pp. 43–47"
   },
   {
    "id": "U10-053",

@@ -74,7 +74,7 @@
    "options": [
     "Prefer meaningful existing types unless none describes the failure or carries needed information.",
     "Use normal conditional checks for anticipated input cases rather than exceptions as a routine substitute for if.",
-    "A language-supported fallback for unhandled exceptions, useful for logging and notifying users or developers.",
+    "A fallback invoked when a Java thread is about to terminate because of an uncaught throwable and no more specific handler deals with it.",
     "Do not catch an error and silently discard it; diagnose or handle the actual issue."
    ],
    "correct": 1,
@@ -104,7 +104,7 @@
    "kind": "recall",
    "question": "Which description best fits Do not swallow exceptions?",
    "options": [
-    "A language-supported fallback for unhandled exceptions, useful for logging and notifying users or developers.",
+    "A fallback invoked when a Java thread is about to terminate because of an uncaught throwable and no more specific handler deals with it.",
     "Catch the narrowest appropriate error type rather than a broad type that also catches unrelated failures.",
     "Do not catch an error and silently discard it; diagnose or handle the actual issue.",
     "Prefer meaningful existing types unless none describes the failure or carries needed information."
@@ -118,7 +118,7 @@
    "lecture": 13,
    "section": "Exception best practices",
    "kind": "application",
-   "question": "A developer writes catch (Throwable e) with an empty body and then continues. Which best practice is violated?",
+   "question": "A parser catches a specific InputMismatchException and deliberately leaves the catch block empty, with no recovery or report. Which exception-handling practice does this violate?",
    "options": [
     "Global uncaught-exception handler",
     "Do not swallow exceptions",
@@ -126,7 +126,7 @@
     "Specific exception handlers"
    ],
    "correct": 1,
-   "explanation": "Do not swallow exceptions: Do not catch an error and silently discard it; diagnose or handle the actual issue.",
+   "explanation": "An empty catch silently loses the failure. Handle it at a level that can recover or let it propagate with enough context to diagnose the input.",
    "source": "Lecture 13, PDF page(s) 13"
   },
   {
@@ -139,7 +139,7 @@
     "Catch the narrowest appropriate error type rather than a broad type that also catches unrelated failures.",
     "Prefer meaningful existing types unless none describes the failure or carries needed information.",
     "Include enough error-related information to understand the failure and support future debugging.",
-    "A language-supported fallback for unhandled exceptions, useful for logging and notifying users or developers."
+    "A fallback invoked when a Java thread is about to terminate because of an uncaught throwable and no more specific handler deals with it."
    ],
    "correct": 1,
    "explanation": "Reuse standard exception classes: Prefer meaningful existing types unless none describes the failure or carries needed information.",
@@ -169,12 +169,12 @@
    "question": "Which description best fits Global uncaught-exception handler?",
    "options": [
     "Raise an exception immediately when the error is detected instead of recording a flag and delaying it.",
-    "A language-supported fallback for unhandled exceptions, useful for logging and notifying users or developers.",
+    "A fallback invoked when a Java thread is about to terminate because of an uncaught throwable and no more specific handler deals with it.",
     "Catch the narrowest appropriate error type rather than a broad type that also catches unrelated failures.",
     "Include enough error-related information to understand the failure and support future debugging."
    ],
    "correct": 1,
-   "explanation": "Global uncaught-exception handler: A language-supported fallback for unhandled exceptions, useful for logging and notifying users or developers.",
+   "explanation": "Global uncaught-exception handler: A fallback invoked when a Java thread is about to terminate because of an uncaught throwable and no more specific handler deals with it.",
    "source": "Lecture 13, PDF page(s) 16-17"
   },
   {
@@ -190,7 +190,7 @@
     "Diagnostic context"
    ],
    "correct": 2,
-   "explanation": "Global uncaught-exception handler: A language-supported fallback for unhandled exceptions, useful for logging and notifying users or developers.",
+   "explanation": "Global uncaught-exception handler: A fallback invoked when a Java thread is about to terminate because of an uncaught throwable and no more specific handler deals with it.",
    "source": "Lecture 13, PDF page(s) 16-17"
   },
   {
@@ -278,7 +278,7 @@
    "lecture": 13,
    "section": "Logging",
    "kind": "application",
-   "question": "A service records logins, errors and completed actions with timestamps. What artifact is produced?",
+   "question": "What general term covers a chronological record of program events, whether its eventual use is human review or session replay?",
    "options": [
     "Informational log",
     "Required log fields",
@@ -286,7 +286,7 @@
     "Replay log"
    ],
    "correct": 2,
-   "explanation": "Log: A chronological record of important program events that can be inspected later.",
+   "explanation": "Both informational logs and replay logs record events. Their purpose determines which data each needs.",
    "source": "Lecture 13, PDF page(s) 19"
   },
   {
@@ -534,7 +534,7 @@
    "lecture": 13,
    "section": "Barricades and boundaries",
    "kind": "application",
-   "question": "A module's public methods validate all incoming records before forwarding normalized data to private helpers. What design technique is this?",
+   "question": "One layer receives untrusted data, checks and normalizes it, and passes it to internal helpers that may rely on the guarantees. What is the lecture’s term for the entire boundary design?",
    "options": [
     "Trusted internal helpers",
     "Conversion to internal representation",
@@ -542,7 +542,7 @@
     "Barricade"
    ],
    "correct": 3,
-   "explanation": "Barricade: A validation boundary separating untrusted input-facing code from internal code that can assume validated data.",
+   "explanation": "The barricade combines entry-point validation, conversion, and an internal contract. Public API validation is one part of this design.",
    "source": "Lecture 13, PDF page(s) 27-28"
   },
   {
@@ -709,7 +709,7 @@
    "id": "L13-045",
    "lecture": 13,
    "section": "Exception best practices",
-   "kind": "application",
+   "kind": "recall",
    "question": "Which phrase captures the two timing rules for exceptions?",
    "options": [
     "Throw and swallow immediately",
@@ -744,13 +744,13 @@
    "kind": "list",
    "question": "Which list describes useful duties of a global uncaught-exception handler?",
    "options": [
-    "Handle uncaught errors, inform users, log diagnostics, notify developers",
+    "Record the terminating thread’s failure, report it to users as appropriate, and notify developers",
     "Validate all normal inputs; rewrite requirements; compile the code; call every method",
     "Catch only successful requests; remove messages; delete stack traces; restart all callers",
     "Guarantee the failed thread resumes; hide all logs; ignore exceptions; bypass testing"
    ],
    "correct": 0,
-   "explanation": "A fallback records and reports unhandled failures; it does not magically resume the failed computation.",
+   "explanation": "The default uncaught-exception handler can report what happened as a thread terminates. It cannot resume execution at the failed statement.",
    "source": "Lecture 13, PDF page(s) 16"
   },
   {
@@ -805,7 +805,7 @@
    "id": "L13-051",
    "lecture": 13,
    "section": "Logging",
-   "kind": "list",
+   "kind": "application",
    "question": "A logging facility uses a WARNING minimum severity. Which two ordinary Java levels should pass, assuming the handler also permits them?",
    "options": [
     "INFO and CONFIG",
@@ -1014,16 +1014,16 @@
    "lecture": 13,
    "section": "Logging",
    "kind": "application",
-   "question": "In java.util.logging, which component normally sends LogRecords to a destination such as a file or console, optionally formatting them?",
+   "question": "In the lecture’s java.util.logging example, a Logger creates an event record. Which component can publish that record to a file or console?",
    "options": [
-    "The exception's throws clause",
-    "The Java compiler",
+    "Level",
+    "Formatter",
     "Handler",
-    "An abstract class named Student"
+    "Filter"
    ],
    "correct": 2,
-   "explanation": "A Logger produces LogRecords, and handlers process/output them using filtering and formatting as configured.",
-   "source": "Lecture 13, PDF page(s) 25"
+   "explanation": "A Handler publishes LogRecords. A Formatter converts a record to its output representation, a Filter can reject records, and a Level denotes severity.",
+   "source": "Lecture 13, PDF page(s) 25-26"
   }
  ]
 }

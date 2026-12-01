@@ -15,7 +15,7 @@
    ],
    "correct": 2,
    "explanation": "A raw pattern needs width and interpretation.",
-   "source": "Lecture 5 · Integer manipulation, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 26–29"
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 2-3,24 · CSCI 2122 Exam Workbook pp. 26–29"
   },
   {
    "id": "U03-002",
@@ -118,7 +118,7 @@
    "lecture": 3,
    "section": "Width, signedness and representation",
    "kind": "application",
-   "question": "How can you compare two signed n-bit patterns without risking overflow from subtraction?",
+   "question": "How can you compare two n-bit two’s-complement patterns without risking overflow from subtraction?",
    "options": [
     "Compare signs first; if equal, compare remaining bits high to low.",
     "Subtract signed values and always trust the sign.",
@@ -134,7 +134,7 @@
    "lecture": 3,
    "section": "Width, signedness and representation",
    "kind": "application",
-   "question": "If less(x,y) returns 1 exactly when x<y, which expression computes x<=y?",
+   "question": "If less(x,y) returns 1 when x<y and 0 otherwise, which expression computes x<=y?",
    "options": [
     "less(y,x)",
     "less(x,y)",
@@ -150,7 +150,7 @@
    "lecture": 3,
    "section": "Width, signedness and representation",
    "kind": "application",
-   "question": "On the course machine, narrowing 0x1234CAFE to signed short gives which value?",
+   "question": "On the course machine, a 16-bit signed short retains the low 16 bits on narrowing and uses two’s complement. What value results from narrowing 0x1234CAFE?",
    "options": [
     "51966",
     "13570",
@@ -158,7 +158,7 @@
     "−13570"
    ],
    "correct": 3,
-   "explanation": "CAFE=51966; subtract 65536. Out-of-range signed conversion is implementation-defined in C99.",
+   "explanation": "The retained bits are 0xCAFE. Their unsigned value is 51966, so their signed value is 51966−65536=−13570. C99 allows an implementation-defined result or an implementation-defined signal for an out-of-range conversion to a signed type.",
    "source": "Lecture 5 · Integer manipulation, source PDF p. 11-12 · CSCI 2122 Exam Workbook pp. 26–29"
   },
   {
@@ -946,68 +946,68 @@
    "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
   },
   {
-   "id": "U03-060",
+   "id": "U03-060-R2",
    "lecture": 3,
    "section": "Signed fields, casts and packing",
    "kind": "application",
-   "question": "Interpret 0x80000076 as a signed 32-bit two's-complement integer.",
+   "question": "On a machine with a 16-bit unsigned short, short x=-9876 is converted with (unsigned short)x. What decimal value results?",
    "options": [
-    "-2147483766",
-    "-2147483529",
-    "-2147483530",
-    "2147483766"
+    "9876",
+    "55659",
+    "55660",
+    "-9876"
    ],
    "correct": 2,
-   "explanation": "The sign bit is set. Subtract 2^32 from unsigned 2147483766 to get -2147483530.",
-   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+   "explanation": "Conversion to an unsigned 16-bit type reduces the value modulo 65536: 65536−9876=55660.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 15-16 · CSCI 2122 Exam Workbook pp. 26–29"
   },
   {
-   "id": "U03-061",
+   "id": "U03-061-R2",
    "lecture": 3,
    "section": "Signed fields, casts and packing",
    "kind": "application",
-   "question": "Interpret 0xFD as a signed 8-bit two's-complement integer.",
+   "question": "Assume 32-bit int and unsigned int. In C, what is the value of 2147483647U > (-2147483647 - 1)?",
    "options": [
-    "-253",
-    "-2",
-    "253",
-    "-3"
+    "1, because a positive number always exceeds a negative one.",
+    "0, because the operands compare equal.",
+    "The signed subtraction overflows before comparison.",
+    "0, because the right operand converts to 2147483648U."
    ],
    "correct": 3,
-   "explanation": "The sign bit is set. Subtract 2^8 from unsigned 253 to get -3.",
-   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+   "explanation": "The parenthesized expression equals INT_MIN and fits. Its unsigned conversion is 2147483648U, so the comparison is false.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 18 · CSCI 2122 Exam Workbook pp. 26–29"
   },
   {
-   "id": "U03-062",
+   "id": "U03-062-R2",
    "lecture": 3,
    "section": "Signed fields, casts and packing",
    "kind": "application",
-   "question": "Interpret 0x8004 as a signed 16-bit two's-complement integer.",
+   "question": "A 16-bit two’s-complement value 0xFFFE is narrowed to an eight-bit unsigned char, then widened to 32-bit unsigned int. What is the final value?",
    "options": [
-    "-32764",
-    "-32772",
-    "32772",
-    "-32763"
+    "254",
+    "4294967294",
+    "65534",
+    "2"
    ],
    "correct": 0,
-   "explanation": "The sign bit is set. Subtract 2^16 from unsigned 32772 to get -32764.",
-   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+   "explanation": "The signed source represents −2. Conversion to unsigned char produces 254 modulo 256, and widening preserves 254.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 11-15 · CSCI 2122 Exam Workbook pp. 26–29"
   },
   {
-   "id": "U03-063",
+   "id": "U03-063-R2",
    "lecture": 3,
    "section": "Signed fields, casts and packing",
    "kind": "application",
-   "question": "Interpret 0x8000000B as a signed 32-bit two's-complement integer.",
+   "question": "You pack +1 in a signed two-bit field, least-significant bit first, into bits 0 and 1 of a byte. The format requires zero padding in the unused high bits. Which byte should be stored?",
    "options": [
-    "2147483659",
-    "-2147483637",
-    "-2147483636",
-    "-2147483659"
+    "0x03",
+    "0x01",
+    "0x80",
+    "0xFF"
    ],
    "correct": 1,
-   "explanation": "The sign bit is set. Subtract 2^32 from unsigned 2147483659 to get -2147483637.",
-   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+   "explanation": "The signed field is 01, with zero sign bit. It occupies the low two positions; the six unused positions must also be zero.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
   },
   {
    "id": "U03-064",

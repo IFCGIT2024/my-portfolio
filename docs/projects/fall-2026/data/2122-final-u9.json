@@ -15,7 +15,7 @@
    ],
    "correct": 3,
    "explanation": "Header holds endpoints; nodes hold links and payloads with separate lifetimes.",
-   "source": "Lecture 10 · Linked lists, source PDF p. 1-2 · CSCI 2122 Exam Workbook pp. 40–42"
+   "source": "Lecture 10 · Linked lists, source PDF p. 2-3 · CSCI 2122 Exam Workbook pp. 40–42"
   },
   {
    "id": "U09-002",
@@ -102,7 +102,7 @@
    "lecture": 9,
    "section": "Doubly linked lists and traversal",
    "kind": "application",
-   "question": "Which loop condition traverses every node including tail and empty list?",
+   "question": "In a null-terminated list, a traversal starts at p=head and advances with p=p->next after each visit. Which guard visits the tail and also handles an empty list?",
    "options": [
     "while (p->next != NULL) without checking p",
     "while (p != tail)",
@@ -118,12 +118,12 @@
    "lecture": 9,
    "section": "Doubly linked lists and traversal",
    "kind": "application",
-   "question": "Complexity of valid array indexing versus walking k links from head?",
+   "question": "What are the tight time bounds for accessing an array element by valid index and for walking k links from the head of a list?",
    "options": [
-    "Both O(1) for arbitrary k",
-    "Both O(k²)",
-    "Array O(1); list O(k)",
-    "Array O(k); list O(1)"
+    "Both Θ(1) for arbitrary k",
+    "Both Θ(k²)",
+    "Array Θ(1); list Θ(k)",
+    "Array Θ(k); list Θ(1)"
    ],
    "correct": 2,
    "explanation": "Array addressing is scaled arithmetic.",
@@ -198,12 +198,12 @@
    "lecture": 9,
    "section": "Doubly linked lists and traversal",
    "kind": "application",
-   "question": "Header stores only head and tail, not size. Complexity of ll_size by traversal?",
+   "question": "A list header stores only head and tail. What is the tight time bound for ll_size when it counts all n nodes by traversal?",
    "options": [
-    "O(n)",
-    "O(log n)",
-    "O(n²)",
-    "O(1)"
+    "Θ(n)",
+    "Θ(log n)",
+    "Θ(n²)",
+    "Θ(1)"
    ],
    "correct": 0,
    "explanation": "Count all nodes; maintained size could give O(1).",

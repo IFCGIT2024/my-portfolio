@@ -15,7 +15,7 @@
    ],
    "correct": 2,
    "explanation": "Cache behavior depends on actual addresses, block placement and reuse.",
-   "source": "Lecture 15 · Memory and locality, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 65–68"
+   "source": "Lecture 15 · Memory and locality, source PDF p. 2-4,16-18 · CSCI 2122 Exam Workbook pp. 65–68"
   },
   {
    "id": "U17-002",
@@ -866,19 +866,19 @@
    "source": "Lecture 15 · Memory and locality, source PDF p. 30 · CSCI 2122 Exam Workbook pp. 65–68"
   },
   {
-   "id": "U17-055",
+   "id": "U17-055-R2",
    "lecture": 17,
    "section": "Stride and memory-time calculations",
    "kind": "application",
-   "question": "Assume base CPI=5, 0.12 extra-penalty misses/instruction, 75 cycles extra per miss, and clock period 210 ps. Under additive stalls, what is time per instruction in ps?",
+   "question": "A processor has 5 base cycles per instruction, a 200 ps cycle, 0.02 misses per instruction and a 50-cycle extra penalty. Under additive stalls, which single change gives the lowest time per instruction: reduce the clock period to 190 ps, the extra penalty to 40 cycles, or misses per instruction to 0.015?",
    "options": [
-    "1050.0",
-    "2940.0",
-    "2100.0",
-    "16800.0"
+    "The shorter miss penalty alone, at 960 ps/instruction.",
+    "Reducing the clock period to 190 ps, at 1140 ps/instruction.",
+    "The shorter clock period alone, at 950 ps/instruction.",
+    "The lower miss frequency alone, at 350 ps/instruction."
    ],
    "correct": 1,
-   "explanation": "CPI=5+0.12×75; multiply by 210 ps/cycle.",
+   "explanation": "At base CPI 5, the three times are 190×(5+1)=1140, 200×(5+0.8)=1160, and 200×(5+0.75)=1150 ps/instruction. The clock change alone gives the smallest value.",
    "source": "Lecture 15 · Memory and locality, source PDF p. 30 · CSCI 2122 Exam Workbook pp. 65–68"
   }
  ]

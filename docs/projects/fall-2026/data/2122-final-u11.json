@@ -15,7 +15,7 @@
    ],
    "correct": 0,
    "explanation": "The branch uses the relevant flags from the latest instruction that set them.",
-   "source": "Assembly II · Control flow, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 48–50"
+   "source": "Assembly II · Control flow, source PDF p. 2-3,6-8 · CSCI 2122 Exam Workbook pp. 48–50"
   },
   {
    "id": "U11-002",
@@ -326,7 +326,7 @@
    "lecture": 11,
    "section": "Conditional flags and comparisons",
    "kind": "application",
-   "question": "An absdiff routine returns x−y on fall-through and y−x at .L4. Which pair chooses the correct signed branch?",
+   "question": "A signed absdiff receives x in %rdi and y in %rsi. Its fall-through returns x−y and .L4 returns y−x. Which compare and branch implement the choice, assuming both differences fit?",
    "options": [
     "testq %rsi,%rdi; jle .L4",
     "testq %rsi,%rdi; jg .L4",
@@ -358,7 +358,7 @@
    "lecture": 11,
    "section": "Loop control",
    "kind": "application",
-   "question": "A do-while popcount loop starts x=6, adds x&1 each pass, shifts x right, and repeats while x!=0. What is its result?",
+   "question": "A do-while popcount loop starts with unsigned x=6 and count=0. Each pass adds x&1 to count, shifts x right by one and repeats while x!=0. What final count is returned?",
    "options": [
     "2",
     "6",

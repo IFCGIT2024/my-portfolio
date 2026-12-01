@@ -374,7 +374,7 @@
    "lecture": 20,
    "section": "CRC and iterative class-level design",
    "kind": "application",
-   "question": "While inspecting Test and Assignment, a team identifies a shared Assessment abstraction and revises the earlier GradeRecord card. Which design process is illustrated?",
+   "question": "After discovering a new collaboration, a team returns to two earlier CRC cards, checks their responsibilities, and updates them. Which aspect of the CRC process does revisiting the cards illustrate?",
    "options": [
     "Identify inheritance candidates",
     "Iterative refinement",
@@ -726,7 +726,7 @@
    "lecture": 20,
    "section": "Design heuristics: abstraction and encapsulation",
    "kind": "application",
-   "question": "A Student getter returns an ImmutableAssessmentRecord interface rather than the full mutable AssessmentRecord API. Which improvement reduces the exposed capabilities?",
+   "question": "Both the old and new return types are interfaces. The old one exposes addAssessment and viewAssessments; its replacement exposes only viewAssessments. What change protects read-only clients?",
    "options": [
     "Use an aggregation abstraction",
     "Consistent abstraction level",
@@ -734,7 +734,7 @@
     "Narrow interface"
    ],
    "correct": 3,
-   "explanation": "Narrow interface: Expose only the operations a client needs rather than an entire concrete class or unnecessary mutable methods.",
+   "explanation": "The new interface has a smaller set of callable operations. Protecting the underlying data also requires a safe implementation of the view.",
    "source": "Lecture 20, PDF page(s) 33-35"
   },
   {
@@ -822,12 +822,12 @@
    "lecture": 20,
    "section": "Inheritance, information hiding and patterns",
    "kind": "application",
-   "question": "A caller can display a StudentID without knowing whether it is stored as a number or as text. Which design technique is the focus?",
+   "question": "A caller can display a student identifier using a published operation. The caller has no way to tell whether the identifier is stored as a number or text. What property of the public contract is illustrated?",
    "options": [
-    "Isolate likely changes",
+    "Eager allocation of every identifier",
     "Information hiding",
-    "Wrapper for representation",
-    "Design patterns"
+    "Multiple inheritance from concrete classes",
+    "Copying the representation into every client"
    ],
    "correct": 1,
    "explanation": "Information hiding: Limit what clients know about internal representations and isolate implementation decisions that may change.",
@@ -982,15 +982,15 @@
    "lecture": 20,
    "section": "Inheritance, information hiding and patterns",
    "kind": "application",
-   "question": "Changing how IDs are represented affects only the ID abstraction rather than every Student client. Which overall design heuristic has been achieved?",
+   "question": "Two modules collaborate through a small stable interface. Either implementation can change without forcing edits in the other module. Which property describes the dependency between these modules?",
    "options": [
-    "Wrapper for representation",
+    "Deep copying",
     "Keep coupling loose",
-    "Shared abstract base class",
-    "Information hiding"
+    "Class nesting",
+    "High fan-out"
    ],
    "correct": 1,
-   "explanation": "Keep coupling loose: Reduce unnecessary dependencies between classes so changes in one component do not require widespread changes elsewhere.",
+   "explanation": "The modules are loosely coupled because each relies on a small contract, with few assumptions about the other implementation.",
    "source": "Lecture 20, PDF page(s) 42"
   },
   {
@@ -1013,7 +1013,7 @@
    "id": "L20-064",
    "lecture": 20,
    "section": "Gathering requirements and discovering classes",
-   "kind": "list",
+   "kind": "application",
    "question": "Which pair best contrasts the two types of requirements for a grade system?",
    "options": [
     "Functional: system response time; nonfunctional: students submit work",
@@ -1045,7 +1045,7 @@
    "id": "L20-066",
    "lecture": 20,
    "section": "CRC and iterative class-level design",
-   "kind": "application",
+   "kind": "list",
    "question": "Which methodology pairing matches the first three class-level design steps?",
    "options": [
     "Refactoring for nouns; exception handlers for verbs; deployment for interactions",
@@ -1061,7 +1061,7 @@
    "id": "L20-067",
    "lecture": 20,
    "section": "CRC and iterative class-level design",
-   "kind": "application",
+   "kind": "list",
    "question": "Which SOLID mapping does the lecture associate with class-level design steps 1 through 3?",
    "options": [
     "LSP for every step and no other principle",
@@ -1125,7 +1125,7 @@
    "id": "L20-071",
    "lecture": 20,
    "section": "Gathering requirements and discovering classes",
-   "kind": "list",
+   "kind": "application",
    "question": "Which pair best associates candidate classes with verbs?",
    "options": [
     "GradeRecord: add/remove/view grades; Grade: return/change a grade",
@@ -1301,7 +1301,7 @@
    "id": "L20-082",
    "lecture": 20,
    "section": "Design heuristics: abstraction and encapsulation",
-   "kind": "application",
+   "kind": "recall",
    "question": "What is the distinction between abstraction and encapsulation?",
    "options": [
     "They are unrelated to design or coupling",

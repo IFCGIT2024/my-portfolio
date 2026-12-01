@@ -246,7 +246,7 @@
    "lecture": 12,
    "section": "Defensive programming foundations",
    "kind": "application",
-   "question": "A GPA routine receives an unknown letter grade and silently returns a misleading number that another module uses. Which rule has been violated?",
+   "question": "A GPA routine silently returns a misleading number for an unrecognized grade. Which term describes the bad result crossing into the next module?",
    "options": [
     "Data validation",
     "Error propagation through data",
@@ -254,7 +254,7 @@
     "Correctness"
    ],
    "correct": 1,
-   "explanation": "Error propagation through data: Passing invalid or misleading results downstream rather than containing the failure.",
+   "explanation": "The original bad grade has become a plausible-looking number. Downstream code can now use an incorrect result without knowing the original input was invalid.",
    "source": "Lecture 12, PDF page(s) 7"
   },
   {
@@ -266,7 +266,7 @@
    "options": [
     "Data does not match the expected representation; ease of detection depends on the format.",
     "A value of an otherwise valid type lies outside allowed limits.",
-    "A non-null but invalid reference, such as an uninitialized pointer in C; often difficult to detect.",
+    "A pointer that cannot safely be used to access the intended object. A C pointer left uninitialized may hold an indeterminate value.",
     "An object reference has no referent; simple null checking can detect it."
    ],
    "correct": 3,
@@ -299,10 +299,10 @@
     "A value is not a member of a permitted set of choices.",
     "Data does not match the expected representation; ease of detection depends on the format.",
     "A value of an otherwise valid type lies outside allowed limits.",
-    "A non-null but invalid reference, such as an uninitialized pointer in C; often difficult to detect."
+    "A pointer that cannot safely be used to access the intended object. A C pointer left uninitialized may hold an indeterminate value."
    ],
    "correct": 3,
-   "explanation": "Bad pointer: A non-null but invalid reference, such as an uninitialized pointer in C; often difficult to detect.",
+   "explanation": "Bad pointer: A pointer that cannot safely be used to access the intended object. A C pointer left uninitialized may hold an indeterminate value.",
    "source": "Lecture 12, PDF page(s) 9"
   },
   {
@@ -310,7 +310,7 @@
    "lecture": 12,
    "section": "Data validation categories",
    "kind": "application",
-   "question": "A C pointer contains a garbage address despite not being zero. Which data problem is most direct?",
+   "question": "A C function declares a local int *p without initializing it and immediately tries to read *p. Which data problem is present?",
    "options": [
     "Out-of-range value",
     "Bad format",
@@ -318,7 +318,7 @@
     "Invalid enumerated value"
    ],
    "correct": 2,
-   "explanation": "Bad pointer: A non-null but invalid reference, such as an uninitialized pointer in C; often difficult to detect.",
+   "explanation": "p has an indeterminate value. Reading through it has undefined behavior. A null test cannot establish that an uninitialized pointer is valid.",
    "source": "Lecture 12, PDF page(s) 9"
   },
   {
@@ -459,7 +459,7 @@
     "The input exceeds a permitted size or storage capacity.",
     "An object reference has no referent; simple null checking can detect it.",
     "Internal structural invariants of a complex representation are violated.",
-    "A non-null but invalid reference, such as an uninitialized pointer in C; often difficult to detect."
+    "A pointer that cannot safely be used to access the intended object. A C pointer left uninitialized may hold an indeterminate value."
    ],
    "correct": 0,
    "explanation": "Oversized data: The input exceeds a permitted size or storage capacity.",
@@ -491,7 +491,7 @@
     "Data does not match the expected representation; ease of detection depends on the format.",
     "Internal structural invariants of a complex representation are violated.",
     "An object reference has no referent; simple null checking can detect it.",
-    "A non-null but invalid reference, such as an uninitialized pointer in C; often difficult to detect."
+    "A pointer that cannot safely be used to access the intended object. A C pointer left uninitialized may hold an indeterminate value."
    ],
    "correct": 1,
    "explanation": "Corrupted data structure: Internal structural invariants of a complex representation are violated.",
@@ -726,7 +726,7 @@
    "lecture": 12,
    "section": "Recovery, reporting and assertions",
    "kind": "application",
-   "question": "A developer checks an internal linked-list invariant during development and expects execution to stop if it is false. What mechanism is appropriate?",
+   "question": "During a Java development run with -ea, which language feature lets a developer state an internal list invariant as a Boolean condition and raises AssertionError if it is false?",
    "options": [
     "Assertion",
     "Postcondition",
@@ -1125,7 +1125,7 @@
    "id": "L12-071",
    "lecture": 12,
    "section": "Recovery, reporting and assertions",
-   "kind": "application",
+   "kind": "list",
    "question": "When invalid data prevents a computation from continuing, which two concerns should error handling address?",
    "options": [
     "Abstraction and encapsulation",
@@ -1221,7 +1221,7 @@
    "id": "L12-077",
    "lecture": 12,
    "section": "Recovery, reporting and assertions",
-   "kind": "application",
+   "kind": "recall",
    "question": "Which JVM option explicitly enables assertions?",
    "options": [
     "-cp",
@@ -1286,7 +1286,7 @@
    "lecture": 12,
    "section": "Exception handling mechanics",
    "kind": "list",
-   "question": "Which are the three named components of Java's exception-handling construct?",
+   "question": "Which three Java keywords introduce the protected code, an exception handler and an optional cleanup block, respectively?",
    "options": [
     "try, catch, finally",
     "class, extends, implements",
@@ -1294,7 +1294,7 @@
     "throw, throws, return"
    ],
    "correct": 0,
-   "explanation": "The finally component is optional; try is associated with catch and/or finally.",
+   "explanation": "An ordinary try statement needs catch or finally, and may have both. A try-with-resources statement can omit both because the resource specification provides cleanup.",
    "source": "Lecture 12, PDF page(s) 24"
   },
   {
@@ -1337,12 +1337,12 @@
    "question": "Which statement about Java exception declarations is accurate?",
    "options": [
     "No checked exception needs declaration",
-    "An uncaught checked exception must be declared or handled; RuntimeException subclasses and Error need not be declared",
+    "A checked exception that can escape a method must be covered by its throws clause. RuntimeException, Error, and their subclasses are unchecked.",
     "Only finally blocks declare exceptions",
     "Every Throwable must be declared regardless of type"
    ],
    "correct": 1,
-   "explanation": "The lecture's broad throws rule applies to checked exceptions, not unchecked ones.",
+   "explanation": "A compatible catch can handle a checked exception inside the method. Otherwise, a throws declaration must cover its type. AssertionError and OutOfMemoryError belong to the Error branch of Throwable, separate from Exception.",
    "source": "Lecture 12, PDF page(s) 28"
   },
   {
@@ -1382,7 +1382,7 @@
    "lecture": 12,
    "section": "Recovery, reporting and assertions",
    "kind": "application",
-   "question": "A method calls list.toArray() and then compares arr[0] with arr[1]. Assuming a non-null array, what is the minimum length needed?",
+   "question": "A method assigns Object[] arr = list.toArray() for a non-null Java list. What minimum length allows it to read both arr[0] and arr[1]?",
    "options": [
     "1",
     "0",
@@ -1390,7 +1390,7 @@
     "3"
    ],
    "correct": 2,
-   "explanation": "Both indices 0 and 1 must exist; the necessary length is at least two.",
+   "explanation": "The required length is two. That establishes that the positions exist. If null list elements are permitted, calling arr[0].equals(arr[1]) still needs a null-safe comparison such as Objects.equals(arr[0], arr[1]).",
    "source": "Lecture 12, PDF page(s) 14"
   },
   {
@@ -1403,11 +1403,11 @@
     "Always throw AssertionError",
     "Cause the compiler to reject the source",
     "Automatically become zero",
-    "Pass the assertion without being checked, so production input validation must not rely on it"
+    "The condition is skipped, so execution can continue with a negative n"
    ],
    "correct": 3,
-   "explanation": "Assertions are disabled by default unless the JVM enables them; ordinary validation must protect required production behavior.",
-   "source": "Lecture 12, PDF page(s) 18"
+   "explanation": "Without assertions enabled for this class, Java skips the assertion, including evaluation of its condition. Use ordinary validation when a negative number must be rejected in every run.",
+   "source": "Lecture 12, PDF page(s) 12,15,19"
   },
   {
    "id": "L12-089",

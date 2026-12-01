@@ -6,16 +6,16 @@
    "lecture": 1,
    "section": "Addresses, aliases and pointer types",
    "kind": "recall",
-   "question": "In C, what is the distinction between an object and a pointer to it?",
+   "question": "In C, int v=7; int *p=&v; What do v and p each store?",
    "options": [
     "The object is always a pointer.",
     "They must occupy the same memory bytes.",
     "The pointer always stores the same numerical value as the object.",
-    "The object stores a value; the pointer stores an address designating an object."
+    "v stores the integer 7. p stores the address of v."
    ],
    "correct": 3,
    "explanation": "Track the object's storage and the pointer's address value separately.",
-   "source": "Lecture 3 · Pointers and strings, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 20–22"
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 6,9 · CSCI 2122 Exam Workbook pp. 20–22"
   },
   {
    "id": "U01-002",
@@ -38,7 +38,7 @@
    "lecture": 1,
    "section": "Addresses, aliases and pointer types",
    "kind": "application",
-   "question": "A Java method reassigns its int parameter to 42; another writes 42 to element zero of its array parameter. Both caller values begin at 0. What does the caller see?",
+   "question": "A Java caller has int n=0 and int[] a={0}. One method assigns 42 to its int parameter after receiving n. Another assigns 42 to element zero of its array parameter after receiving a. What are n and a[0] afterward?",
    "options": [
     "42 for both",
     "42 for the int, 0 for the array element",
@@ -86,7 +86,7 @@
    "lecture": 1,
    "section": "Addresses, aliases and pointer types",
    "kind": "application",
-   "question": "struct node a = {1,42}; struct node b = a; struct node *p = &a; p->value = 73; What are b.value and a.value?",
+   "question": "struct node { int priority, value; }; struct node a = {1,42}; struct node b = a; struct node *p = &a; p->value = 73; What are b.value and a.value?",
    "options": [
     "42 and 73",
     "73 and 73",
@@ -182,7 +182,7 @@
    "lecture": 1,
    "section": "Arrays, strings and input",
    "kind": "application",
-   "question": "Given int a[5]; int *p=a; which statement is accurate?",
+   "question": "Assume four-byte ints. Given int a[5]; int *p=a; which statement is accurate?",
    "options": [
     "sizeof a and sizeof p are both 8.",
     "&a has type int *.",
@@ -278,11 +278,11 @@
    "lecture": 1,
    "section": "Arrays, strings and input",
    "kind": "list",
-   "question": "Which sequence describes the rmdup array algorithm?",
+   "question": "Which sequence describes the array algorithm that prints each distinct input line on its first occurrence?",
    "options": [
     "Read line; output every line; compare only afterward; discard all copies",
     "Read only words; compare lengths; keep the last copy; reverse the input",
-    "Read line; compare against retained lines; if new, copy and output; increment retained count",
+    "Read a line and compare it with the retained lines. Only for a new line, copy it, print it, and increment the retained count.",
     "Compare pointer addresses; overwrite all previous rows; sort the input; output"
    ],
    "correct": 2,
@@ -530,20 +530,20 @@
    "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
   },
   {
-   "id": "U01-034",
+   "id": "U01-034-R2",
    "lecture": 1,
-   "section": "Pointer tracing and string sizes",
+   "section": "Addresses, aliases and pointer types",
    "kind": "application",
-   "question": "int x=18, y=35; int *p=&x, *q=p; p=&y; *q=55; What are x,y?",
+   "question": "A Java method receives a reference to an array containing 7 at index 0. It assigns its parameter to a new array, then sets index 0 of the new array to 42. What does the caller’s original array contain at index 0?",
    "options": [
-    "55, 55",
-    "18, 35",
-    "18, 55",
-    "55, 35"
+    "42",
+    "0",
+    "An unspecified value because the original array was freed",
+    "7"
    ],
    "correct": 3,
-   "explanation": "q still designates x; rebinding p does not change q.",
-   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+   "explanation": "The method receives a copy of the reference. Rebinding the parameter makes later writes reach the new array, leaving the caller’s array intact.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 3-7 · CSCI 2122 Exam Workbook pp. 20–22"
   },
   {
    "id": "U01-035",

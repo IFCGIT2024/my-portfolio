@@ -15,7 +15,7 @@
    ],
    "correct": 0,
    "explanation": "Bad code: Easily detectable and correctable faults such as warnings, style violations, and inadequate documentation.",
-   "source": "Lecture 10, PDF page(s) 4-7"
+   "source": "Lecture 10, PDF page(s) 6-7"
   },
   {
    "id": "L10-002",
@@ -31,7 +31,7 @@
    ],
    "correct": 1,
    "explanation": "Bad code: Easily detectable and correctable faults such as warnings, style violations, and inadequate documentation.",
-   "source": "Lecture 10, PDF page(s) 4-7"
+   "source": "Lecture 10, PDF page(s) 6-7"
   },
   {
    "id": "L10-003",
@@ -246,7 +246,7 @@
    "lecture": 10,
    "section": "Bad assumptions and boundary cases",
    "kind": "application",
-   "question": "A comparison reads arr[0] and arr[1] even for a one-element array. Which assumption must be checked?",
+   "question": "An ArrayList<String> contains one item. After String[] arr = list.toArray(new String[0]), the program reads arr[0] and arr[1]. Which assumption fails?",
    "options": [
     "Resource assumption",
     "Length assumption",
@@ -254,7 +254,7 @@
     "Input range assumption"
    ],
    "correct": 1,
-   "explanation": "Length assumption: Check that an array contains enough elements before accessing them.",
+   "explanation": "Index 1 requires at least two elements. Use the typed toArray overload for a String[]. The no-argument toArray() shown on PDF page 14 returns Object[], so assigning it directly to String[] would fail at compile time.",
    "source": "Lecture 10, PDF page(s) 13-14"
   },
   {
@@ -408,13 +408,13 @@
    "kind": "application",
    "question": "A passing score begins at 60, but the code tests score > 60. What specific logic error is this?",
    "options": [
-    "Off-by-one error",
+    "Incorrect loop increment",
     "Reference versus value equality",
     "Incorrect comparator",
     "Incorrect condition order"
    ],
    "correct": 2,
-   "explanation": "Incorrect comparator: A relational test uses the wrong operator, particularly at a threshold.",
+   "explanation": "The comparison must include the passing score itself. With score >= 60, scores of 59, 60 and 61 produce fail, pass and pass.",
    "source": "Lecture 10, PDF page(s) 19"
   },
   {
@@ -438,7 +438,7 @@
    "lecture": 10,
    "section": "Logic errors and diagnosis",
    "kind": "application",
-   "question": "Two different String objects have identical contents, but contains() returns false when it uses ==. What is the central mistake?",
+   "question": "A student implements a custom contains method that compares two distinct String objects using ==. Why can it return false even when the strings have identical contents?",
    "options": [
     "Off-by-one error",
     "Incorrect condition order",
@@ -446,7 +446,7 @@
     "Incorrect loop increment"
    ],
    "correct": 2,
-   "explanation": "Reference versus value equality: For Java objects, == compares references; equals can compare logical values when implemented appropriately.",
+   "explanation": "The custom method tests whether the references identify the same object. For two non-null strings, equals compares their contents.",
    "source": "Lecture 10, PDF page(s) 20"
   },
   {
@@ -1014,7 +1014,7 @@
    "lecture": 10,
    "section": "Logic errors and diagnosis",
    "kind": "application",
-   "question": "A loop compares adjacent array elements at indexes i and i+1. Which upper-bound condition is safe?",
+   "question": "For a non-null array, a loop starts with i = 0 and increments i by one. It compares arr[i] and arr[i+1] on each iteration. Which condition visits every adjacent pair safely?",
    "options": [
     "i < arr.length - 1",
     "i < arr.length",
@@ -1022,7 +1022,7 @@
     "i <= arr.length"
    ],
    "correct": 0,
-   "explanation": "The largest safe i is length-2.",
+   "explanation": "For length n, a pair can start at indices 0 through n − 2. Lengths zero and one have no adjacent pairs, so the loop body must never run.",
    "source": "Lecture 10, PDF page(s) 21"
   },
   {
@@ -1061,7 +1061,7 @@
    "id": "L10-067",
    "lecture": 10,
    "section": "Development process",
-   "kind": "application",
+   "kind": "list",
    "question": "Which high-level design elements should be decided before implementation proceeds?",
    "options": [
     "Final deployment date; developer names; IDE theme; keyboard shortcuts",
@@ -1077,7 +1077,7 @@
    "id": "L10-068",
    "lecture": 10,
    "section": "Development process",
-   "kind": "application",
+   "kind": "recall",
    "question": "What does the course's approximate 80% requirements guideline mean?",
    "options": [
     "Complete most requirements before design and allocate time for remaining requirements and changes",
@@ -1103,7 +1103,7 @@
    ],
    "correct": 0,
    "explanation": "The examples motivate learning from mistakes, robust design and careful verification rather than assuming that failures are harmless.",
-   "source": "Lecture 10, PDF page(s) 5"
+   "source": "Lecture 10, PDF page(s) 4-5"
   },
   {
    "id": "L10-070",

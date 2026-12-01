@@ -406,15 +406,15 @@
    "lecture": 17,
    "section": "DIP and dependency direction",
    "kind": "application",
-   "question": "A high-level service accepts an IMailer rather than constructing a concrete MailGun service internally. Which design principle is applied?",
+   "question": "An order service receives an IMailer implementation. What should its source code depend on if another delivery provider must be usable without editing the service?",
    "options": [
-    "Inverted dependency direction",
-    "Concrete dependency code smell",
-    "Depend on abstractions",
-    "Program to an ADT"
+    "The current provider’s concrete class",
+    "Each provider’s constructor and internal fields",
+    "The mail-sending abstraction",
+    "A provider-specific type check for every message"
    ],
    "correct": 2,
-   "explanation": "Depend on abstractions: High-level classes depend on interfaces or abstract classes, and concrete details implement those abstractions.",
+   "explanation": "The service calls the operation promised by IMailer. Provider-specific details stay in the classes that implement that contract.",
    "source": "Lecture 17, PDF page(s) 17"
   },
   {
@@ -741,7 +741,7 @@
    "id": "L17-047",
    "lecture": 17,
    "section": "LSP contracts and violations",
-   "kind": "list",
+   "kind": "application",
    "question": "A nonmotorized Bicycle should be usable wherever Vehicle is expected. Which set of operations belongs on a common Vehicle abstraction?",
    "options": [
     "move(), with engine operations reserved for PoweredVehicle",
@@ -757,7 +757,7 @@
    "id": "L17-048",
    "lecture": 17,
    "section": "LSP contracts and violations",
-   "kind": "list",
+   "kind": "application",
    "question": "Which two principles can both be implicated when a printer must implement a promised fax operation that it cannot support?",
    "options": [
     "SRP and no other principle in any situation",
@@ -885,7 +885,7 @@
    "id": "L17-056",
    "lecture": 17,
    "section": "DIP and dependency direction",
-   "kind": "application",
+   "kind": "recall",
    "question": "Which practice distinguishes full isolation from the medium level in the lecture's spectrum?",
    "options": [
     "Use creational patterns",

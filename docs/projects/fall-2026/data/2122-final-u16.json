@@ -6,7 +6,7 @@
    "lecture": 16,
    "section": "Extended asm operands and clobbers",
    "kind": "list",
-   "question": "What are the four parts of a GNU extended inline asm statement in order?",
+   "question": "In the four-field GNU extended asm form used in the lecture (without goto labels), in what order are the four parts written?",
    "options": [
     "Template, inputs, clobbers, outputs",
     "Inputs, register names, outputs, return",
@@ -38,7 +38,7 @@
    "lecture": 16,
    "section": "Extended asm operands and clobbers",
    "kind": "application",
-   "question": "Template uses %0 for a fresh result, %1 and %2 for two inputs. Which operand constraint is correct for the result if written before it is read?",
+   "question": "A GNU extended asm template consumes both inputs before writing a fresh register result. The C variable result supplies no input value. Which operand constraint describes the output?",
    "options": [
     "\"m\"(result) as a read-only input",
     "\"=r\"(result)",
@@ -46,7 +46,7 @@
     "\"+r\"(result) with uninitialized result"
    ],
    "correct": 1,
-   "explanation": "=r denotes a write-only register output.",
+   "explanation": "The = modifier marks a write-only output and r requests a register. If the template overwrites that output before an independent input is consumed, an early-clobber constraint such as =&r may be needed.",
    "source": "Handout · Inline assembly, source PDF p. 3 · CSCI 2122 Exam Workbook pp. 63–64"
   },
   {

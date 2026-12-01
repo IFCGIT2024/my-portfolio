@@ -15,7 +15,7 @@
    ],
    "correct": 2,
    "explanation": "The course process model distinguishes storage areas; optimized locals may be registers.",
-   "source": "Lecture 8 · Memory management, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 38–39"
+   "source": "Lecture 8 · Memory management, source PDF p. 3-7 · CSCI 2122 Exam Workbook pp. 38–39"
   },
   {
    "id": "U08-002",
@@ -150,7 +150,7 @@
    "lecture": 8,
    "section": "Storage duration and allocation",
    "kind": "application",
-   "question": "Which expression allocates space for n nodes of struct node *p?",
+   "question": "Given struct node *p and a valid element count n, which malloc expression requests space for n node objects when the size calculation fits in size_t?",
    "options": [
     "malloc(n * sizeof *p)",
     "malloc(n)",
@@ -158,8 +158,8 @@
     "malloc(sizeof n)"
    ],
    "correct": 0,
-   "explanation": "sizeof *p measures the node, not the pointer; check size multiplication.",
-   "source": "Lecture 8 · Memory management, source PDF p. 11 · CSCI 2122 Exam Workbook pp. 38–39"
+   "explanation": "C’s malloc takes a byte count. sizeof *p gives the size of a struct node, so n * sizeof *p requests enough storage for n elements. Check the product for overflow and the allocation result before using the storage.",
+   "source": "Lecture 8 · Memory management, source PDF p. 2,10-11 · CSCI 2122 Exam Workbook pp. 38–39"
   },
   {
    "id": "U08-011",
@@ -230,10 +230,10 @@
    "lecture": 8,
    "section": "Storage duration and allocation",
    "kind": "application",
-   "question": "Which quantity preserves the ordering of Euclidean distances without square roots?",
+   "question": "Which mathematical expression ranks point pairs by Euclidean distance without taking a square root, assuming exact arithmetic?",
    "options": [
     "x1*y1+x2*y2",
-    "(x1−x2)^2+(y1−y2)^2",
+    "(x₁−x₂)² + (y₁−y₂)²",
     "(x1−x2)+(y1−y2)",
     "abs(x1−x2) only"
    ],

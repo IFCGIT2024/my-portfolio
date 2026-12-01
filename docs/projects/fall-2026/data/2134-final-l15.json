@@ -313,12 +313,12 @@
    "question": "Three car classes all contain speed, weight, color, turn and brake. Which design choice removes shared duplication?",
    "options": [
     "Shared superclass",
-    "Protected member",
-    "Superclass",
-    "Subclass"
+    "A separate copy of the fields in each car class",
+    "An unrelated subclass of each car class",
+    "An interface containing the per-car mutable instance fields"
    ],
    "correct": 0,
-   "explanation": "Shared superclass: Centralize common state and operations in a general class rather than repeating them in all specializations.",
+   "explanation": "The common superclass holds one implementation of the shared state and behavior. Each concrete car inherits it and can specialize behavior where needed.",
    "source": "Lecture 15, PDF page(s) 17-20"
   },
   {
@@ -470,7 +470,7 @@
    "lecture": 15,
    "section": "Inheritance, polymorphism and dispatch",
    "kind": "application",
-   "question": "A method accepts a Car parameter and receives a Porsche object derived from Car. What type-system principle permits this?",
+   "question": "A service is written against Car’s behavioral contract. Which principle requires that supplying a Porsche subtype as its argument preserve the guarantees on which the service relies?",
    "options": [
     "Polymorphism",
     "Dynamic dispatch",
@@ -478,7 +478,7 @@
     "Substitution"
    ],
    "correct": 3,
-   "explanation": "Substitution: A subclass object may be used where its superclass type is expected; behavioral correctness requires satisfying the superclass contract.",
+   "explanation": "Substitution concerns the supertype’s contract. Java accepts the widening reference conversion at compile time, but the programmer must ensure that Porsche also fulfills the promised behavior.",
    "source": "Lecture 15, PDF page(s) 27"
   },
   {
@@ -555,10 +555,10 @@
     "Specifies a public contract of operations independently of a particular implementation; a class may implement multiple interfaces.",
     "An instantiable subclass that has implemented all required abstract methods, directly or through inheritance.",
     "A class declared abstract that cannot be directly instantiated and may provide abstract as well as concrete members.",
-    "Declares an operation without a method body in an abstract class; subclasses must eventually provide an implementation."
+    "Declares an operation without a method body. Any concrete subclass must have an implementation, which it may also inherit."
    ],
    "correct": 3,
-   "explanation": "Abstract method: Declares an operation without a method body in an abstract class; subclasses must eventually provide an implementation.",
+   "explanation": "Abstract method: Declares an operation without a method body. Any concrete subclass must have an implementation, which it may also inherit.",
    "source": "Lecture 15, PDF page(s) 33"
   },
   {
@@ -574,7 +574,7 @@
     "Abstract method"
    ],
    "correct": 3,
-   "explanation": "Abstract method: Declares an operation without a method body in an abstract class; subclasses must eventually provide an implementation.",
+   "explanation": "Abstract method: Declares an operation without a method body. Any concrete subclass must have an implementation, which it may also inherit.",
    "source": "Lecture 15, PDF page(s) 33"
   },
   {
@@ -671,7 +671,7 @@
    ],
    "correct": 0,
    "explanation": "Interface: Specifies a public contract of operations independently of a particular implementation; a class may implement multiple interfaces.",
-   "source": "Lecture 15, PDF page(s) 35-37"
+   "source": "Lecture 15, PDF page(s) 35-37,39-40"
   },
   {
    "id": "L15-043",
@@ -680,7 +680,7 @@
    "kind": "recall",
    "question": "Which description best fits Comparable?",
    "options": [
-    "Declares an operation without a method body in an abstract class; subclasses must eventually provide an implementation.",
+    "Declares an operation without a method body. Any concrete subclass must have an implementation, which it may also inherit.",
     "A Java interface specifying compareTo, whose sign indicates relative ordering.",
     "An ordered collection abstraction that may be implemented by different concrete list classes.",
     "Defines data and operations (what) without requiring a particular storage representation or implementation (how)."
@@ -713,7 +713,7 @@
    "question": "Which description best fits Abstract data type?",
    "options": [
     "Defines data and operations (what) without requiring a particular storage representation or implementation (how).",
-    "Declares an operation without a method body in an abstract class; subclasses must eventually provide an implementation.",
+    "Declares an operation without a method body. Any concrete subclass must have an implementation, which it may also inherit.",
     "A class declared abstract that cannot be directly instantiated and may provide abstract as well as concrete members.",
     "An ordered collection abstraction that may be implemented by different concrete list classes."
    ],
@@ -726,7 +726,7 @@
    "lecture": 15,
    "section": "Abstract classes, interfaces and ADTs",
    "kind": "application",
-   "question": "A collection specification defines adding, retrieving and removing items while allowing arrays or linked nodes underneath. Which concept is this?",
+   "question": "Across stacks, queues and lists, what general term means a specification of operations and behavior independent of its representation?",
    "options": [
     "Abstract data type",
     "List interface",
@@ -734,7 +734,7 @@
     "Abstract class"
    ],
    "correct": 0,
-   "explanation": "Abstract data type: Defines data and operations (what) without requiring a particular storage representation or implementation (how).",
+   "explanation": "Each abstract data type defines the behavior clients can expect. An interface can express a particular ADT’s operations in Java.",
    "source": "Lecture 15, PDF page(s) 41"
   },
   {
@@ -747,7 +747,7 @@
     "An instantiable subclass that has implemented all required abstract methods, directly or through inheritance.",
     "An ordered collection abstraction that may be implemented by different concrete list classes.",
     "A class declared abstract that cannot be directly instantiated and may provide abstract as well as concrete members.",
-    "Declares an operation without a method body in an abstract class; subclasses must eventually provide an implementation."
+    "Declares an operation without a method body. Any concrete subclass must have an implementation, which it may also inherit."
    ],
    "correct": 1,
    "explanation": "List interface: An ordered collection abstraction that may be implemented by different concrete list classes.",
@@ -789,7 +789,7 @@
    "id": "L15-050",
    "lecture": 15,
    "section": "UML and relationships",
-   "kind": "application",
+   "kind": "recall",
    "question": "What do the UML prefixes + and - indicate?",
    "options": [
     "Subclass and superclass, respectively",
@@ -799,7 +799,7 @@
    ],
    "correct": 1,
    "explanation": "Visibility notation precedes members in a class diagram.",
-   "source": "Lecture 15, PDF page(s) 6,8"
+   "source": "Lecture 15, PDF page(s) 6-7"
   },
   {
    "id": "L15-051",
@@ -853,7 +853,7 @@
    "id": "L15-054",
    "lecture": 15,
    "section": "UML and relationships",
-   "kind": "application",
+   "kind": "recall",
    "question": "A multiplicity of 1..* means what?",
    "options": [
     "Zero or one object",
@@ -869,7 +869,7 @@
    "id": "L15-055",
    "lecture": 15,
    "section": "UML and relationships",
-   "kind": "application",
+   "kind": "recall",
    "question": "A multiplicity of * means what?",
    "options": [
     "Exactly four objects",
@@ -934,7 +934,7 @@
    "lecture": 15,
    "section": "Inheritance, polymorphism and dispatch",
    "kind": "application",
-   "question": "Assume Car is concrete and Porsche extends Car. Which assignment is valid without an explicit cast?",
+   "question": "Car is a concrete class, Porsche extends Car, and both have accessible no-argument constructors. Which assignment compiles without an explicit cast?",
    "options": [
     "Porsche p = new Car();",
     "Car c = new Porsche();",
@@ -981,7 +981,7 @@
    "id": "L15-062",
    "lecture": 15,
    "section": "Abstract classes, interfaces and ADTs",
-   "kind": "application",
+   "kind": "recall",
    "question": "Which statement about Java abstract classes is accurate?",
    "options": [
     "An abstract class cannot have constructors or fields",
@@ -1013,7 +1013,7 @@
    "id": "L15-064",
    "lecture": 15,
    "section": "Abstract classes, interfaces and ADTs",
-   "kind": "application",
+   "kind": "recall",
    "question": "Which statement correctly contrasts Java classes and interfaces?",
    "options": [
     "A class extends at most one immediate class and may implement multiple interfaces",
@@ -1045,8 +1045,8 @@
    "id": "L15-066",
    "lecture": 15,
    "section": "Abstract classes, interfaces and ADTs",
-   "kind": "application",
-   "question": "What is a useful Java 15 clarification to the lecture's description of interfaces as pure abstract classes?",
+   "kind": "recall",
+   "question": "Which statement about Java 15 interfaces is accurate beyond the lecture’s simplified description?",
    "options": [
     "Interfaces can contain arbitrary per-instance state like an ordinary class",
     "Interfaces can also declare default and static methods, and private helper methods subject to Java rules",
@@ -1054,7 +1054,7 @@
     "Interfaces cannot contain any methods"
    ],
    "correct": 1,
-   "explanation": "The course emphasizes abstract contracts, but modern Java supports these additional interface methods.",
+   "explanation": "Since Java 8, interfaces may define default and static methods. Since Java 9, they may also define private helper methods. Interface fields are public, static and final. They do not hold separate state for each instance.",
    "source": "Lecture 15, PDF page(s) 37"
   },
   {

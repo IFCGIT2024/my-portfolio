@@ -15,7 +15,7 @@
    ],
    "correct": 2,
    "explanation": "The same addresses may behave differently with different cache policies.",
-   "source": "Lecture 16 · Cache organization, source PDF p. 1-2 · CSCI 2122 Exam Workbook pp. 70–72"
+   "source": "Lecture 16 · Cache organization, source PDF p. 3-5,13-15 · CSCI 2122 Exam Workbook pp. 70–72"
   },
   {
    "id": "U19-002",
@@ -118,7 +118,7 @@
    "lecture": 19,
    "section": "Cache geometry and address decoding",
    "kind": "application",
-   "question": "Cold direct-mapped cache: S=4,E=1,B=2. Byte trace 0,1,7,8,0. Which hit/miss sequence occurs?",
+   "question": "Cold direct-mapped cache: S=4,E=1,B=2. Byte read trace 0,1,7,8,0. Which hit/miss sequence occurs?",
    "options": [
     "H,H,M,H,M",
     "M,H,M,M,M",
@@ -134,7 +134,7 @@
    "lecture": 19,
    "section": "Cache geometry and address decoding",
    "kind": "application",
-   "question": "In that direct-mapped trace 0,1,7,8,0 with S=4,E=1,B=2 and initially invalid lines, what is the last miss category?",
+   "question": "In a direct-mapped byte read trace 0,1,7,8,0 with S=4,E=1,B=2 and initially invalid lines, what is the last miss category?",
    "options": [
     "Capacity",
     "Compulsory",
@@ -150,7 +150,7 @@
    "lecture": 19,
    "section": "Cache geometry and address decoding",
    "kind": "application",
-   "question": "Cold direct map: B=16, S=2; x floats at base 0 and y floats at base 32. Read x[i],y[i] alternating for i=0..7. How many of 16 reads miss?",
+   "question": "An initially empty direct-mapped cache has two sets and 16-byte blocks. Arrays x and y of four-byte floats begin at byte addresses 0 and 32. Reading x[i] then y[i] for i=0 through 7, how many of the 16 reads miss?",
    "options": [
     "16",
     "8",
@@ -166,7 +166,7 @@
    "lecture": 19,
    "section": "Cache geometry and address decoding",
    "kind": "application",
-   "question": "Same B=16, S=2 and 4-byte floats, but move y to byte 48. How many misses occur across x[i],y[i] for i=0..7 from cold?",
+   "question": "An initially empty direct-mapped cache has two sets and 16-byte blocks. Arrays x and y of four-byte floats begin at byte addresses 0 and 48. Reading x[i] then y[i] for i=0 through 7, how many of the 16 reads miss?",
    "options": [
     "16",
     "0",
@@ -175,7 +175,7 @@
    ],
    "correct": 3,
    "explanation": "Corresponding blocks map to different sets during each group of four; one compulsory miss per distinct block.",
-   "source": "Lecture 16 · Cache organization, source PDF p. 12 · CSCI 2122 Exam Workbook pp. 70–72"
+   "source": "Lecture 16 · Cache organization, source PDF p. 11 · CSCI 2122 Exam Workbook pp. 70–72"
   },
   {
    "id": "U19-012",
@@ -230,7 +230,7 @@
    "lecture": 19,
    "section": "Associativity, replacement and writes",
    "kind": "application",
-   "question": "Cold S=2,E=2,B=2 cache, trace 0,1,7,8,0. What hit/miss pattern results?",
+   "question": "Cold S=2,E=2,B=2 cache, byte read trace 0,1,7,8,0. What hit/miss pattern results?",
    "options": [
     "M,M,M,M,M",
     "H,H,H,M,M",
@@ -254,8 +254,8 @@
     "L1 unified, L2 split, L3 always private"
    ],
    "correct": 0,
-   "explanation": "This describes the shown example, not every Core i7 implementation.",
-   "source": "Lecture 16 · Cache organization, source PDF p. 17 · CSCI 2122 Exam Workbook pp. 70–72"
+   "explanation": "In the illustrated Core i7, each core has separate L1 instruction and data caches and a unified L2. The cores share L3. Each cache level can fetch lines from the next level in the hierarchy.",
+   "source": "Lecture 16 · Cache organization, source PDF p. 2,17 · CSCI 2122 Exam Workbook pp. 70–72"
   },
   {
    "id": "U19-017",
@@ -818,27 +818,27 @@
    "source": "Lecture 16 · Cache organization, source PDF p. 3-8 · CSCI 2122 Exam Workbook pp. 70–72"
   },
   {
-   "id": "U19-052",
+   "id": "U19-052-R2",
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cache S=4, B=8, m=16. Decode decimal byte address 564 as (tag,set,offset), all decimal.",
+   "question": "Two cold caches each have two ways and two-byte blocks. Cache A has two sets and cache B has four. For byte address 8, which (set, tag) pairs apply to A and B?",
    "options": [
-    "17,4,2",
-    "70,2,4",
-    "17,2,4",
-    "17,3,4"
+    "A: (0,1); B: (0,2)",
+    "A: (2,0); B: (1,0)",
+    "A: (0,2); B: (0,1)",
+    "Both: (0,2)"
    ],
    "correct": 2,
-   "explanation": "Block=floor(564/8)=70; offset=4; set=70 mod 4=2; tag=floor(70/4)=17.",
-   "source": "Lecture 16 · Cache organization, source PDF p. 3-8 · CSCI 2122 Exam Workbook pp. 70–72"
+   "explanation": "The block number is 8/2=4. Set is block modulo set count, and tag is the integer quotient. Both map to set 0, but the tag changes with the geometry.",
+   "source": "Lecture 16 · Cache organization, source PDF p. 16 · CSCI 2122 Exam Workbook pp. 70–72"
   },
   {
    "id": "U19-053",
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=2,E=1,B=4 bytes, LRU. Trace byte addresses 4, 5, 12, 4, 20, 12. Which H/M pattern occurs?",
+   "question": "Cold cache S=2,E=1,B=4 bytes, LRU. Read byte addresses 4, 5, 12, 4, 20, 12. Which H/M pattern occurs?",
    "options": [
     "M,M,M,M,M,M",
     "M,H,M,M,M,H",
@@ -854,7 +854,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=4,E=2,B=8 bytes, LRU. Trace byte addresses 16, 48, 16, 80, 16, 48. Which H/M pattern occurs?",
+   "question": "Cold cache S=4,E=2,B=8 bytes, LRU. Read byte addresses 16, 48, 16, 80, 16, 48. Which H/M pattern occurs?",
    "options": [
     "M,H,M,M,M,H",
     "M,M,H,M,H,M",
@@ -870,7 +870,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=8,E=1,B=2 bytes, LRU. Trace byte addresses 6, 8, 7, 22, 8, 6. Which H/M pattern occurs?",
+   "question": "Cold cache S=8,E=1,B=2 bytes, LRU. Read byte addresses 6, 8, 7, 22, 8, 6. Which H/M pattern occurs?",
    "options": [
     "M,M,H,M,H,M",
     "M,H,M,M,H,H",
@@ -886,7 +886,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=2,E=2,B=4 bytes, LRU. Trace byte addresses 16, 17, 24, 32, 33, 16. Which H/M pattern occurs?",
+   "question": "Cold cache S=2,E=2,B=4 bytes, LRU. Read byte addresses 16, 17, 24, 32, 33, 16. Which H/M pattern occurs?",
    "options": [
     "M,H,M,M,H,H",
     "M,M,M,M,M,M",
@@ -902,7 +902,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=4,E=1,B=8 bytes, LRU. Trace byte addresses 40, 48, 56, 41, 56, 48. Which H/M pattern occurs?",
+   "question": "Cold cache S=4,E=1,B=8 bytes, LRU. Read byte addresses 40, 48, 56, 41, 56, 48. Which H/M pattern occurs?",
    "options": [
     "M,M,M,M,M,M",
     "M,H,M,M,M,H",
@@ -918,7 +918,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=8,E=2,B=2 bytes, LRU. Trace byte addresses 12, 28, 29, 12, 28, 44. Which H/M pattern occurs?",
+   "question": "Cold cache S=8,E=2,B=2 bytes, LRU. Read byte addresses 12, 28, 29, 12, 28, 44. Which H/M pattern occurs?",
    "options": [
     "M,H,M,M,M,H",
     "M,M,H,H,H,M",
@@ -934,7 +934,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=2,E=1,B=4 bytes, LRU. Trace byte addresses 28, 29, 36, 28, 44, 36. Which H/M pattern occurs?",
+   "question": "Cold cache S=2,E=1,B=4 bytes, LRU. Read byte addresses 28, 29, 36, 28, 44, 36. Which H/M pattern occurs?",
    "options": [
     "M,H,M,M,M,M",
     "M,H,M,M,H,H",
@@ -950,7 +950,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=4,E=2,B=8 bytes, LRU. Trace byte addresses 64, 96, 64, 128, 64, 96. Which H/M pattern occurs?",
+   "question": "Cold cache S=4,E=2,B=8 bytes, LRU. Read byte addresses 64, 96, 64, 128, 64, 96. Which H/M pattern occurs?",
    "options": [
     "M,H,M,M,H,H",
     "M,M,M,M,M,M",
@@ -966,7 +966,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=8,E=1,B=2 bytes, LRU. Trace byte addresses 18, 20, 19, 34, 20, 18. Which H/M pattern occurs?",
+   "question": "Cold cache S=8,E=1,B=2 bytes, LRU. Read byte addresses 18, 20, 19, 34, 20, 18. Which H/M pattern occurs?",
    "options": [
     "M,M,M,M,M,M",
     "M,H,M,M,M,H",
@@ -982,7 +982,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=2,E=2,B=4 bytes, LRU. Trace byte addresses 40, 41, 48, 56, 57, 40. Which H/M pattern occurs?",
+   "question": "Cold cache S=2,E=2,B=4 bytes, LRU. Read byte addresses 40, 41, 48, 56, 57, 40. Which H/M pattern occurs?",
    "options": [
     "M,H,M,M,M,H",
     "M,H,M,M,H,M",
@@ -998,7 +998,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=4,E=1,B=8 bytes, LRU. Trace byte addresses 88, 96, 104, 89, 104, 96. Which H/M pattern occurs?",
+   "question": "Cold cache S=4,E=1,B=8 bytes, LRU. Read byte addresses 88, 96, 104, 89, 104, 96. Which H/M pattern occurs?",
    "options": [
     "M,M,M,H,H,H",
     "M,H,M,M,H,H",
@@ -1014,7 +1014,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=8,E=2,B=2 bytes, LRU. Trace byte addresses 24, 40, 41, 24, 40, 56. Which H/M pattern occurs?",
+   "question": "Cold cache S=8,E=2,B=2 bytes, LRU. Read byte addresses 24, 40, 41, 24, 40, 56. Which H/M pattern occurs?",
    "options": [
     "M,H,M,M,H,H",
     "M,M,M,M,M,M",
@@ -1030,7 +1030,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=2,E=1,B=4 bytes, LRU. Trace byte addresses 52, 53, 60, 52, 68, 60. Which H/M pattern occurs?",
+   "question": "Cold cache S=2,E=1,B=4 bytes, LRU. Read byte addresses 52, 53, 60, 52, 68, 60. Which H/M pattern occurs?",
    "options": [
     "M,M,M,M,M,M",
     "M,H,M,M,M,H",
@@ -1046,7 +1046,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=4,E=2,B=8 bytes, LRU. Trace byte addresses 112, 144, 112, 176, 112, 144. Which H/M pattern occurs?",
+   "question": "Cold cache S=4,E=2,B=8 bytes, LRU. Read byte addresses 112, 144, 112, 176, 112, 144. Which H/M pattern occurs?",
    "options": [
     "M,H,M,M,M,H",
     "M,M,H,M,H,M",
@@ -1062,7 +1062,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=8,E=1,B=2 bytes, LRU. Trace byte addresses 30, 32, 31, 46, 32, 30. Which H/M pattern occurs?",
+   "question": "Cold cache S=8,E=1,B=2 bytes, LRU. Read byte addresses 30, 32, 31, 46, 32, 30. Which H/M pattern occurs?",
    "options": [
     "M,M,H,M,H,M",
     "M,H,M,M,H,H",
@@ -1078,7 +1078,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=2,E=2,B=4 bytes, LRU. Trace byte addresses 64, 65, 72, 80, 81, 64. Which H/M pattern occurs?",
+   "question": "Cold cache S=2,E=2,B=4 bytes, LRU. Read byte addresses 64, 65, 72, 80, 81, 64. Which H/M pattern occurs?",
    "options": [
     "M,H,M,M,H,H",
     "M,M,M,M,M,M",
@@ -1094,7 +1094,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=4,E=1,B=8 bytes, LRU. Trace byte addresses 136, 144, 152, 137, 152, 144. Which H/M pattern occurs?",
+   "question": "Cold cache S=4,E=1,B=8 bytes, LRU. Read byte addresses 136, 144, 152, 137, 152, 144. Which H/M pattern occurs?",
    "options": [
     "M,M,M,M,M,M",
     "M,H,M,M,M,H",
@@ -1110,7 +1110,7 @@
    "lecture": 19,
    "section": "Address decomposition and cache traces",
    "kind": "application",
-   "question": "Cold cache S=8,E=2,B=2 bytes, LRU. Trace byte addresses 36, 52, 53, 36, 52, 68. Which H/M pattern occurs?",
+   "question": "Cold cache S=8,E=2,B=2 bytes, LRU. Read byte addresses 36, 52, 53, 36, 52, 68. Which H/M pattern occurs?",
    "options": [
     "M,H,M,M,M,H",
     "M,M,H,H,H,M",

@@ -6,7 +6,7 @@
    "lecture": 2,
    "section": "Bitwise operations and masks",
    "kind": "application",
-   "question": "An int array starts at 0x100. On Timberlea, what address does &a[3] designate?",
+   "question": "A four-element int array starts at 0x100. On Timberlea, what address does &a[3] designate?",
    "options": [
     "0x10C",
     "0x103",
@@ -166,7 +166,7 @@
    "lecture": 2,
    "section": "Bitwise operations and masks",
    "kind": "list",
-   "question": "Which pair sets and clears bit i while preserving other bits, respectively?",
+   "question": "For an unsigned int x and bit index i satisfying 0 <= i < the width of x, which expressions set and clear bit i, respectively, while preserving other bits?",
    "options": [
     "x ^= (1u<<i); x ^= (1u<<i);",
     "x = (1u<<i); x = 0;",
@@ -214,7 +214,7 @@
    "lecture": 2,
    "section": "Bitwise operations and masks",
    "kind": "application",
-   "question": "Which expression extracts the low byte of 0x876543?",
+   "question": "Given unsigned x=0x876543u, which expression extracts its low eight bits?",
    "options": [
     "x ^ 0xFFu",
     "x >> 8",
@@ -754,20 +754,20 @@
    "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
   },
   {
-   "id": "U02-048",
+   "id": "U02-048-R2",
    "lecture": 2,
    "section": "Bitwise calculations",
    "kind": "application",
-   "question": "At width 8, calculate ~0x78 (retain low byte).",
+   "question": "With unsigned x=25, the statement x & ~(1u << 4); is evaluated and its result discarded. What are the resulting values of x before and after the next statement, x &= ~(1u << 4);?",
    "options": [
-    "0x18",
-    "0x87",
-    "0x66",
-    "0x7E"
+    "9, then 9",
+    "25, then 9",
+    "25, then 25",
+    "9, then 25"
    ],
    "correct": 1,
-   "explanation": "01111000 complemented gives 10000111 = 0x87.",
-   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5-8,12 · CSCI 2122 Exam Workbook pp. 23–25"
+   "explanation": "The first expression computes 9 without assigning it. The compound assignment writes 9 back into x.",
+   "source": "Lecture 4 · Pointers and bit operations, source PDF p. 13,15 · CSCI 2122 Exam Workbook pp. 23–25"
   }
  ]
 }

@@ -14,8 +14,8 @@
     "A public interface of declarations while hiding implementation details"
    ],
    "correct": 3,
-   "explanation": "Clients compile against compatible declarations; implementation lives in the source file.",
-   "source": "Lecture 7 · Program organization, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 33–35"
+   "explanation": "A public header gives clients the declarations they need. Keeping private declarations and implementation details in the .c file lets a large program change one module without requiring each client to know its internals.",
+   "source": "Lecture 7 · Program organization, source PDF p. 2-3,9 · CSCI 2122 Exam Workbook pp. 33–35"
   },
   {
    "id": "U05-002",
@@ -102,7 +102,7 @@
    "lecture": 5,
    "section": "Modules, linkage and headers",
    "kind": "application",
-   "question": "Which is the correct C standard-library declaration shape for strcpy?",
+   "question": "Which prototype has a type compatible with the C99 library function strcpy?",
    "options": [
     "void strcpy(char *src, char *dest);",
     "char strcpy(char dest, char src);",

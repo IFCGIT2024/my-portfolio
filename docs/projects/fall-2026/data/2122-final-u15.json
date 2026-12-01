@@ -15,7 +15,7 @@
    ],
    "correct": 0,
    "explanation": "The padded size keeps consecutive elements correctly aligned.",
-   "source": "Lecture 14 · Machine data and structs, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 59–62"
+   "source": "Lecture 14 · Machine data and structs, source PDF p. 19-20 · CSCI 2122 Exam Workbook pp. 59–62"
   },
   {
    "id": "U15-002",
@@ -329,12 +329,12 @@
    "question": "Reorder int i; short s[3]; char *c; float f; while keeping i first. Which order achieves size 24 on the course ABI?",
    "options": [
     "i,f,c,s",
-    "i,s,f,c with all fields tightly packed to 22",
+    "i,c,f,s",
     "i,c,s,f",
     "i,s,c,f"
    ],
    "correct": 0,
-   "explanation": "Place two 4-byte fields, an 8-byte pointer, six-byte short array, then round to 8. The first ordering is 24.",
+   "explanation": "With i,f,c,s, the offsets are 0, 4, 8 and 16. The fields end at byte offset 22, and trailing padding rounds the stride up to 24. A different valid order, i,s,f,c, also occupies 24 bytes on this ABI.",
    "source": "Lecture 14 · Machine data and structs, source PDF p. 23 · CSCI 2122 Exam Workbook pp. 59–62"
   },
   {
@@ -374,7 +374,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "struct T { char a; int b; short c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "question": "struct T { char a; int b; short c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(struct T).",
    "options": [
     "4, 8, 16",
     "5, 8, 12",
@@ -390,7 +390,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "Using struct T { char a; int b; short c; }; what is byte offset of items[1].c from items under course ABI?",
+   "question": "Using struct T { char a; int b; short c; }; let struct T items[6] be an array. What is the byte offset of items[1].c from items under course ABI?",
    "options": [
     "20",
     "12",
@@ -398,7 +398,7 @@
     "15"
    ],
    "correct": 0,
-   "explanation": "sizeof(T)=12; offset(c)=8; 1×12+8=20.",
+   "explanation": "sizeof(struct T)=12; offset(c)=8; 1×12+8=20.",
    "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
   },
   {
@@ -406,7 +406,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "struct T { char a; long b; int c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "question": "struct T { char a; long b; int c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(struct T).",
    "options": [
     "1, 9, 13",
     "9, 16, 24",
@@ -422,7 +422,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "Using struct T { char a; long b; int c; }; what is byte offset of items[2].c from items under course ABI?",
+   "question": "Using struct T { char a; long b; int c; }; let struct T items[6] be an array. What is the byte offset of items[2].c from items under course ABI?",
    "options": [
     "64",
     "42",
@@ -430,7 +430,7 @@
     "56"
    ],
    "correct": 0,
-   "explanation": "sizeof(T)=24; offset(c)=16; 2×24+16=64.",
+   "explanation": "sizeof(struct T)=24; offset(c)=16; 2×24+16=64.",
    "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
   },
   {
@@ -438,7 +438,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "struct T { short a; char b; double c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "question": "struct T { short a; char b; double c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(struct T).",
    "options": [
     "2, 8, 24",
     "3, 8, 16",
@@ -454,7 +454,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "Using struct T { short a; char b; double c; }; what is byte offset of items[3].c from items under course ABI?",
+   "question": "Using struct T { short a; char b; double c; }; let struct T items[6] be an array. What is the byte offset of items[3].c from items under course ABI?",
    "options": [
     "48",
     "40",
@@ -462,7 +462,7 @@
     "41"
    ],
    "correct": 2,
-   "explanation": "sizeof(T)=16; offset(c)=8; 3×16+8=56.",
+   "explanation": "sizeof(struct T)=16; offset(c)=8; 3×16+8=56.",
    "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
   },
   {
@@ -470,7 +470,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "struct T { int a; char b; long c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "question": "struct T { int a; char b; long c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(struct T).",
    "options": [
     "4, 8, 24",
     "4, 5, 13",
@@ -486,7 +486,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "Using struct T { int a; char b; long c; }; what is byte offset of items[4].c from items under course ABI?",
+   "question": "Using struct T { int a; char b; long c; }; let struct T items[6] be an array. What is the byte offset of items[4].c from items under course ABI?",
    "options": [
     "48",
     "72",
@@ -494,7 +494,7 @@
     "64"
    ],
    "correct": 1,
-   "explanation": "sizeof(T)=16; offset(c)=8; 4×16+8=72.",
+   "explanation": "sizeof(struct T)=16; offset(c)=8; 4×16+8=72.",
    "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
   },
   {
@@ -502,7 +502,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "struct T { char a; short b; char c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "question": "struct T { char a; short b; char c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(struct T).",
    "options": [
     "2, 4, 6",
     "3, 4, 6",
@@ -518,7 +518,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "Using struct T { char a; short b; char c; }; what is byte offset of items[5].c from items under course ABI?",
+   "question": "Using struct T { char a; short b; char c; }; let struct T items[6] be an array. What is the byte offset of items[5].c from items under course ABI?",
    "options": [
     "24",
     "30",
@@ -526,7 +526,7 @@
     "34"
    ],
    "correct": 3,
-   "explanation": "sizeof(T)=6; offset(c)=4; 5×6+4=34.",
+   "explanation": "sizeof(struct T)=6; offset(c)=4; 5×6+4=34.",
    "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
   },
   {
@@ -534,7 +534,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "struct T { short a; long b; char c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "question": "struct T { short a; long b; char c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(struct T).",
    "options": [
     "8, 16, 32",
     "2, 10, 11",
@@ -550,7 +550,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "Using struct T { short a; long b; char c; }; what is byte offset of items[1].c from items under course ABI?",
+   "question": "Using struct T { short a; long b; char c; }; let struct T items[6] be an array. What is the byte offset of items[1].c from items under course ABI?",
    "options": [
     "48",
     "40",
@@ -558,7 +558,7 @@
     "24"
    ],
    "correct": 1,
-   "explanation": "sizeof(T)=24; offset(c)=16; 1×24+16=40.",
+   "explanation": "sizeof(struct T)=24; offset(c)=16; 1×24+16=40.",
    "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
   },
   {
@@ -566,7 +566,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "struct T { double a; char b; int c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "question": "struct T { double a; char b; int c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(struct T).",
    "options": [
     "8, 12, 16",
     "9, 12, 16",
@@ -582,7 +582,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "Using struct T { double a; char b; int c; }; what is byte offset of items[2].c from items under course ABI?",
+   "question": "Using struct T { double a; char b; int c; }; let struct T items[6] be an array. What is the byte offset of items[2].c from items under course ABI?",
    "options": [
     "38",
     "40",
@@ -590,7 +590,7 @@
     "44"
    ],
    "correct": 3,
-   "explanation": "sizeof(T)=16; offset(c)=12; 2×16+12=44.",
+   "explanation": "sizeof(struct T)=16; offset(c)=12; 2×16+12=44.",
    "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
   },
   {
@@ -598,7 +598,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "struct T { char a; char * b; short c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "question": "struct T { char a; char * b; short c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(struct T).",
    "options": [
     "8, 16, 32",
     "1, 9, 11",
@@ -614,7 +614,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "Using struct T { char a; char * b; short c; }; what is byte offset of items[3].c from items under course ABI?",
+   "question": "Using struct T { char a; char * b; short c; }; let struct T items[6] be an array. What is the byte offset of items[3].c from items under course ABI?",
    "options": [
     "96",
     "88",
@@ -622,7 +622,7 @@
     "72"
    ],
    "correct": 1,
-   "explanation": "sizeof(T)=24; offset(c)=16; 3×24+16=88.",
+   "explanation": "sizeof(struct T)=24; offset(c)=16; 3×24+16=88.",
    "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
   },
   {
@@ -630,7 +630,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "struct T { char a; double b; short c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "question": "struct T { char a; double b; short c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(struct T).",
    "options": [
     "9, 16, 24",
     "8, 16, 24",
@@ -646,7 +646,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "Using struct T { char a; double b; short c; }; what is byte offset of items[4].c from items under course ABI?",
+   "question": "Using struct T { char a; double b; short c; }; let struct T items[6] be an array. What is the byte offset of items[4].c from items under course ABI?",
    "options": [
     "96",
     "60",
@@ -654,7 +654,7 @@
     "88"
    ],
    "correct": 2,
-   "explanation": "sizeof(T)=24; offset(c)=16; 4×24+16=112.",
+   "explanation": "sizeof(struct T)=24; offset(c)=16; 4×24+16=112.",
    "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
   },
   {
@@ -662,7 +662,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "struct T { int a; short b; char c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "question": "struct T { int a; short b; char c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(struct T).",
    "options": [
     "4, 6, 7",
     "5, 6, 8",
@@ -678,7 +678,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "Using struct T { int a; short b; char c; }; what is byte offset of items[5].c from items under course ABI?",
+   "question": "Using struct T { int a; short b; char c; }; let struct T items[6] be an array. What is the byte offset of items[5].c from items under course ABI?",
    "options": [
     "46",
     "40",
@@ -686,7 +686,7 @@
     "41"
    ],
    "correct": 0,
-   "explanation": "sizeof(T)=8; offset(c)=6; 5×8+6=46.",
+   "explanation": "sizeof(struct T)=8; offset(c)=6; 5×8+6=46.",
    "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
   },
   {
@@ -694,7 +694,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "struct T { long a; char b; short c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "question": "struct T { long a; char b; short c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(struct T).",
    "options": [
     "9, 10, 16",
     "8, 10, 16",
@@ -710,7 +710,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "Using struct T { long a; char b; short c; }; what is byte offset of items[1].c from items under course ABI?",
+   "question": "Using struct T { long a; char b; short c; }; let struct T items[6] be an array. What is the byte offset of items[1].c from items under course ABI?",
    "options": [
     "16",
     "21",
@@ -718,7 +718,7 @@
     "34"
    ],
    "correct": 2,
-   "explanation": "sizeof(T)=16; offset(c)=10; 1×16+10=26.",
+   "explanation": "sizeof(struct T)=16; offset(c)=10; 1×16+10=26.",
    "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
   },
   {
@@ -726,7 +726,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "struct T { char a; int b; char c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "question": "struct T { char a; int b; char c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(struct T).",
    "options": [
     "1, 5, 6",
     "5, 8, 12",
@@ -742,7 +742,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "Using struct T { char a; int b; char c; }; what is byte offset of items[2].c from items under course ABI?",
+   "question": "Using struct T { char a; int b; char c; }; let struct T items[6] be an array. What is the byte offset of items[2].c from items under course ABI?",
    "options": [
     "32",
     "28",
@@ -750,7 +750,7 @@
     "20"
    ],
    "correct": 0,
-   "explanation": "sizeof(T)=12; offset(c)=8; 2×12+8=32.",
+   "explanation": "sizeof(struct T)=12; offset(c)=8; 2×12+8=32.",
    "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
   },
   {
@@ -758,7 +758,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "struct T { short a; int b; long c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "question": "struct T { short a; int b; long c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(struct T).",
    "options": [
     "2, 6, 14",
     "5, 8, 16",
@@ -774,7 +774,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "Using struct T { short a; int b; long c; }; what is byte offset of items[3].c from items under course ABI?",
+   "question": "Using struct T { short a; int b; long c; }; let struct T items[6] be an array. What is the byte offset of items[3].c from items under course ABI?",
    "options": [
     "48",
     "50",
@@ -782,7 +782,7 @@
     "40"
    ],
    "correct": 2,
-   "explanation": "sizeof(T)=16; offset(c)=8; 3×16+8=56.",
+   "explanation": "sizeof(struct T)=16; offset(c)=8; 3×16+8=56.",
    "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
   },
   {
@@ -790,7 +790,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "struct T { char * a; char b; int c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(T).",
+   "question": "struct T { char * a; char b; int c; }; Under course ABI alignment, give offset(b), offset(c), sizeof(struct T).",
    "options": [
     "8, 12, 16",
     "8, 12, 24",
@@ -806,7 +806,7 @@
    "lecture": 15,
    "section": "Struct layout calculations",
    "kind": "application",
-   "question": "Using struct T { char * a; char b; int c; }; what is byte offset of items[4].c from items under course ABI?",
+   "question": "Using struct T { char * a; char b; int c; }; let struct T items[6] be an array. What is the byte offset of items[4].c from items under course ABI?",
    "options": [
     "64",
     "68",
@@ -814,7 +814,7 @@
     "76"
    ],
    "correct": 3,
-   "explanation": "sizeof(T)=16; offset(c)=12; 4×16+12=76.",
+   "explanation": "sizeof(struct T)=16; offset(c)=12; 4×16+12=76.",
    "source": "Lecture 14 · Machine data and structs, source PDF p. 19-21 · CSCI 2122 Exam Workbook pp. 59–62"
   }
  ]

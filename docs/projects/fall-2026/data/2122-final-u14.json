@@ -15,7 +15,7 @@
    ],
    "correct": 2,
    "explanation": "char=1,int=4,double=8,pointer=8. The pointer array does not allocate pointees.",
-   "source": "Lecture 13 · Machine data and arrays, source PDF p. 1-2 · CSCI 2122 Exam Workbook pp. 56–58"
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 2 · CSCI 2122 Exam Workbook pp. 56–58"
   },
   {
    "id": "U14-002",
@@ -86,7 +86,7 @@
    "lecture": 14,
    "section": "Arrays and address calculation",
    "kind": "application",
-   "question": "A loop converts digits {1,5,2,1,3} to an integer by acc=10*acc+digit. What is acc after the third digit?",
+   "question": "A loop starts with acc=0 and reads {1,5,2,1,3} from left to right, updating acc=10*acc+digit. What is acc after the third digit?",
    "options": [
     "152",
     "125",
@@ -770,51 +770,51 @@
    "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
   },
   {
-   "id": "U14-049",
+   "id": "U14-049-R2",
    "lecture": 14,
-   "section": "Row-major address drills",
+   "section": "Arrays and address calculation",
    "kind": "application",
-   "question": "long a[4][7] begins at byte address 528 (decimal). What is the byte address of a[2][0]?",
+   "question": "One slide initializes smu as int smu[5]={10,2,1,3,9}, but its diagram labels the first array cell 0. What does the C initializer give smu[0]?",
    "options": [
-    "592",
-    "640",
-    "544",
-    "542"
+    "0",
+    "10",
+    "Either 0 or 10, selected by the implementation",
+    "The address of smu"
    ],
    "correct": 1,
-   "explanation": "528+(2×7+0)×8=640.",
-   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+   "explanation": "The first initializer sets element zero to 10. The displayed 0 is a discrepancy between the drawing and that initializer.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 4 · CSCI 2122 Exam Workbook pp. 56–58"
   },
   {
-   "id": "U14-050",
+   "id": "U14-050-R2",
    "lecture": 14,
-   "section": "Row-major address drills",
+   "section": "Row pointers versus inline rows",
    "kind": "application",
-   "question": "char a[5][8] begins at byte address 544 (decimal). What is the byte address of a[2][5]?",
+   "question": "int dal[5]={1,5,2,1,3}, smu[5]={0,2,1,3,9}; int *univ[2]={dal,smu}; A diagram instead places smu’s address in the first pointer slot. What does univ[0][0] yield in the C code, and what would following the diagram yield?",
    "options": [
-    "586",
-    "1109",
-    "559",
-    "565"
+    "0 from the C initializer; 1 from the drawn pointer.",
+    "1 in both.",
+    "0 in both.",
+    "1 from the C initializer; 0 from the drawn pointer."
    ],
    "correct": 3,
-   "explanation": "544+(2×8+5)×1=565.",
-   "source": "Lecture 13 · Machine data and arrays, source PDF p. 9-14 · CSCI 2122 Exam Workbook pp. 56–58"
+   "explanation": "Index 0 selects the first row pointer. The initializer points to dal while the shown slot points to smu. Each has a different first int.",
+   "source": "Lecture 13 · Machine data and arrays, source PDF p. 16,19 · CSCI 2122 Exam Workbook pp. 56–58"
   },
   {
    "id": "U14-051",
    "lecture": 14,
    "section": "Row-major address drills",
    "kind": "application",
-   "question": "An int* row table begins at 100. Slot 2 contains row address 1000; each row has 3 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "question": "On the course ABI, a table of eight-byte int pointers begins at decimal byte address 104. Slot 2 contains row address 1000; each row has 3 ints. Which byte address contains rows[2][1]'s int value?",
    "options": [
     "1008",
     "1028",
     "1004",
-    "120"
+    "124"
    ],
    "correct": 2,
-   "explanation": "Load row pointer from 116, then add 4×1 to 1000; data address 1004.",
+   "explanation": "Load row pointer at 104+2×8=120, then add 4×1 to 1000; data address 1004.",
    "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
   },
   {
@@ -822,15 +822,15 @@
    "lecture": 14,
    "section": "Row-major address drills",
    "kind": "application",
-   "question": "An int* row table begins at 100. Slot 2 contains row address 1032; each row has 4 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "question": "On the course ABI, a table of eight-byte int pointers begins at decimal byte address 104. Slot 2 contains row address 1032; each row has 4 ints. Which byte address contains rows[2][1]'s int value?",
    "options": [
-    "120",
+    "124",
     "1036",
     "1068",
     "1040"
    ],
    "correct": 1,
-   "explanation": "Load row pointer from 116, then add 4×1 to 1032; data address 1036.",
+   "explanation": "Load row pointer at 104+2×8=120, then add 4×1 to 1032; data address 1036.",
    "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
   },
   {
@@ -838,15 +838,15 @@
    "lecture": 14,
    "section": "Row-major address drills",
    "kind": "application",
-   "question": "An int* row table begins at 100. Slot 2 contains row address 1064; each row has 5 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "question": "On the course ABI, a table of eight-byte int pointers begins at decimal byte address 104. Slot 2 contains row address 1064; each row has 5 ints. Which byte address contains rows[2][1]'s int value?",
    "options": [
     "1068",
     "1072",
-    "120",
+    "124",
     "1108"
    ],
    "correct": 0,
-   "explanation": "Load row pointer from 116, then add 4×1 to 1064; data address 1068.",
+   "explanation": "Load row pointer at 104+2×8=120, then add 4×1 to 1064; data address 1068.",
    "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
   },
   {
@@ -854,15 +854,15 @@
    "lecture": 14,
    "section": "Row-major address drills",
    "kind": "application",
-   "question": "An int* row table begins at 100. Slot 2 contains row address 1096; each row has 6 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "question": "On the course ABI, a table of eight-byte int pointers begins at decimal byte address 104. Slot 2 contains row address 1096; each row has 6 ints. Which byte address contains rows[2][1]'s int value?",
    "options": [
-    "120",
+    "124",
     "1104",
     "1148",
     "1100"
    ],
    "correct": 3,
-   "explanation": "Load row pointer from 116, then add 4×1 to 1096; data address 1100.",
+   "explanation": "Load row pointer at 104+2×8=120, then add 4×1 to 1096; data address 1100.",
    "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
   },
   {
@@ -870,15 +870,15 @@
    "lecture": 14,
    "section": "Row-major address drills",
    "kind": "application",
-   "question": "An int* row table begins at 100. Slot 2 contains row address 1128; each row has 7 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "question": "On the course ABI, a table of eight-byte int pointers begins at decimal byte address 104. Slot 2 contains row address 1128; each row has 7 ints. Which byte address contains rows[2][1]'s int value?",
    "options": [
     "1136",
     "1188",
     "1132",
-    "120"
+    "124"
    ],
    "correct": 2,
-   "explanation": "Load row pointer from 116, then add 4×1 to 1128; data address 1132.",
+   "explanation": "Load row pointer at 104+2×8=120, then add 4×1 to 1128; data address 1132.",
    "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
   },
   {
@@ -886,15 +886,15 @@
    "lecture": 14,
    "section": "Row-major address drills",
    "kind": "application",
-   "question": "An int* row table begins at 100. Slot 2 contains row address 1160; each row has 8 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "question": "On the course ABI, a table of eight-byte int pointers begins at decimal byte address 104. Slot 2 contains row address 1160; each row has 8 ints. Which byte address contains rows[2][1]'s int value?",
    "options": [
-    "120",
+    "124",
     "1164",
     "1228",
     "1168"
    ],
    "correct": 1,
-   "explanation": "Load row pointer from 116, then add 4×1 to 1160; data address 1164.",
+   "explanation": "Load row pointer at 104+2×8=120, then add 4×1 to 1160; data address 1164.",
    "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
   },
   {
@@ -902,15 +902,15 @@
    "lecture": 14,
    "section": "Row-major address drills",
    "kind": "application",
-   "question": "An int* row table begins at 100. Slot 2 contains row address 1192; each row has 9 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "question": "On the course ABI, a table of eight-byte int pointers begins at decimal byte address 104. Slot 2 contains row address 1192; each row has 9 ints. Which byte address contains rows[2][1]'s int value?",
    "options": [
     "1196",
     "1200",
-    "120",
+    "124",
     "1268"
    ],
    "correct": 0,
-   "explanation": "Load row pointer from 116, then add 4×1 to 1192; data address 1196.",
+   "explanation": "Load row pointer at 104+2×8=120, then add 4×1 to 1192; data address 1196.",
    "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
   },
   {
@@ -918,15 +918,15 @@
    "lecture": 14,
    "section": "Row-major address drills",
    "kind": "application",
-   "question": "An int* row table begins at 100. Slot 2 contains row address 1224; each row has 10 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "question": "On the course ABI, a table of eight-byte int pointers begins at decimal byte address 104. Slot 2 contains row address 1224; each row has 10 ints. Which byte address contains rows[2][1]'s int value?",
    "options": [
     "1232",
     "1308",
-    "120",
+    "124",
     "1228"
    ],
    "correct": 3,
-   "explanation": "Load row pointer from 116, then add 4×1 to 1224; data address 1228.",
+   "explanation": "Load row pointer at 104+2×8=120, then add 4×1 to 1224; data address 1228.",
    "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
   },
   {
@@ -934,15 +934,15 @@
    "lecture": 14,
    "section": "Row-major address drills",
    "kind": "application",
-   "question": "An int* row table begins at 100. Slot 2 contains row address 1256; each row has 11 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "question": "On the course ABI, a table of eight-byte int pointers begins at decimal byte address 104. Slot 2 contains row address 1256; each row has 11 ints. Which byte address contains rows[2][1]'s int value?",
    "options": [
     "1264",
     "1348",
     "1260",
-    "120"
+    "124"
    ],
    "correct": 2,
-   "explanation": "Load row pointer from 116, then add 4×1 to 1256; data address 1260.",
+   "explanation": "Load row pointer at 104+2×8=120, then add 4×1 to 1256; data address 1260.",
    "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
   },
   {
@@ -950,15 +950,15 @@
    "lecture": 14,
    "section": "Row-major address drills",
    "kind": "application",
-   "question": "An int* row table begins at 100. Slot 2 contains row address 1288; each row has 12 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "question": "On the course ABI, a table of eight-byte int pointers begins at decimal byte address 104. Slot 2 contains row address 1288; each row has 12 ints. Which byte address contains rows[2][1]'s int value?",
    "options": [
     "1292",
     "1388",
     "1296",
-    "120"
+    "124"
    ],
    "correct": 0,
-   "explanation": "Load row pointer from 116, then add 4×1 to 1288; data address 1292.",
+   "explanation": "Load row pointer at 104+2×8=120, then add 4×1 to 1288; data address 1292.",
    "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
   },
   {
@@ -966,15 +966,15 @@
    "lecture": 14,
    "section": "Row-major address drills",
    "kind": "application",
-   "question": "An int* row table begins at 100. Slot 2 contains row address 1320; each row has 13 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "question": "On the course ABI, a table of eight-byte int pointers begins at decimal byte address 104. Slot 2 contains row address 1320; each row has 13 ints. Which byte address contains rows[2][1]'s int value?",
    "options": [
-    "120",
+    "124",
     "1328",
     "1428",
     "1324"
    ],
    "correct": 3,
-   "explanation": "Load row pointer from 116, then add 4×1 to 1320; data address 1324.",
+   "explanation": "Load row pointer at 104+2×8=120, then add 4×1 to 1320; data address 1324.",
    "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
   },
   {
@@ -982,15 +982,15 @@
    "lecture": 14,
    "section": "Row-major address drills",
    "kind": "application",
-   "question": "An int* row table begins at 100. Slot 2 contains row address 1352; each row has 14 ints. What address is read to retrieve rows[2][1]'s int value?",
+   "question": "On the course ABI, a table of eight-byte int pointers begins at decimal byte address 104. Slot 2 contains row address 1352; each row has 14 ints. Which byte address contains rows[2][1]'s int value?",
    "options": [
     "1360",
-    "120",
+    "124",
     "1356",
     "1468"
    ],
    "correct": 2,
-   "explanation": "Load row pointer from 116, then add 4×1 to 1352; data address 1356.",
+   "explanation": "Load row pointer at 104+2×8=120, then add 4×1 to 1352; data address 1356.",
    "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
   }
  ]

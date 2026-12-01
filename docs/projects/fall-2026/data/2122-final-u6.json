@@ -38,7 +38,7 @@
    "lecture": 6,
    "section": "Makefiles and build commands",
    "kind": "application",
-   "question": "All three objects depend on header.h. What happens when only header.h is edited?",
+   "question": "An executable depends on three object files, and each object explicitly depends on header.h. Everything is current. You change only header.h, then run make for the executable. What happens?",
    "options": [
     "All three recompile and the executable relinks.",
     "Nothing if the header is guarded.",
@@ -162,195 +162,195 @@
    "source": "Lecture 7 handout · Makefiles, source PDF p. 2 · CSCI 2122 Exam Workbook pp. 36–36"
   },
   {
-   "id": "U06-011",
+   "id": "U06-011-R2",
    "lecture": 6,
    "section": "Dependency rebuild drills",
    "kind": "application",
-   "question": "Build target prog2 depends on a.o b.o c.o. a.o and c.o depend on api.h; the other objects do not. After editing only api.h, which objects recompile before relinking prog2?",
+   "question": "An executable depends on a.o, b.o and c.o. Only a.o and c.o depend on a shared header that has just changed. Everything else was up to date. Which recipe sequence does make require?",
    "options": [
-    "a.o, b.o and c.o",
-    "a.o and b.o",
-    "none",
-    "a.o and c.o"
+    "Relink first, then rebuild a.o and c.o.",
+    "Recompile only b.o, then relink.",
+    "Recompile all three objects without relinking.",
+    "Rebuild a.o and c.o (either order), then relink the executable."
    ],
    "correct": 3,
-   "explanation": "Rebuild objects with the changed prerequisite, then relink the executable.",
-   "source": "Lecture 7 handout · Makefiles, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 36–36"
+   "explanation": "The edited header makes precisely its two dependent objects stale. The executable uses the newly built objects.",
+   "source": "Lecture 7 handout · Makefiles, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 36–36"
   },
   {
-   "id": "U06-012",
+   "id": "U06-012-R2",
    "lecture": 6,
    "section": "Dependency rebuild drills",
    "kind": "application",
-   "question": "Build target prog3 depends on a.o b.o c.o. b.o depends on b.h; the other objects do not. After editing only b.h, which objects recompile before relinking prog3?",
+   "question": "Only the executable is missing. All its object-file prerequisites exist and are newer than their own sources and headers. Which recipe runs when make is asked for the executable?",
    "options": [
-    "none",
-    "a.o, b.o and c.o",
-    "b.o",
-    "a.o and b.o"
+    "The compiler runs once for every source, then the linker runs.",
+    "Only the first source is recompiled.",
+    "Only the link recipe.",
+    "Nothing runs because all objects exist."
    ],
    "correct": 2,
-   "explanation": "Rebuild objects with the changed prerequisite, then relink the executable.",
-   "source": "Lecture 7 handout · Makefiles, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 36–36"
+   "explanation": "A missing target must be built, but make first checks its prerequisites and sees that each object is current.",
+   "source": "Lecture 7 handout · Makefiles, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 36–36"
   },
   {
-   "id": "U06-013",
+   "id": "U06-013-R2",
    "lecture": 6,
    "section": "Dependency rebuild drills",
    "kind": "application",
-   "question": "Build target prog4 depends on a.o b.o c.o. a.o and c.o depend on api.h; the other objects do not. After editing only api.h, which objects recompile before relinking prog4?",
+   "question": "myProg and its source files are up to date, but file2.o was deleted. Its source file2.c exists. What must happen during make myProg?",
    "options": [
-    "a.o and b.o",
-    "a.o and c.o",
-    "a.o, b.o and c.o",
-    "none"
+    "Relink without rebuilding file2.o.",
+    "Compile file2.o, then relink myProg.",
+    "Recompile every source except file2.c.",
+    "Run the clean target automatically."
    ],
    "correct": 1,
-   "explanation": "Rebuild objects with the changed prerequisite, then relink the executable.",
-   "source": "Lecture 7 handout · Makefiles, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 36–36"
+   "explanation": "The missing prerequisite needs its recipe. Recreating it makes the link target stale.",
+   "source": "Lecture 7 handout · Makefiles, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 36–36"
   },
   {
-   "id": "U06-014",
+   "id": "U06-014-R2",
    "lecture": 6,
    "section": "Dependency rebuild drills",
    "kind": "application",
-   "question": "Build target prog5 depends on a.o b.o c.o. b.o depends on b.h; the other objects do not. After editing only b.h, which objects recompile before relinking prog5?",
+   "question": "A normal rule says prog: main.o io.o. All three files exist. Their modification times are prog=50, main.o=40, io.o=45. Both objects are current. What does make prog do?",
    "options": [
-    "b.o",
-    "a.o and b.o",
-    "none",
-    "a.o, b.o and c.o"
+    "It leaves prog alone.",
+    "It relinks because prog is newer.",
+    "It always recompiles both objects.",
+    "It rebuilds io.o because io.o is newer than main.o."
    ],
    "correct": 0,
-   "explanation": "Rebuild objects with the changed prerequisite, then relink the executable.",
-   "source": "Lecture 7 handout · Makefiles, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 36–36"
+   "explanation": "Neither prerequisite is newer than its target. The timestamps of the two sibling prerequisites do not need to match.",
+   "source": "Lecture 7 handout · Makefiles, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 36–36"
   },
   {
-   "id": "U06-015",
+   "id": "U06-015-R2",
    "lecture": 6,
    "section": "Dependency rebuild drills",
    "kind": "application",
-   "question": "Build target prog6 depends on a.o b.o c.o. a.o and c.o depend on api.h; the other objects do not. After editing only api.h, which objects recompile before relinking prog6?",
+   "question": "The default goal is prog, which depends on parser.o and main.o. parser.c has changed, and parser.o lists it as a prerequisite. You request make parser.o. Which project recipe runs?",
    "options": [
-    "a.o, b.o and c.o",
-    "a.o and b.o",
-    "none",
-    "a.o and c.o"
+    "Both object recipes and the link recipe.",
+    "Only the recipe that links prog.",
+    "Every target that depends on parser.o.",
+    "Only the recipe that updates parser.o."
    ],
    "correct": 3,
-   "explanation": "Rebuild objects with the changed prerequisite, then relink the executable.",
-   "source": "Lecture 7 handout · Makefiles, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 36–36"
+   "explanation": "The explicitly named goal replaces the default goal for this invocation. Dependents of parser.o are not needed to make parser.o.",
+   "source": "Lecture 7 handout · Makefiles, source PDF p. 1,3 · CSCI 2122 Exam Workbook pp. 36–36"
   },
   {
-   "id": "U06-016",
+   "id": "U06-016-R2",
    "lecture": 6,
    "section": "Dependency rebuild drills",
    "kind": "application",
-   "question": "Build target prog7 depends on a.o b.o c.o. b.o depends on b.h; the other objects do not. After editing only b.h, which objects recompile before relinking prog7?",
+   "question": "The executable uses $(OBJECTS), calculated as $(SOURCES:.c=.o). A new file parse.c must be compiled and linked with the project. Which one edit adds it to this file list?",
    "options": [
-    "none",
-    "a.o, b.o and c.o",
-    "b.o",
-    "a.o and b.o"
+    "Append parse.c to CFLAGS.",
+    "Replace TARGET with parse.o.",
+    "Append parse.c to SOURCES.",
+    "Change every .o suffix to .c in OBJECTS."
    ],
    "correct": 2,
-   "explanation": "Rebuild objects with the changed prerequisite, then relink the executable.",
-   "source": "Lecture 7 handout · Makefiles, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 36–36"
+   "explanation": "Suffix substitution derives parse.o from the newly listed source. The executable already depends on the resulting object list.",
+   "source": "Lecture 7 handout · Makefiles, source PDF p. 2-3 · CSCI 2122 Exam Workbook pp. 36–36"
   },
   {
-   "id": "U06-017",
+   "id": "U06-017-R2",
    "lecture": 6,
    "section": "Dependency rebuild drills",
    "kind": "application",
-   "question": "Build target prog8 depends on a.o b.o c.o. a.o and c.o depend on api.h; the other objects do not. After editing only api.h, which objects recompile before relinking prog8?",
+   "question": "A link rule is named solver, and its prerequisites in order are main.o and calc.o. With CC=gcc and LDFLAGS=-lm, what does $(CC) -o $@ $^ $(LDFLAGS) expand to?",
    "options": [
-    "a.o and b.o",
-    "a.o and c.o",
-    "a.o, b.o and c.o",
-    "none"
+    "gcc -o main.o solver calc.o -lm",
+    "gcc -o solver main.o calc.o -lm",
+    "gcc -o solver -c main.o calc.o",
+    "gcc -o solver main.c calc.c LDFLAGS"
    ],
    "correct": 1,
-   "explanation": "Rebuild objects with the changed prerequisite, then relink the executable.",
-   "source": "Lecture 7 handout · Makefiles, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 36–36"
+   "explanation": "$@ expands to the target and $^ to its prerequisites. The math library follows the object files in this command.",
+   "source": "Lecture 7 handout · Makefiles, source PDF p. 2-3 · CSCI 2122 Exam Workbook pp. 36–36"
   },
   {
-   "id": "U06-018",
+   "id": "U06-018-R2",
    "lecture": 6,
    "section": "Dependency rebuild drills",
    "kind": "application",
-   "question": "Build target prog9 depends on a.o b.o c.o. b.o depends on b.h; the other objects do not. After editing only b.h, which objects recompile before relinking prog9?",
+   "question": "An ordinary Makefile uses default recipe syntax. The line gcc -c main.c beneath the rule main.o: main.c begins with four spaces and no tab. Which edit makes it a recipe line?",
    "options": [
-    "b.o",
-    "a.o and b.o",
-    "none",
-    "a.o, b.o and c.o"
+    "Start the command with a tab character.",
+    "Append a colon to gcc.",
+    "Indent the target with a tab instead.",
+    "Replace the space between gcc and -c with two tabs."
    ],
    "correct": 0,
-   "explanation": "Rebuild objects with the changed prerequisite, then relink the executable.",
-   "source": "Lecture 7 handout · Makefiles, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 36–36"
+   "explanation": "With the default recipe prefix, GNU make recognizes a command beneath the rule by its leading tab.",
+   "source": "Lecture 7 handout · Makefiles, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 36–36"
   },
   {
-   "id": "U06-019",
+   "id": "U06-019-R2",
    "lecture": 6,
    "section": "Dependency rebuild drills",
    "kind": "application",
-   "question": "Build target prog10 depends on a.o b.o c.o. a.o and c.o depend on api.h; the other objects do not. After editing only api.h, which objects recompile before relinking prog10?",
+   "question": "Both main.o and util.o are current. Their normal link rule is app: main.o util.o. The only edit is to a readme that appears nowhere in the dependency graph. Which recipe should make app run?",
    "options": [
-    "a.o, b.o and c.o",
-    "none",
-    "a.o and b.o",
-    "a.o and c.o"
+    "The link recipe only.",
+    "Both object recipes.",
+    "The clean recipe.",
+    "None."
    ],
    "correct": 3,
-   "explanation": "Rebuild objects with the changed prerequisite, then relink the executable.",
-   "source": "Lecture 7 handout · Makefiles, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 36–36"
+   "explanation": "Ordinary make decisions follow declared prerequisites and file times. An unrelated changed file leaves every target current.",
+   "source": "Lecture 7 handout · Makefiles, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 36–36"
   },
   {
-   "id": "U06-020",
+   "id": "U06-020-R2",
    "lecture": 6,
    "section": "Dependency rebuild drills",
    "kind": "application",
-   "question": "Build target prog11 depends on a.o b.o c.o. b.o depends on b.h; the other objects do not. After editing only b.h, which objects recompile before relinking prog11?",
+   "question": "Consider the printed command gcc -o -c main.c. Which interpretation explains why it does not request a compile-only main.o build?",
    "options": [
-    "a.o, b.o and c.o",
-    "none",
-    "a.o and b.o",
-    "b.o"
+    "-o is the same as -c.",
+    "The compiler always gives precedence to the .c suffix over all flags.",
+    "-c silently selects an object named main.o regardless of where it appears.",
+    "The -o option consumes -c as its output filename, so the compiler driver proceeds to link."
    ],
    "correct": 3,
-   "explanation": "Rebuild objects with the changed prerequisite, then relink the executable.",
-   "source": "Lecture 7 handout · Makefiles, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 36–36"
+   "explanation": "Give each option its proper argument: gcc -c main.c -o main.o compiles the source and stops at an object file.",
+   "source": "Lecture 7 handout · Makefiles, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 36–36"
   },
   {
-   "id": "U06-021",
+   "id": "U06-021-R2",
    "lecture": 6,
    "section": "Dependency rebuild drills",
    "kind": "application",
-   "question": "Build target prog12 depends on a.o b.o c.o. a.o and c.o depend on api.h; the other objects do not. After editing only api.h, which objects recompile before relinking prog12?",
+   "question": "A project defines OBJECTS=main.o file1.o file2.o and TARGET=myProg. With no other prerequisites, what important file does rm -f $(TARGET) file1.o file2.o leave after make clean?",
    "options": [
-    "a.o and c.o",
-    "a.o and b.o",
-    "none",
-    "a.o, b.o and c.o"
+    "main.o",
+    "file1.o",
+    "myProg",
+    "file2.o"
    ],
    "correct": 0,
-   "explanation": "Rebuild objects with the changed prerequisite, then relink the executable.",
-   "source": "Lecture 7 handout · Makefiles, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 36–36"
+   "explanation": "Expand the deletion list. The command omits main.o; using $(OBJECTS) would include every named object.",
+   "source": "Lecture 7 handout · Makefiles, source PDF p. 1-2 · CSCI 2122 Exam Workbook pp. 36–36"
   },
   {
-   "id": "U06-022",
+   "id": "U06-022-R2",
    "lecture": 6,
    "section": "Dependency rebuild drills",
    "kind": "application",
-   "question": "Build target prog13 depends on a.o b.o c.o. b.o depends on b.h; the other objects do not. After editing only b.h, which objects recompile before relinking prog13?",
+   "question": "A rule clean: has a recipe and no prerequisites. A regular file named clean exists, and clean was never declared phony. What happens when make clean is requested?",
    "options": [
-    "a.o and b.o",
-    "b.o",
-    "a.o, b.o and c.o",
-    "none"
+    "The recipe always runs because clean is a reserved word.",
+    "The existing file can make the target appear up to date, so the recipe is skipped.",
+    "make automatically deletes only the file named clean.",
+    "make first recompiles all sources."
    ],
    "correct": 1,
-   "explanation": "Rebuild objects with the changed prerequisite, then relink the executable.",
+   "explanation": "A target with no prerequisites is current when its file exists. Declaring .PHONY: clean makes this action independent of a file with the same name.",
    "source": "Lecture 7 handout · Makefiles, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 36–36"
   }
  ]

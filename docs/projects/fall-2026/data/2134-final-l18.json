@@ -511,7 +511,7 @@
    ],
    "correct": 3,
    "explanation": "Introduce an extension class: Add specialized functionality in a new class rather than modifying a stable general class.",
-   "source": "Lecture 18, PDF page(s) 19-20"
+   "source": "Lecture 18, PDF page(s) 18-20"
   },
   {
    "id": "L18-033",
@@ -632,13 +632,13 @@
    "kind": "application",
    "question": "A public helper is never used by clients and is not a supported extension point. Which interface reduction is most direct?",
    "options": [
-    "Encapsulate exposed member variable",
-    "Replace concrete dependency with abstraction",
+    "Encapsulate an exposed data field",
+    "Replace a concrete field type with an interface",
     "Encapsulate unused methods",
-    "Hide implementation-only methods"
+    "Pull a shared field up to a superclass"
    ],
    "correct": 2,
-   "explanation": "Encapsulate unused methods: Hide methods that clients do not need, unless they deliberately support utility or extensibility.",
+   "explanation": "Check that the public method has no external caller or promised extension role. Its visibility can then be narrowed to the clients that actually need it.",
    "source": "Lecture 18, PDF page(s) 25"
   },
   {
@@ -847,13 +847,13 @@
    ],
    "correct": 3,
    "explanation": "Stable abstractions allow new implementations to be added without rewriting central behavior.",
-   "source": "Lecture 18, PDF page(s) 19"
+   "source": "Lecture 18, PDF page(s) 18-19"
   },
   {
    "id": "L18-054",
    "lecture": 18,
    "section": "Class interface refactoring",
-   "kind": "application",
+   "kind": "list",
    "question": "What two conditions justify inheritance under the LSP refactoring guidance?",
    "options": [
     "The classes have similar names and both contain integers",
@@ -901,7 +901,7 @@
    "id": "L18-057",
    "lecture": 18,
    "section": "Class interface refactoring",
-   "kind": "application",
+   "kind": "recall",
    "question": "How do class implementation and class interface refactoring differ?",
    "options": [
     "Interface refactoring never affects class relationships",
@@ -910,8 +910,8 @@
     "Implementation refactoring relocates internal functionality; interface refactoring changes class design/structure to improve contracts and SOLID compliance"
    ],
    "correct": 3,
-   "explanation": "The course distinguishes internal hierarchy placement from the design of class interfaces.",
-   "source": "Lecture 18, PDF page(s) 30-31"
+   "explanation": "Both kinds preserve the program’s externally observable behavior. Implementation changes reorganize internal code or data. A class-interface change can also require updating callers while preserving what the application does.",
+   "source": "Lecture 18, PDF page(s) 4-6,15,31"
   },
   {
    "id": "L18-058",

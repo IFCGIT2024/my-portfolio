@@ -22,7 +22,7 @@
    "lecture": 13,
    "section": "Calling conventions and stack frames",
    "kind": "application",
-   "question": "The printed factorial routine returns n in its base case for n<=1. What does its actual code return for n=0?",
+   "question": "A factorial function recurses for n>1 and otherwise returns n. What does it return for n=0?",
    "options": [
     "The previous rax value",
     "0",
@@ -30,7 +30,7 @@
     "Undefined solely because n is zero"
    ],
    "correct": 1,
-   "explanation": "The slide's base case differs from mathematical 0!=1; follow the specified code.",
+   "explanation": "The base case returns the argument, so this code yields 0. Mathematical factorial assigns 1 to 0! and requires a different base case.",
    "source": "Lecture 12 · Procedures, source PDF p. 2 · CSCI 2122 Exam Workbook pp. 53–55"
   },
   {
@@ -198,7 +198,7 @@
    "lecture": 13,
    "section": "Calling conventions and stack frames",
    "kind": "application",
-   "question": "In a standard frame-pointer prologue, what does leave do before ret?",
+   "question": "In a standard frame-pointer epilogue, what does leave do before ret?",
    "options": [
     "Pop the return address into rax.",
     "Free all heap allocations.",
@@ -262,7 +262,7 @@
    "lecture": 13,
    "section": "Recursion and activation records",
    "kind": "application",
-   "question": "Before recursive pcount calls itself with original x=5, it saves x&1 in rbx and shifts rdi. What are rbx,rdi?",
+   "question": "Before recursive pcount calls itself with original x=5, it saves x&1 in rbx and logically shifts the argument in rdi right by one bit. What are rbx,rdi?",
    "options": [
     "5,1",
     "1,5",

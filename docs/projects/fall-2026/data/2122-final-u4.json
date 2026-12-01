@@ -14,8 +14,8 @@
     "Locate bit address, free unit, replace pointer, return"
    ],
    "correct": 0,
-   "explanation": "Read-modify-write preserves other bits.",
-   "source": "Lecture 6 · Bit manipulation, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 30–32"
+   "explanation": "A packed bit shares an addressable byte or word with other bits. Read the containing unit, change just the selected bit with a mask, and store the result.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 2-3,14 · CSCI 2122 Exam Workbook pp. 30–32"
   },
   {
    "id": "U04-002",
@@ -706,36 +706,36 @@
    "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
   },
   {
-   "id": "U04-045",
+   "id": "U04-045-R2",
    "lecture": 4,
    "section": "Byte indexing and cross-byte fields",
    "kind": "application",
-   "question": "With MSB-first numbering, global bit 30 has which (byte index, right-shift count)?",
+   "question": "An external file format explicitly numbers the least significant bit of the first byte as bit 0. The first byte is 0x80. What is the value of bit 0?",
    "options": [
-    "3, 1",
-    "4, 1",
-    "1, 3",
-    "3, 6"
+    "0",
+    "1",
+    "128",
+    "The machine’s byte endianness decides."
    ],
    "correct": 0,
-   "explanation": "Byte index=floor(30/8)=3; local index=6; shift=1.",
-   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+   "explanation": "The specified numbering controls the extraction. Masking the first byte with 0x01 gives zero, even though its most significant bit is one.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-7 · CSCI 2122 Exam Workbook pp. 30–32"
   },
   {
-   "id": "U04-046",
+   "id": "U04-046-R2",
    "lecture": 4,
-   "section": "Byte indexing and cross-byte fields",
+   "section": "Bitmaps and bitstream indexing",
    "kind": "application",
-   "question": "With LSB-first numbering, global bit 31 has which (byte index, right-shift count)?",
+   "question": "The byte is 0x10 and the mask is 0x10. What do the C expressions byte & mask != 0 and (byte & mask) != 0 evaluate to, respectively?",
    "options": [
-    "3, 0",
-    "7, 3",
-    "3, 7",
-    "4, 7"
+    "1 and 1",
+    "0 and 0",
+    "0 and 1",
+    "1 and 0"
    ],
    "correct": 2,
-   "explanation": "Byte index=floor(31/8)=3; local index=7; shift=7.",
-   "source": "Lecture 6 · Bit manipulation, source PDF p. 5-9,14 · CSCI 2122 Exam Workbook pp. 30–32"
+   "explanation": "The first expression computes 0x10 & 1, which is zero. The parentheses in the second expression compare 0x10 against zero.",
+   "source": "Lecture 6 · Bit manipulation, source PDF p. 15-16 · CSCI 2122 Exam Workbook pp. 30–32"
   },
   {
    "id": "U04-047",

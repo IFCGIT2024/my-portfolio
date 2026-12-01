@@ -31,7 +31,7 @@
     ],
     "correct": 2,
     "explanation": "The first three are in string.h; fgets is in stdio.h. Ensure space and check input success.",
-    "source": "Lecture 3 · Pointers and strings, source PDF p. 17 · CSCI 2122 Exam Workbook pp. 20–22"
+    "source": "Lecture 3 · Pointers and strings, source PDF p. 17,19 · CSCI 2122 Exam Workbook pp. 20–22"
    },
    {
     "id": "U01-EX03",
@@ -65,7 +65,7 @@
     ],
     "correct": 2,
     "explanation": "Memory addresses select bytes; masks select bit positions within loaded integers.",
-    "source": "Lecture 4 · Pointers and bit operations, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 23–25"
+    "source": "Lecture 4 · Pointers and bit operations, source PDF p. 4,14 · CSCI 2122 Exam Workbook pp. 23–25"
    },
    {
     "id": "U02-EX02",
@@ -96,7 +96,7 @@
      "0xFF"
     ],
     "correct": 0,
-    "explanation": "01101001 becomes 10010110; AA is the complement of 55.",
+    "explanation": "In eight bits, 0x69 is 01101001. Inverting each bit gives 10010110, or 0x96.",
     "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 23–25"
    },
    {
@@ -122,7 +122,7 @@
     "lecture": 3,
     "section": "Integer widths, promotions and bitfields",
     "kind": "list",
-    "question": "What are signed and unsigned 16-bit two's-complement ranges?",
+    "question": "What ranges do a signed 16-bit two’s-complement integer and an unsigned 16-bit integer represent, respectively?",
     "options": [
      "Signed −128..127; unsigned 0..255",
      "Signed −32768..32767; unsigned 0..65535",
@@ -138,7 +138,7 @@
     "lecture": 3,
     "section": "Integer widths, promotions and bitfields",
     "kind": "list",
-    "question": "Which sizes in bytes match uint8_t, uint16_t, uint32_t, uint64_t?",
+    "question": "On a system with 8-bit bytes, how many bytes do uint8_t, uint16_t, uint32_t and uint64_t occupy, respectively?",
     "options": [
      "1,2,4,8",
      "8,16,32,64",
@@ -170,7 +170,7 @@
     "lecture": 3,
     "section": "Integer widths, promotions and bitfields",
     "kind": "list",
-    "question": "Which pair describes widening unsigned and widening negative signed two's-complement integers?",
+    "question": "When widening within the same signedness, how are an unsigned value and a negative two’s-complement value extended, respectively?",
     "options": [
      "Truncation; complement",
      "Both zero extension always",
@@ -179,7 +179,7 @@
     ],
     "correct": 2,
     "explanation": "Preserve the source value under its interpretation.",
-    "source": "Lecture 5 · Integer manipulation, source PDF p. 11-14 · CSCI 2122 Exam Workbook pp. 26–29"
+    "source": "Lecture 5 · Integer manipulation, source PDF p. 13-14 · CSCI 2122 Exam Workbook pp. 26–29"
    },
    {
     "id": "U03-EX05",
@@ -242,8 +242,8 @@
      "x & 0xFu"
     ],
     "correct": 2,
-    "explanation": "Bits 31–28 are the highest nibble; shift them down by 28.",
-    "source": "Lecture 5 · Integer manipulation, source PDF p. 26 · CSCI 2122 Exam Workbook pp. 26–29"
+    "explanation": "Shifting an unsigned 32-bit x right by 28 moves its four high bits to positions 0–3. The final mask makes the field width explicit.",
+    "source": "Lecture 5 · Integer manipulation, source PDF p. 22,27-28 · CSCI 2122 Exam Workbook pp. 26–29"
    }
   ],
   "4": [
@@ -261,7 +261,7 @@
     ],
     "correct": 0,
     "explanation": "Test reads, set forces one, clear forces zero, toggle inverts.",
-    "source": "Lecture 6 · Bit manipulation, source PDF p. 3 · CSCI 2122 Exam Workbook pp. 30–32"
+    "source": "Lecture 6 · Bit manipulation, source PDF p. 13 · CSCI 2122 Exam Workbook pp. 30–32"
    },
    {
     "id": "U04-EX02",
@@ -277,14 +277,14 @@
     ],
     "correct": 3,
     "explanation": "d is index three in the stated mapping.",
-    "source": "Lecture 6 · Bit manipulation, source PDF p. 13 · CSCI 2122 Exam Workbook pp. 30–32"
+    "source": "Lecture 6 · Bit manipulation, source PDF p. 10-13 · CSCI 2122 Exam Workbook pp. 30–32"
    },
    {
     "id": "U04-EX03",
     "lecture": 4,
     "section": "Packed fields and masks",
     "kind": "application",
-    "question": "A length-prefixed MSB-first stream starts 00101 10110. Read five-bit length, then that many signed bits. What is value and next cursor?",
+    "question": "Starting at cursor 0, a stream contains 00101 10110 in reading order. The first five bits give an unsigned length. The next field is that many bits in two’s complement, most significant bit first. What are its value and the next cursor position?",
     "options": [
      "−5, 10",
      "−10, 5",
@@ -292,8 +292,8 @@
      "22, 5"
     ],
     "correct": 2,
-    "explanation": "Length=5; 10110 gives 22−32=−10; consume ten bits.",
-    "source": "Lecture 6 · Bit manipulation, source PDF p. 16 · CSCI 2122 Exam Workbook pp. 30–32"
+    "explanation": "00101 gives length 5. The five payload bits are 10110, so their value is −16 + 4 + 2 = −10. Five header bits and five payload bits advance the cursor to 10.",
+    "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8 · CSCI 2122 Exam Workbook pp. 30–32 · Practice format specified in the question"
    },
    {
     "id": "U04-EX04",
@@ -308,8 +308,8 @@
      "Read another 32 bits."
     ],
     "correct": 1,
-    "explanation": "The reserved marker is not a data field.",
-    "source": "Lecture 6 · Bit manipulation, source PDF p. 16 · CSCI 2122 Exam Workbook pp. 30–32"
+    "explanation": "This exercise defines length zero as an end marker. Once the decoder sees it, the record is complete and consumes no payload bits.",
+    "source": "Lecture 6 · Bit manipulation, source PDF p. 4-8 · CSCI 2122 Exam Workbook pp. 30–32 · Practice format specified in the question"
    }
   ],
   "5": [
@@ -318,23 +318,23 @@
     "lecture": 5,
     "section": "Build stages and module boundaries",
     "kind": "list",
-    "question": "Which sequence describes ordinary GCC build stages from source to executable?",
+    "question": "In an ordinary GCC build, in what order does a C source file pass through the four stages that produce an executable?",
     "options": [
      "Link; preprocess; compile; free",
      "Run; debug; compile; preprocess",
      "Compile; execute; preprocess; link",
-     "Preprocess; compile/assemble to object; link"
+     "Preprocess, compile, assemble, link"
     ],
     "correct": 3,
-    "explanation": "Preprocessing handles includes, compilation/assembly produces object code, linking resolves references.",
-    "source": "Lecture 7 · Program organization, source PDF p. 3-6 · CSCI 2122 Exam Workbook pp. 33–35"
+    "explanation": "Preprocessing expands directives. Compilation translates C to assembly. Assembly produces a relocatable object, and linking combines the required objects and libraries.",
+    "source": "Lecture 7 · Program organization, source PDF p. 13-15 · CSCI 2122 Exam Workbook pp. 33–35"
    },
    {
     "id": "U05-EX02",
     "lecture": 5,
     "section": "Build stages and module boundaries",
     "kind": "application",
-    "question": "A valid function declaration exists but no linked object defines it. Where is the unresolved external normally reported?",
+    "question": "A compiled object calls an external function. The executable build includes no object or library that defines it. Which stage normally reports the unresolved reference?",
     "options": [
      "Runtime dereference",
      "Header guard evaluation",
@@ -342,8 +342,8 @@
      "Preprocessing"
     ],
     "correct": 2,
-    "explanation": "Declarations permit compilation, but the linker needs a definition.",
-    "source": "Lecture 7 · Program organization, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 33–35"
+    "explanation": "A declaration lets the compiler check the call. The linker needs a definition to resolve the reference in the executable.",
+    "source": "Lecture 7 · Program organization, source PDF p. 5-6,13 · CSCI 2122 Exam Workbook pp. 33–35"
    },
    {
     "id": "U05-EX03",
@@ -445,7 +445,7 @@
     ],
     "correct": 3,
     "explanation": "stdlib.h declares the allocation APIs.",
-    "source": "Lecture 8 · Memory management, source PDF p. 10-12 · CSCI 2122 Exam Workbook pp. 38–39"
+    "source": "Lecture 8 · Memory management, source PDF p. 8-12 · CSCI 2122 Exam Workbook pp. 38–39"
    },
    {
     "id": "U08-EX03",
@@ -461,7 +461,7 @@
     ],
     "correct": 2,
     "explanation": "memset is a byte operation, not a general typed initialization guarantee.",
-    "source": "Lecture 8 · Memory management, source PDF p. 10 · CSCI 2122 Exam Workbook pp. 38–39"
+    "source": "Lecture 8 · Memory management, source PDF p. 12 · CSCI 2122 Exam Workbook pp. 38–39"
    }
   ],
   "9": [
@@ -536,15 +536,15 @@
     "lecture": 10,
     "section": "ISA and operands",
     "kind": "list",
-    "question": "Which list describes four machine operation categories?",
+    "question": "Assembly I groups machine operations into three broad categories. Which list gives those categories?",
     "options": [
      "Cache capacity, CPU speed, RAM, SSD",
-     "Arithmetic, memory load, memory store, control transfer",
+     "Arithmetic and logic, data transfer, control flow",
      "Preprocess, link, test, deploy",
      "Allocate array, define typedef, compile header, guard header"
     ],
     "correct": 1,
-    "explanation": "Opcodes specify architectural state changes.",
+    "explanation": "Arithmetic and logic form one category. Loads and stores are two directions of data transfer. Jumps, branches and procedure transfers change control flow.",
     "source": "Assembly I · Registers and addressing, source PDF p. 12 · CSCI 2122 Exam Workbook pp. 43–47"
    },
    {
@@ -568,7 +568,7 @@
     "lecture": 10,
     "section": "ISA and operands",
     "kind": "application",
-    "question": "leaq (%rdi,%rdi,2),%rax; salq $2,%rax. What does this compute from x in rdi, modulo 64 bits?",
+    "question": "leaq (%rdi,%rdi,2),%rax followed by salq $2,%rax starts with x in %rdi. What is the final bit pattern, interpreting the arithmetic modulo 2⁶⁴?",
     "options": [
      "6*x",
      "8*x",
@@ -595,7 +595,7 @@
     ],
     "correct": 1,
     "explanation": "TEST computes logical-result flags and clears carry and overflow.",
-    "source": "Assembly II · Control flow, source PDF p. 5-8 · CSCI 2122 Exam Workbook pp. 48–50"
+    "source": "Assembly II · Control flow, source PDF p. 7 · CSCI 2122 Exam Workbook pp. 48–50"
    },
    {
     "id": "U11-EX02",
@@ -652,7 +652,7 @@
     "lecture": 12,
     "section": "Loop recognition",
     "kind": "list",
-    "question": "Which are the three source loop forms emphasized in the walkthrough?",
+    "question": "Which three C loop statements can be translated into tests and branches?",
     "options": [
      "while, do-while, for",
      "if, switch, return",
@@ -661,7 +661,7 @@
     ],
     "correct": 0,
     "explanation": "Their first test and update distinguish the control flow.",
-    "source": "Assembly II supplement · Loops, source PDF p. 3-7 · CSCI 2122 Exam Workbook pp. 51–52"
+    "source": "Assembly II supplement · Loops, source PDF p. 1,3,7 · CSCI 2122 Exam Workbook pp. 51–52"
    },
    {
     "id": "U12-EX02",
@@ -768,15 +768,15 @@
     "lecture": 14,
     "section": "Array representations",
     "kind": "application",
-    "question": "A function receives int ar[] and size zero, then evaluates ar[size-1]. What condition is necessary first?",
+    "question": "A function takes int ar[] and an unsigned length size. What must it establish before reading ar[size-1] as the last element?",
     "options": [
      "Brackets guarantee valid access",
      "sizeof ar gives caller's array length",
-     "size>0 with a valid array/pointer contract",
+     "size > 0, and ar designates an array containing at least size valid elements",
      "size>=0 only"
     ],
     "correct": 2,
-    "explanation": "Zero size has no last element; parameters adjust to pointers.",
+    "explanation": "A zero unsigned length makes size-1 wrap. A positive length alone is insufficient: ar must also designate at least size live int elements.",
     "source": "Lecture 13 · Machine data and arrays, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 56–58"
    },
    {
@@ -868,7 +868,7 @@
     "lecture": 16,
     "section": "Extended assembly contract",
     "kind": "list",
-    "question": "Which constraints describe fresh output, read/write accumulator, and early-clobber output?",
+    "question": "In GCC extended asm, which register constraints specify a write-only output, a read/write accumulator and an early-clobber write-only output, respectively?",
     "options": [
      "=r, +r, =&r",
      "r, m, cc",
@@ -876,8 +876,8 @@
      "m, =m, r"
     ],
     "correct": 0,
-    "explanation": "Modifiers communicate dataflow and allocation constraints.",
-    "source": "Handout · Inline assembly, source PDF p. 1-6 · CSCI 2122 Exam Workbook pp. 63–64"
+    "explanation": "The = modifier declares an output, + permits reading and writing, and & prevents an early output from overlapping an unrelated input that the asm still needs. The r constraint requests a general-purpose register.",
+    "source": "Handout · Inline assembly, source PDF p. 3,5-6 · CSCI 2122 Exam Workbook pp. 63–64"
    },
    {
     "id": "U16-EX02",
@@ -990,7 +990,7 @@
      "Misses/access contributes to AMAT; misses/instruction to additive stall CPI."
     ],
     "correct": 3,
-    "explanation": "Keep compatible denominators.",
+    "explanation": "Multiply misses per access by the extra cycles per miss to obtain a delay per access. Use misses per instruction in the corresponding stall-CPI calculation. Converting between the two requires knowing accesses per instruction.",
     "source": "Lecture 15 · Memory and locality, source PDF p. 28-30 · CSCI 2122 Exam Workbook pp. 65–68"
    }
   ],

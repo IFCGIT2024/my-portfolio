@@ -22,7 +22,7 @@
    "lecture": 11,
    "section": "Comprehension strategies",
    "kind": "application",
-   "question": "A developer inherits a project and must first understand what its classes accomplish. What activity is this?",
+   "question": "A developer must build an understanding of a previously unfamiliar project before changing it. What is the overall task, regardless of the specific reading strategy?",
    "options": [
     "Top-down approach",
     "Program comprehension",
@@ -214,15 +214,15 @@
    "lecture": 11,
    "section": "Comprehension strategies",
    "kind": "application",
-   "question": "A new teammate asks the original author to explain a call sequence during a group review. Which comprehension technique is this?",
+   "question": "A new teammate and the original author discuss a method together during a group review. Which collaborative technique are they using?",
    "options": [
-    "Problem-first understanding",
-    "Debugging as comprehension",
+    "Static extraction of class relationships",
+    "Stepping through a debugger alone",
     "Collaborative walkthrough",
-    "Program comprehension"
+    "Tracing an input on paper alone"
    ],
    "correct": 2,
-   "explanation": "Collaborative walkthrough: Review and discuss code with other people to clear up misunderstandings.",
+   "explanation": "In a walkthrough, people review the code together to resolve misunderstandings. A tool can extract classes and relationships from source, but the discussion in this example is the walkthrough.",
    "source": "Lecture 11, PDF page(s) 18"
   },
   {
@@ -277,7 +277,7 @@
    "id": "L11-018",
    "lecture": 11,
    "section": "TimSim and main loops",
-   "kind": "application",
+   "kind": "recall",
    "question": "Which domain class represents the entire grid containing the districts?",
    "options": [
     "TimSim",
@@ -309,11 +309,11 @@
    "id": "L11-020",
    "lecture": 11,
    "section": "TimSim and main loops",
-   "kind": "application",
+   "kind": "recall",
    "question": "Which class represents one location within the simulated planet?",
    "options": [
     "District",
-    "Single main loop",
+    "DohNat",
     "TimSim",
     "TimBot"
    ],
@@ -341,12 +341,12 @@
    "id": "L11-022",
    "lecture": 11,
    "section": "TimSim and main loops",
-   "kind": "application",
+   "kind": "recall",
    "question": "Which class is the common type for SpressoBot, ChickenBot, AngryBot and BullyBot?",
    "options": [
     "TimBot",
-    "Multiple main loops",
-    "Single main loop",
+    "District",
+    "DohNat",
     "TimSim"
    ],
    "correct": 0,
@@ -373,13 +373,13 @@
    "id": "L11-024",
    "lecture": 11,
    "section": "TimSim and main loops",
-   "kind": "application",
+   "kind": "recall",
    "question": "Which class contains the simulation's main() entry point?",
    "options": [
     "TimSim",
-    "Nested main loop",
-    "Multiple main loops",
-    "Single main loop"
+    "DohNat",
+    "District",
+    "TimBot"
    ],
    "correct": 0,
    "explanation": "TimSim: The driver that creates the simulation and runs its rounds.",
@@ -549,7 +549,7 @@
    "id": "L11-035",
    "lecture": 11,
    "section": "Comprehension strategies",
-   "kind": "application",
+   "kind": "recall",
    "question": "Before following method calls, what should a developer establish?",
    "options": [
     "The exact value of every local variable",
@@ -565,7 +565,7 @@
    "id": "L11-036",
    "lecture": 11,
    "section": "Comprehension strategies",
-   "kind": "application",
+   "kind": "list",
    "question": "Which sequence best describes top-down comprehension?",
    "options": [
     "Read all private helpers; ignore classes; rewrite main; discard notes",
@@ -581,7 +581,7 @@
    "id": "L11-037",
    "lecture": 11,
    "section": "Comprehension strategies",
-   "kind": "application",
+   "kind": "list",
    "question": "Which sequence best describes control-flow comprehension?",
    "options": [
     "Start from arbitrary output; guess the entry point; rewrite the program",
@@ -613,7 +613,7 @@
    "id": "L11-039",
    "lecture": 11,
    "section": "TimSim and main loops",
-   "kind": "application",
+   "kind": "list",
    "question": "What are the two primary loops in TimSim?",
    "options": [
     "Network loop and logging loop",
@@ -629,7 +629,7 @@
    "id": "L11-040",
    "lecture": 11,
    "section": "TimSim and main loops",
-   "kind": "application",
+   "kind": "list",
    "question": "What is the order of actions in the input loop?",
    "options": [
     "Start round, sense, harvest",
@@ -645,7 +645,7 @@
    "id": "L11-041",
    "lecture": 11,
    "section": "TimSim and main loops",
-   "kind": "application",
+   "kind": "list",
    "question": "Which sequence matches the round loop?",
    "options": [
     "Read, instantiate, add, stop",
@@ -726,12 +726,12 @@
    "lecture": 11,
    "section": "TimSim and main loops",
    "kind": "application",
-   "question": "TimBot is the general bot class. SpressoBot and ChickenBot specialize it; AngryBot extends SpressoBot and BullyBot extends ChickenBot. Which assignment is valid if all types are concrete where instantiated?",
+   "question": "AngryBot extends SpressoBot, BullyBot extends ChickenBot, and both branches descend from TimBot. Given an existing AngryBot object named angry, which assignment compiles without a cast?",
    "options": [
-    "TimBot bot = new AngryBot();",
-    "BullyBot bot = new SpressoBot();",
-    "ChickenBot bot = new AngryBot();",
-    "AngryBot bot = new ChickenBot();"
+    "TimBot bot = angry;",
+    "BullyBot bot = angry;",
+    "ChickenBot bot = angry;",
+    "DohNat bot = angry;"
    ],
    "correct": 0,
    "explanation": "AngryBot is indirectly a subtype of TimBot through SpressoBot.",

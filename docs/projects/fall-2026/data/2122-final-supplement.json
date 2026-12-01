@@ -1,0 +1,1114 @@
+{
+ "byUnit": {
+  "1": [
+   {
+    "id": "U01-EX01",
+    "lecture": 1,
+    "section": "C declarations and strings",
+    "kind": "list",
+    "question": "What are the pointee types of int *a, double *b, int **c, void ***d in order?",
+    "options": [
+     "int *; double *; int; void",
+     "int; int; double; void",
+     "All are void pointers",
+     "int; double; int *; void **"
+    ],
+    "correct": 3,
+    "explanation": "Each star introduces a level of indirection.",
+    "source": "Lecture 3 · Pointers and strings, source PDF p. 11 · CSCI 2122 Exam Workbook pp. 20–22"
+   },
+   {
+    "id": "U01-EX02",
+    "lecture": 1,
+    "section": "C declarations and strings",
+    "kind": "list",
+    "question": "Which functions respectively copy a string including its terminator, measure characters before zero, compare strings, and read bounded input?",
+    "options": [
+     "strlen, fgets, malloc, strcmp",
+     "printf, scanf, free, sizeof",
+     "strcpy, strlen, strcmp, fgets",
+     "strcmp, sizeof, strcpy, malloc"
+    ],
+    "correct": 2,
+    "explanation": "The first three are in string.h; fgets is in stdio.h. Ensure space and check input success.",
+    "source": "Lecture 3 · Pointers and strings, source PDF p. 17 · CSCI 2122 Exam Workbook pp. 20–22"
+   },
+   {
+    "id": "U01-EX03",
+    "lecture": 1,
+    "section": "C declarations and strings",
+    "kind": "application",
+    "question": "fgets(line,sizeof line,stdin) returns NULL. What should a line-processing loop do?",
+    "options": [
+     "Free stdin with free.",
+     "Do not treat the buffer as a newly read valid line.",
+     "Always process old contents once more.",
+     "Assume a new empty string was successfully read."
+    ],
+    "correct": 1,
+    "explanation": "Check the result before processing a new record.",
+    "source": "Lecture 3 · Pointers and strings, source PDF p. 19 · CSCI 2122 Exam Workbook pp. 20–22"
+   }
+  ],
+  "2": [
+   {
+    "id": "U02-EX01",
+    "lecture": 2,
+    "section": "Pointers, bitwise and logical operations",
+    "kind": "recall",
+    "question": "How do pointers and masks work together in a bitmap update?",
+    "options": [
+     "A mask replaces the entire pointer value.",
+     "A bitmap never requires accessing memory.",
+     "A pointer locates the containing byte or word; a mask selects a bit within it.",
+     "A pointer directly addresses an arbitrary single bit in ordinary C."
+    ],
+    "correct": 2,
+    "explanation": "Memory addresses select bytes; masks select bit positions within loaded integers.",
+    "source": "Lecture 4 · Pointers and bit operations, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 23–25"
+   },
+   {
+    "id": "U02-EX02",
+    "lecture": 2,
+    "section": "Pointers, bitwise and logical operations",
+    "kind": "application",
+    "question": "rmdup reads Hello World, Hello World, How are thee, How fare thee, Hello World! as full lines. How many distinct lines are retained?",
+    "options": [
+     "2",
+     "4",
+     "3",
+     "5"
+    ],
+    "correct": 1,
+    "explanation": "Only the second occurrence of the identical first line is discarded.",
+    "source": "Lecture 4 · Pointers and bit operations, source PDF p. 2 · CSCI 2122 Exam Workbook pp. 23–25"
+   },
+   {
+    "id": "U02-EX03",
+    "lecture": 2,
+    "section": "Pointers, bitwise and logical operations",
+    "kind": "application",
+    "question": "At width 8, complement 0x69. What is the low-byte result?",
+    "options": [
+     "0x96",
+     "0xAA",
+     "0x69",
+     "0xFF"
+    ],
+    "correct": 0,
+    "explanation": "01101001 becomes 10010110; AA is the complement of 55.",
+    "source": "Lecture 4 · Pointers and bit operations, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 23–25"
+   },
+   {
+    "id": "U02-EX04",
+    "lecture": 2,
+    "section": "Pointers, bitwise and logical operations",
+    "kind": "recall",
+    "question": "How does logical && differ from bitwise & in C?",
+    "options": [
+     "Both always produce identical patterns.",
+     "& short-circuits and && never does.",
+     "&& takes an address.",
+     "&& short-circuits and returns 0 or 1; & operates bit-by-bit on integers."
+    ],
+    "correct": 3,
+    "explanation": "Logical and bitwise operators have distinct purposes.",
+    "source": "Lecture 4 · Pointers and bit operations, source PDF p. 7 · CSCI 2122 Exam Workbook pp. 23–25"
+   }
+  ],
+  "3": [
+   {
+    "id": "U03-EX01",
+    "lecture": 3,
+    "section": "Integer widths, promotions and bitfields",
+    "kind": "list",
+    "question": "What are signed and unsigned 16-bit two's-complement ranges?",
+    "options": [
+     "Signed −128..127; unsigned 0..255",
+     "Signed −32768..32767; unsigned 0..65535",
+     "Signed −32767..32768; unsigned 0..65536",
+     "Signed −65536..65535; unsigned 0..32767"
+    ],
+    "correct": 1,
+    "explanation": "There are 65536 patterns and unsigned maximum 65535.",
+    "source": "Lecture 5 · Integer manipulation, source PDF p. 3 · CSCI 2122 Exam Workbook pp. 26–29"
+   },
+   {
+    "id": "U03-EX02",
+    "lecture": 3,
+    "section": "Integer widths, promotions and bitfields",
+    "kind": "list",
+    "question": "Which sizes in bytes match uint8_t, uint16_t, uint32_t, uint64_t?",
+    "options": [
+     "1,2,4,8",
+     "8,16,32,64",
+     "1,4,8,16",
+     "4,4,8,8"
+    ],
+    "correct": 0,
+    "explanation": "Exact-width types count bits in their names; bytes contain eight bits here.",
+    "source": "Lecture 5 · Integer manipulation, source PDF p. 4 · CSCI 2122 Exam Workbook pp. 26–29"
+   },
+   {
+    "id": "U03-EX03",
+    "lecture": 3,
+    "section": "Integer widths, promotions and bitfields",
+    "kind": "recall",
+    "question": "What is the result type of sizeof and the portable C99 printf conversion?",
+    "options": [
+     "int, %d",
+     "long, %ld on all platforms",
+     "float, %f",
+     "size_t, %zu"
+    ],
+    "correct": 3,
+    "explanation": "sizeof returns size_t; %zu is the portable format.",
+    "source": "Lecture 5 · Integer manipulation, source PDF p. 4 · CSCI 2122 Exam Workbook pp. 26–29"
+   },
+   {
+    "id": "U03-EX04",
+    "lecture": 3,
+    "section": "Integer widths, promotions and bitfields",
+    "kind": "list",
+    "question": "Which pair describes widening unsigned and widening negative signed two's-complement integers?",
+    "options": [
+     "Truncation; complement",
+     "Both zero extension always",
+     "Zero extension; sign extension",
+     "Sign extension; zero extension"
+    ],
+    "correct": 2,
+    "explanation": "Preserve the source value under its interpretation.",
+    "source": "Lecture 5 · Integer manipulation, source PDF p. 11-14 · CSCI 2122 Exam Workbook pp. 26–29"
+   },
+   {
+    "id": "U03-EX05",
+    "lecture": 3,
+    "section": "Integer widths, promotions and bitfields",
+    "kind": "application",
+    "question": "With 32-bit int and 16-bit unsigned short, what is −1 < (unsigned short)1?",
+    "options": [
+     "Compile error",
+     "True",
+     "False",
+     "Undefined"
+    ],
+    "correct": 1,
+    "explanation": "unsigned short promotes to int because int represents all its values.",
+    "source": "Lecture 5 · Integer manipulation, source PDF p. 18 · CSCI 2122 Exam Workbook pp. 26–29"
+   },
+   {
+    "id": "U03-EX06",
+    "lecture": 3,
+    "section": "Integer widths, promotions and bitfields",
+    "kind": "application",
+    "question": "With 32-bit int, evaluate 2147483647 > (int)2147483647U.",
+    "options": [
+     "False",
+     "True",
+     "Undefined signed conversion",
+     "Link error"
+    ],
+    "correct": 0,
+    "explanation": "Both operands are INT_MAX; representable conversion preserves the value.",
+    "source": "Lecture 5 · Integer manipulation, source PDF p. 18 · CSCI 2122 Exam Workbook pp. 26–29"
+   },
+   {
+    "id": "U03-EX07",
+    "lecture": 3,
+    "section": "Integer widths, promotions and bitfields",
+    "kind": "recall",
+    "question": "Does little-endian byte order alone determine which bit of byte zero is encountered first in a bitstream?",
+    "options": [
+     "Yes, always MSB-first.",
+     "Yes, always LSB-first.",
+     "Yes, it makes the stream unsigned.",
+     "No, bit traversal and byte order are independent format choices."
+    ],
+    "correct": 3,
+    "explanation": "A format specifies both conventions.",
+    "source": "Lecture 5 · Integer manipulation, source PDF p. 24 · CSCI 2122 Exam Workbook pp. 26–29"
+   },
+   {
+    "id": "U03-EX08",
+    "lecture": 3,
+    "section": "Integer widths, promotions and bitfields",
+    "kind": "application",
+    "question": "Which expression extracts the four most significant bits of an unsigned 32-bit word into positions 0–3?",
+    "options": [
+     "x >> 4",
+     "x & 0xF0000000u without shifting",
+     "(x >> 28) & 0xFu",
+     "x & 0xFu"
+    ],
+    "correct": 2,
+    "explanation": "Bits 31–28 are the highest nibble; shift them down by 28.",
+    "source": "Lecture 5 · Integer manipulation, source PDF p. 26 · CSCI 2122 Exam Workbook pp. 26–29"
+   }
+  ],
+  "4": [
+   {
+    "id": "U04-EX01",
+    "lecture": 4,
+    "section": "Packed fields and masks",
+    "kind": "list",
+    "question": "Which list gives the four basic single-bit operations?",
+    "options": [
+     "Test, set, clear/reset, toggle",
+     "Allocate, free, compile, link",
+     "Load, compare, jump, return",
+     "Sign, carry, overflow, zero"
+    ],
+    "correct": 0,
+    "explanation": "Test reads, set forces one, clear forces zero, toggle inverts.",
+    "source": "Lecture 6 · Bit manipulation, source PDF p. 3 · CSCI 2122 Exam Workbook pp. 30–32"
+   },
+   {
+    "id": "U04-EX02",
+    "lecture": 4,
+    "section": "Packed fields and masks",
+    "kind": "application",
+    "question": "A bitmap represents letters a–z with a at bit zero. Which mask selects d using unsigned int?",
+    "options": [
+     "1u<<4",
+     "1u>>3",
+     "3u<<1",
+     "1u<<3"
+    ],
+    "correct": 3,
+    "explanation": "d is index three in the stated mapping.",
+    "source": "Lecture 6 · Bit manipulation, source PDF p. 13 · CSCI 2122 Exam Workbook pp. 30–32"
+   },
+   {
+    "id": "U04-EX03",
+    "lecture": 4,
+    "section": "Packed fields and masks",
+    "kind": "application",
+    "question": "A length-prefixed MSB-first stream starts 00101 10110. Read five-bit length, then that many signed bits. What is value and next cursor?",
+    "options": [
+     "−5, 10",
+     "−10, 5",
+     "−10, 10",
+     "22, 5"
+    ],
+    "correct": 2,
+    "explanation": "Length=5; 10110 gives 22−32=−10; consume ten bits.",
+    "source": "Lecture 6 · Bit manipulation, source PDF p. 16 · CSCI 2122 Exam Workbook pp. 30–32"
+   },
+   {
+    "id": "U04-EX04",
+    "lecture": 4,
+    "section": "Packed fields and masks",
+    "kind": "application",
+    "question": "A record format reserves a five-bit length of zero as terminator. What should a decoder do after reading zero length?",
+    "options": [
+     "Treat zero as length 32.",
+     "Stop before reading a sign bit or payload.",
+     "Read a one-bit signed zero anyway.",
+     "Read another 32 bits."
+    ],
+    "correct": 1,
+    "explanation": "The reserved marker is not a data field.",
+    "source": "Lecture 6 · Bit manipulation, source PDF p. 16 · CSCI 2122 Exam Workbook pp. 30–32"
+   }
+  ],
+  "5": [
+   {
+    "id": "U05-EX01",
+    "lecture": 5,
+    "section": "Build stages and module boundaries",
+    "kind": "list",
+    "question": "Which sequence describes ordinary GCC build stages from source to executable?",
+    "options": [
+     "Link; preprocess; compile; free",
+     "Run; debug; compile; preprocess",
+     "Compile; execute; preprocess; link",
+     "Preprocess; compile/assemble to object; link"
+    ],
+    "correct": 3,
+    "explanation": "Preprocessing handles includes, compilation/assembly produces object code, linking resolves references.",
+    "source": "Lecture 7 · Program organization, source PDF p. 3-6 · CSCI 2122 Exam Workbook pp. 33–35"
+   },
+   {
+    "id": "U05-EX02",
+    "lecture": 5,
+    "section": "Build stages and module boundaries",
+    "kind": "application",
+    "question": "A valid function declaration exists but no linked object defines it. Where is the unresolved external normally reported?",
+    "options": [
+     "Runtime dereference",
+     "Header guard evaluation",
+     "Linking",
+     "Preprocessing"
+    ],
+    "correct": 2,
+    "explanation": "Declarations permit compilation, but the linker needs a definition.",
+    "source": "Lecture 7 · Program organization, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 33–35"
+   },
+   {
+    "id": "U05-EX03",
+    "lecture": 5,
+    "section": "Build stages and module boundaries",
+    "kind": "recall",
+    "question": "Why should the implementation include its own public header?",
+    "options": [
+     "It exposes every static helper automatically.",
+     "The compiler can check that definitions match public declarations.",
+     "It runs the implementation twice.",
+     "It eliminates linking."
+    ],
+    "correct": 1,
+    "explanation": "A shared declaration keeps types consistent.",
+    "source": "Lecture 7 · Program organization, source PDF p. 9-12 · CSCI 2122 Exam Workbook pp. 33–35"
+   }
+  ],
+  "6": [
+   {
+    "id": "U06-EX01",
+    "lecture": 6,
+    "section": "Make variables",
+    "kind": "list",
+    "question": "What are CC, CFLAGS, LDFLAGS and TARGET used for in the handout?",
+    "options": [
+     "Header, source, link target, object count",
+     "All automatic make variables with fixed meanings",
+     "Compiler, compiler flags, linker flags, output target",
+     "Output target, linker flags, compiler flags, compiler"
+    ],
+    "correct": 2,
+    "explanation": "These are conventional variable names used in the build recipes.",
+    "source": "Lecture 7 handout · Makefiles, source PDF p. 2 · CSCI 2122 Exam Workbook pp. 36–36"
+   },
+   {
+    "id": "U06-EX02",
+    "lecture": 6,
+    "section": "Make variables",
+    "kind": "application",
+    "question": "A Makefile lists only a.c as prerequisite of a.o, but a.c includes api.h. What happens when only api.h changes in an up-to-date build?",
+    "options": [
+     "Make compiles api.h directly to a.o.",
+     "Make may not rebuild a.o because the dependency is absent.",
+     "Make always parses every include automatically.",
+     "Include guards cause relinking on every invocation."
+    ],
+    "correct": 1,
+    "explanation": "Header dependencies must be declared or generated.",
+    "source": "Lecture 7 handout · Makefiles, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 36–36"
+   }
+  ],
+  "7": [
+   {
+    "id": "U07-EX01",
+    "lecture": 7,
+    "section": "Opaque types",
+    "kind": "application",
+    "question": "The private implementation changes from linked nodes to an array, preserving the opaque API contract. What changes must clients make solely because representation changed?",
+    "options": [
+     "Client pointers must become ints.",
+     "None.",
+     "Every client must change struct offsets.",
+     "Clients must now allocate the hidden array."
+    ],
+    "correct": 1,
+    "explanation": "Information hiding isolates changes behind stable interfaces.",
+    "source": "Lecture 7 handout · Information hiding, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 37–37"
+   }
+  ],
+  "8": [
+   {
+    "id": "U08-EX01",
+    "lecture": 8,
+    "section": "Allocation safety",
+    "kind": "application",
+    "question": "p and q alias the same allocation. free(p) executes. What happens to q?",
+    "options": [
+     "It no longer designates a live allocation and must not be dereferenced.",
+     "It automatically becomes NULL.",
+     "It keeps the object alive.",
+     "It may be freed independently again."
+    ],
+    "correct": 0,
+    "explanation": "free ends lifetime for every alias.",
+    "source": "Lecture 8 · Memory management, source PDF p. 8-9 · CSCI 2122 Exam Workbook pp. 38–39"
+   },
+   {
+    "id": "U08-EX02",
+    "lecture": 8,
+    "section": "Allocation safety",
+    "kind": "recall",
+    "question": "Which header declares malloc, calloc, realloc and free?",
+    "options": [
+     "<string.h>",
+     "<stdio.h>",
+     "<stddef.h>",
+     "<stdlib.h>"
+    ],
+    "correct": 3,
+    "explanation": "stdlib.h declares the allocation APIs.",
+    "source": "Lecture 8 · Memory management, source PDF p. 10-12 · CSCI 2122 Exam Workbook pp. 38–39"
+   },
+   {
+    "id": "U08-EX03",
+    "lecture": 8,
+    "section": "Allocation safety",
+    "kind": "application",
+    "question": "What does memset(p,0,n) do when p designates n valid bytes?",
+    "options": [
+     "Always creates valid null pointers regardless of representation.",
+     "Frees the allocation.",
+     "Writes byte zero into each of those n bytes.",
+     "Allocates n new bytes."
+    ],
+    "correct": 2,
+    "explanation": "memset is a byte operation, not a general typed initialization guarantee.",
+    "source": "Lecture 8 · Memory management, source PDF p. 10 · CSCI 2122 Exam Workbook pp. 38–39"
+   }
+  ],
+  "9": [
+   {
+    "id": "U09-EX01",
+    "lecture": 9,
+    "section": "List API and complexity",
+    "kind": "list",
+    "question": "Which invariants characterize a well-formed active doubly linked list?",
+    "options": [
+     "Head.prev points to tail; tail.next points to head always; reverse links arbitrary",
+     "All prev links NULL; endpoints independent; free list active",
+     "Head always equals tail; all next links NULL; all payloads shared",
+     "Empty has both endpoints NULL; head.prev NULL; tail.next NULL; adjacent links agree"
+    ],
+    "correct": 3,
+    "explanation": "Maintain endpoints and adjacency after every mutation.",
+    "source": "Lecture 10 · Linked lists, source PDF p. 3-5 · CSCI 2122 Exam Workbook pp. 40–42"
+   },
+   {
+    "id": "U09-EX02",
+    "lecture": 9,
+    "section": "List API and complexity",
+    "kind": "recall",
+    "question": "Which files conventionally declare the linked-list API and define its functions?",
+    "options": [
+     "Two .o files without headers",
+     "A make clean target",
+     "linked_list.h and linked_list.c respectively",
+     "linked_list.c and linked_list.h respectively"
+    ],
+    "correct": 2,
+    "explanation": "Header supplies declarations; source supplies definitions.",
+    "source": "Lecture 10 · Linked lists, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 40–42"
+   },
+   {
+    "id": "U09-EX03",
+    "lecture": 9,
+    "section": "List API and complexity",
+    "kind": "application",
+    "question": "A list has a tail pointer and appends a new node in O(1). Is an iterator needed to find the last node?",
+    "options": [
+     "No, because append replaces head.",
+     "No, tail already designates it.",
+     "Yes, append always scans from head.",
+     "Yes, all pointer updates need an iterator."
+    ],
+    "correct": 1,
+    "explanation": "The tail provides direct access to the final node.",
+    "source": "Lecture 10 · Linked lists, source PDF p. 11-13 · CSCI 2122 Exam Workbook pp. 40–42"
+   }
+  ],
+  "10": [
+   {
+    "id": "U10-EX01",
+    "lecture": 10,
+    "section": "ISA and operands",
+    "kind": "list",
+    "question": "Which distinctions correctly match CISC, RISC, assembly language and machine code?",
+    "options": [
+     "RISC is C code; CISC is cache; assembly is Java; machine code is comments",
+     "All four refer to heap storage",
+     "x86 variable-length CISC; regular RISC examples; mnemonic text; encoded bytes",
+     "x86 fixed 8-byte RISC; arbitrary CISC text; encoded bytes; mnemonic text"
+    ],
+    "correct": 2,
+    "explanation": "The course distinguishes ISA styles and text versus binary encodings.",
+    "source": "Assembly I · Registers and addressing, source PDF p. 2-3 · CSCI 2122 Exam Workbook pp. 43–47"
+   },
+   {
+    "id": "U10-EX02",
+    "lecture": 10,
+    "section": "ISA and operands",
+    "kind": "list",
+    "question": "Which list describes four machine operation categories?",
+    "options": [
+     "Cache capacity, CPU speed, RAM, SSD",
+     "Arithmetic, memory load, memory store, control transfer",
+     "Preprocess, link, test, deploy",
+     "Allocate array, define typedef, compile header, guard header"
+    ],
+    "correct": 1,
+    "explanation": "Opcodes specify architectural state changes.",
+    "source": "Assembly I · Registers and addressing, source PDF p. 12 · CSCI 2122 Exam Workbook pp. 43–47"
+   },
+   {
+    "id": "U10-EX03",
+    "lecture": 10,
+    "section": "ISA and operands",
+    "kind": "application",
+    "question": "Which instruction loads a 16-bit memory value into ax without changing other bits of rax?",
+    "options": [
+     "movw (%rdi),%ax",
+     "movb (%rdi),%al",
+     "movl (%rdi),%eax",
+     "leaq (%rdi),%rax"
+    ],
+    "correct": 0,
+    "explanation": "w selects two bytes; partial 16-bit writes preserve upper bits.",
+    "source": "Assembly I · Registers and addressing, source PDF p. 19 · CSCI 2122 Exam Workbook pp. 43–47"
+   },
+   {
+    "id": "U10-EX04",
+    "lecture": 10,
+    "section": "ISA and operands",
+    "kind": "application",
+    "question": "leaq (%rdi,%rdi,2),%rax; salq $2,%rax. What does this compute from x in rdi, modulo 64 bits?",
+    "options": [
+     "6*x",
+     "8*x",
+     "3*x+2",
+     "12*x"
+    ],
+    "correct": 3,
+    "explanation": "LEA forms 3x; left shift two multiplies by four.",
+    "source": "Assembly I · Registers and addressing, source PDF p. 31 · CSCI 2122 Exam Workbook pp. 43–47"
+   }
+  ],
+  "11": [
+   {
+    "id": "U11-EX01",
+    "lecture": 11,
+    "section": "Conditional flags",
+    "kind": "list",
+    "question": "Which flags are cleared by testq while ZF/SF describe the AND result?",
+    "options": [
+     "None",
+     "CF and OF",
+     "ZF and SF regardless of result",
+     "All flags including ZF"
+    ],
+    "correct": 1,
+    "explanation": "TEST computes logical-result flags and clears carry and overflow.",
+    "source": "Assembly II · Control flow, source PDF p. 5-8 · CSCI 2122 Exam Workbook pp. 48–50"
+   },
+   {
+    "id": "U11-EX02",
+    "lecture": 11,
+    "section": "Conditional flags",
+    "kind": "application",
+    "question": "After cmpq %rsi,%rdi, signed jle is taken under which predicate?",
+    "options": [
+     "ZF==1 or SF!=OF",
+     "ZF==0 and SF==OF",
+     "CF==1 and ZF==0",
+     "SF==1 only"
+    ],
+    "correct": 0,
+    "explanation": "Signed less-or-equal combines equality and signed less-than.",
+    "source": "Assembly II · Control flow, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 48–50"
+   },
+   {
+    "id": "U11-EX03",
+    "lecture": 11,
+    "section": "Conditional flags",
+    "kind": "application",
+    "question": "After cmpq %rsi,%rdi, unsigned jbe is taken under which predicate?",
+    "options": [
+     "SF!=OF only",
+     "CF==0 and ZF==0",
+     "ZF==0 only",
+     "CF==1 or ZF==1"
+    ],
+    "correct": 3,
+    "explanation": "Unsigned below-or-equal uses borrow or equality.",
+    "source": "Assembly II · Control flow, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 48–50"
+   },
+   {
+    "id": "U11-EX04",
+    "lecture": 11,
+    "section": "Conditional flags",
+    "kind": "list",
+    "question": "What do movzbq and movsbq do to an 8-bit source?",
+    "options": [
+     "One stores memory, the other computes an address",
+     "Both truncate to one byte",
+     "Zero extend to 64 bits; sign extend to 64 bits",
+     "Both sign extend to 32 bits"
+    ],
+    "correct": 2,
+    "explanation": "z/s distinguish extension; q denotes 64-bit destination.",
+    "source": "Assembly II · Control flow, source PDF p. 11 · CSCI 2122 Exam Workbook pp. 48–50"
+   }
+  ],
+  "12": [
+   {
+    "id": "U12-EX01",
+    "lecture": 12,
+    "section": "Loop recognition",
+    "kind": "list",
+    "question": "Which are the three source loop forms emphasized in the walkthrough?",
+    "options": [
+     "while, do-while, for",
+     "if, switch, return",
+     "call, leave, ret",
+     "mov, lea, cmp"
+    ],
+    "correct": 0,
+    "explanation": "Their first test and update distinguish the control flow.",
+    "source": "Assembly II supplement · Loops, source PDF p. 3-7 · CSCI 2122 Exam Workbook pp. 51–52"
+   },
+   {
+    "id": "U12-EX02",
+    "lecture": 12,
+    "section": "Loop recognition",
+    "kind": "application",
+    "question": "A while loop is translated into a bottom-tested body with an initial guard. Why is the guard necessary?",
+    "options": [
+     "Ensure two bodies for a false test.",
+     "Add a frame each iteration.",
+     "Force unsigned comparison.",
+     "Preserve the possibility of zero iterations."
+    ],
+    "correct": 3,
+    "explanation": "A false initial test must skip the body.",
+    "source": "Assembly II supplement · Loops, source PDF p. 7 · CSCI 2122 Exam Workbook pp. 51–52"
+   },
+   {
+    "id": "U12-EX03",
+    "lecture": 12,
+    "section": "Loop recognition",
+    "kind": "application",
+    "question": "A bit-reversal loop runs exactly 64 iterations. If its unsigned input is 1, what is the output pattern?",
+    "options": [
+     "0xFFFFFFFFFFFFFFFF",
+     "0x0000000000000040",
+     "0x8000000000000000",
+     "0x0000000000000001"
+    ],
+    "correct": 2,
+    "explanation": "Original bit zero becomes bit 63.",
+    "source": "Assembly II supplement · Loops, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 51–52"
+   }
+  ],
+  "13": [
+   {
+    "id": "U13-EX01",
+    "lecture": 13,
+    "section": "Calling convention details",
+    "kind": "list",
+    "question": "Which two instructions transfer control and respectively push/pop the return address?",
+    "options": [
+     "push and lea",
+     "cmp and test",
+     "mov and add",
+     "call and ret"
+    ],
+    "correct": 3,
+    "explanation": "Near call saves continuation; ret consumes it.",
+    "source": "Lecture 12 · Procedures, source PDF p. 4-5 · CSCI 2122 Exam Workbook pp. 53–55"
+   },
+   {
+    "id": "U13-EX02",
+    "lecture": 13,
+    "section": "Calling convention details",
+    "kind": "list",
+    "question": "Which items may appear in a conventional frame depending on code?",
+    "options": [
+     "Mandatory 64-byte array in every frame",
+     "Entire heap and cache",
+     "Saved frame pointer, locals/spills, saved registers, stack arguments",
+     "All arguments always on stack, fixed result slot always"
+    ],
+    "correct": 2,
+    "explanation": "ABI and compiler determine optional frame parts.",
+    "source": "Lecture 12 · Procedures, source PDF p. 6-9 · CSCI 2122 Exam Workbook pp. 53–55"
+   },
+   {
+    "id": "U13-EX03",
+    "lecture": 13,
+    "section": "Calling convention details",
+    "kind": "application",
+    "question": "A function accepts int x,int y,long z. Which names hold its first two 32-bit and third 64-bit integer arguments in SysV?",
+    "options": [
+     "ecx, edx, r8",
+     "edi, esi, rdx",
+     "eax, ebx, rcx",
+     "r8d, r9d, rax"
+    ],
+    "correct": 1,
+    "explanation": "Use first three integer argument registers with matching widths.",
+    "source": "Lecture 12 · Procedures, source PDF p. 10-12 · CSCI 2122 Exam Workbook pp. 53–55"
+   },
+   {
+    "id": "U13-EX04",
+    "lecture": 13,
+    "section": "Calling convention details",
+    "kind": "application",
+    "question": "A caller needs its old rax after a function call whose result is also in rax. What must it do?",
+    "options": [
+     "Save the old value before the call.",
+     "Assume all callees preserve rax.",
+     "Make ret write into rbp.",
+     "Disable the calling convention."
+    ],
+    "correct": 0,
+    "explanation": "rax is caller-saved and holds the result.",
+    "source": "Lecture 12 · Procedures, source PDF p. 10-12 · CSCI 2122 Exam Workbook pp. 53–55"
+   }
+  ],
+  "14": [
+   {
+    "id": "U14-EX01",
+    "lecture": 14,
+    "section": "Array representations",
+    "kind": "application",
+    "question": "A function receives int ar[] and size zero, then evaluates ar[size-1]. What condition is necessary first?",
+    "options": [
+     "Brackets guarantee valid access",
+     "sizeof ar gives caller's array length",
+     "size>0 with a valid array/pointer contract",
+     "size>=0 only"
+    ],
+    "correct": 2,
+    "explanation": "Zero size has no last element; parameters adjust to pointers.",
+    "source": "Lecture 13 · Machine data and arrays, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 56–58"
+   },
+   {
+    "id": "U14-EX02",
+    "lecture": 14,
+    "section": "Array representations",
+    "kind": "list",
+    "question": "Which facts determine a contiguous 2-D array element's byte address?",
+    "options": [
+     "Tag, set, replacement policy",
+     "Base, row index, column index, column count, element size",
+     "Base, row count only, pointer size only",
+     "Base and number of variables in source"
+    ],
+    "correct": 1,
+    "explanation": "Use base+(row*columns+column)*size.",
+    "source": "Lecture 13 · Machine data and arrays, source PDF p. 10-13 · CSCI 2122 Exam Workbook pp. 56–58"
+   },
+   {
+    "id": "U14-EX03",
+    "lecture": 14,
+    "section": "Array representations",
+    "kind": "application",
+    "question": "Can int *rows[3] hold addresses of separately allocated arrays with different lengths?",
+    "options": [
+     "Yes, each valid row can have its own length.",
+     "No, every row automatically has same size.",
+     "No, all pointed-to ints are inline in the pointer table.",
+     "Yes, but each pointer has a different width."
+    ],
+    "correct": 0,
+    "explanation": "Track row lengths and contracts separately.",
+    "source": "Lecture 13 · Machine data and arrays, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 56–58"
+   }
+  ],
+  "15": [
+   {
+    "id": "U15-EX01",
+    "lecture": 15,
+    "section": "Struct layout",
+    "kind": "application",
+    "question": "Which hex address is aligned to 16 bytes?",
+    "options": [
+     "0x12A1",
+     "0x12A0",
+     "0x12A8",
+     "0x12A4"
+    ],
+    "correct": 1,
+    "explanation": "A multiple of 16 ends in hex zero.",
+    "source": "Lecture 14 · Machine data and structs, source PDF p. 14 · CSCI 2122 Exam Workbook pp. 59–62"
+   },
+   {
+    "id": "U15-EX02",
+    "lecture": 15,
+    "section": "Struct layout",
+    "kind": "recall",
+    "question": "Why may an unaligned access crossing a transfer boundary cost more?",
+    "options": [
+     "It may require multiple transfers even if hardware permits unaligned access.",
+     "Every ordinary x86 scalar load traps when unaligned.",
+     "Alignment is only a naming rule.",
+     "Misalignment changes sizeof the type."
+    ],
+    "correct": 0,
+    "explanation": "Hardware behavior and C ABI alignment are distinct.",
+    "source": "Lecture 14 · Machine data and structs, source PDF p. 14-15 · CSCI 2122 Exam Workbook pp. 59–62"
+   },
+   {
+    "id": "U15-EX03",
+    "lecture": 15,
+    "section": "Struct layout",
+    "kind": "list",
+    "question": "Which sequence computes a struct layout under the course ABI?",
+    "options": [
+     "Sort fields automatically; omit padding; sum sizes",
+     "Allocate every field eight bytes; skip offsets; multiply by count",
+     "Place all fields at zero; add padding only when printing",
+     "Align next offset; place member; repeat in declaration order; round total to largest alignment"
+    ],
+    "correct": 3,
+    "explanation": "Internal and trailing padding support proper alignment.",
+    "source": "Lecture 14 · Machine data and structs, source PDF p. 16-20 · CSCI 2122 Exam Workbook pp. 59–62"
+   }
+  ],
+  "16": [
+   {
+    "id": "U16-EX01",
+    "lecture": 16,
+    "section": "Extended assembly contract",
+    "kind": "list",
+    "question": "Which constraints describe fresh output, read/write accumulator, and early-clobber output?",
+    "options": [
+     "=r, +r, =&r",
+     "r, m, cc",
+     "+r, =r, r",
+     "m, =m, r"
+    ],
+    "correct": 0,
+    "explanation": "Modifiers communicate dataflow and allocation constraints.",
+    "source": "Handout · Inline assembly, source PDF p. 1-6 · CSCI 2122 Exam Workbook pp. 63–64"
+   },
+   {
+    "id": "U16-EX02",
+    "lecture": 16,
+    "section": "Extended assembly contract",
+    "kind": "application",
+    "question": "One output followed by two inputs: what are %0, %1 and %2?",
+    "options": [
+     "rax, rbx, rcx always",
+     "First input, second input, output",
+     "Three hard-coded physical registers",
+     "Output, first input, second input"
+    ],
+    "correct": 3,
+    "explanation": "Operand numbers follow declaration order.",
+    "source": "Handout · Inline assembly, source PDF p. 3-5 · CSCI 2122 Exam Workbook pp. 63–64"
+   },
+   {
+    "id": "U16-EX03",
+    "lecture": 16,
+    "section": "Extended assembly contract",
+    "kind": "recall",
+    "question": "What does the RDTSC difference measure in the lecture example?",
+    "options": [
+     "Number of C statements",
+     "Cache hits only",
+     "Elapsed timestamp-counter ticks, not necessarily elapsed core CPU cycles",
+     "Exact seconds without conversion"
+    ],
+    "correct": 2,
+    "explanation": "Counter behavior and timing depend on hardware.",
+    "source": "Handout · Inline assembly, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 63–64"
+   }
+  ],
+  "17": [
+   {
+    "id": "U17-EX01",
+    "lecture": 17,
+    "section": "Memory technologies and performance",
+    "kind": "list",
+    "question": "Which memory technologies are associated with ordinary CPU cache and main memory?",
+    "options": [
+     "DRAM for registers; SSD for cache",
+     "HDD for cache; SRAM for disk",
+     "Only flash for all volatile levels",
+     "SRAM for cache; DRAM for main memory"
+    ],
+    "correct": 3,
+    "explanation": "SRAM is fast and costly per byte; DRAM is denser and needs refresh.",
+    "source": "Lecture 15 · Memory and locality, source PDF p. 5-8 · CSCI 2122 Exam Workbook pp. 65–68"
+   },
+   {
+    "id": "U17-EX02",
+    "lecture": 17,
+    "section": "Memory technologies and performance",
+    "kind": "recall",
+    "question": "What does volatile memory mean in the hardware-storage context?",
+    "options": [
+     "C volatile qualifier is required.",
+     "All data survives a restart.",
+     "Data is not retained without power.",
+     "All accesses bypass CPU cache."
+    ],
+    "correct": 2,
+    "explanation": "Hardware volatility is different from the C type qualifier.",
+    "source": "Lecture 15 · Memory and locality, source PDF p. 5-8 · CSCI 2122 Exam Workbook pp. 65–68"
+   },
+   {
+    "id": "U17-EX03",
+    "lecture": 17,
+    "section": "Memory technologies and performance",
+    "kind": "application",
+    "question": "Seek takes 5 ms, rotational wait 4 ms, transfer 1 ms. What total does the simplified HDD model predict?",
+    "options": [
+     "1 ms",
+     "10 ms",
+     "20 ms",
+     "6 ms"
+    ],
+    "correct": 1,
+    "explanation": "Add S+R+T using consistent units.",
+    "source": "Lecture 15 · Memory and locality, source PDF p. 9-10 · CSCI 2122 Exam Workbook pp. 65–68"
+   },
+   {
+    "id": "U17-EX04",
+    "lecture": 17,
+    "section": "Memory technologies and performance",
+    "kind": "application",
+    "question": "A workload reuses a previously accessed block evicted because more distinct blocks were used than even a fully associative cache can hold. What miss type may result?",
+    "options": [
+     "Capacity",
+     "Compulsory only",
+     "Conflict only",
+     "Write-through"
+    ],
+    "correct": 0,
+    "explanation": "A miss in the corresponding fully associative capacity model can indicate insufficient capacity.",
+    "source": "Lecture 15 · Memory and locality, source PDF p. 27 · CSCI 2122 Exam Workbook pp. 65–68"
+   },
+   {
+    "id": "U17-EX05",
+    "lecture": 17,
+    "section": "Memory technologies and performance",
+    "kind": "recall",
+    "question": "How do misses/access and misses/instruction differ in timing?",
+    "options": [
+     "They are interchangeable regardless of accesses per instruction.",
+     "Both are measured in bytes.",
+     "Both equal cache hit time.",
+     "Misses/access contributes to AMAT; misses/instruction to additive stall CPI."
+    ],
+    "correct": 3,
+    "explanation": "Keep compatible denominators.",
+    "source": "Lecture 15 · Memory and locality, source PDF p. 28-30 · CSCI 2122 Exam Workbook pp. 65–68"
+   }
+  ],
+  "18": [
+   {
+    "id": "U18-EX01",
+    "lecture": 18,
+    "section": "Locality reasoning",
+    "kind": "recall",
+    "question": "Why does the locality exercise rank access patterns qualitatively rather than guarantee exact execution time?",
+    "options": [
+     "The loops perform different required computations.",
+     "C fixes one cache geometry.",
+     "Cache geometry, alignment, placement and machine effects determine precise misses and timing.",
+     "Every loop order has identical address trace."
+    ],
+    "correct": 2,
+    "explanation": "Contiguous access helps, but exact timing needs a model.",
+    "source": "Lecture 15 handout · Locality exercise, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 69–69"
+   }
+  ],
+  "19": [
+   {
+    "id": "U19-EX01",
+    "lecture": 19,
+    "section": "Mapping, capacity and writes",
+    "kind": "list",
+    "question": "Which formulas give data capacity and field widths for powers-of-two S and B?",
+    "options": [
+     "Capacity=S*E; b=log2(E); s=log2(B); t=m+s+b",
+     "Capacity=S*E*B; b=log2(B); s=log2(S); t=m−s−b",
+     "Capacity=S+B+E; b=B; s=S; t=m",
+     "Capacity=m*S; b=E; s=B; t=S"
+    ],
+    "correct": 1,
+    "explanation": "Ways affect total capacity; set count determines index width.",
+    "source": "Lecture 16 · Cache organization, source PDF p. 3-4 · CSCI 2122 Exam Workbook pp. 70–72"
+   },
+   {
+    "id": "U19-EX02",
+    "lecture": 19,
+    "section": "Mapping, capacity and writes",
+    "kind": "application",
+    "question": "A fully associative cache has eight ways in its only set. How many set-index bits are needed?",
+    "options": [
+     "0",
+     "3",
+     "8",
+     "1"
+    ],
+    "correct": 0,
+    "explanation": "S=1; log2(S)=0.",
+    "source": "Lecture 16 · Cache organization, source PDF p. 3-4 · CSCI 2122 Exam Workbook pp. 70–72"
+   },
+   {
+    "id": "U19-EX03",
+    "lecture": 19,
+    "section": "Mapping, capacity and writes",
+    "kind": "recall",
+    "question": "What does the valid bit indicate?",
+    "options": [
+     "The requested byte offset.",
+     "The highest tag bit.",
+     "The whole cache capacity.",
+     "The line's tag and data represent a usable resident block."
+    ],
+    "correct": 3,
+    "explanation": "Tag equality alone is insufficient.",
+    "source": "Lecture 16 · Cache organization, source PDF p. 5-7 · CSCI 2122 Exam Workbook pp. 70–72"
+   },
+   {
+    "id": "U19-EX04",
+    "lecture": 19,
+    "section": "Mapping, capacity and writes",
+    "kind": "list",
+    "question": "What distinguishes direct-mapped, set-associative and fully associative placement?",
+    "options": [
+     "Through; back; no-allocate",
+     "Read-only; write-only; execute-only",
+     "One way per set; multiple ways per selected set; any line in one set",
+     "One byte per block; many bytes per block; unlimited capacity"
+    ],
+    "correct": 2,
+    "explanation": "Associativity counts candidate lines.",
+    "source": "Lecture 16 · Cache organization, source PDF p. 13-16 · CSCI 2122 Exam Workbook pp. 70–72"
+   },
+   {
+    "id": "U19-EX05",
+    "lecture": 19,
+    "section": "Mapping, capacity and writes",
+    "kind": "application",
+    "question": "Under write-back/write-allocate, a store miss fills and modifies its target line. What happens at a later dirty eviction?",
+    "options": [
+     "Never evict a dirty line.",
+     "Write the modified block back to the next level as required.",
+     "Discard updates.",
+     "Mark replacement dirty without preserving old data."
+    ],
+    "correct": 1,
+    "explanation": "Deferred propagation must preserve modifications.",
+    "source": "Lecture 16 · Cache organization, source PDF p. 19 · CSCI 2122 Exam Workbook pp. 70–72"
+   },
+   {
+    "id": "U19-EX06",
+    "lecture": 19,
+    "section": "Mapping, capacity and writes",
+    "kind": "recall",
+    "question": "What does a dirty bit indicate in a write-back cache?",
+    "options": [
+     "Cached data was modified relative to the next level and may require write-back.",
+     "The line is necessarily invalid.",
+     "The line contains instructions.",
+     "The set index is incorrect."
+    ],
+    "correct": 0,
+    "explanation": "Dirty state controls propagation on replacement.",
+    "source": "Lecture 16 · Cache organization, source PDF p. 19 · CSCI 2122 Exam Workbook pp. 70–72"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1413 @@
+{
+ "lecture": 3,
+ "questions": [
+  {
+   "id": "U03-001",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "list",
+   "question": "Which three decisions are essential to interpret an external integer field?",
+   "options": [
+    "Variable name, function name, indentation",
+    "Only the output's decimal formatting",
+    "Bit width, signedness, significance/order",
+    "Compiler warning, filename, linker path"
+   ],
+   "correct": 2,
+   "explanation": "A raw pattern needs width and interpretation.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-002",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "recall",
+   "question": "What is the unsigned range of an n-bit integer?",
+   "options": [
+    "0 through 2^n−1",
+    "−2^(n−1) through 2^(n−1)−1",
+    "0 through 2^(n−1)",
+    "1 through 2^n"
+   ],
+   "correct": 0,
+   "explanation": "There are 2^n patterns including zero.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-003",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "recall",
+   "question": "What is the signed two's-complement range at width n?",
+   "options": [
+    "−2^n through 2^n−1",
+    "0 through 2^n−1",
+    "−(2^(n−1)−1) through 2^(n−1)−1",
+    "−2^(n−1) through 2^(n−1)−1"
+   ],
+   "correct": 3,
+   "explanation": "The high bit has weight −2^(n−1).",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-004",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "list",
+   "question": "On the course Linux x86-64 model, what are sizes of char, short, int and long in bytes?",
+   "options": [
+    "1, 2, 4, 8",
+    "1, 2, 8, 8",
+    "8, 16, 32, 64",
+    "1, 4, 4, 4"
+   ],
+   "correct": 0,
+   "explanation": "These are ABI assumptions.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 4 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-005",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "recall",
+   "question": "Why pack a value into a narrower field?",
+   "options": [
+    "Packing makes signed overflow defined.",
+    "A packed field must always be 64 bits.",
+    "A protocol or storage format may require fewer bits than the computation type.",
+    "Every C integer is a single bit."
+   ],
+   "correct": 2,
+   "explanation": "External storage and internal computation widths can differ.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 5,23 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-006",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "application",
+   "question": "At fixed width 8, what is the unsigned bit pattern for 3−5?",
+   "options": [
+    "0xFE",
+    "0xFD",
+    "0x80",
+    "0x02"
+   ],
+   "correct": 0,
+   "explanation": "3−5 modulo 256 is 254.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-007",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "recall",
+   "question": "Which statement distinguishes hardware fixed-width wrap from C arithmetic?",
+   "options": [
+    "Unsigned overflow always throws an exception.",
+    "127+1 as int produces −128.",
+    "Signed C always wraps portably.",
+    "Unsigned C arithmetic wraps; overflowing signed int arithmetic is undefined."
+   ],
+   "correct": 3,
+   "explanation": "Expression width and signedness matter.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-008",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "application",
+   "question": "How can you compare two signed n-bit patterns without risking overflow from subtraction?",
+   "options": [
+    "Compare signs first; if equal, compare remaining bits high to low.",
+    "Subtract signed values and always trust the sign.",
+    "Compare low bits first regardless of signs.",
+    "Always compare raw patterns as unsigned."
+   ],
+   "correct": 0,
+   "explanation": "Negative is below nonnegative; within equal signs the remaining unsigned order agrees.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 9 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-009",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "application",
+   "question": "If less(x,y) returns 1 exactly when x<y, which expression computes x<=y?",
+   "options": [
+    "less(y,x)",
+    "less(x,y)",
+    "!less(y,x)",
+    "!less(x,y)"
+   ],
+   "correct": 2,
+   "explanation": "x<=y means y is not less than x.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 10 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-010",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "application",
+   "question": "On the course machine, narrowing 0x1234CAFE to signed short gives which value?",
+   "options": [
+    "51966",
+    "13570",
+    "−2",
+    "−13570"
+   ],
+   "correct": 3,
+   "explanation": "CAFE=51966; subtract 65536. Out-of-range signed conversion is implementation-defined in C99.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 11-12 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-011",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "application",
+   "question": "Widen unsigned byte 0xFE to unsigned int. Which 32-bit pattern results?",
+   "options": [
+    "0x000000FE",
+    "0xFE000000",
+    "0x0000FFFE",
+    "0xFFFFFFFE"
+   ],
+   "correct": 0,
+   "explanation": "Unsigned widening preserves 254 by adding zeros.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 13-14 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-012",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "application",
+   "question": "What is the 32-bit unsigned interpretation of the bit pattern for −42?",
+   "options": [
+    "42",
+    "2147483606",
+    "4294967254",
+    "4294967295"
+   ],
+   "correct": 2,
+   "explanation": "2^32−42 gives the unsigned value.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 15-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-013",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "application",
+   "question": "With 32-bit int, evaluate −1 < 0U.",
+   "options": [
+    "Undefined because types differ",
+    "True",
+    "False",
+    "A compile-time error"
+   ],
+   "correct": 2,
+   "explanation": "−1 converts to UINT_MAX, greater than zero.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 18 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-014",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "application",
+   "question": "unsigned length=0; for(unsigned i=0;i<=length-1;i++) { /*...*/ } Why is the initial test true?",
+   "options": [
+    "The compiler changes <= to <.",
+    "i starts at UINT_MAX.",
+    "Zero is always treated as −1.",
+    "length−1 wraps to UINT_MAX."
+   ],
+   "correct": 3,
+   "explanation": "Use i<length to avoid the subtraction.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 19 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-015",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "application",
+   "question": "If unsigned f(x)=2 and f(y)=3, why is f(x)−f(y)>0 unreliable for comparison?",
+   "options": [
+    "The difference wraps to a large positive unsigned value.",
+    "Unsigned results are compared as signed int in every case.",
+    "> cannot compare unsigned values.",
+    "Unsigned subtraction always yields zero."
+   ],
+   "correct": 0,
+   "explanation": "Compare f(x)>f(y) directly.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 20 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-016",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "recall",
+   "question": "Which use is a natural reason for an unsigned type?",
+   "options": [
+    "Arbitrary negative values",
+    "Fractional arithmetic",
+    "Fixed-width masks or nonnegative counts with safe bounds",
+    "Guaranteeing all values fit any width"
+   ],
+   "correct": 2,
+   "explanation": "Unsigned fits masks and nonnegative domains, but arithmetic still needs care.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 21 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-017",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "application",
+   "question": "Emit 0x12345678 as four little-endian bytes.",
+   "options": [
+    "78 56 34 12",
+    "12 34 56 78",
+    "87 65 43 21",
+    "56 78 12 34"
+   ],
+   "correct": 0,
+   "explanation": "Extract the low byte and shift right eight repeatedly.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 22 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-018",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "list",
+   "question": "Before decoding an n-bit field from a byte array, which facts must be specified?",
+   "options": [
+    "Only how many decimal digits are printed",
+    "Only the first byte's address",
+    "Only sizeof the output variable",
+    "Width, signedness, byte order and bit traversal within bytes"
+   ],
+   "correct": 3,
+   "explanation": "Byte endianness and bit numbering are independent conventions.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 24-25 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-019",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "application",
+   "question": "Which expression safely constructs a 64-bit unsigned mask for bit 40?",
+   "options": [
+    "UINT64_C(1) << 40",
+    "(uint64_t)(1 << 40)",
+    "1u >> 40",
+    "1 << 40"
+   ],
+   "correct": 0,
+   "explanation": "Widen before shifting.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 26 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-020",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "application",
+   "question": "A helper set(x,i) returns a modified value. What is missing from set(result,i); in an unpacking loop?",
+   "options": [
+    "result = set(result,i);",
+    "++i twice",
+    "free(result);",
+    "result == set(result,i);"
+   ],
+   "correct": 0,
+   "explanation": "Store the returned value when the argument is passed by value.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 27-28 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-021",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "application",
+   "question": "For nonnegative i, which pair replaces i/8 and i%8?",
+   "options": [
+    "i<<3 and i|7",
+    "i>>8 and i&8",
+    "i/3 and i%3",
+    "i>>3 and i&7"
+   ],
+   "correct": 3,
+   "explanation": "Divide by 2^3 and mask the low three bits.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 28 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-022",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "application",
+   "question": "A signed packing loop retains bits 0 through n inclusive. What is the count?",
+   "options": [
+    "n−1",
+    "n",
+    "n+1",
+    "2^n"
+   ],
+   "correct": 2,
+   "explanation": "The highest bit index is not the count.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-023",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "list",
+   "question": "What are the minimal signed two's-complement encodings for 0, −1, +1, −2?",
+   "options": [
+    "1, 0, 10, 01",
+    "0, 1, 01, 10",
+    "0, 1, 1, 10",
+    "00, 01, 10, 11"
+   ],
+   "correct": 1,
+   "explanation": "Positive one needs a leading sign zero.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 30 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-024",
+   "lecture": 3,
+   "section": "Width, signedness and representation",
+   "kind": "recall",
+   "question": "Which high bits can be dropped without changing a signed field's value?",
+   "options": [
+    "Redundant leading sign bits while retaining the correct sign",
+    "Any bits as long as byte-aligned",
+    "Only low-order bits",
+    "All high ones including the last sign bit"
+   ],
+   "correct": 0,
+   "explanation": "Remove redundant sign extension only.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-025",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x81 as a signed 8-bit two's-complement integer.",
+   "options": [
+    "129",
+    "-129",
+    "-126",
+    "-127"
+   ],
+   "correct": 3,
+   "explanation": "The sign bit is set. Subtract 2^8 from unsigned 129 to get -127.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-026",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x8008 as a signed 16-bit two's-complement integer.",
+   "options": [
+    "-32760",
+    "-32776",
+    "32776",
+    "-32759"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^16 from unsigned 32776 to get -32760.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-027",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x8000000F as a signed 32-bit two's-complement integer.",
+   "options": [
+    "-2147483632",
+    "-2147483633",
+    "2147483663",
+    "-2147483663"
+   ],
+   "correct": 1,
+   "explanation": "The sign bit is set. Subtract 2^32 from unsigned 2147483663 to get -2147483633.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-028",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x96 as a signed 8-bit two's-complement integer.",
+   "options": [
+    "-106",
+    "-105",
+    "-150",
+    "150"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^8 from unsigned 150 to get -106.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-029",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x801D as a signed 16-bit two's-complement integer.",
+   "options": [
+    "32797",
+    "-32797",
+    "-32738",
+    "-32739"
+   ],
+   "correct": 3,
+   "explanation": "The sign bit is set. Subtract 2^16 from unsigned 32797 to get -32739.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-030",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x80000024 as a signed 32-bit two's-complement integer.",
+   "options": [
+    "2147483684",
+    "-2147483612",
+    "-2147483611",
+    "-2147483684"
+   ],
+   "correct": 1,
+   "explanation": "The sign bit is set. Subtract 2^32 from unsigned 2147483684 to get -2147483612.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-031",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0xAB as a signed 8-bit two's-complement integer.",
+   "options": [
+    "-85",
+    "-171",
+    "171",
+    "-84"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^8 from unsigned 171 to get -85.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-032",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x8032 as a signed 16-bit two's-complement integer.",
+   "options": [
+    "32818",
+    "-32818",
+    "-32717",
+    "-32718"
+   ],
+   "correct": 3,
+   "explanation": "The sign bit is set. Subtract 2^16 from unsigned 32818 to get -32718.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-033",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x80000039 as a signed 32-bit two's-complement integer.",
+   "options": [
+    "-2147483591",
+    "-2147483590",
+    "-2147483705",
+    "2147483705"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^32 from unsigned 2147483705 to get -2147483591.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-034",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0xC0 as a signed 8-bit two's-complement integer.",
+   "options": [
+    "-63",
+    "-64",
+    "192",
+    "-192"
+   ],
+   "correct": 1,
+   "explanation": "The sign bit is set. Subtract 2^8 from unsigned 192 to get -64.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-035",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x8047 as a signed 16-bit two's-complement integer.",
+   "options": [
+    "-32697",
+    "-32839",
+    "32839",
+    "-32696"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^16 from unsigned 32839 to get -32697.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-036",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x8000004E as a signed 32-bit two's-complement integer.",
+   "options": [
+    "2147483726",
+    "-2147483726",
+    "-2147483569",
+    "-2147483570"
+   ],
+   "correct": 3,
+   "explanation": "The sign bit is set. Subtract 2^32 from unsigned 2147483726 to get -2147483570.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-037",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0xD5 as a signed 8-bit two's-complement integer.",
+   "options": [
+    "-43",
+    "-42",
+    "-213",
+    "213"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^8 from unsigned 213 to get -43.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-038",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x805C as a signed 16-bit two's-complement integer.",
+   "options": [
+    "32860",
+    "-32676",
+    "-32675",
+    "-32860"
+   ],
+   "correct": 1,
+   "explanation": "The sign bit is set. Subtract 2^16 from unsigned 32860 to get -32676.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-039",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x80000063 as a signed 32-bit two's-complement integer.",
+   "options": [
+    "-2147483549",
+    "-2147483747",
+    "2147483747",
+    "-2147483548"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^32 from unsigned 2147483747 to get -2147483549.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-040",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0xEA as a signed 8-bit two's-complement integer.",
+   "options": [
+    "-22",
+    "234",
+    "-234",
+    "-21"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^8 from unsigned 234 to get -22.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-041",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x8071 as a signed 16-bit two's-complement integer.",
+   "options": [
+    "32881",
+    "-32654",
+    "-32655",
+    "-32881"
+   ],
+   "correct": 2,
+   "explanation": "The sign bit is set. Subtract 2^16 from unsigned 32881 to get -32655.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-042",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x80000078 as a signed 32-bit two's-complement integer.",
+   "options": [
+    "-2147483528",
+    "-2147483768",
+    "-2147483527",
+    "2147483768"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^32 from unsigned 2147483768 to get -2147483528.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-043",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0xFF as a signed 8-bit two's-complement integer.",
+   "options": [
+    "-255",
+    "0",
+    "255",
+    "-1"
+   ],
+   "correct": 3,
+   "explanation": "The sign bit is set. Subtract 2^8 from unsigned 255 to get -1.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-044",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x8006 as a signed 16-bit two's-complement integer.",
+   "options": [
+    "-32762",
+    "32774",
+    "-32774",
+    "-32761"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^16 from unsigned 32774 to get -32762.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-045",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x8000000D as a signed 32-bit two's-complement integer.",
+   "options": [
+    "2147483661",
+    "-2147483634",
+    "-2147483635",
+    "-2147483661"
+   ],
+   "correct": 2,
+   "explanation": "The sign bit is set. Subtract 2^32 from unsigned 2147483661 to get -2147483635.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-046",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x94 as a signed 8-bit two's-complement integer.",
+   "options": [
+    "-108",
+    "-148",
+    "-107",
+    "148"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^8 from unsigned 148 to get -108.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-047",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x801B as a signed 16-bit two's-complement integer.",
+   "options": [
+    "-32795",
+    "-32740",
+    "32795",
+    "-32741"
+   ],
+   "correct": 3,
+   "explanation": "The sign bit is set. Subtract 2^16 from unsigned 32795 to get -32741.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-048",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x80000022 as a signed 32-bit two's-complement integer.",
+   "options": [
+    "-2147483614",
+    "2147483682",
+    "-2147483682",
+    "-2147483613"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^32 from unsigned 2147483682 to get -2147483614.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-049",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0xA9 as a signed 8-bit two's-complement integer.",
+   "options": [
+    "169",
+    "-86",
+    "-87",
+    "-169"
+   ],
+   "correct": 2,
+   "explanation": "The sign bit is set. Subtract 2^8 from unsigned 169 to get -87.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-050",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x8030 as a signed 16-bit two's-complement integer.",
+   "options": [
+    "32816",
+    "-32719",
+    "-32816",
+    "-32720"
+   ],
+   "correct": 3,
+   "explanation": "The sign bit is set. Subtract 2^16 from unsigned 32816 to get -32720.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-051",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x80000037 as a signed 32-bit two's-complement integer.",
+   "options": [
+    "-2147483593",
+    "-2147483703",
+    "-2147483592",
+    "2147483703"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^32 from unsigned 2147483703 to get -2147483593.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-052",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0xBE as a signed 8-bit two's-complement integer.",
+   "options": [
+    "190",
+    "-65",
+    "-66",
+    "-190"
+   ],
+   "correct": 2,
+   "explanation": "The sign bit is set. Subtract 2^8 from unsigned 190 to get -66.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-053",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x8045 as a signed 16-bit two's-complement integer.",
+   "options": [
+    "-32699",
+    "32837",
+    "-32837",
+    "-32698"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^16 from unsigned 32837 to get -32699.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-054",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x8000004C as a signed 32-bit two's-complement integer.",
+   "options": [
+    "2147483724",
+    "-2147483571",
+    "-2147483724",
+    "-2147483572"
+   ],
+   "correct": 3,
+   "explanation": "The sign bit is set. Subtract 2^32 from unsigned 2147483724 to get -2147483572.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-055",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0xD3 as a signed 8-bit two's-complement integer.",
+   "options": [
+    "-45",
+    "-211",
+    "-44",
+    "211"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^8 from unsigned 211 to get -45.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-056",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x805A as a signed 16-bit two's-complement integer.",
+   "options": [
+    "32858",
+    "-32677",
+    "-32678",
+    "-32858"
+   ],
+   "correct": 2,
+   "explanation": "The sign bit is set. Subtract 2^16 from unsigned 32858 to get -32678.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-057",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x80000061 as a signed 32-bit two's-complement integer.",
+   "options": [
+    "-2147483551",
+    "2147483745",
+    "-2147483745",
+    "-2147483550"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^32 from unsigned 2147483745 to get -2147483551.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-058",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0xE8 as a signed 8-bit two's-complement integer.",
+   "options": [
+    "232",
+    "-23",
+    "-232",
+    "-24"
+   ],
+   "correct": 3,
+   "explanation": "The sign bit is set. Subtract 2^8 from unsigned 232 to get -24.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-059",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x806F as a signed 16-bit two's-complement integer.",
+   "options": [
+    "-32657",
+    "-32879",
+    "-32656",
+    "32879"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^16 from unsigned 32879 to get -32657.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-060",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x80000076 as a signed 32-bit two's-complement integer.",
+   "options": [
+    "-2147483766",
+    "-2147483529",
+    "-2147483530",
+    "2147483766"
+   ],
+   "correct": 2,
+   "explanation": "The sign bit is set. Subtract 2^32 from unsigned 2147483766 to get -2147483530.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-061",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0xFD as a signed 8-bit two's-complement integer.",
+   "options": [
+    "-253",
+    "-2",
+    "253",
+    "-3"
+   ],
+   "correct": 3,
+   "explanation": "The sign bit is set. Subtract 2^8 from unsigned 253 to get -3.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-062",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x8004 as a signed 16-bit two's-complement integer.",
+   "options": [
+    "-32764",
+    "-32772",
+    "32772",
+    "-32763"
+   ],
+   "correct": 0,
+   "explanation": "The sign bit is set. Subtract 2^16 from unsigned 32772 to get -32764.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-063",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x8000000B as a signed 32-bit two's-complement integer.",
+   "options": [
+    "2147483659",
+    "-2147483637",
+    "-2147483636",
+    "-2147483659"
+   ],
+   "correct": 1,
+   "explanation": "The sign bit is set. Subtract 2^32 from unsigned 2147483659 to get -2147483637.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-064",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "Interpret 0x92 as a signed 8-bit two's-complement integer.",
+   "options": [
+    "-146",
+    "-109",
+    "-110",
+    "146"
+   ],
+   "correct": 2,
+   "explanation": "The sign bit is set. Subtract 2^8 from unsigned 146 to get -110.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 3,6-8,11-17 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-065",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing 1, in bits?",
+   "options": [
+    "1",
+    "4",
+    "3",
+    "2"
+   ],
+   "correct": 3,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ 1 ≤ 2^(w−1)−1 is 2.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-066",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing -3, in bits?",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "5"
+   ],
+   "correct": 0,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ -3 ≤ 2^(w−1)−1 is 3.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-067",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing 3, in bits?",
+   "options": [
+    "4",
+    "3",
+    "5",
+    "2"
+   ],
+   "correct": 1,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ 3 ≤ 2^(w−1)−1 is 3.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-068",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing -5, in bits?",
+   "options": [
+    "3",
+    "6",
+    "4",
+    "5"
+   ],
+   "correct": 2,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ -5 ≤ 2^(w−1)−1 is 4.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-069",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing 5, in bits?",
+   "options": [
+    "3",
+    "6",
+    "5",
+    "4"
+   ],
+   "correct": 3,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ 5 ≤ 2^(w−1)−1 is 4.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-070",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing -7, in bits?",
+   "options": [
+    "5",
+    "6",
+    "4",
+    "3"
+   ],
+   "correct": 2,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ -7 ≤ 2^(w−1)−1 is 4.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-071",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing 7, in bits?",
+   "options": [
+    "4",
+    "5",
+    "3",
+    "6"
+   ],
+   "correct": 0,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ 7 ≤ 2^(w−1)−1 is 4.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-072",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing -9, in bits?",
+   "options": [
+    "4",
+    "7",
+    "6",
+    "5"
+   ],
+   "correct": 3,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ -9 ≤ 2^(w−1)−1 is 5.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-073",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing 9, in bits?",
+   "options": [
+    "4",
+    "7",
+    "5",
+    "6"
+   ],
+   "correct": 2,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ 9 ≤ 2^(w−1)−1 is 5.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-074",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing -11, in bits?",
+   "options": [
+    "6",
+    "7",
+    "5",
+    "4"
+   ],
+   "correct": 2,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ -11 ≤ 2^(w−1)−1 is 5.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-075",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing 11, in bits?",
+   "options": [
+    "5",
+    "6",
+    "4",
+    "7"
+   ],
+   "correct": 0,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ 11 ≤ 2^(w−1)−1 is 5.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-076",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing -13, in bits?",
+   "options": [
+    "4",
+    "7",
+    "6",
+    "5"
+   ],
+   "correct": 3,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ -13 ≤ 2^(w−1)−1 is 5.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-077",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing 13, in bits?",
+   "options": [
+    "5",
+    "4",
+    "7",
+    "6"
+   ],
+   "correct": 0,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ 13 ≤ 2^(w−1)−1 is 5.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-078",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing -15, in bits?",
+   "options": [
+    "6",
+    "5",
+    "7",
+    "4"
+   ],
+   "correct": 1,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ -15 ≤ 2^(w−1)−1 is 5.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-079",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing 15, in bits?",
+   "options": [
+    "5",
+    "4",
+    "6",
+    "7"
+   ],
+   "correct": 0,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ 15 ≤ 2^(w−1)−1 is 5.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-080",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing -17, in bits?",
+   "options": [
+    "6",
+    "7",
+    "5",
+    "8"
+   ],
+   "correct": 0,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ -17 ≤ 2^(w−1)−1 is 6.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-081",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing 17, in bits?",
+   "options": [
+    "7",
+    "8",
+    "6",
+    "5"
+   ],
+   "correct": 2,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ 17 ≤ 2^(w−1)−1 is 6.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-082",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing -19, in bits?",
+   "options": [
+    "6",
+    "5",
+    "8",
+    "7"
+   ],
+   "correct": 0,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ -19 ≤ 2^(w−1)−1 is 6.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-083",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing 19, in bits?",
+   "options": [
+    "5",
+    "8",
+    "7",
+    "6"
+   ],
+   "correct": 3,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ 19 ≤ 2^(w−1)−1 is 6.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-084",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing -21, in bits?",
+   "options": [
+    "6",
+    "7",
+    "5",
+    "8"
+   ],
+   "correct": 0,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ -21 ≤ 2^(w−1)−1 is 6.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-085",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing 21, in bits?",
+   "options": [
+    "7",
+    "8",
+    "6",
+    "5"
+   ],
+   "correct": 2,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ 21 ≤ 2^(w−1)−1 is 6.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-086",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing -23, in bits?",
+   "options": [
+    "5",
+    "8",
+    "6",
+    "7"
+   ],
+   "correct": 2,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ -23 ≤ 2^(w−1)−1 is 6.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-087",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing 23, in bits?",
+   "options": [
+    "5",
+    "8",
+    "7",
+    "6"
+   ],
+   "correct": 3,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ 23 ≤ 2^(w−1)−1 is 6.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  },
+  {
+   "id": "U03-088",
+   "lecture": 3,
+   "section": "Signed fields, casts and packing",
+   "kind": "application",
+   "question": "What is the shortest signed two's-complement field representing -25, in bits?",
+   "options": [
+    "6",
+    "7",
+    "5",
+    "8"
+   ],
+   "correct": 0,
+   "explanation": "Smallest width w satisfying −2^(w−1) ≤ -25 ≤ 2^(w−1)−1 is 6.",
+   "source": "Lecture 5 · Integer manipulation, source PDF p. 29-31 · CSCI 2122 Exam Workbook pp. 26–29"
+  }
+ ]
+}

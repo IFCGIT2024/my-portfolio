@@ -1,0 +1,709 @@
+{
+ "lecture": 1,
+ "questions": [
+  {
+   "id": "U01-001",
+   "lecture": 1,
+   "section": "Addresses, aliases and pointer types",
+   "kind": "recall",
+   "question": "In C, what is the distinction between an object and a pointer to it?",
+   "options": [
+    "The object is always a pointer.",
+    "They must occupy the same memory bytes.",
+    "The pointer always stores the same numerical value as the object.",
+    "The object stores a value; the pointer stores an address designating an object."
+   ],
+   "correct": 3,
+   "explanation": "Track the object's storage and the pointer's address value separately.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-002",
+   "lecture": 1,
+   "section": "Addresses, aliases and pointer types",
+   "kind": "application",
+   "question": "Little-endian bytes 78 56 34 12 at consecutive ascending addresses encode which 32-bit word?",
+   "options": [
+    "0x12345678",
+    "0x78563412",
+    "0x12347856",
+    "0x56781234"
+   ],
+   "correct": 0,
+   "explanation": "The least significant byte 78 is stored at the lowest address.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 2 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-003",
+   "lecture": 1,
+   "section": "Addresses, aliases and pointer types",
+   "kind": "application",
+   "question": "A Java method reassigns its int parameter to 42; another writes 42 to element zero of its array parameter. Both caller values begin at 0. What does the caller see?",
+   "options": [
+    "42 for both",
+    "42 for the int, 0 for the array element",
+    "0 for the int, 42 for the array element",
+    "0 for both"
+   ],
+   "correct": 2,
+   "explanation": "Both parameters are passed by value, but a copied reference still designates the same array.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 3-4 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-004",
+   "lecture": 1,
+   "section": "Addresses, aliases and pointer types",
+   "kind": "application",
+   "question": "String a = \"Hello\"; String b = a; a = new String(\"World\"); What does b refer to?",
+   "options": [
+    "null",
+    "An independent copy of the variable a itself",
+    "The original \"Hello\"",
+    "The new \"World\""
+   ],
+   "correct": 2,
+   "explanation": "Assignment copies a reference, and reassigning a does not modify b.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 5-7 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-005",
+   "lecture": 1,
+   "section": "Addresses, aliases and pointer types",
+   "kind": "list",
+   "question": "Which list contains operations that C object pointers support when their operands satisfy the relevant rules?",
+   "options": [
+    "Dividing pointers, concatenating pointers, dereferencing one-past, accessing arbitrary addresses",
+    "Only comparison for equality; no address or dereference operations",
+    "Multiplying pointers, adding two pointers, dereferencing null, assigning arbitrary integers",
+    "Taking addresses, dereferencing, adding an integer within an array, subtracting pointers within one array"
+   ],
+   "correct": 3,
+   "explanation": "Element-scaled arithmetic is bounded by the designated array; one-past can be formed but not dereferenced.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 6,8 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-006",
+   "lecture": 1,
+   "section": "Addresses, aliases and pointer types",
+   "kind": "application",
+   "question": "struct node a = {1,42}; struct node b = a; struct node *p = &a; p->value = 73; What are b.value and a.value?",
+   "options": [
+    "42 and 73",
+    "73 and 73",
+    "42 and 42",
+    "73 and 42"
+   ],
+   "correct": 0,
+   "explanation": "A struct assignment copies members. A write via p targets a, not its value copy b.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-007",
+   "lecture": 1,
+   "section": "Addresses, aliases and pointer types",
+   "kind": "application",
+   "question": "Why can struct node contain a member struct node *next before the closing brace?",
+   "options": [
+    "The entire recursively embedded node has a finite fixed size.",
+    "The tag is not visible until the closing brace.",
+    "A pointer to an incomplete struct type has a known size.",
+    "C automatically makes all struct members static."
+   ],
+   "correct": 2,
+   "explanation": "A pointer can designate a node without embedding another entire node.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 10 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-008",
+   "lecture": 1,
+   "section": "Addresses, aliases and pointer types",
+   "kind": "recall",
+   "question": "Given int **vp, what is the type of *vp when vp is valid?",
+   "options": [
+    "int",
+    "void *",
+    "int *",
+    "int **"
+   ],
+   "correct": 2,
+   "explanation": "Dereferencing removes one level of indirection.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 11 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-009",
+   "lecture": 1,
+   "section": "Addresses, aliases and pointer types",
+   "kind": "application",
+   "question": "int val=42; int *ptr=&val; *ptr=8; What is val afterward?",
+   "options": [
+    "The address of ptr",
+    "Indeterminate",
+    "42",
+    "8"
+   ],
+   "correct": 3,
+   "explanation": "Unary * accesses the designated object; & takes its address.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-010",
+   "lecture": 1,
+   "section": "Addresses, aliases and pointer types",
+   "kind": "recall",
+   "question": "What is the type of &val when val is an int object?",
+   "options": [
+    "int",
+    "int **",
+    "int *",
+    "char *"
+   ],
+   "correct": 2,
+   "explanation": "Address-of produces a pointer to the operand's type.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 13 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-011",
+   "lecture": 1,
+   "section": "Arrays, strings and input",
+   "kind": "application",
+   "question": "On the course ABI, int values[100]; char str[50]; How many bytes do the two arrays occupy in total?",
+   "options": [
+    "450",
+    "150",
+    "408",
+    "800"
+   ],
+   "correct": 0,
+   "explanation": "100×4 + 50×1 = 450 bytes.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-012",
+   "lecture": 1,
+   "section": "Arrays, strings and input",
+   "kind": "application",
+   "question": "Given int a[5]; int *p=a; which statement is accurate?",
+   "options": [
+    "sizeof a and sizeof p are both 8.",
+    "&a has type int *.",
+    "a=p legally assigns the entire array.",
+    "a usually converts to an int pointer, but sizeof a is 20 bytes."
+   ],
+   "correct": 3,
+   "explanation": "An array is not a pointer object. sizeof measures the complete array; &a points to that array.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 16 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-013",
+   "lecture": 1,
+   "section": "Arrays, strings and input",
+   "kind": "application",
+   "question": "How many bytes are needed to store \"Hello, World!\\n\" as a complete C string?",
+   "options": [
+    "15",
+    "14",
+    "16",
+    "13"
+   ],
+   "correct": 0,
+   "explanation": "13 visible characters, one newline and one terminating zero.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 17 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-014",
+   "lecture": 1,
+   "section": "Arrays, strings and input",
+   "kind": "recall",
+   "question": "Which objects are zero-initialized when no initializer is supplied in C99?",
+   "options": [
+    "All automatic local scalars",
+    "All pointer parameters",
+    "Objects with static storage duration",
+    "All malloc allocations"
+   ],
+   "correct": 2,
+   "explanation": "Static-duration objects receive zero initialization. Automatic uninitialized values are indeterminate.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 18 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-015",
+   "lecture": 1,
+   "section": "Arrays, strings and input",
+   "kind": "application",
+   "question": "A line filter keeps only the first occurrence of each full input line. Why copy accepted lines into separate storage rather than storing the address of one reused fgets buffer?",
+   "options": [
+    "Later reads overwrite that buffer, so saved pointers would not retain earlier lines.",
+    "fgets returns an independent malloc buffer every time.",
+    "strcpy compares strings rather than copying them.",
+    "Each pointer automatically creates a new copy of its target."
+   ],
+   "correct": 0,
+   "explanation": "rmdup needs stable copies for later character comparisons.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 19 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-016",
+   "lecture": 1,
+   "section": "Arrays, strings and input",
+   "kind": "application",
+   "question": "Which test checks whether two valid null-terminated strings contain equal characters?",
+   "options": [
+    "sizeof(a)==sizeof(b)",
+    "strlen(a)==strlen(b)",
+    "a==b",
+    "strcmp(a,b)==0"
+   ],
+   "correct": 3,
+   "explanation": "strcmp tests content; == tests pointer identity and equal lengths alone do not imply equal content.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 19 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-017",
+   "lecture": 1,
+   "section": "Arrays, strings and input",
+   "kind": "application",
+   "question": "rmdup reads red, blue, red, Red as four complete lines. Which output preserves the first occurrence of each distinct line?",
+   "options": [
+    "red, blue, Red",
+    "red, red, Red",
+    "blue, Red",
+    "red, blue"
+   ],
+   "correct": 0,
+   "explanation": "Case and punctuation are significant in strcmp; preserve input order.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 19 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-018",
+   "lecture": 1,
+   "section": "Arrays, strings and input",
+   "kind": "list",
+   "question": "Which sequence describes the rmdup array algorithm?",
+   "options": [
+    "Read line; output every line; compare only afterward; discard all copies",
+    "Read only words; compare lengths; keep the last copy; reverse the input",
+    "Read line; compare against retained lines; if new, copy and output; increment retained count",
+    "Compare pointer addresses; overwrite all previous rows; sort the input; output"
+   ],
+   "correct": 2,
+   "explanation": "The algorithm stores each distinct complete line exactly once.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 19 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-019",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "int x=3, y=20; int *p=&x, *q=p; p=&y; *q=40; What are x,y?",
+   "options": [
+    "40, 20",
+    "3, 40",
+    "40, 40",
+    "3, 20"
+   ],
+   "correct": 0,
+   "explanation": "q still designates x; rebinding p does not change q.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-020",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "int x=4, y=21; int *p=&x, *q=p; p=&y; *q=41; What are x,y?",
+   "options": [
+    "41, 21",
+    "4, 41",
+    "41, 41",
+    "4, 21"
+   ],
+   "correct": 0,
+   "explanation": "q still designates x; rebinding p does not change q.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-021",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "int x=5, y=22; int *p=&x, *q=p; p=&y; *q=42; What are x,y?",
+   "options": [
+    "5, 42",
+    "5, 22",
+    "42, 22",
+    "42, 42"
+   ],
+   "correct": 2,
+   "explanation": "q still designates x; rebinding p does not change q.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-022",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "int x=6, y=23; int *p=&x, *q=p; p=&y; *q=43; What are x,y?",
+   "options": [
+    "43, 23",
+    "43, 43",
+    "6, 23",
+    "6, 43"
+   ],
+   "correct": 0,
+   "explanation": "q still designates x; rebinding p does not change q.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-023",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "int x=7, y=24; int *p=&x, *q=p; p=&y; *q=44; What are x,y?",
+   "options": [
+    "7, 44",
+    "7, 24",
+    "44, 44",
+    "44, 24"
+   ],
+   "correct": 3,
+   "explanation": "q still designates x; rebinding p does not change q.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-024",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "int x=8, y=25; int *p=&x, *q=p; p=&y; *q=45; What are x,y?",
+   "options": [
+    "45, 25",
+    "8, 45",
+    "45, 45",
+    "8, 25"
+   ],
+   "correct": 0,
+   "explanation": "q still designates x; rebinding p does not change q.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-025",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "int x=9, y=26; int *p=&x, *q=p; p=&y; *q=46; What are x,y?",
+   "options": [
+    "9, 46",
+    "9, 26",
+    "46, 26",
+    "46, 46"
+   ],
+   "correct": 2,
+   "explanation": "q still designates x; rebinding p does not change q.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-026",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "int x=10, y=27; int *p=&x, *q=p; p=&y; *q=47; What are x,y?",
+   "options": [
+    "47, 27",
+    "47, 47",
+    "10, 27",
+    "10, 47"
+   ],
+   "correct": 0,
+   "explanation": "q still designates x; rebinding p does not change q.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-027",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "int x=11, y=28; int *p=&x, *q=p; p=&y; *q=48; What are x,y?",
+   "options": [
+    "11, 48",
+    "11, 28",
+    "48, 48",
+    "48, 28"
+   ],
+   "correct": 3,
+   "explanation": "q still designates x; rebinding p does not change q.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-028",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "int x=12, y=29; int *p=&x, *q=p; p=&y; *q=49; What are x,y?",
+   "options": [
+    "49, 49",
+    "12, 49",
+    "49, 29",
+    "12, 29"
+   ],
+   "correct": 2,
+   "explanation": "q still designates x; rebinding p does not change q.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-029",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "int x=13, y=30; int *p=&x, *q=p; p=&y; *q=50; What are x,y?",
+   "options": [
+    "13, 50",
+    "13, 30",
+    "50, 30",
+    "50, 50"
+   ],
+   "correct": 2,
+   "explanation": "q still designates x; rebinding p does not change q.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-030",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "int x=14, y=31; int *p=&x, *q=p; p=&y; *q=51; What are x,y?",
+   "options": [
+    "51, 51",
+    "14, 31",
+    "14, 51",
+    "51, 31"
+   ],
+   "correct": 3,
+   "explanation": "q still designates x; rebinding p does not change q.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-031",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "int x=15, y=32; int *p=&x, *q=p; p=&y; *q=52; What are x,y?",
+   "options": [
+    "52, 52",
+    "15, 32",
+    "52, 32",
+    "15, 52"
+   ],
+   "correct": 2,
+   "explanation": "q still designates x; rebinding p does not change q.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-032",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "int x=16, y=33; int *p=&x, *q=p; p=&y; *q=53; What are x,y?",
+   "options": [
+    "16, 53",
+    "53, 33",
+    "16, 33",
+    "53, 53"
+   ],
+   "correct": 1,
+   "explanation": "q still designates x; rebinding p does not change q.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-033",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "int x=17, y=34; int *p=&x, *q=p; p=&y; *q=54; What are x,y?",
+   "options": [
+    "54, 34",
+    "54, 54",
+    "17, 54",
+    "17, 34"
+   ],
+   "correct": 0,
+   "explanation": "q still designates x; rebinding p does not change q.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-034",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "int x=18, y=35; int *p=&x, *q=p; p=&y; *q=55; What are x,y?",
+   "options": [
+    "55, 55",
+    "18, 35",
+    "18, 55",
+    "55, 35"
+   ],
+   "correct": 3,
+   "explanation": "q still designates x; rebinding p does not change q.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 9,12-14 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-035",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "char a[5] initialized with a string of 2 nonzero characters followed by '\\0'. What are sizeof a and strlen(a)?",
+   "options": [
+    "5, 5",
+    "2, 5",
+    "5, 2",
+    "3, 2"
+   ],
+   "correct": 2,
+   "explanation": "sizeof counts all reserved bytes; strlen stops at the first zero.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 15-17 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-036",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "char a[6] initialized with a string of 3 nonzero characters followed by '\\0'. What are sizeof a and strlen(a)?",
+   "options": [
+    "4, 3",
+    "6, 3",
+    "3, 6",
+    "6, 6"
+   ],
+   "correct": 1,
+   "explanation": "sizeof counts all reserved bytes; strlen stops at the first zero.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 15-17 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-037",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "char a[7] initialized with a string of 4 nonzero characters followed by '\\0'. What are sizeof a and strlen(a)?",
+   "options": [
+    "7, 4",
+    "7, 7",
+    "5, 4",
+    "4, 7"
+   ],
+   "correct": 0,
+   "explanation": "sizeof counts all reserved bytes; strlen stops at the first zero.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 15-17 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-038",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "char a[8] initialized with a string of 5 nonzero characters followed by '\\0'. What are sizeof a and strlen(a)?",
+   "options": [
+    "8, 8",
+    "5, 8",
+    "6, 5",
+    "8, 5"
+   ],
+   "correct": 3,
+   "explanation": "sizeof counts all reserved bytes; strlen stops at the first zero.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 15-17 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-039",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "char a[9] initialized with a string of 6 nonzero characters followed by '\\0'. What are sizeof a and strlen(a)?",
+   "options": [
+    "9, 9",
+    "6, 9",
+    "9, 6",
+    "7, 6"
+   ],
+   "correct": 2,
+   "explanation": "sizeof counts all reserved bytes; strlen stops at the first zero.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 15-17 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-040",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "char a[10] initialized with a string of 7 nonzero characters followed by '\\0'. What are sizeof a and strlen(a)?",
+   "options": [
+    "10, 7",
+    "10, 10",
+    "7, 10",
+    "8, 7"
+   ],
+   "correct": 0,
+   "explanation": "sizeof counts all reserved bytes; strlen stops at the first zero.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 15-17 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-041",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "char a[11] initialized with a string of 8 nonzero characters followed by '\\0'. What are sizeof a and strlen(a)?",
+   "options": [
+    "9, 8",
+    "8, 11",
+    "11, 11",
+    "11, 8"
+   ],
+   "correct": 3,
+   "explanation": "sizeof counts all reserved bytes; strlen stops at the first zero.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 15-17 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-042",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "char a[12] initialized with a string of 9 nonzero characters followed by '\\0'. What are sizeof a and strlen(a)?",
+   "options": [
+    "12, 12",
+    "10, 9",
+    "12, 9",
+    "9, 12"
+   ],
+   "correct": 2,
+   "explanation": "sizeof counts all reserved bytes; strlen stops at the first zero.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 15-17 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-043",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "char a[13] initialized with a string of 10 nonzero characters followed by '\\0'. What are sizeof a and strlen(a)?",
+   "options": [
+    "11, 10",
+    "10, 13",
+    "13, 10",
+    "13, 13"
+   ],
+   "correct": 2,
+   "explanation": "sizeof counts all reserved bytes; strlen stops at the first zero.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 15-17 · CSCI 2122 Exam Workbook pp. 20–22"
+  },
+  {
+   "id": "U01-044",
+   "lecture": 1,
+   "section": "Pointer tracing and string sizes",
+   "kind": "application",
+   "question": "char a[14] initialized with a string of 11 nonzero characters followed by '\\0'. What are sizeof a and strlen(a)?",
+   "options": [
+    "14, 11",
+    "14, 14",
+    "11, 14",
+    "12, 11"
+   ],
+   "correct": 0,
+   "explanation": "sizeof counts all reserved bytes; strlen stops at the first zero.",
+   "source": "Lecture 3 · Pointers and strings, source PDF p. 15-17 · CSCI 2122 Exam Workbook pp. 20–22"
+  }
+ ]
+}

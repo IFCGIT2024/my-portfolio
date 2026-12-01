@@ -1,0 +1,421 @@
+{
+ "lecture": 16,
+ "questions": [
+  {
+   "id": "U16-001",
+   "lecture": 16,
+   "section": "Extended asm operands and clobbers",
+   "kind": "list",
+   "question": "What are the four parts of a GNU extended inline asm statement in order?",
+   "options": [
+    "Template, inputs, clobbers, outputs",
+    "Inputs, register names, outputs, return",
+    "Compiler, linker, loader, debugger",
+    "Template, outputs, inputs, clobbers"
+   ],
+   "correct": 3,
+   "explanation": "GCC uses the declared operand and clobber contract to generate surrounding code.",
+   "source": "Handout · Inline assembly, source PDF p. 1-2 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-002",
+   "lecture": 16,
+   "section": "Extended asm operands and clobbers",
+   "kind": "recall",
+   "question": "Why must all observable asm input/output effects be declared?",
+   "options": [
+    "Clobbers are only documentation and ignored by compiler.",
+    "GCC automatically assumes every register is overwritten.",
+    "GCC allocates registers and optimizes based on those declarations, not by inferring the template's full intent.",
+    "Assembly variables are always global."
+   ],
+   "correct": 2,
+   "explanation": "An incomplete contract can appear to work at one optimization level but fail at another.",
+   "source": "Handout · Inline assembly, source PDF p. 2 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-003",
+   "lecture": 16,
+   "section": "Extended asm operands and clobbers",
+   "kind": "application",
+   "question": "Template uses %0 for a fresh result, %1 and %2 for two inputs. Which operand constraint is correct for the result if written before it is read?",
+   "options": [
+    "\"m\"(result) as a read-only input",
+    "\"=r\"(result)",
+    "\"r\"(result) as an input only",
+    "\"+r\"(result) with uninitialized result"
+   ],
+   "correct": 1,
+   "explanation": "=r denotes a write-only register output.",
+   "source": "Handout · Inline assembly, source PDF p. 3 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-004",
+   "lecture": 16,
+   "section": "Extended asm operands and clobbers",
+   "kind": "application",
+   "question": "Which spelling names the literal machine register rax inside a GNU extended asm template?",
+   "options": [
+    "%%rax",
+    "%0 always",
+    "$rax",
+    "%rax"
+   ],
+   "correct": 0,
+   "explanation": "A numbered placeholder uses one percent sign; a literal register needs two.",
+   "source": "Handout · Inline assembly, source PDF p. 3 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-005",
+   "lecture": 16,
+   "section": "Extended asm operands and clobbers",
+   "kind": "application",
+   "question": "A template computes the product of long inputs 13 and 7. What output value should be declared and observed?",
+   "options": [
+    "20",
+    "6",
+    "137",
+    "91"
+   ],
+   "correct": 3,
+   "explanation": "imul computes the product; the output must communicate the result to C.",
+   "source": "Handout · Inline assembly, source PDF p. 3-4 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-006",
+   "lecture": 16,
+   "section": "Extended asm operands and clobbers",
+   "kind": "recall",
+   "question": "Why can the disassembly of the same inline asm use different registers for %0 or %1 in different compilations?",
+   "options": [
+    "All compilers must allocate rax for every operand.",
+    "Numbered operands always refer to physical registers by number.",
+    "GCC chooses registers satisfying the declared constraints.",
+    "The linker randomizes the instructions after execution."
+   ],
+   "correct": 2,
+   "explanation": "Operand placeholders represent compiler-selected locations.",
+   "source": "Handout · Inline assembly, source PDF p. 4 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-007",
+   "lecture": 16,
+   "section": "Extended asm operands and clobbers",
+   "kind": "list",
+   "question": "Which set correctly matches fresh register output, read/write accumulator, register input, memory input?",
+   "options": [
+    "\"+r\", \"r\", \"m\", \"=r\"",
+    "\"=r\", \"+r\", \"r\", \"m\"",
+    "\"r\", \"=r\", \"+r\", \"=m\"",
+    "\"m\", \"cc\", \"=r\", \"r\""
+   ],
+   "correct": 1,
+   "explanation": "= denotes output, + read/write, r register, m memory.",
+   "source": "Handout · Inline assembly, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-008",
+   "lecture": 16,
+   "section": "Extended asm operands and clobbers",
+   "kind": "application",
+   "question": "With two declared outputs followed by two inputs, which placeholder names the first input?",
+   "options": [
+    "%2",
+    "%3",
+    "%1",
+    "%0"
+   ],
+   "correct": 0,
+   "explanation": "Operands are numbered outputs first, then inputs, beginning at zero.",
+   "source": "Handout · Inline assembly, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-009",
+   "lecture": 16,
+   "section": "Extended asm operands and clobbers",
+   "kind": "application",
+   "question": "An output register is written before the last independent input is consumed. Which output modifier may be necessary to prevent overlapping that unread input?",
+   "options": [
+    "+ only regardless of use",
+    "m only",
+    "No modifier because outputs and inputs never overlap",
+    "& (early-clobber), as in \"=&r\""
+   ],
+   "correct": 3,
+   "explanation": "Early-clobber constrains register allocation when writes occur early.",
+   "source": "Handout · Inline assembly, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-010",
+   "lecture": 16,
+   "section": "Extended asm operands and clobbers",
+   "kind": "application",
+   "question": "A template overwrites a scratch register and changes condition flags but does not expose either as a C output. What must be declared?",
+   "options": [
+    "Only a read-only input for the register",
+    "The scratch register and \"cc\" in clobbers",
+    "No clobber if the program ran once successfully",
+    "The return address as an output"
+   ],
+   "correct": 1,
+   "explanation": "Clobbers tell GCC that previous scratch state cannot be relied upon.",
+   "source": "Handout · Inline assembly, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-011",
+   "lecture": 16,
+   "section": "Extended asm operands and clobbers",
+   "kind": "recall",
+   "question": "What does declaring a register clobber guarantee about compiler-generated code?",
+   "options": [
+    "GCC knows the previous value cannot be assumed to survive; it may save or choose other registers as needed.",
+    "GCC always restores the exact register immediately after the asm.",
+    "GCC always emits push and pop for the register.",
+    "GCC treats it as a C result variable automatically."
+   ],
+   "correct": 0,
+   "explanation": "Clobbers communicate constraints, not a mandated instruction sequence.",
+   "source": "Handout · Inline assembly, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-012",
+   "lecture": 16,
+   "section": "Timestamp counter",
+   "kind": "application",
+   "question": "RDTSC returns high 32 bits in EDX and low 32 bits in EAX. Which C expression combines uint32_t hi,lo?",
+   "options": [
+    "(hi << 32) | lo",
+    "((uint64_t)lo << 32) | hi",
+    "hi + lo",
+    "((uint64_t)hi << 32) | lo"
+   ],
+   "correct": 3,
+   "explanation": "Widen high before shift; combine the halves with OR.",
+   "source": "Handout · Inline assembly, source PDF p. 7 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-013",
+   "lecture": 16,
+   "section": "Timestamp counter",
+   "kind": "application",
+   "question": "A ticks function uses static uint64_t last; computes current-last then last=current. Why can the first result be very large?",
+   "options": [
+    "last is initially zero, so first result is the whole current counter value.",
+    "The code adds instead of subtracting.",
+    "RDTSC always returns zero on the first call.",
+    "The static variable is indeterminate."
+   ],
+   "correct": 0,
+   "explanation": "The first-call behavior depends on the chosen initialization convention.",
+   "source": "Handout · Inline assembly, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-014",
+   "lecture": 16,
+   "section": "Timestamp counter",
+   "kind": "application",
+   "question": "A fresh timestamp result cur is uninitialized before an extended asm block that writes it. Which constraint should describe it?",
+   "options": [
+    "\"+r\"(cur) because every result is read/write",
+    "\"=r\"(cur) if the template fully defines it",
+    "\"m\"(cur) as read-only input",
+    "\"r\"(cur) input only"
+   ],
+   "correct": 1,
+   "explanation": "Do not declare an uninitialized incoming value when the block only produces an output.",
+   "source": "Handout · Inline assembly, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-015",
+   "lecture": 16,
+   "section": "Inline operand and counter drills",
+   "kind": "application",
+   "question": "RDTSC gives EDX=1 and EAX=13 in decimal. What unsigned 64-bit counter value results?",
+   "options": [
+    "4294967309",
+    "14",
+    "55834574849",
+    "4294967310"
+   ],
+   "correct": 0,
+   "explanation": "EDX is high: 1×2^32+13=4294967309.",
+   "source": "Handout · Inline assembly, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-016",
+   "lecture": 16,
+   "section": "Inline operand and counter drills",
+   "kind": "application",
+   "question": "RDTSC gives EDX=2 and EAX=16 in decimal. What unsigned 64-bit counter value results?",
+   "options": [
+    "68719476738",
+    "18",
+    "8589934609",
+    "8589934608"
+   ],
+   "correct": 3,
+   "explanation": "EDX is high: 2×2^32+16=8589934608.",
+   "source": "Handout · Inline assembly, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-017",
+   "lecture": 16,
+   "section": "Inline operand and counter drills",
+   "kind": "application",
+   "question": "RDTSC gives EDX=3 and EAX=19 in decimal. What unsigned 64-bit counter value results?",
+   "options": [
+    "22",
+    "12884901908",
+    "12884901907",
+    "81604378627"
+   ],
+   "correct": 2,
+   "explanation": "EDX is high: 3×2^32+19=12884901907.",
+   "source": "Handout · Inline assembly, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-018",
+   "lecture": 16,
+   "section": "Inline operand and counter drills",
+   "kind": "application",
+   "question": "RDTSC gives EDX=4 and EAX=22 in decimal. What unsigned 64-bit counter value results?",
+   "options": [
+    "17179869207",
+    "17179869206",
+    "94489280516",
+    "26"
+   ],
+   "correct": 1,
+   "explanation": "EDX is high: 4×2^32+22=17179869206.",
+   "source": "Handout · Inline assembly, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-019",
+   "lecture": 16,
+   "section": "Inline operand and counter drills",
+   "kind": "application",
+   "question": "RDTSC gives EDX=5 and EAX=25 in decimal. What unsigned 64-bit counter value results?",
+   "options": [
+    "21474836505",
+    "30",
+    "107374182405",
+    "21474836506"
+   ],
+   "correct": 0,
+   "explanation": "EDX is high: 5×2^32+25=21474836505.",
+   "source": "Handout · Inline assembly, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-020",
+   "lecture": 16,
+   "section": "Inline operand and counter drills",
+   "kind": "application",
+   "question": "RDTSC gives EDX=6 and EAX=28 in decimal. What unsigned 64-bit counter value results?",
+   "options": [
+    "25769803804",
+    "34",
+    "120259084294",
+    "25769803805"
+   ],
+   "correct": 0,
+   "explanation": "EDX is high: 6×2^32+28=25769803804.",
+   "source": "Handout · Inline assembly, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-021",
+   "lecture": 16,
+   "section": "Inline operand and counter drills",
+   "kind": "application",
+   "question": "RDTSC gives EDX=7 and EAX=31 in decimal. What unsigned 64-bit counter value results?",
+   "options": [
+    "133143986183",
+    "30064771103",
+    "30064771104",
+    "38"
+   ],
+   "correct": 1,
+   "explanation": "EDX is high: 7×2^32+31=30064771103.",
+   "source": "Handout · Inline assembly, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-022",
+   "lecture": 16,
+   "section": "Inline operand and counter drills",
+   "kind": "application",
+   "question": "RDTSC gives EDX=8 and EAX=34 in decimal. What unsigned 64-bit counter value results?",
+   "options": [
+    "42",
+    "34359738403",
+    "34359738402",
+    "146028888072"
+   ],
+   "correct": 2,
+   "explanation": "EDX is high: 8×2^32+34=34359738402.",
+   "source": "Handout · Inline assembly, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-023",
+   "lecture": 16,
+   "section": "Inline operand and counter drills",
+   "kind": "application",
+   "question": "RDTSC gives EDX=9 and EAX=37 in decimal. What unsigned 64-bit counter value results?",
+   "options": [
+    "158913789961",
+    "46",
+    "38654705702",
+    "38654705701"
+   ],
+   "correct": 3,
+   "explanation": "EDX is high: 9×2^32+37=38654705701.",
+   "source": "Handout · Inline assembly, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-024",
+   "lecture": 16,
+   "section": "Inline operand and counter drills",
+   "kind": "application",
+   "question": "RDTSC gives EDX=10 and EAX=40 in decimal. What unsigned 64-bit counter value results?",
+   "options": [
+    "42949673000",
+    "50",
+    "171798691850",
+    "42949673001"
+   ],
+   "correct": 0,
+   "explanation": "EDX is high: 10×2^32+40=42949673000.",
+   "source": "Handout · Inline assembly, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-025",
+   "lecture": 16,
+   "section": "Inline operand and counter drills",
+   "kind": "application",
+   "question": "RDTSC gives EDX=11 and EAX=43 in decimal. What unsigned 64-bit counter value results?",
+   "options": [
+    "184683593739",
+    "47244640299",
+    "47244640300",
+    "54"
+   ],
+   "correct": 1,
+   "explanation": "EDX is high: 11×2^32+43=47244640299.",
+   "source": "Handout · Inline assembly, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 63–64"
+  },
+  {
+   "id": "U16-026",
+   "lecture": 16,
+   "section": "Inline operand and counter drills",
+   "kind": "application",
+   "question": "RDTSC gives EDX=12 and EAX=46 in decimal. What unsigned 64-bit counter value results?",
+   "options": [
+    "58",
+    "51539607599",
+    "51539607598",
+    "197568495628"
+   ],
+   "correct": 2,
+   "explanation": "EDX is high: 12×2^32+46=51539607598.",
+   "source": "Handout · Inline assembly, source PDF p. 7-8 · CSCI 2122 Exam Workbook pp. 63–64"
+  }
+ ]
+}

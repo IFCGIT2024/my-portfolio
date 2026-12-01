@@ -1,0 +1,917 @@
+{
+ "lecture": 18,
+ "questions": [
+  {
+   "id": "L18-001",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Replace overrides with data initialization?",
+   "options": [
+    "Move a duplicated or shared field into a superclass where it belongs.",
+    "Move common initialization code from derived constructors into the base constructor.",
+    "When subclass overrides differ only in constant data, initialize a field per subtype and share the common method implementation.",
+    "Move an operation common to subclasses into their superclass."
+   ],
+   "correct": 2,
+   "explanation": "Replace overrides with data initialization: When subclass overrides differ only in constant data, initialize a field per subtype and share the common method implementation.",
+   "source": "Lecture 18, PDF page(s) 6-7"
+  },
+  {
+   "id": "L18-002",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "application",
+   "question": "TarPit and CoffeeAddict each override doDamage() only to return different constants. Which technique can remove the duplicated method bodies?",
+   "options": [
+    "Pull routine up",
+    "Pull field up",
+    "Pull constructor body up",
+    "Replace overrides with data initialization"
+   ],
+   "correct": 3,
+   "explanation": "Replace overrides with data initialization: When subclass overrides differ only in constant data, initialize a field per subtype and share the common method implementation.",
+   "source": "Lecture 18, PDF page(s) 6-7"
+  },
+  {
+   "id": "L18-003",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Pull routine up?",
+   "options": [
+    "Move an operation common to subclasses into their superclass.",
+    "Move a duplicated or shared field into a superclass where it belongs.",
+    "Move common initialization code from derived constructors into the base constructor.",
+    "Move an operation needed by only a subset of derived classes out of the more general superclass."
+   ],
+   "correct": 0,
+   "explanation": "Pull routine up: Move an operation common to subclasses into their superclass.",
+   "source": "Lecture 18, PDF page(s) 8-9"
+  },
+  {
+   "id": "L18-004",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "application",
+   "question": "Triangle and Circle implement identical changeColor(Color) methods; the method belongs in Shape. Which action is this?",
+   "options": [
+    "Push routine down",
+    "Pull routine up",
+    "Pull field up",
+    "Pull constructor body up"
+   ],
+   "correct": 1,
+   "explanation": "Pull routine up: Move an operation common to subclasses into their superclass.",
+   "source": "Lecture 18, PDF page(s) 8-9"
+  },
+  {
+   "id": "L18-005",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Pull field up?",
+   "options": [
+    "Move an operation needed by only a subset of derived classes out of the more general superclass.",
+    "Move a field that applies only to a specialization into that derived class.",
+    "Move a duplicated or shared field into a superclass where it belongs.",
+    "Move common initialization code from derived constructors into the base constructor."
+   ],
+   "correct": 2,
+   "explanation": "Pull field up: Move a duplicated or shared field into a superclass where it belongs.",
+   "source": "Lecture 18, PDF page(s) 8-9"
+  },
+  {
+   "id": "L18-006",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "application",
+   "question": "Both Triangle and Circle declare the same color field, so one private field is moved into Shape. Which action is this?",
+   "options": [
+    "Pull constructor body up",
+    "Push routine down",
+    "Push field down",
+    "Pull field up"
+   ],
+   "correct": 3,
+   "explanation": "Pull field up: Move a duplicated or shared field into a superclass where it belongs.",
+   "source": "Lecture 18, PDF page(s) 8-9"
+  },
+  {
+   "id": "L18-007",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Pull constructor body up?",
+   "options": [
+    "Move common initialization code from derived constructors into the base constructor.",
+    "Move an operation needed by only a subset of derived classes out of the more general superclass.",
+    "Move a field that applies only to a specialization into that derived class.",
+    "Move initialization specific to a derived type into its constructor rather than the base constructor."
+   ],
+   "correct": 0,
+   "explanation": "Pull constructor body up: Move common initialization code from derived constructors into the base constructor.",
+   "source": "Lecture 18, PDF page(s) 8"
+  },
+  {
+   "id": "L18-008",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "application",
+   "question": "Several subclasses repeat identical initialization of shared base state; that initialization is placed in the base constructor. Which action is taken?",
+   "options": [
+    "Push constructor body down",
+    "Pull constructor body up",
+    "Push routine down",
+    "Push field down"
+   ],
+   "correct": 1,
+   "explanation": "Pull constructor body up: Move common initialization code from derived constructors into the base constructor.",
+   "source": "Lecture 18, PDF page(s) 8"
+  },
+  {
+   "id": "L18-009",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Push routine down?",
+   "options": [
+    "Move initialization specific to a derived type into its constructor rather than the base constructor.",
+    "Extract repeated fragments from subclass operations into a shared superclass helper while retaining specialized operations.",
+    "Move an operation needed by only a subset of derived classes out of the more general superclass.",
+    "Move a field that applies only to a specialization into that derived class."
+   ],
+   "correct": 2,
+   "explanation": "Push routine down: Move an operation needed by only a subset of derived classes out of the more general superclass.",
+   "source": "Lecture 18, PDF page(s) 8"
+  },
+  {
+   "id": "L18-010",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "application",
+   "question": "Only MotorizedVehicle needs startEngine(), so that method is moved from Vehicle into MotorizedVehicle. Which class-level action was applied?",
+   "options": [
+    "Push field down",
+    "Push constructor body down",
+    "Combine similar code in superclass",
+    "Push routine down"
+   ],
+   "correct": 3,
+   "explanation": "Push routine down: Move an operation needed by only a subset of derived classes out of the more general superclass.",
+   "source": "Lecture 18, PDF page(s) 8"
+  },
+  {
+   "id": "L18-011",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Push field down?",
+   "options": [
+    "Move a field that applies only to a specialization into that derived class.",
+    "Move initialization specific to a derived type into its constructor rather than the base constructor.",
+    "Extract repeated fragments from subclass operations into a shared superclass helper while retaining specialized operations.",
+    "Place subtype-specific implementation where the specialized responsibility belongs."
+   ],
+   "correct": 0,
+   "explanation": "Push field down: Move a field that applies only to a specialization into that derived class.",
+   "source": "Lecture 18, PDF page(s) 8"
+  },
+  {
+   "id": "L18-012",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "application",
+   "question": "Only ElectricCar needs a batteryCapacity field, so it is removed from Vehicle and placed in ElectricCar. What action is this?",
+   "options": [
+    "Extract specialized code into subclass",
+    "Push field down",
+    "Push constructor body down",
+    "Combine similar code in superclass"
+   ],
+   "correct": 1,
+   "explanation": "Push field down: Move a field that applies only to a specialization into that derived class.",
+   "source": "Lecture 18, PDF page(s) 8"
+  },
+  {
+   "id": "L18-013",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Push constructor body down?",
+   "options": [
+    "Place subtype-specific implementation where the specialized responsibility belongs.",
+    "Copy relevant mutable contained objects so copies can be changed independently.",
+    "Move initialization specific to a derived type into its constructor rather than the base constructor.",
+    "Extract repeated fragments from subclass operations into a shared superclass helper while retaining specialized operations."
+   ],
+   "correct": 2,
+   "explanation": "Push constructor body down: Move initialization specific to a derived type into its constructor rather than the base constructor.",
+   "source": "Lecture 18, PDF page(s) 8"
+  },
+  {
+   "id": "L18-014",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "application",
+   "question": "A superclass constructor initializes a turbine only meaningful for its Jet subtype. That code is moved to Jet's constructor. Which action is illustrated?",
+   "options": [
+    "Combine similar code in superclass",
+    "Extract specialized code into subclass",
+    "Deep copy",
+    "Push constructor body down"
+   ],
+   "correct": 3,
+   "explanation": "Push constructor body down: Move initialization specific to a derived type into its constructor rather than the base constructor.",
+   "source": "Lecture 18, PDF page(s) 8"
+  },
+  {
+   "id": "L18-015",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Combine similar code in superclass?",
+   "options": [
+    "Extract repeated fragments from subclass operations into a shared superclass helper while retaining specialized operations.",
+    "Place subtype-specific implementation where the specialized responsibility belongs.",
+    "Copy relevant mutable contained objects so copies can be changed independently.",
+    "Copy the outer object or collection but share references to contained objects, appropriate when shared changes are intended or safe."
+   ],
+   "correct": 0,
+   "explanation": "Combine similar code in superclass: Extract repeated fragments from subclass operations into a shared superclass helper while retaining specialized operations.",
+   "source": "Lecture 18, PDF page(s) 11-13"
+  },
+  {
+   "id": "L18-016",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "application",
+   "question": "Several bot types decrement energy when movement occurs; their different getNextMove() methods now call a common useMoveEnergy(move) helper. Which technique is illustrated?",
+   "options": [
+    "Shallow copy",
+    "Combine similar code in superclass",
+    "Extract specialized code into subclass",
+    "Deep copy"
+   ],
+   "correct": 1,
+   "explanation": "Combine similar code in superclass: Extract repeated fragments from subclass operations into a shared superclass helper while retaining specialized operations.",
+   "source": "Lecture 18, PDF page(s) 11-13"
+  },
+  {
+   "id": "L18-017",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Extract specialized code into subclass?",
+   "options": [
+    "Copy the outer object or collection but share references to contained objects, appropriate when shared changes are intended or safe.",
+    "When subclass overrides differ only in constant data, initialize a field per subtype and share the common method implementation.",
+    "Place subtype-specific implementation where the specialized responsibility belongs.",
+    "Copy relevant mutable contained objects so copies can be changed independently."
+   ],
+   "correct": 2,
+   "explanation": "Extract specialized code into subclass: Place subtype-specific implementation where the specialized responsibility belongs.",
+   "source": "Lecture 18, PDF page(s) 11"
+  },
+  {
+   "id": "L18-018",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "application",
+   "question": "One bot has a movement-energy rule not shared by the other bots; its distinct behavior is placed in its own subtype. Which code-location technique applies?",
+   "options": [
+    "Deep copy",
+    "Shallow copy",
+    "Replace overrides with data initialization",
+    "Extract specialized code into subclass"
+   ],
+   "correct": 3,
+   "explanation": "Extract specialized code into subclass: Place subtype-specific implementation where the specialized responsibility belongs.",
+   "source": "Lecture 18, PDF page(s) 11"
+  },
+  {
+   "id": "L18-019",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Deep copy?",
+   "options": [
+    "Copy relevant mutable contained objects so copies can be changed independently.",
+    "Copy the outer object or collection but share references to contained objects, appropriate when shared changes are intended or safe.",
+    "When subclass overrides differ only in constant data, initialize a field per subtype and share the common method implementation.",
+    "Move an operation common to subclasses into their superclass."
+   ],
+   "correct": 0,
+   "explanation": "Deep copy: Copy relevant mutable contained objects so copies can be changed independently.",
+   "source": "Lecture 18, PDF page(s) 14"
+  },
+  {
+   "id": "L18-020",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "application",
+   "question": "Two editable student records must not share mutable grade objects; changing one must not affect the other. Which copying strategy is needed?",
+   "options": [
+    "Pull routine up",
+    "Deep copy",
+    "Shallow copy",
+    "Replace overrides with data initialization"
+   ],
+   "correct": 1,
+   "explanation": "Deep copy: Copy relevant mutable contained objects so copies can be changed independently.",
+   "source": "Lecture 18, PDF page(s) 14"
+  },
+  {
+   "id": "L18-021",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Shallow copy?",
+   "options": [
+    "Move an operation common to subclasses into their superclass.",
+    "Move a duplicated or shared field into a superclass where it belongs.",
+    "Copy the outer object or collection but share references to contained objects, appropriate when shared changes are intended or safe.",
+    "When subclass overrides differ only in constant data, initialize a field per subtype and share the common method implementation."
+   ],
+   "correct": 2,
+   "explanation": "Shallow copy: Copy the outer object or collection but share references to contained objects, appropriate when shared changes are intended or safe.",
+   "source": "Lecture 18, PDF page(s) 14"
+  },
+  {
+   "id": "L18-022",
+   "lecture": 18,
+   "section": "Class implementation refactoring",
+   "kind": "application",
+   "question": "Two copied lists deliberately refer to the same mutable records so edits to a record are visible through both lists. Which copying strategy produces this sharing?",
+   "options": [
+    "Replace overrides with data initialization",
+    "Pull routine up",
+    "Pull field up",
+    "Shallow copy"
+   ],
+   "correct": 3,
+   "explanation": "Shallow copy: Copy the outer object or collection but share references to contained objects, appropriate when shared changes are intended or safe.",
+   "source": "Lecture 18, PDF page(s) 14"
+  },
+  {
+   "id": "L18-023",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Move method to another class?",
+   "options": [
+    "Place a method with the class whose responsibility it actually supports.",
+    "Divide a class with distinct responsibilities into separate classes or suitable superclass/subclass abstractions.",
+    "Remove a class whose responsibility is absent or no longer needed.",
+    "Merge two hierarchy levels when their responsibilities and implementations are effectively the same and the distinction is unnecessary."
+   ],
+   "correct": 0,
+   "explanation": "Move method to another class: Place a method with the class whose responsibility it actually supports.",
+   "source": "Lecture 18, PDF page(s) 17"
+  },
+  {
+   "id": "L18-024",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "application",
+   "question": "A customer display routine belongs to the renderer rather than the unrelated persistence class. Which interface refactoring is appropriate?",
+   "options": [
+    "Collapse superclass and subclass",
+    "Move method to another class",
+    "Convert one class to two",
+    "Eliminate a class"
+   ],
+   "correct": 1,
+   "explanation": "Move method to another class: Place a method with the class whose responsibility it actually supports.",
+   "source": "Lecture 18, PDF page(s) 17"
+  },
+  {
+   "id": "L18-025",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Convert one class to two?",
+   "options": [
+    "Merge two hierarchy levels when their responsibilities and implementations are effectively the same and the distinction is unnecessary.",
+    "Add specialized functionality in a new class rather than modifying a stable general class.",
+    "Divide a class with distinct responsibilities into separate classes or suitable superclass/subclass abstractions.",
+    "Remove a class whose responsibility is absent or no longer needed."
+   ],
+   "correct": 2,
+   "explanation": "Convert one class to two: Divide a class with distinct responsibilities into separate classes or suitable superclass/subclass abstractions.",
+   "source": "Lecture 18, PDF page(s) 17"
+  },
+  {
+   "id": "L18-026",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "application",
+   "question": "A single class implements unrelated billing and report-rendering policies. Which structural refactoring splits the responsibilities?",
+   "options": [
+    "Eliminate a class",
+    "Collapse superclass and subclass",
+    "Introduce an extension class",
+    "Convert one class to two"
+   ],
+   "correct": 3,
+   "explanation": "Convert one class to two: Divide a class with distinct responsibilities into separate classes or suitable superclass/subclass abstractions.",
+   "source": "Lecture 18, PDF page(s) 17"
+  },
+  {
+   "id": "L18-027",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Eliminate a class?",
+   "options": [
+    "Remove a class whose responsibility is absent or no longer needed.",
+    "Merge two hierarchy levels when their responsibilities and implementations are effectively the same and the distinction is unnecessary.",
+    "Add specialized functionality in a new class rather than modifying a stable general class.",
+    "Use a contained object and forward appropriate operations when a genuine substitutable is-a relationship does not exist."
+   ],
+   "correct": 0,
+   "explanation": "Eliminate a class: Remove a class whose responsibility is absent or no longer needed.",
+   "source": "Lecture 18, PDF page(s) 17"
+  },
+  {
+   "id": "L18-028",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "application",
+   "question": "A wrapper performs no meaningful work and has no necessary responsibility; clients can safely use the underlying abstraction. Which action removes needless structure?",
+   "options": [
+    "Replace inheritance with delegation",
+    "Eliminate a class",
+    "Collapse superclass and subclass",
+    "Introduce an extension class"
+   ],
+   "correct": 1,
+   "explanation": "Eliminate a class: Remove a class whose responsibility is absent or no longer needed.",
+   "source": "Lecture 18, PDF page(s) 17"
+  },
+  {
+   "id": "L18-029",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Collapse superclass and subclass?",
+   "options": [
+    "Use a contained object and forward appropriate operations when a genuine substitutable is-a relationship does not exist.",
+    "Consider a true is-a and substitutable hierarchy when the delegated abstraction and using class offer the same appropriate public contract.",
+    "Merge two hierarchy levels when their responsibilities and implementations are effectively the same and the distinction is unnecessary.",
+    "Add specialized functionality in a new class rather than modifying a stable general class."
+   ],
+   "correct": 2,
+   "explanation": "Collapse superclass and subclass: Merge two hierarchy levels when their responsibilities and implementations are effectively the same and the distinction is unnecessary.",
+   "source": "Lecture 18, PDF page(s) 17"
+  },
+  {
+   "id": "L18-030",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "application",
+   "question": "A subclass adds no meaningful distinction or behavior to its superclass, and both have the same purpose. Which hierarchy simplification should be considered?",
+   "options": [
+    "Introduce an extension class",
+    "Replace inheritance with delegation",
+    "Replace delegation with inheritance",
+    "Collapse superclass and subclass"
+   ],
+   "correct": 3,
+   "explanation": "Collapse superclass and subclass: Merge two hierarchy levels when their responsibilities and implementations are effectively the same and the distinction is unnecessary.",
+   "source": "Lecture 18, PDF page(s) 17"
+  },
+  {
+   "id": "L18-031",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Introduce an extension class?",
+   "options": [
+    "Add specialized functionality in a new class rather than modifying a stable general class.",
+    "Use a contained object and forward appropriate operations when a genuine substitutable is-a relationship does not exist.",
+    "Consider a true is-a and substitutable hierarchy when the delegated abstraction and using class offer the same appropriate public contract.",
+    "Narrow the interface by omitting setters for state clients must not change independently."
+   ],
+   "correct": 0,
+   "explanation": "Introduce an extension class: Add specialized functionality in a new class rather than modifying a stable general class.",
+   "source": "Lecture 18, PDF page(s) 19-20"
+  },
+  {
+   "id": "L18-032",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "application",
+   "question": "Only colored shapes need a color field; ColoredShape extends Shape while Shape remains unchanged. Which OCP refactoring is illustrated?",
+   "options": [
+    "Remove inappropriate setters",
+    "Introduce an extension class",
+    "Replace inheritance with delegation",
+    "Replace delegation with inheritance"
+   ],
+   "correct": 1,
+   "explanation": "Introduce an extension class: Add specialized functionality in a new class rather than modifying a stable general class.",
+   "source": "Lecture 18, PDF page(s) 19-20"
+  },
+  {
+   "id": "L18-033",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Replace inheritance with delegation?",
+   "options": [
+    "Narrow the interface by omitting setters for state clients must not change independently.",
+    "Hide methods that clients do not need, unless they deliberately support utility or extensibility.",
+    "Use a contained object and forward appropriate operations when a genuine substitutable is-a relationship does not exist.",
+    "Consider a true is-a and substitutable hierarchy when the delegated abstraction and using class offer the same appropriate public contract."
+   ],
+   "correct": 2,
+   "explanation": "Replace inheritance with delegation: Use a contained object and forward appropriate operations when a genuine substitutable is-a relationship does not exist.",
+   "source": "Lecture 18, PDF page(s) 22-23"
+  },
+  {
+   "id": "L18-034",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "application",
+   "question": "Stack uses a private Vector and forwards push/pop operations instead of extending Vector and exposing arbitrary insert/remove. Which LSP refactoring is illustrated?",
+   "options": [
+    "Replace delegation with inheritance",
+    "Remove inappropriate setters",
+    "Encapsulate unused methods",
+    "Replace inheritance with delegation"
+   ],
+   "correct": 3,
+   "explanation": "Replace inheritance with delegation: Use a contained object and forward appropriate operations when a genuine substitutable is-a relationship does not exist.",
+   "source": "Lecture 18, PDF page(s) 22-23"
+  },
+  {
+   "id": "L18-035",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Replace delegation with inheritance?",
+   "options": [
+    "Consider a true is-a and substitutable hierarchy when the delegated abstraction and using class offer the same appropriate public contract.",
+    "Narrow the interface by omitting setters for state clients must not change independently.",
+    "Hide methods that clients do not need, unless they deliberately support utility or extensibility.",
+    "Make internal methods nonpublic when they should not form part of a client's dependency."
+   ],
+   "correct": 0,
+   "explanation": "Replace delegation with inheritance: Consider a true is-a and substitutable hierarchy when the delegated abstraction and using class offer the same appropriate public contract.",
+   "source": "Lecture 18, PDF page(s) 22"
+  },
+  {
+   "id": "L18-036",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "application",
+   "question": "A wrapper and its contained base object have the same contract, and the wrapper is genuinely a substitutable specialization. Which reverse transformation could be appropriate?",
+   "options": [
+    "Hide implementation-only methods",
+    "Replace delegation with inheritance",
+    "Remove inappropriate setters",
+    "Encapsulate unused methods"
+   ],
+   "correct": 1,
+   "explanation": "Replace delegation with inheritance: Consider a true is-a and substitutable hierarchy when the delegated abstraction and using class offer the same appropriate public contract.",
+   "source": "Lecture 18, PDF page(s) 22"
+  },
+  {
+   "id": "L18-037",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Remove inappropriate setters?",
+   "options": [
+    "Make internal methods nonpublic when they should not form part of a client's dependency.",
+    "Replace direct public field access with controlled operations that enforce the object's own responsibilities and invariants.",
+    "Narrow the interface by omitting setters for state clients must not change independently.",
+    "Hide methods that clients do not need, unless they deliberately support utility or extensibility."
+   ],
+   "correct": 2,
+   "explanation": "Remove inappropriate setters: Narrow the interface by omitting setters for state clients must not change independently.",
+   "source": "Lecture 18, PDF page(s) 25-26"
+  },
+  {
+   "id": "L18-038",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "application",
+   "question": "A Triangle must maintain valid side lengths; clients should not set each side separately. Which ISP-oriented interface change is appropriate?",
+   "options": [
+    "Encapsulate unused methods",
+    "Hide implementation-only methods",
+    "Encapsulate exposed member variable",
+    "Remove inappropriate setters"
+   ],
+   "correct": 3,
+   "explanation": "Remove inappropriate setters: Narrow the interface by omitting setters for state clients must not change independently.",
+   "source": "Lecture 18, PDF page(s) 25-26"
+  },
+  {
+   "id": "L18-039",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Encapsulate unused methods?",
+   "options": [
+    "Hide methods that clients do not need, unless they deliberately support utility or extensibility.",
+    "Make internal methods nonpublic when they should not form part of a client's dependency.",
+    "Replace direct public field access with controlled operations that enforce the object's own responsibilities and invariants.",
+    "Use an interface or abstract class instead of depending on a specific implementation class."
+   ],
+   "correct": 0,
+   "explanation": "Encapsulate unused methods: Hide methods that clients do not need, unless they deliberately support utility or extensibility.",
+   "source": "Lecture 18, PDF page(s) 25"
+  },
+  {
+   "id": "L18-040",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "application",
+   "question": "A public helper is never used by clients and is not a supported extension point. Which interface reduction is most direct?",
+   "options": [
+    "Replace concrete dependency with abstraction",
+    "Encapsulate unused methods",
+    "Hide implementation-only methods",
+    "Encapsulate exposed member variable"
+   ],
+   "correct": 1,
+   "explanation": "Encapsulate unused methods: Hide methods that clients do not need, unless they deliberately support utility or extensibility.",
+   "source": "Lecture 18, PDF page(s) 25"
+  },
+  {
+   "id": "L18-041",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Hide implementation-only methods?",
+   "options": [
+    "Use an interface or abstract class instead of depending on a specific implementation class.",
+    "Place a method with the class whose responsibility it actually supports.",
+    "Make internal methods nonpublic when they should not form part of a client's dependency.",
+    "Replace direct public field access with controlled operations that enforce the object's own responsibilities and invariants."
+   ],
+   "correct": 2,
+   "explanation": "Hide implementation-only methods: Make internal methods nonpublic when they should not form part of a client's dependency.",
+   "source": "Lecture 18, PDF page(s) 28"
+  },
+  {
+   "id": "L18-042",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "application",
+   "question": "Enemy should not directly call Player.gameOver(); Player should decide internally after takeDamage(). Which action reduces dependence on internal logic?",
+   "options": [
+    "Encapsulate exposed member variable",
+    "Replace concrete dependency with abstraction",
+    "Move method to another class",
+    "Hide implementation-only methods"
+   ],
+   "correct": 3,
+   "explanation": "Hide implementation-only methods: Make internal methods nonpublic when they should not form part of a client's dependency.",
+   "source": "Lecture 18, PDF page(s) 28"
+  },
+  {
+   "id": "L18-043",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Encapsulate exposed member variable?",
+   "options": [
+    "Replace direct public field access with controlled operations that enforce the object's own responsibilities and invariants.",
+    "Use an interface or abstract class instead of depending on a specific implementation class.",
+    "Place a method with the class whose responsibility it actually supports.",
+    "Divide a class with distinct responsibilities into separate classes or suitable superclass/subclass abstractions."
+   ],
+   "correct": 0,
+   "explanation": "Encapsulate exposed member variable: Replace direct public field access with controlled operations that enforce the object's own responsibilities and invariants.",
+   "source": "Lecture 18, PDF page(s) 28,30"
+  },
+  {
+   "id": "L18-044",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "application",
+   "question": "Enemy currently directly subtracts from Player.health; Player instead provides takeDamage() and keeps health private. Which data exposure refactoring is most direct?",
+   "options": [
+    "Convert one class to two",
+    "Encapsulate exposed member variable",
+    "Replace concrete dependency with abstraction",
+    "Move method to another class"
+   ],
+   "correct": 1,
+   "explanation": "Encapsulate exposed member variable: Replace direct public field access with controlled operations that enforce the object's own responsibilities and invariants.",
+   "source": "Lecture 18, PDF page(s) 28,30"
+  },
+  {
+   "id": "L18-045",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "recall",
+   "question": "Which description best fits Replace concrete dependency with abstraction?",
+   "options": [
+    "Divide a class with distinct responsibilities into separate classes or suitable superclass/subclass abstractions.",
+    "Remove a class whose responsibility is absent or no longer needed.",
+    "Use an interface or abstract class instead of depending on a specific implementation class.",
+    "Place a method with the class whose responsibility it actually supports."
+   ],
+   "correct": 2,
+   "explanation": "Replace concrete dependency with abstraction: Use an interface or abstract class instead of depending on a specific implementation class.",
+   "source": "Lecture 18, PDF page(s) 28-29"
+  },
+  {
+   "id": "L18-046",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "application",
+   "question": "A service field declared as ConcreteRepository is replaced with a Repository interface and an appropriate concrete object is supplied. Which DIP refactoring is illustrated?",
+   "options": [
+    "Move method to another class",
+    "Convert one class to two",
+    "Eliminate a class",
+    "Replace concrete dependency with abstraction"
+   ],
+   "correct": 3,
+   "explanation": "Replace concrete dependency with abstraction: Use an interface or abstract class instead of depending on a specific implementation class.",
+   "source": "Lecture 18, PDF page(s) 28-29"
+  },
+  {
+   "id": "L18-047",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "list",
+   "question": "Which list gives all six refactoring levels, including the two class-level categories?",
+   "options": [
+    "Data, statement, routine, class implementation, class interface, system",
+    "Unit, integration, regression, acceptance, system, deployment",
+    "Validation, recovery, reporting, logging, parsing, cleanup",
+    "Class, object, constructor, field, package, interface"
+   ],
+   "correct": 0,
+   "explanation": "The two class-level categories distinguish internal implementation changes from class/interface structure.",
+   "source": "Lecture 18, PDF page(s) 5"
+  },
+  {
+   "id": "L18-048",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "list",
+   "question": "Which list contains the four general class implementation refactorings?",
+   "options": [
+    "Use CRC; identify nouns; choose verbs; define architecture",
+    "Replace overrides with data initialization; relocate member routines/data; relocate code fragments; change reference/value copying",
+    "Split classes; add extension classes; remove setters; eliminate public interfaces",
+    "Rewrite requirements; redesign UI; add features; fix defects"
+   ],
+   "correct": 1,
+   "explanation": "Implementation refactoring focuses on where code and state reside and how objects are copied.",
+   "source": "Lecture 18, PDF page(s) 6"
+  },
+  {
+   "id": "L18-049",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "list",
+   "question": "Which three pull-up actions normally reduce duplication?",
+   "options": [
+    "Remove setter; hide helper; add interface",
+    "Create log; throw exception; catch exception",
+    "Pull routine up; pull field up; pull constructor body up",
+    "Push routine down; push field down; push constructor body down"
+   ],
+   "correct": 2,
+   "explanation": "Move genuinely shared behavior and state upward.",
+   "source": "Lecture 18, PDF page(s) 8"
+  },
+  {
+   "id": "L18-050",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "list",
+   "question": "Which three push-down actions support specialization?",
+   "options": [
+    "Pull routine up; pull field up; pull constructor body up",
+    "Extract Boolean; rename variable; replace magic number",
+    "Create subclass; use UML; perform regression testing",
+    "Push routine down; push field down; push constructor body down"
+   ],
+   "correct": 3,
+   "explanation": "Move only subtype-specific elements downward.",
+   "source": "Lecture 18, PDF page(s) 8"
+  },
+  {
+   "id": "L18-051",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "application",
+   "question": "List A and List B are distinct lists sharing references to the same mutable objects. What happens if A changes an object's property?",
+   "options": [
+    "B observes the changed property of that shared object",
+    "B always receives a cloned object automatically",
+    "The code necessarily fails to compile",
+    "Every shared object is automatically immutable"
+   ],
+   "correct": 0,
+   "explanation": "Shallow copies retain aliases to contained objects; structural changes to A's list may still be separate.",
+   "source": "Lecture 18, PDF page(s) 14"
+  },
+  {
+   "id": "L18-052",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "list",
+   "question": "Which list gives the four class-interface refactorings associated with SRP in the lecture?",
+   "options": [
+    "Remove setters; hide helper; use factories; catch exceptions",
+    "Move a method; split a class; eliminate a class; collapse redundant superclass/subclass",
+    "Introduce extension; replace concrete dependency; add logger; use assertions",
+    "Pull up fields; push down constructor; deep copy; shallow copy"
+   ],
+   "correct": 1,
+   "explanation": "Each action can clarify responsibility or eliminate unnecessary duplication of concepts.",
+   "source": "Lecture 18, PDF page(s) 15-17"
+  },
+  {
+   "id": "L18-053",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "list",
+   "question": "Which pair of practices helps make a class open to extension?",
+   "options": [
+    "Force all subtypes to share an incompatible contract; hide the interface",
+    "Use one unrelated class for every feature; copy code instead of extending",
+    "Use polymorphism instead of type-based branching; use a suitable general supertype in interfaces",
+    "Expose every private field; use instanceof in every caller"
+   ],
+   "correct": 2,
+   "explanation": "Stable abstractions allow new implementations to be added without rewriting central behavior.",
+   "source": "Lecture 18, PDF page(s) 19"
+  },
+  {
+   "id": "L18-054",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "application",
+   "question": "What two conditions justify inheritance under the LSP refactoring guidance?",
+   "options": [
+    "The classes have similar names and both contain integers",
+    "The subclass needs access to private fields and the parent has many methods",
+    "The classes are in the same package and have matching constructor counts",
+    "A genuine is-a relationship and behavioral substitutability for the superclass"
+   ],
+   "correct": 3,
+   "explanation": "Sharing code alone does not justify a subtype relationship.",
+   "source": "Lecture 18, PDF page(s) 22"
+  },
+  {
+   "id": "L18-055",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "list",
+   "question": "Which two refactoring actions are associated with ISP in the lecture?",
+   "options": [
+    "Remove setters for fields clients cannot change; encapsulate unused routines",
+    "Pull up common constructors; deep copy objects",
+    "Add extensions; remove duplicated constants",
+    "Use global error handlers; validate input"
+   ],
+   "correct": 0,
+   "explanation": "Both narrow the public interface to appropriate client needs.",
+   "source": "Lecture 18, PDF page(s) 25-26"
+  },
+  {
+   "id": "L18-056",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "list",
+   "question": "Which pair of actions is associated with DIP-oriented information hiding in the lecture?",
+   "options": [
+    "Move every field to the highest possible superclass",
+    "Hide internal routines and encapsulate exposed member variables",
+    "Strengthen subtype preconditions and weaken postconditions",
+    "Add public setters for every field and expose helpers"
+   ],
+   "correct": 1,
+   "explanation": "Avoid exposing implementation details that create dependencies.",
+   "source": "Lecture 18, PDF page(s) 28"
+  },
+  {
+   "id": "L18-057",
+   "lecture": 18,
+   "section": "Class interface refactoring",
+   "kind": "application",
+   "question": "How do class implementation and class interface refactoring differ?",
+   "options": [
+    "Both must always change external functionality",
+    "Interface refactoring never affects class relationships",
+    "Implementation refactoring relocates internal functionality; interface refactoring changes class design/structure to improve contracts and SOLID compliance",
+    "Implementation refactoring adds product features; interface refactoring only changes indentation"
+   ],
+   "correct": 2,
+   "explanation": "The course distinguishes internal hierarchy placement from the design of class interfaces.",
+   "source": "Lecture 18, PDF page(s) 30-31"
+  }
+ ]
+}

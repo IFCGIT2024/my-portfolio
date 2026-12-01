@@ -1,4 +1,61 @@
-/* CSCI 2122 additions to the existing tested final-review interface. */
-:root{--accent:#235b9d;--accent-dark:#17467e;--pale:#eaf2fc}
-.walkthrough-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.lecture-walkthrough{margin:0;display:flex;flex-direction:column}.lecture-walkthrough h2{font-size:1.12rem;margin:0 0 8px}.lecture-walkthrough ul{padding-left:20px;flex:1;margin:8px 0 15px}.lecture-walkthrough li{margin:6px 0}.lecture-walkthrough .primary-link{display:inline-block;align-self:flex-start;text-decoration:none;background:var(--accent);color:white;padding:8px 12px;border-radius:8px;font-weight:650;margin-top:auto}.lecture-walkthrough .small{margin:4px 0}.walkthrough-count{color:var(--muted);font-size:.84rem}.walkthrough-grid+.panel{margin-top:16px}
-@media print{.lecture-walkthrough{break-inside:avoid}}
+/* The Systems Programming index groups existing lab lessons by source. */
+#walkthroughs > .panel:first-child {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  margin-bottom: 22px;
+}
+#walkthroughs > .panel:first-child > p:not(.eyebrow) {
+  max-width: 79ch;
+  color: var(--muted);
+  font-size: .92rem;
+}
+.walkthrough-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 278px), 1fr));
+  gap: 16px;
+}
+.lecture-walkthrough {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: clamp(17px, 1.9vw, 25px);
+  border-top: 3px solid #83a68e;
+}
+.lecture-walkthrough h2 {
+  font-size: 1.16rem;
+  line-height: 1.3;
+}
+.walkthrough-count {
+  color: var(--muted);
+  font-size: .76rem;
+}
+.lecture-walkthrough ul {
+  flex: 1;
+  margin: 12px 0 15px;
+  padding: 0;
+  list-style: none;
+}
+.lecture-walkthrough li { border-top: 1px solid var(--line); }
+.lecture-walkthrough li:last-child { border-bottom: 1px solid var(--line); }
+.lecture-walkthrough li a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  padding: 8px 0; font-size: .86rem; line-height: 1.45; text-decoration: none;
+}
+.lecture-walkthrough li a::after { content: "↗︎"; flex: none; font-family: "DejaVu Sans", "Segoe UI Symbol", sans-serif; font-variant-emoji: text; font-size: .81rem; color: #6a806d; }
+.lecture-walkthrough li a:hover { text-decoration: underline; }
+.lecture-walkthrough .primary-link {
+  align-self: flex-start;
+  display: inline-flex; align-items: center;
+  margin-top: auto; text-decoration: none; font-size: .82rem;
+}
+.lecture-walkthrough .small { margin-top: 7px; align-self: flex-start; }
+#foundation-card { margin-top: 20px; }
+#foundation-card ul { padding-left: 20px; }
+#foundation-card li { padding-block: 3px; }
+@media print {
+  .walkthrough-grid { display: block; }
+  .lecture-walkthrough { break-inside: avoid; margin-block: 9pt; }
+  .lecture-walkthrough li a::after { content: none; }
+}

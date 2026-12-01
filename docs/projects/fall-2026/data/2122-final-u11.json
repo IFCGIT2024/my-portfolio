@@ -1,0 +1,965 @@
+{
+ "lecture": 11,
+ "questions": [
+  {
+   "id": "U11-001",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "recall",
+   "question": "Which pair of operations typically implements a conditional decision in x86-64 assembly?",
+   "options": [
+    "A flag-setting comparison or test, followed by a conditional branch",
+    "A load followed by allocation",
+    "A move followed by unconditional return",
+    "A push followed by a store"
+   ],
+   "correct": 0,
+   "explanation": "The branch uses the relevant flags from the latest instruction that set them.",
+   "source": "Assembly II · Control flow, source PDF p. 1-3 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-002",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "x is in rdi and y in rsi. Which pair branches to return y when signed x<=y?",
+   "options": [
+    "cmpq %rdi,%rsi; jle .Ly",
+    "testq %rsi,%rdi; jle .Ly",
+    "cmpq %rsi,%rdi; jg .Ly",
+    "cmpq %rsi,%rdi; jle .Ly"
+   ],
+   "correct": 3,
+   "explanation": "AT&T cmp sets flags for destination minus source, here x−y.",
+   "source": "Assembly II · Control flow, source PDF p. 2 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-003",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "What happens to control flow when a conditional branch is not taken?",
+   "options": [
+    "Execution falls through to the following instruction.",
+    "The instruction pointer stops advancing.",
+    "Execution jumps to the label anyway.",
+    "Execution returns to the caller automatically."
+   ],
+   "correct": 0,
+   "explanation": "A false branch does not redirect execution.",
+   "source": "Assembly II · Control flow, source PDF p. 3-4 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-004",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "recall",
+   "question": "Which register names the next instruction address?",
+   "options": [
+    "%rsp",
+    "%rip",
+    "%rax",
+    "%rbp"
+   ],
+   "correct": 1,
+   "explanation": "Taken control transfers change the instruction pointer.",
+   "source": "Assembly II · Control flow, source PDF p. 4 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-005",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "Unlike a near jmp, what extra state does a near call update?",
+   "options": [
+    "It pushes the return address on the stack, changing rsp and memory.",
+    "It clears the entire stack.",
+    "It always saves rbp and all registers.",
+    "It puts the return value into memory."
+   ],
+   "correct": 0,
+   "explanation": "call saves its continuation; callee prologue is separate.",
+   "source": "Assembly II · Control flow, source PDF p. 4 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-006",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "list",
+   "question": "What do CF, ZF, SF, OF respectively represent after ordinary integer addition or comparison?",
+   "options": [
+    "Cache fault, signed overflow, zero, carry",
+    "Carry, sign, zero, unsigned result",
+    "Zero, carry, overflow, sign",
+    "Carry/borrow, zero, sign, signed overflow"
+   ],
+   "correct": 3,
+   "explanation": "CF concerns unsigned arithmetic; OF concerns signed representability.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-007",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "An 8-bit addition computes 0x7F+1. Which flags CF,ZF,SF,OF result?",
+   "options": [
+    "0,0,1,1",
+    "1,1,0,0",
+    "0,1,0,1",
+    "1,0,1,0"
+   ],
+   "correct": 0,
+   "explanation": "0x80 has sign bit set; +127+1 exceeds the signed range without an unsigned carry.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-008",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "An 8-bit addition computes 0xFF+1. Which flags CF,ZF,SF,OF result?",
+   "options": [
+    "0,1,0,1",
+    "1,1,0,0",
+    "0,0,1,1",
+    "1,0,1,1"
+   ],
+   "correct": 1,
+   "explanation": "Unsigned 255+1 carries out and wraps to zero; signed −1+1 is representable.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-009",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "What does cmpq %rsi,%rdi do to the operand registers?",
+   "options": [
+    "Stores rsi−rdi in rsi.",
+    "Stores rdi−rsi in rdi.",
+    "Preserves both; sets flags for rdi−rsi.",
+    "Sets rdi to 1 if equal."
+   ],
+   "correct": 2,
+   "explanation": "cmp computes flags as if subtracting without storing a result.",
+   "source": "Assembly II · Control flow, source PDF p. 6 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-010",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "What does testq %rax,%rax detect without overwriting rax?",
+   "options": [
+    "Whether rax is zero and whether its top bit is set",
+    "Whether every register has the same value",
+    "Whether its address is valid",
+    "Whether rax is greater than rdi"
+   ],
+   "correct": 0,
+   "explanation": "test computes bitwise AND for flags and clears CF and OF.",
+   "source": "Assembly II · Control flow, source PDF p. 7 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-011",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "list",
+   "question": "Which jump families correspond to equality, signed comparison, unsigned comparison and sign?",
+   "options": [
+    "jl/jg; je/jne; js/jns; jb/ja",
+    "jb/ja; js/jns; je/jne; jl/jg",
+    "jmp; call; ret; leave",
+    "je/jne; jl/jle/jg/jge; jb/jbe/ja/jae; js/jns"
+   ],
+   "correct": 3,
+   "explanation": "Signed comparisons use SF and OF, unsigned comparisons use CF and ZF.",
+   "source": "Assembly II · Control flow, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-012",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi, which predicate is used by signed jl?",
+   "options": [
+    "ZF == 1",
+    "CF == 1 only",
+    "SF != OF",
+    "SF == OF"
+   ],
+   "correct": 2,
+   "explanation": "Signed less-than corrects the sign flag for signed overflow.",
+   "source": "Assembly II · Control flow, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-013",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "After an unsigned compare, which flags indicate ja (strictly above)?",
+   "options": [
+    "SF=1 and OF=0",
+    "CF=0 and ZF=0",
+    "CF=1 and ZF=0",
+    "ZF=1"
+   ],
+   "correct": 1,
+   "explanation": "Unsigned above means no borrow and not equal.",
+   "source": "Assembly II · Control flow, source PDF p. 8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-014",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "What is the difference between jg .L and setg %al?",
+   "options": [
+    "jg conditionally transfers control; setg writes 0 or 1 in al.",
+    "setg tests an unrelated condition.",
+    "Both overwrite all of rax.",
+    "Both redirect control."
+   ],
+   "correct": 0,
+   "explanation": "They share the signed-greater predicate but have different effects.",
+   "source": "Assembly II · Control flow, source PDF p. 9-10 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-015",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "Why follow setl %al with movzbl %al,%eax when returning a C int Boolean?",
+   "options": [
+    "setl always writes all 64 bits.",
+    "movzbl sign-extends al.",
+    "movzbl recomputes the comparison.",
+    "setl only updates one byte; movzbl forms a clean 32-bit 0 or 1."
+   ],
+   "correct": 3,
+   "explanation": "The 32-bit write also clears the upper half of rax.",
+   "source": "Assembly II · Control flow, source PDF p. 10-12 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-016",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "An 8-bit source contains 0xFE. movsbl sign-extends it into ebx. Which pattern is stored in ebx?",
+   "options": [
+    "0xFE000000",
+    "0x000000FE",
+    "0xFFFFFFFE",
+    "0xFFFFFFFF"
+   ],
+   "correct": 2,
+   "explanation": "0xFE represents signed −2; sign extension copies the sign bit.",
+   "source": "Assembly II · Control flow, source PDF p. 11 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-017",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "What value is returned by cmpq %rsi,%rdi; setg %al; movzbl %al,%eax when signed rdi=−3 and rsi=−4?",
+   "options": [
+    "−7",
+    "1",
+    "0",
+    "−1"
+   ],
+   "correct": 1,
+   "explanation": "−3>−4, so setg writes one and movzbl clears other bits.",
+   "source": "Assembly II · Control flow, source PDF p. 12 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-018",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "An addq instruction sets ZF, then a leaq executes before je. Which instruction's zero flag does je use?",
+   "options": [
+    "The addq, because lea does not modify flags.",
+    "Neither; je directly checks rax.",
+    "The previous call's return address.",
+    "The leaq, because every instruction sets flags."
+   ],
+   "correct": 0,
+   "explanation": "Identify the most recent relevant flag writer.",
+   "source": "Assembly II · Control flow, source PDF p. 13-14 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-019",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "After orq %rsi,%rax, in which case does je take the branch?",
+   "options": [
+    "Exactly one original operand was zero.",
+    "Both operands were negative.",
+    "The operands had equal nonzero values.",
+    "Both original operands were zero."
+   ],
+   "correct": 3,
+   "explanation": "Bitwise OR is zero only when both operands are zero.",
+   "source": "Assembly II · Control flow, source PDF p. 13 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-020",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "For signed x in rdi, which pair branches to return 2 when x>=3 in if(x<3)return 1; return 2;?",
+   "options": [
+    "cmpq %rdi,$3; jge .Ltwo",
+    "testq %rdi,%rdi; je .Ltwo",
+    "cmpq $3,%rdi; jl .Ltwo",
+    "cmpq $3,%rdi; jge .Ltwo"
+   ],
+   "correct": 3,
+   "explanation": "The second operand minus the first is x−3; equality belongs to the second path.",
+   "source": "Assembly II · Control flow, source PDF p. 15 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-021",
+   "lecture": 11,
+   "section": "Conditional flags and comparisons",
+   "kind": "application",
+   "question": "An absdiff routine returns x−y on fall-through and y−x at .L4. Which pair chooses the correct signed branch?",
+   "options": [
+    "testq %rsi,%rdi; jle .L4",
+    "testq %rsi,%rdi; jg .L4",
+    "cmpq %rsi,%rdi; jle .L4",
+    "cmpq %rsi,%rdi; jg .L4"
+   ],
+   "correct": 2,
+   "explanation": "Compare x−y, branch when x<=y; assume C differences are representable.",
+   "source": "Assembly II · Control flow, source PDF p. 16-17 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-022",
+   "lecture": 11,
+   "section": "Loop control",
+   "kind": "recall",
+   "question": "Which loop form executes its body at least once without an initial guard?",
+   "options": [
+    "while",
+    "do-while",
+    "A guarded-do translation of while",
+    "for with an initially false test"
+   ],
+   "correct": 1,
+   "explanation": "The unguarded bottom test occurs after the first body.",
+   "source": "Assembly II · Control flow, source PDF p. 18-19 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-023",
+   "lecture": 11,
+   "section": "Loop control",
+   "kind": "application",
+   "question": "A do-while popcount loop starts x=6, adds x&1 each pass, shifts x right, and repeats while x!=0. What is its result?",
+   "options": [
+    "2",
+    "6",
+    "3",
+    "1"
+   ],
+   "correct": 0,
+   "explanation": "The extracted bits are 0,1,1.",
+   "source": "Assembly II · Control flow, source PDF p. 20-21 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-024",
+   "lecture": 11,
+   "section": "Loop control",
+   "kind": "application",
+   "question": "In movq %rdi,%rdx; andl $1,%edx; addq %rdx,%rax; shrq %rdi; jne .L2, which instruction determines whether jne repeats?",
+   "options": [
+    "addq %rdx,%rax",
+    "movq %rdi,%rdx",
+    "andl $1,%edx",
+    "shrq %rdi"
+   ],
+   "correct": 3,
+   "explanation": "The one-bit shift updates ZF to reflect remaining bits.",
+   "source": "Assembly II · Control flow, source PDF p. 21 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-025",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "8-bit add: 0x7F + 0x1. Give CF,ZF,SF,OF.",
+   "options": [
+    "0,1,1,1",
+    "0,0,1,0",
+    "0,0,1,1",
+    "1,0,1,1"
+   ],
+   "correct": 2,
+   "explanation": "Low byte is 0x80; unsigned sum=128, signed sum=128. CF=0; ZF=0; SF=1; OF=1.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-026",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "8-bit add: 0xFF + 0x1. Give CF,ZF,SF,OF.",
+   "options": [
+    "0,1,0,0",
+    "1,1,0,0",
+    "1,1,0,1",
+    "1,0,0,0"
+   ],
+   "correct": 1,
+   "explanation": "Low byte is 0x00; unsigned sum=256, signed sum=0. CF=1; ZF=1; SF=0; OF=0.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-027",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "8-bit add: 0x80 + 0x80. Give CF,ZF,SF,OF.",
+   "options": [
+    "1,1,0,1",
+    "1,0,0,1",
+    "0,1,0,1",
+    "1,1,0,0"
+   ],
+   "correct": 0,
+   "explanation": "Low byte is 0x00; unsigned sum=256, signed sum=-256. CF=1; ZF=1; SF=0; OF=1.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-028",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "8-bit add: 0x0 + 0x0. Give CF,ZF,SF,OF.",
+   "options": [
+    "0,0,0,0",
+    "0,1,0,1",
+    "1,1,0,0",
+    "0,1,0,0"
+   ],
+   "correct": 3,
+   "explanation": "Low byte is 0x00; unsigned sum=0, signed sum=0. CF=0; ZF=1; SF=0; OF=0.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-029",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "8-bit add: 0x7E + 0x2. Give CF,ZF,SF,OF.",
+   "options": [
+    "0,1,1,1",
+    "0,0,1,0",
+    "0,0,1,1",
+    "1,0,1,1"
+   ],
+   "correct": 2,
+   "explanation": "Low byte is 0x80; unsigned sum=128, signed sum=128. CF=0; ZF=0; SF=1; OF=1.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-030",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "8-bit add: 0x80 + 0x1. Give CF,ZF,SF,OF.",
+   "options": [
+    "0,0,1,0",
+    "0,1,1,0",
+    "1,0,1,0",
+    "0,0,1,1"
+   ],
+   "correct": 0,
+   "explanation": "Low byte is 0x81; unsigned sum=129, signed sum=-127. CF=0; ZF=0; SF=1; OF=0.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-031",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "8-bit add: 0x81 + 0xFE. Give CF,ZF,SF,OF.",
+   "options": [
+    "0,0,0,1",
+    "1,0,0,1",
+    "1,0,0,0",
+    "1,1,0,1"
+   ],
+   "correct": 1,
+   "explanation": "Low byte is 0x7F; unsigned sum=383, signed sum=-129. CF=1; ZF=0; SF=0; OF=1.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-032",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "8-bit add: 0x55 + 0x22. Give CF,ZF,SF,OF.",
+   "options": [
+    "0,0,0,0",
+    "0,0,0,1",
+    "0,1,0,0",
+    "1,0,0,0"
+   ],
+   "correct": 0,
+   "explanation": "Low byte is 0x77; unsigned sum=119, signed sum=119. CF=0; ZF=0; SF=0; OF=0.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-033",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "8-bit add: 0xFF + 0xFF. Give CF,ZF,SF,OF.",
+   "options": [
+    "0,0,1,0",
+    "1,1,1,0",
+    "1,0,1,1",
+    "1,0,1,0"
+   ],
+   "correct": 3,
+   "explanation": "Low byte is 0xFE; unsigned sum=510, signed sum=-2. CF=1; ZF=0; SF=1; OF=0.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-034",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "8-bit add: 0x40 + 0x40. Give CF,ZF,SF,OF.",
+   "options": [
+    "0,0,1,1",
+    "0,1,1,1",
+    "1,0,1,1",
+    "0,0,1,0"
+   ],
+   "correct": 0,
+   "explanation": "Low byte is 0x80; unsigned sum=128, signed sum=128. CF=0; ZF=0; SF=1; OF=1.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-035",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "8-bit add: 0xF0 + 0x10. Give CF,ZF,SF,OF.",
+   "options": [
+    "0,1,0,0",
+    "1,1,0,0",
+    "1,1,0,1",
+    "1,0,0,0"
+   ],
+   "correct": 1,
+   "explanation": "Low byte is 0x00; unsigned sum=256, signed sum=0. CF=1; ZF=1; SF=0; OF=0.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-036",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "8-bit add: 0x80 + 0x7F. Give CF,ZF,SF,OF.",
+   "options": [
+    "0,1,1,0",
+    "0,0,1,1",
+    "0,0,1,0",
+    "1,0,1,0"
+   ],
+   "correct": 2,
+   "explanation": "Low byte is 0xFF; unsigned sum=255, signed sum=-1. CF=0; ZF=0; SF=1; OF=0.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-037",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "8-bit add: 0x1 + 0xFE. Give CF,ZF,SF,OF.",
+   "options": [
+    "1,0,1,0",
+    "0,1,1,0",
+    "0,0,1,1",
+    "0,0,1,0"
+   ],
+   "correct": 3,
+   "explanation": "Low byte is 0xFF; unsigned sum=255, signed sum=-1. CF=0; ZF=0; SF=1; OF=0.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-038",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "8-bit add: 0xFE + 0x2. Give CF,ZF,SF,OF.",
+   "options": [
+    "1,1,0,0",
+    "1,0,0,0",
+    "0,1,0,0",
+    "1,1,0,1"
+   ],
+   "correct": 0,
+   "explanation": "Low byte is 0x00; unsigned sum=256, signed sum=0. CF=1; ZF=1; SF=0; OF=0.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-039",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "8-bit add: 0x90 + 0x90. Give CF,ZF,SF,OF.",
+   "options": [
+    "0,0,0,1",
+    "1,0,0,1",
+    "1,0,0,0",
+    "1,1,0,1"
+   ],
+   "correct": 1,
+   "explanation": "Low byte is 0x20; unsigned sum=288, signed sum=-224. CF=1; ZF=0; SF=0; OF=1.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-040",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "8-bit add: 0x20 + 0x20. Give CF,ZF,SF,OF.",
+   "options": [
+    "0,0,0,1",
+    "0,0,0,0",
+    "1,0,0,0",
+    "0,1,0,0"
+   ],
+   "correct": 1,
+   "explanation": "Low byte is 0x40; unsigned sum=64, signed sum=64. CF=0; ZF=0; SF=0; OF=0.",
+   "source": "Assembly II · Control flow, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-041",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=1, rsi=-2, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jl and jge",
+    "jl and jae",
+    "jge and jb",
+    "jb and jae"
+   ],
+   "correct": 2,
+   "explanation": "Signed compare 1 vs -2; unsigned compare 1 vs 18446744073709551614. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-042",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=-2, rsi=2, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jge and jb",
+    "jb and jae",
+    "jl and jge",
+    "jl and jae"
+   ],
+   "correct": 3,
+   "explanation": "Signed compare -2 vs 2; unsigned compare 18446744073709551614 vs 2. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-043",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=3, rsi=2, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jge and jae",
+    "jl and jge",
+    "jb and jae",
+    "jl and jb"
+   ],
+   "correct": 0,
+   "explanation": "Signed compare 3 vs 2; unsigned compare 3 vs 2. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-044",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=-4, rsi=-5, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jl and jb",
+    "jb and jae",
+    "jge and jae",
+    "jl and jge"
+   ],
+   "correct": 2,
+   "explanation": "Signed compare -4 vs -5; unsigned compare 18446744073709551612 vs 18446744073709551611. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-045",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=5, rsi=2, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jl and jge",
+    "jl and jb",
+    "jge and jae",
+    "jb and jae"
+   ],
+   "correct": 2,
+   "explanation": "Signed compare 5 vs 2; unsigned compare 5 vs 2. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-046",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=-6, rsi=2, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jge and jb",
+    "jb and jae",
+    "jl and jge",
+    "jl and jae"
+   ],
+   "correct": 3,
+   "explanation": "Signed compare -6 vs 2; unsigned compare 18446744073709551610 vs 2. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-047",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=7, rsi=-8, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jge and jb",
+    "jl and jge",
+    "jb and jae",
+    "jl and jae"
+   ],
+   "correct": 0,
+   "explanation": "Signed compare 7 vs -8; unsigned compare 7 vs 18446744073709551608. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-048",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=-8, rsi=2, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jb and jae",
+    "jl and jae",
+    "jge and jb",
+    "jl and jge"
+   ],
+   "correct": 1,
+   "explanation": "Signed compare -8 vs 2; unsigned compare 18446744073709551608 vs 2. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-049",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=9, rsi=2, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jl and jge",
+    "jl and jb",
+    "jge and jae",
+    "jb and jae"
+   ],
+   "correct": 2,
+   "explanation": "Signed compare 9 vs 2; unsigned compare 9 vs 2. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-050",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=-10, rsi=-11, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jge and jae",
+    "jl and jge",
+    "jb and jae",
+    "jl and jb"
+   ],
+   "correct": 0,
+   "explanation": "Signed compare -10 vs -11; unsigned compare 18446744073709551606 vs 18446744073709551605. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-051",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=11, rsi=2, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jl and jb",
+    "jb and jae",
+    "jl and jge",
+    "jge and jae"
+   ],
+   "correct": 3,
+   "explanation": "Signed compare 11 vs 2; unsigned compare 11 vs 2. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-052",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=-12, rsi=2, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jl and jae",
+    "jge and jb",
+    "jl and jge",
+    "jb and jae"
+   ],
+   "correct": 0,
+   "explanation": "Signed compare -12 vs 2; unsigned compare 18446744073709551604 vs 2. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-053",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=13, rsi=-14, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jl and jae",
+    "jb and jae",
+    "jge and jb",
+    "jl and jge"
+   ],
+   "correct": 2,
+   "explanation": "Signed compare 13 vs -14; unsigned compare 13 vs 18446744073709551602. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-054",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=-14, rsi=2, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jl and jae",
+    "jl and jge",
+    "jb and jae",
+    "jge and jb"
+   ],
+   "correct": 0,
+   "explanation": "Signed compare -14 vs 2; unsigned compare 18446744073709551602 vs 2. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-055",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=15, rsi=2, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jl and jb",
+    "jb and jae",
+    "jl and jge",
+    "jge and jae"
+   ],
+   "correct": 3,
+   "explanation": "Signed compare 15 vs 2; unsigned compare 15 vs 2. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-056",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=-16, rsi=-17, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jge and jae",
+    "jl and jb",
+    "jl and jge",
+    "jb and jae"
+   ],
+   "correct": 0,
+   "explanation": "Signed compare -16 vs -17; unsigned compare 18446744073709551600 vs 18446744073709551599. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-057",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=17, rsi=2, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jl and jb",
+    "jb and jae",
+    "jge and jae",
+    "jl and jge"
+   ],
+   "correct": 2,
+   "explanation": "Signed compare 17 vs 2; unsigned compare 17 vs 2. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-058",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=-18, rsi=2, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jl and jae",
+    "jl and jge",
+    "jb and jae",
+    "jge and jb"
+   ],
+   "correct": 0,
+   "explanation": "Signed compare -18 vs 2; unsigned compare 18446744073709551598 vs 2. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-059",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=19, rsi=-20, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jl and jae",
+    "jb and jae",
+    "jl and jge",
+    "jge and jb"
+   ],
+   "correct": 3,
+   "explanation": "Signed compare 19 vs -20; unsigned compare 19 vs 18446744073709551596. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  },
+  {
+   "id": "U11-060",
+   "lecture": 11,
+   "section": "Flag and branch calculations",
+   "kind": "application",
+   "question": "After cmpq %rsi,%rdi with signed rdi=-20, rsi=2, which two of jl, jge, jb, jae would be taken if tested independently?",
+   "options": [
+    "jl and jge",
+    "jb and jae",
+    "jge and jb",
+    "jl and jae"
+   ],
+   "correct": 3,
+   "explanation": "Signed compare -20 vs 2; unsigned compare 18446744073709551596 vs 2. Each pair is complementary.",
+   "source": "Assembly II · Control flow, source PDF p. 6-8 · CSCI 2122 Exam Workbook pp. 48–50"
+  }
+ ]
+}

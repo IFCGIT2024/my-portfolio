@@ -1,0 +1,709 @@
+{
+ "lecture": 13,
+ "questions": [
+  {
+   "id": "U13-001",
+   "lecture": 13,
+   "section": "Calling conventions and stack frames",
+   "kind": "list",
+   "question": "Which list captures the main tasks coordinated by a calling convention?",
+   "options": [
+    "Arguments, return value, return address, register preservation",
+    "Only recursion and dynamic allocation",
+    "Source indentation, variable names, operating-system version, monitor size",
+    "Compiler warnings, header guards, cache replacement, bit numbering"
+   ],
+   "correct": 0,
+   "explanation": "Separately compiled code must agree on how calls transfer data and control.",
+   "source": "Lecture 12 · Procedures, source PDF p. 1 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-002",
+   "lecture": 13,
+   "section": "Calling conventions and stack frames",
+   "kind": "application",
+   "question": "The printed factorial routine returns n in its base case for n<=1. What does its actual code return for n=0?",
+   "options": [
+    "The previous rax value",
+    "0",
+    "1",
+    "Undefined solely because n is zero"
+   ],
+   "correct": 1,
+   "explanation": "The slide's base case differs from mathematical 0!=1; follow the specified code.",
+   "source": "Lecture 12 · Procedures, source PDF p. 2 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-003",
+   "lecture": 13,
+   "section": "Calling conventions and stack frames",
+   "kind": "application",
+   "question": "What does -8(%rbp) designate in an ordinary frame-pointer-based assembly routine?",
+   "options": [
+    "Eight full stack frames below rbp",
+    "The eighth argument register",
+    "Memory eight bytes below the frame base",
+    "Always the first argument by ABI definition"
+   ],
+   "correct": 2,
+   "explanation": "Negative offsets are byte displacements; follow actual stores to identify values.",
+   "source": "Lecture 12 · Procedures, source PDF p. 2-3 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-004",
+   "lecture": 13,
+   "section": "Calling conventions and stack frames",
+   "kind": "application",
+   "question": "A near call executes with rsp=0x1000 and its following instruction at 0x405. What is pushed and what is new rsp?",
+   "options": [
+    "0x1000 at 0x405",
+    "0x405 at 0x1008",
+    "Callee address at 0x1008",
+    "0x405 at 0xFF8"
+   ],
+   "correct": 3,
+   "explanation": "The 64-bit stack grows downward by eight bytes for the return address.",
+   "source": "Lecture 12 · Procedures, source PDF p. 4 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-005",
+   "lecture": 13,
+   "section": "Calling conventions and stack frames",
+   "kind": "application",
+   "question": "rsp=0xFF8 and memory there contains return address 0x405. What does ret do?",
+   "options": [
+    "rip=0x405; rsp=0x1000",
+    "rip=0x405; rsp=0xFF0",
+    "rax=0x405; rsp=0xFF0",
+    "rip=0xFF8; rsp=0x405"
+   ],
+   "correct": 0,
+   "explanation": "ret pops the saved continuation into rip.",
+   "source": "Lecture 12 · Procedures, source PDF p. 5 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-006",
+   "lecture": 13,
+   "section": "Calling conventions and stack frames",
+   "kind": "recall",
+   "question": "Which item is necessarily supplied by a normal x86-64 near call, whereas other frame components may be optional?",
+   "options": [
+    "All six arguments on the stack",
+    "The saved return address",
+    "An explicitly saved frame pointer",
+    "A fixed 32-byte local-variable area"
+   ],
+   "correct": 1,
+   "explanation": "Leaf and optimized functions may omit a conventional frame.",
+   "source": "Lecture 12 · Procedures, source PDF p. 6-9 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-007",
+   "lecture": 13,
+   "section": "Calling conventions and stack frames",
+   "kind": "list",
+   "question": "What are the first six System V AMD64 integer/pointer argument registers in order?",
+   "options": [
+    "rcx, rdx, r8, r9, rdi, rsi",
+    "rax, rbx, rcx, rdx, rsi, rdi",
+    "rdi, rsi, rdx, rcx, r8, r9",
+    "rsi, rdi, rcx, rdx, r9, r8"
+   ],
+   "correct": 2,
+   "explanation": "This is the Linux x86-64 course calling convention, not the Windows x64 argument convention.",
+   "source": "Lecture 12 · Procedures, source PDF p. 7,10 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-008",
+   "lecture": 13,
+   "section": "Calling conventions and stack frames",
+   "kind": "recall",
+   "question": "Where is a scalar integer/pointer return value normally placed in the course ABI?",
+   "options": [
+    "rsp",
+    "rbp",
+    "rip",
+    "rax"
+   ],
+   "correct": 3,
+   "explanation": "The caller retrieves the returned value from rax.",
+   "source": "Lecture 12 · Procedures, source PDF p. 9-10 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-009",
+   "lecture": 13,
+   "section": "Calling conventions and stack frames",
+   "kind": "list",
+   "question": "Which list contains only caller-saved integer registers under SysV AMD64?",
+   "options": [
+    "rax, rdi, rsi, rdx, rcx, r8, r9, r10, r11",
+    "rbp, rsp, rax, rbx",
+    "r12, r13, rdi, rsi",
+    "rbx, rbp, r12, r13, r14, r15"
+   ],
+   "correct": 0,
+   "explanation": "Caller-saved values need preservation by the caller if live across a call.",
+   "source": "Lecture 12 · Procedures, source PDF p. 10 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-010",
+   "lecture": 13,
+   "section": "Calling conventions and stack frames",
+   "kind": "list",
+   "question": "Which six integer registers are conventionally callee-saved, aside from balancing rsp?",
+   "options": [
+    "r8, r9, r10, r11, rax, rdi",
+    "rax, rdi, rsi, rdx, rcx, r8",
+    "rbx, rbp, r12, r13, r14, r15",
+    "rdi, rsi, r12, r13, r14, r15"
+   ],
+   "correct": 2,
+   "explanation": "A callee that changes these registers must restore the incoming values.",
+   "source": "Lecture 12 · Procedures, source PDF p. 11 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-011",
+   "lecture": 13,
+   "section": "Calling conventions and stack frames",
+   "kind": "application",
+   "question": "A caller needs r10 and r12 after foo returns. Who protects them?",
+   "options": [
+    "Neither has preservation obligations.",
+    "Caller protects r10; foo restores r12 if it changes it.",
+    "foo must preserve both.",
+    "Caller must preserve both because all registers are caller-saved."
+   ],
+   "correct": 1,
+   "explanation": "r10 is caller-saved; r12 is callee-saved.",
+   "source": "Lecture 12 · Procedures, source PDF p. 12 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-012",
+   "lecture": 13,
+   "section": "Calling conventions and stack frames",
+   "kind": "application",
+   "question": "A routine uses pushq %rbp; movq %rsp,%rbp; subq $16,%rsp. What is this sequence doing?",
+   "options": [
+    "Saving old frame pointer, establishing a new frame base, reserving local stack bytes",
+    "Pushing three arguments into rax",
+    "Changing the caller's integer return value",
+    "Returning to caller and freeing all memory"
+   ],
+   "correct": 0,
+   "explanation": "The prologue saves rbp, then allocates frame space below it.",
+   "source": "Lecture 12 · Procedures, source PDF p. 8,11 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-013",
+   "lecture": 13,
+   "section": "Calling conventions and stack frames",
+   "kind": "application",
+   "question": "In a standard frame-pointer prologue, what does leave do before ret?",
+   "options": [
+    "Pop the return address into rax.",
+    "Free all heap allocations.",
+    "Set rbp to rip and allocate more locals.",
+    "Set rsp to rbp, then pop the saved rbp."
+   ],
+   "correct": 3,
+   "explanation": "leave undoes the frame-pointer setup; ret consumes the separate return address.",
+   "source": "Lecture 12 · Procedures, source PDF p. 8,11 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-014",
+   "lecture": 13,
+   "section": "Recursion and activation records",
+   "kind": "application",
+   "question": "What recurrence describes recursive population count for unsigned x?",
+   "options": [
+    "f(0)=0; f(x)=f(x<<1)",
+    "f(0)=1; f(x)=x+f(x−1)",
+    "f(0)=0; f(x)=(x&1)+f(x>>1) for x>0",
+    "f(0)=0; f(x)=x&f(x>>1)"
+   ],
+   "correct": 2,
+   "explanation": "Every nonbase call contributes its least significant bit.",
+   "source": "Lecture 12 · Procedures, source PDF p. 13-14 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-015",
+   "lecture": 13,
+   "section": "Recursion and activation records",
+   "kind": "application",
+   "question": "A recursive pcount routine tests x and returns immediately if zero, before pushing rbx. Why must that path also skip popq %rbx?",
+   "options": [
+    "popq would automatically recreate the missing push.",
+    "The base case requires rbx to be zero.",
+    "No rbx was saved on that path, so popping would consume unrelated stack data.",
+    "ret does not depend on rsp."
+   ],
+   "correct": 2,
+   "explanation": "Each path must balance its own pushes and pops.",
+   "source": "Lecture 12 · Procedures, source PDF p. 14-15 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-016",
+   "lecture": 13,
+   "section": "Recursion and activation records",
+   "kind": "application",
+   "question": "Why store a parent invocation's low bit in callee-saved rbx and push its old value?",
+   "options": [
+    "The low bit must survive the child call, and this invocation must preserve its own caller's rbx.",
+    "push makes rbx caller-saved.",
+    "Recursion requires every argument in rbx.",
+    "rbx is the only register that can hold a bit."
+   ],
+   "correct": 0,
+   "explanation": "Every invocation obeys the same calling convention.",
+   "source": "Lecture 12 · Procedures, source PDF p. 15-17 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-017",
+   "lecture": 13,
+   "section": "Recursion and activation records",
+   "kind": "application",
+   "question": "Before recursive pcount calls itself with original x=5, it saves x&1 in rbx and shifts rdi. What are rbx,rdi?",
+   "options": [
+    "5,1",
+    "1,5",
+    "0,2",
+    "1,2"
+   ],
+   "correct": 3,
+   "explanation": "5 is binary 101; low bit 1, shifted argument 2.",
+   "source": "Lecture 12 · Procedures, source PDF p. 16-19 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-018",
+   "lecture": 13,
+   "section": "Recursion and activation records",
+   "kind": "application",
+   "question": "For parent x=5, the recursive call on x>>1 returns 1 in rax. Parent rbx=1. What does addq %rbx,%rax produce?",
+   "options": [
+    "5",
+    "1",
+    "2",
+    "3"
+   ],
+   "correct": 2,
+   "explanation": "Combine child count and parent's low bit.",
+   "source": "Lecture 12 · Procedures, source PDF p. 18-19 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-019",
+   "lecture": 13,
+   "section": "Recursion and activation records",
+   "kind": "recall",
+   "question": "What is restored by popq %rbx versus ret in the recursive epilogue?",
+   "options": [
+    "Both restore the same register.",
+    "Both copy the result into rdi.",
+    "pop restores caller's rbx; ret restores control to the saved return address.",
+    "pop changes rip; ret changes rbx."
+   ],
+   "correct": 2,
+   "explanation": "The saved register and continuation occupy separate stack slots.",
+   "source": "Lecture 12 · Procedures, source PDF p. 20-21 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-020",
+   "lecture": 13,
+   "section": "Recursion and activation records",
+   "kind": "recall",
+   "question": "Why do ordinary call and ret support recursion without special recursion instructions?",
+   "options": [
+    "Recursion uses one permanent shared return address.",
+    "Each active invocation has its own continuation and saved state, returned in LIFO order.",
+    "The processor detects recursive source functions and clones code.",
+    "All recursive values must be global."
+   ],
+   "correct": 1,
+   "explanation": "Nested activations use the same ordinary calling convention.",
+   "source": "Lecture 12 · Procedures, source PDF p. 21-22 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-021",
+   "lecture": 13,
+   "section": "Recursion and activation records",
+   "kind": "recall",
+   "question": "Which situation can require frame storage beyond a return address?",
+   "options": [
+    "Address-taken locals, arrays, spills or saved registers",
+    "Every function must use rbp as a frame pointer",
+    "Every local always requires exactly one byte",
+    "Only functions returning void"
+   ],
+   "correct": 0,
+   "explanation": "Stack frame layout depends on actual code and optimization.",
+   "source": "Lecture 12 · Procedures, source PDF p. 22 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-022",
+   "lecture": 13,
+   "section": "Recursion and activation records",
+   "kind": "application",
+   "question": "Count one activation per named call, including main. main calls randSum three times; each randSum calls rand once; main calls printf once afterward. What are total activations and peak simultaneous depth?",
+   "options": [
+    "8 total, 8 deep",
+    "7 total, 2 deep",
+    "4 total, 4 deep",
+    "8 total, 3 deep"
+   ],
+   "correct": 3,
+   "explanation": "1 main+3 randSum+3 rand+1 printf=8; deepest chain is main→randSum→rand.",
+   "source": "Lecture 12 · Procedures, source PDF p. 23 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-023",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Recursive pcount uses f(0)=0 and f(x)=(x&1)+f(x>>1). For x=2, what are result and maximum active f calls (including the base call)?",
+   "options": [
+    "2, 3",
+    "2, 4",
+    "1, 3",
+    "1, 2"
+   ],
+   "correct": 2,
+   "explanation": "Binary 10 has 1 ones. There are 2 nonzero invocations followed by one zero base invocation.",
+   "source": "Lecture 12 · Procedures, source PDF p. 13-21 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-024",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Recursive pcount uses f(0)=0 and f(x)=(x&1)+f(x>>1). For x=3, what are result and maximum active f calls (including the base call)?",
+   "options": [
+    "2, 2",
+    "2, 3",
+    "2, 4",
+    "3, 3"
+   ],
+   "correct": 1,
+   "explanation": "Binary 11 has 2 ones. There are 2 nonzero invocations followed by one zero base invocation.",
+   "source": "Lecture 12 · Procedures, source PDF p. 13-21 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-025",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Recursive pcount uses f(0)=0 and f(x)=(x&1)+f(x>>1). For x=4, what are result and maximum active f calls (including the base call)?",
+   "options": [
+    "1, 4",
+    "2, 4",
+    "1, 3",
+    "3, 5"
+   ],
+   "correct": 0,
+   "explanation": "Binary 100 has 1 ones. There are 3 nonzero invocations followed by one zero base invocation.",
+   "source": "Lecture 12 · Procedures, source PDF p. 13-21 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-026",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Recursive pcount uses f(0)=0 and f(x)=(x&1)+f(x>>1). For x=5, what are result and maximum active f calls (including the base call)?",
+   "options": [
+    "3, 4",
+    "3, 5",
+    "2, 3",
+    "2, 4"
+   ],
+   "correct": 3,
+   "explanation": "Binary 101 has 2 ones. There are 3 nonzero invocations followed by one zero base invocation.",
+   "source": "Lecture 12 · Procedures, source PDF p. 13-21 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-027",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Recursive pcount uses f(0)=0 and f(x)=(x&1)+f(x>>1). For x=6, what are result and maximum active f calls (including the base call)?",
+   "options": [
+    "3, 4",
+    "3, 5",
+    "2, 4",
+    "2, 3"
+   ],
+   "correct": 2,
+   "explanation": "Binary 110 has 2 ones. There are 3 nonzero invocations followed by one zero base invocation.",
+   "source": "Lecture 12 · Procedures, source PDF p. 13-21 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-028",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Recursive pcount uses f(0)=0 and f(x)=(x&1)+f(x>>1). For x=7, what are result and maximum active f calls (including the base call)?",
+   "options": [
+    "3, 3",
+    "3, 5",
+    "3, 4",
+    "4, 4"
+   ],
+   "correct": 2,
+   "explanation": "Binary 111 has 3 ones. There are 3 nonzero invocations followed by one zero base invocation.",
+   "source": "Lecture 12 · Procedures, source PDF p. 13-21 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-029",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Recursive pcount uses f(0)=0 and f(x)=(x&1)+f(x>>1). For x=8, what are result and maximum active f calls (including the base call)?",
+   "options": [
+    "1, 5",
+    "1, 4",
+    "2, 5",
+    "4, 6"
+   ],
+   "correct": 0,
+   "explanation": "Binary 1000 has 1 ones. There are 4 nonzero invocations followed by one zero base invocation.",
+   "source": "Lecture 12 · Procedures, source PDF p. 13-21 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-030",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Recursive pcount uses f(0)=0 and f(x)=(x&1)+f(x>>1). For x=9, what are result and maximum active f calls (including the base call)?",
+   "options": [
+    "3, 5",
+    "4, 6",
+    "2, 5",
+    "2, 4"
+   ],
+   "correct": 2,
+   "explanation": "Binary 1001 has 2 ones. There are 4 nonzero invocations followed by one zero base invocation.",
+   "source": "Lecture 12 · Procedures, source PDF p. 13-21 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-031",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Recursive pcount uses f(0)=0 and f(x)=(x&1)+f(x>>1). For x=10, what are result and maximum active f calls (including the base call)?",
+   "options": [
+    "2, 4",
+    "3, 5",
+    "4, 6",
+    "2, 5"
+   ],
+   "correct": 3,
+   "explanation": "Binary 1010 has 2 ones. There are 4 nonzero invocations followed by one zero base invocation.",
+   "source": "Lecture 12 · Procedures, source PDF p. 13-21 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-032",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Recursive pcount uses f(0)=0 and f(x)=(x&1)+f(x>>1). For x=11, what are result and maximum active f calls (including the base call)?",
+   "options": [
+    "3, 5",
+    "4, 5",
+    "3, 4",
+    "4, 6"
+   ],
+   "correct": 0,
+   "explanation": "Binary 1011 has 3 ones. There are 4 nonzero invocations followed by one zero base invocation.",
+   "source": "Lecture 12 · Procedures, source PDF p. 13-21 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-033",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Recursive pcount uses f(0)=0 and f(x)=(x&1)+f(x>>1). For x=12, what are result and maximum active f calls (including the base call)?",
+   "options": [
+    "2, 4",
+    "2, 5",
+    "4, 6",
+    "3, 5"
+   ],
+   "correct": 1,
+   "explanation": "Binary 1100 has 2 ones. There are 4 nonzero invocations followed by one zero base invocation.",
+   "source": "Lecture 12 · Procedures, source PDF p. 13-21 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-034",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Recursive pcount uses f(0)=0 and f(x)=(x&1)+f(x>>1). For x=13, what are result and maximum active f calls (including the base call)?",
+   "options": [
+    "4, 5",
+    "4, 6",
+    "3, 5",
+    "3, 4"
+   ],
+   "correct": 2,
+   "explanation": "Binary 1101 has 3 ones. There are 4 nonzero invocations followed by one zero base invocation.",
+   "source": "Lecture 12 · Procedures, source PDF p. 13-21 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-035",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Count one frame per named invocation. main calls f 1 times sequentially, each f calls g once, then main calls printf once. What are total frames and peak depth?",
+   "options": [
+    "4, 4",
+    "3, 2",
+    "3, 3",
+    "4, 3"
+   ],
+   "correct": 3,
+   "explanation": "1 main + 1 f + 1 g + 1 printf = 4; deepest main→f→g.",
+   "source": "Lecture 12 · Procedures, source PDF p. 23 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-036",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Count one frame per named invocation. main calls f 2 times sequentially, each f calls g once, then main calls printf once. What are total frames and peak depth?",
+   "options": [
+    "6, 3",
+    "6, 6",
+    "5, 3",
+    "4, 2"
+   ],
+   "correct": 0,
+   "explanation": "1 main + 2 f + 2 g + 1 printf = 6; deepest main→f→g.",
+   "source": "Lecture 12 · Procedures, source PDF p. 23 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-037",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Count one frame per named invocation. main calls f 3 times sequentially, each f calls g once, then main calls printf once. What are total frames and peak depth?",
+   "options": [
+    "7, 3",
+    "8, 3",
+    "5, 2",
+    "8, 8"
+   ],
+   "correct": 1,
+   "explanation": "1 main + 3 f + 3 g + 1 printf = 8; deepest main→f→g.",
+   "source": "Lecture 12 · Procedures, source PDF p. 23 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-038",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Count one frame per named invocation. main calls f 4 times sequentially, each f calls g once, then main calls printf once. What are total frames and peak depth?",
+   "options": [
+    "10, 10",
+    "6, 2",
+    "10, 3",
+    "9, 3"
+   ],
+   "correct": 2,
+   "explanation": "1 main + 4 f + 4 g + 1 printf = 10; deepest main→f→g.",
+   "source": "Lecture 12 · Procedures, source PDF p. 23 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-039",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Count one frame per named invocation. main calls f 5 times sequentially, each f calls g once, then main calls printf once. What are total frames and peak depth?",
+   "options": [
+    "12, 12",
+    "7, 2",
+    "11, 3",
+    "12, 3"
+   ],
+   "correct": 3,
+   "explanation": "1 main + 5 f + 5 g + 1 printf = 12; deepest main→f→g.",
+   "source": "Lecture 12 · Procedures, source PDF p. 23 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-040",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Count one frame per named invocation. main calls f 6 times sequentially, each f calls g once, then main calls printf once. What are total frames and peak depth?",
+   "options": [
+    "13, 3",
+    "8, 2",
+    "14, 14",
+    "14, 3"
+   ],
+   "correct": 3,
+   "explanation": "1 main + 6 f + 6 g + 1 printf = 14; deepest main→f→g.",
+   "source": "Lecture 12 · Procedures, source PDF p. 23 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-041",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Count one frame per named invocation. main calls f 7 times sequentially, each f calls g once, then main calls printf once. What are total frames and peak depth?",
+   "options": [
+    "16, 3",
+    "16, 16",
+    "9, 2",
+    "15, 3"
+   ],
+   "correct": 0,
+   "explanation": "1 main + 7 f + 7 g + 1 printf = 16; deepest main→f→g.",
+   "source": "Lecture 12 · Procedures, source PDF p. 23 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-042",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Count one frame per named invocation. main calls f 8 times sequentially, each f calls g once, then main calls printf once. What are total frames and peak depth?",
+   "options": [
+    "10, 2",
+    "18, 3",
+    "17, 3",
+    "18, 18"
+   ],
+   "correct": 1,
+   "explanation": "1 main + 8 f + 8 g + 1 printf = 18; deepest main→f→g.",
+   "source": "Lecture 12 · Procedures, source PDF p. 23 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-043",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Count one frame per named invocation. main calls f 9 times sequentially, each f calls g once, then main calls printf once. What are total frames and peak depth?",
+   "options": [
+    "20, 20",
+    "19, 3",
+    "20, 3",
+    "11, 2"
+   ],
+   "correct": 2,
+   "explanation": "1 main + 9 f + 9 g + 1 printf = 20; deepest main→f→g.",
+   "source": "Lecture 12 · Procedures, source PDF p. 23 · CSCI 2122 Exam Workbook pp. 53–55"
+  },
+  {
+   "id": "U13-044",
+   "lecture": 13,
+   "section": "Stack and recursive-call tracing",
+   "kind": "application",
+   "question": "Count one frame per named invocation. main calls f 10 times sequentially, each f calls g once, then main calls printf once. What are total frames and peak depth?",
+   "options": [
+    "21, 3",
+    "12, 2",
+    "22, 22",
+    "22, 3"
+   ],
+   "correct": 3,
+   "explanation": "1 main + 10 f + 10 g + 1 printf = 22; deepest main→f→g.",
+   "source": "Lecture 12 · Procedures, source PDF p. 23 · CSCI 2122 Exam Workbook pp. 53–55"
+  }
+ ]
+}

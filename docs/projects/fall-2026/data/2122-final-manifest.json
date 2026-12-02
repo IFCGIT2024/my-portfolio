@@ -1,8 +1,8 @@
 {
   "code": "CSCI 2122",
   "title": "Systems Programming · Final exam review",
-  "expectedCount": 913,
-  "totalPages": 335,
+  "expectedCount": 952,
+  "totalPages": 364,
   "lectures": [
     {
       "lecture": 1,
@@ -785,14 +785,68 @@
         }
       ],
       "sourceFile": "Lecture16_CacheII.pdf"
+    },
+    {
+      "lecture": 20,
+      "title": "OS · Interrupts and context switches",
+      "pages": 29,
+      "count": 39,
+      "kinds": {
+        "recall": 11,
+        "list": 9,
+        "application": 19
+      },
+      "uncovered": [],
+      "topics": [
+        "Control flow",
+        "Kernel and processes",
+        "Exceptions and dispatch",
+        "Timers and scheduling",
+        "Traps and system calls",
+        "Saving and restoring contexts"
+      ],
+      "walkthroughs": [
+        {
+          "id": "interrupt-flow",
+          "title": "Spot an event in an instruction trace",
+          "source": "Interrutps.pdf · PDF pages 1–5, 12"
+        },
+        {
+          "id": "process-privilege",
+          "title": "Decide which work needs the kernel",
+          "source": "Interrutps.pdf · PDF pages 6–11"
+        },
+        {
+          "id": "interrupt-dispatch",
+          "title": "Find the handler for a device interrupt",
+          "source": "Interrutps.pdf · PDF pages 12–16"
+        },
+        {
+          "id": "timer-trap",
+          "title": "Tell a timer interrupt from a system call",
+          "source": "Interrutps.pdf · PDF pages 16–20"
+        },
+        {
+          "id": "context-entry",
+          "title": "Follow the stacks into the kernel",
+          "source": "Interrutps.pdf · PDF pages 21–26"
+        },
+        {
+          "id": "context-return",
+          "title": "Restore a process and predict its next instruction",
+          "source": "Interrutps.pdf · PDF pages 23–29"
+        }
+      ],
+      "sourceFile": "Interrutps.pdf",
+      "sourceUrl": "resources/2122/interrupts.pdf"
     }
   ],
   "notes": [
-    "Source material includes the 19 original lecture PDFs and handouts (335 pages), the CSCI 2122 Exam Workbook (slide review on pp. 19–72), the CSCI 2122 Slide Audit, and the Systems Lab walkthroughs.",
+    "The original 19 lecture PDFs and handouts span 335 pages. The CSCI 2122 Exam Workbook reviews them on pp. 19–72. The separate 29-page Interrupts lecture has its own quiz and Systems Lab chapter.",
     "The table lists physical PDF pages outside the question references, including title pages and the blank cache exercise page. Each reference points to the underlying concept. Worked variants can change the numbers, program or record format.",
     "Course model: C99 ordinary C; GNU extended asm; Timberlea Linux x86-64 System V AMD64 ABI, AT&T source–destination order, 8-bit bytes, 4-byte int, 8-byte long and pointer unless a question states otherwise. Signed narrowing, plain char signedness and ABI layout are implementation-dependent. Windows calling conventions differ.",
     "Earlier slide-audit distinctions are incorporated: pointer arithmetic and lifetime, signed versus unsigned widths, shift counts, mask precedence/write-back, function prototypes, Makefile rules, x86 instruction length, LEA versus MOV, register writes, branch/loop order, factorial at zero, array bounds, inline-asm constraints, cache geometry, and CPI versus AMAT units.",
-    "The bank includes authored conceptual and scenario questions plus computed numerical variants. Some variants intentionally repeat a skill with changed values. The 19 sections link to the original walkthrough lessons rather than duplicating their contents. No official exam key or weighting was supplied."
+    "The bank includes authored conceptual and scenario questions plus computed numerical variants. Some variants intentionally repeat a skill with changed values. No official exam key or weighting was supplied."
   ],
   "foundations": [
     {

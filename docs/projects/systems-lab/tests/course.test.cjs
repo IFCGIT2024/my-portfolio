@@ -24,12 +24,31 @@ test('every lesson has a unique route, a worked trace and a changed example', ()
 });
 
 test('each master skill has recall criteria and a route back to a lesson', () => {
-  assert.equal(course.skills.length, 38);
-  assert.equal(new Set(course.skills.map(s => s.title)).size, 38);
+  assert.equal(course.skills.length, 42);
+  assert.equal(new Set(course.skills.map(s => s.title)).size, course.skills.length);
   for (const skill of course.skills) {
     assert.ok(skill.prompt && skill.model && skill.lessons.length);
     for (const id of skill.lessons) assert.ok(ids.has(id), id);
   }
+});
+
+test('interrupt lessons extend the course and keep saved workbook checklist indices intact', () => {
+  assert.equal(course.lessons[58].id, 'writes');
+  assert.deepEqual([...course.skills[37].lessons], ['writes']);
+  const chapter = course.chapters.indexOf('Interrupts and context switches');
+  const lessons = course.lessons.filter(lesson => lesson.chapter === chapter);
+  assert.equal(lessons.length, 6);
+  assert.equal(course.lectureResources[chapter].unit, 20);
+  const recallLessons = new Set(course.skills.slice(38).flatMap(skill => [...skill.lessons]));
+  for (const lesson of lessons) {
+    assert.ok(recallLessons.has(lesson.id));
+    assert.ok(Number.isInteger(lesson.sourcePage) && lesson.sourcePage >= 1 && lesson.sourcePage <= 29);
+  }
+  const trace = lessons.at(-1).trace;
+  assert.equal(trace[0].active, 'Process stack');
+  assert.ok(trace.some(frame => frame.active === 'Kernel stack'));
+  assert.equal(trace.at(-1).active, 'Process stack');
+  for (const frame of trace) assert.ok(frame.event && frame.process && frame.kernel);
 });
 
 test('every workbook exam item has an answer, explanation and remedial lesson', () => {

@@ -8,8 +8,15 @@ const systemsCourse = {
     "Modules and Makefiles",
     "Assembly recall",
     "Arrays and struct layout",
-    "Cache and performance"
+    "Cache and performance",
+    "Interrupts and context switches"
   ],
+  "lectureResources": {
+    "9": {
+      "unit": 20,
+      "pdf": "resources/2122/interrupts.pdf"
+    }
+  },
   "lessons": [
     {
       "id": "objects",
@@ -1318,6 +1325,182 @@ const systemsCourse = {
       ],
       "answer": 0,
       "reason": "No-write-allocate determines the miss path. A later read of that block can still miss."
+    },
+    {
+      "id": "interrupt-flow",
+      "chapter": 9,
+      "title": "Spot an event in an instruction trace",
+      "source": "Interrutps.pdf · PDF pages 1–5, 12",
+      "intro": "Follow the instructions one CPU core executes. A branch or call can take the program to an address it chose. An event such as a disk finishing a read can send that same core into the kernel, the part of the operating system that manages the hardware.",
+      "example": "P checks its loop condition\nP branches to the loop body\nA disk finishes a read\nThe CPU enters the disk interrupt handler",
+      "steps": [
+        "The loop branch depends on a value computed by program P. You can trace that change of address from the program alone.",
+        "The disk can finish while P is computing. The kernel’s handler gets control even though P never called it. This is an example of exceptional control flow.",
+        "The term also covers events caused by an instruction. For example, dividing by zero can transfer control to an exception handler when that instruction executes."
+      ],
+      "question": "Suppose the disk stays idle and the loop executes an integer division by zero on the lecture’s x86 model. What triggers the transfer to the kernel?",
+      "options": [
+        "The loop branch reaching its target",
+        "The divide instruction encountering a zero divisor",
+        "A notification from the disk"
+      ],
+      "answer": 1,
+      "reason": "The divide exception is synchronous. The CPU encounters the problem as it tries to execute that particular instruction.",
+      "sourcePage": 1
+    },
+    {
+      "id": "process-privilege",
+      "chapter": 9,
+      "title": "Decide which work needs the kernel",
+      "source": "Interrutps.pdf · PDF pages 6–11",
+      "intro": "A process is a running instance of a program. At boot the kernel initializes the system and starts a process. User code runs with restricted privileges, while the kernel can manage devices, protected memory and other processes.",
+      "example": "P doubles a value in its own array\nP requests data from a disk file\nThe kernel arranges the device I/O",
+      "steps": [
+        "P can load and store values in its own writable memory in user mode. Its program counter and registers track that work on the CPU.",
+        "In the lecture’s model, the disk sits behind the I/O bridge. Device control is privileged, so P asks the kernel to arrange the read.",
+        "The request gives the kernel control at a defined entry point. The kernel can check the request before acting on shared hardware."
+      ],
+      "question": "The file data is now in P’s own readable buffer. Which step can P carry out in user mode?",
+      "options": [
+        "Change the interrupt table",
+        "Reconfigure the disk controller",
+        "Read a byte from its buffer"
+      ],
+      "answer": 2,
+      "reason": "The buffer belongs to P and permits reading. Managing the interrupt table or the disk controller requires kernel privileges in this model.",
+      "sourcePage": 6
+    },
+    {
+      "id": "interrupt-dispatch",
+      "chapter": 9,
+      "title": "Find the handler for a device interrupt",
+      "source": "Interrutps.pdf · PDF pages 12–16",
+      "intro": "An interrupt controller reports a device event to the CPU. A vector is a number the CPU uses to find the corresponding handler in the kernel’s interrupt table.",
+      "example": "Example table\nvector 4  → timer handler\nvector 11 → keyboard handler\nA key arrives between P’s instructions A and B.",
+      "steps": [
+        "The keyboard signals the controller, which reports vector 11 to the CPU in this example.",
+        "With P interrupted, the CPU preserves its return state and enters kernel mode. Entry 11 identifies the keyboard handler.",
+        "If the kernel resumes P after servicing this external interrupt, B is its next instruction. A completed A need not run again. A different event, such as a recoverable fault during an instruction, may instead require retrying that instruction."
+      ],
+      "question": "The controller reports vector 4 while P runs. Which handler gets control first in this table?",
+      "options": [
+        "The timer handler",
+        "The keyboard handler",
+        "Whichever handler interrupted P most recently"
+      ],
+      "answer": 0,
+      "reason": "The reported vector selects entry 4, which names the timer handler. P’s program counter identifies its place in P, while the table entry identifies kernel code.",
+      "sourcePage": 12
+    },
+    {
+      "id": "timer-trap",
+      "chapter": 9,
+      "title": "Tell a timer interrupt from a system call",
+      "source": "Interrutps.pdf · PDF pages 16–20",
+      "intro": "A hardware timer lets the kernel regain the CPU even if a program never yields. A program can also enter the kernel deliberately by requesting a service through a system call.",
+      "example": "P runs an arithmetic loop. A timer ticks every 10 ms in this example.\nLater P asks the kernel to write some bytes.\nThe slide’s Linux x86-64 system-call table assigns write the service number 1.",
+      "steps": [
+        "A tick comes from outside P’s instruction stream. The timer gives the kernel a chance to schedule another process or resume P.",
+        "The write request happens because P reaches the system-call instruction. The kernel uses a system-call number to select the requested service.",
+        "The lecture also illustrates a software trap using interrupt vector 42. That number selects a handler in the interrupt table. The service number selects an operation in the system-call interface."
+      ],
+      "question": "P enters a tight loop that makes no requests. What can still give the kernel an opportunity to schedule another process?",
+      "options": [
+        "The loop automatically requests write after 10 ms",
+        "A tick from the programmed hardware timer",
+        "The loop counter becoming an interrupt vector"
+      ],
+      "answer": 1,
+      "reason": "The timer keeps time independently of P. Its interrupt allows the kernel to make a scheduling decision while P is still runnable.",
+      "sourcePage": 16
+    },
+    {
+      "id": "context-entry",
+      "chapter": 9,
+      "title": "Follow the stacks into the kernel",
+      "source": "Interrutps.pdf · PDF pages 21–26",
+      "intro": "A context holds the values needed to continue a computation, including its registers and resume location. The lecture traces a teaching model with a process stack and a kernel stack. Follow what each stack must preserve as control enters the kernel.",
+      "example": "P has R = 7 and will continue at P.next.\nThe kernel stack holds the kernel’s saved working registers.\nA device interrupts P.",
+      "steps": [
+        "In the slide model, the return state, including the instruction pointer and flags, and P’s working registers are saved on P’s stack.",
+        "The entry code keeps a pointer to that saved process frame before selecting the kernel stack. A pointer locates the saved values without copying the whole stack.",
+        "With the kernel stack active, the entry code restores the kernel’s registers and continues in the kernel. The kernel retains the pointer to P’s frame for resumption."
+      ],
+      "question": "Suppose P held R = 13 at entry and the kernel later uses R = 90. Where does the lecture’s switch routine find P’s original 13?",
+      "options": [
+        "In the interrupt-vector table",
+        "In the live register that now holds 90",
+        "In P’s saved frame, located by its saved stack pointer"
+      ],
+      "answer": 2,
+      "reason": "P’s register value was saved before the working context changed. The pointer to that frame lets the return path recover 13.",
+      "sourcePage": 21
+    },
+    {
+      "id": "context-return",
+      "chapter": 9,
+      "title": "Restore a process and predict its next instruction",
+      "source": "Interrutps.pdf · PDF pages 23–29",
+      "intro": "On the way back, the lecture’s switch routine saves the kernel’s working state, selects the chosen process stack and restores that process. Trace a round trip in which the kernel selects P again.",
+      "example": "P was interrupted after instruction A and before B. Its saved R is 7.\nThe kernel is using R = 90 when it decides to resume P.\nP’s next instruction, B, adds 1 to R.",
+      "steps": [
+        "The kernel saves its own state on the kernel stack and records the kernel stack pointer so it can resume later.",
+        "The switch routine selects P’s saved stack pointer and restores P’s registers. The return from interrupt uses the saved flags and instruction pointer to resume P in user mode.",
+        "P reaches B with R = 7. Executing B changes R to 8. If the scheduler selected Q instead, the restore would use Q’s frame and resume location."
+      ],
+      "question": "Change the saved R in P’s frame to 12. The kernel still has R = 90 before the switch. What value does P hold just after B executes?",
+      "options": [
+        "13",
+        "12",
+        "91"
+      ],
+      "answer": 0,
+      "reason": "Restoring P gives it 12. Its next instruction B then adds 1. The kernel’s 90 belongs to its own saved context.",
+      "trace": [
+        {
+          "event": "P runs A to completion. The next instruction is B.",
+          "active": "Process stack",
+          "process": "R = 7 is live in the CPU.",
+          "kernel": "Saved kernel registers are on the kernel stack."
+        },
+        {
+          "event": "An interrupt arrives. Entry saves P’s return state and working registers in the slide model.",
+          "active": "Process stack",
+          "process": "The frame holds R = 7, flags and resume location B.",
+          "kernel": "The saved kernel frame is still waiting."
+        },
+        {
+          "event": "Entry records P’s stack pointer and selects the kernel stack.",
+          "active": "Kernel stack",
+          "process": "The saved pointer locates P’s frame.",
+          "kernel": "The stack pointer now addresses the saved kernel frame."
+        },
+        {
+          "event": "The kernel’s working registers are restored. The handler does its work and uses R = 90.",
+          "active": "Kernel stack",
+          "process": "P’s saved R = 7 and resume location B are still in its frame.",
+          "kernel": "The kernel’s current R = 90 is live in the CPU."
+        },
+        {
+          "event": "The kernel chooses P. The switch routine saves kernel state, records its stack pointer and selects P’s frame.",
+          "active": "Process stack",
+          "process": "P’s stack pointer addresses its frame.",
+          "kernel": "The new kernel frame holds R = 90."
+        },
+        {
+          "event": "The routine restores P’s registers and returns from interrupt. P is about to execute B.",
+          "active": "Process stack",
+          "process": "R = 7 is live again. P resumes at B in user mode.",
+          "kernel": "The saved kernel pointer locates the frame holding R = 90."
+        },
+        {
+          "event": "B adds 1 to R.",
+          "active": "Process stack",
+          "process": "P now has R = 8.",
+          "kernel": "The kernel’s saved R is still 90."
+        }
+      ],
+      "sourcePage": 23
     }
   ],
   "skills": [
@@ -1679,6 +1862,44 @@ const systemsCourse = {
       ],
       "prompt": "Trace a store to an absent byte under write-back/write-allocate, then repeat under write-through/no-write-allocate. What happens on later eviction?",
       "model": "The first pair fills a line and writes to it, marking it dirty. Evicting that dirty line propagates its contents. The second pair sends the missed write to the lower level without installing a line, leaving nothing from that miss to evict here."
+    },
+    {
+      "group": "Interrupts and context switches",
+      "title": "Explain why a device event can change the instruction trace.",
+      "lessons": [
+        "interrupt-flow",
+        "process-privilege"
+      ],
+      "prompt": "P is adding array elements when a disk read completes. Which changes of control can P’s loop explain on its own? Why does device service involve the kernel?",
+      "model": "The loop’s branch follows from its condition. The disk completion has independent timing. The device can trigger an interrupt and a kernel handler can service the privileged hardware before P resumes."
+    },
+    {
+      "group": "Interrupts and context switches",
+      "title": "Use an interrupt vector to identify the handler and predict resumption.",
+      "lessons": [
+        "interrupt-dispatch"
+      ],
+      "prompt": "In a sample table, entry 2 is for a timer and entry 9 for the disk. Vector 9 arrives after P finishes A, before B. Name the handler and the instruction P executes if it resumes immediately.",
+      "model": "The CPU selects entry 9 and enters the disk handler. P’s saved return state points to B. On return to that context, P executes B."
+    },
+    {
+      "group": "Interrupts and context switches",
+      "title": "Distinguish a scheduling opportunity from a requested service.",
+      "lessons": [
+        "timer-trap"
+      ],
+      "prompt": "P loops without calling the kernel, then later requests a write. Explain who initiates each possible kernel entry and whether either event by itself chooses the next process.",
+      "model": "A timer can interrupt the loop independently of P. P itself initiates the system call for the write. The scheduler can choose P again or select another runnable process when a scheduling decision is needed."
+    },
+    {
+      "group": "Interrupts and context switches",
+      "title": "Trace both stack pointers through interrupt entry and return.",
+      "lessons": [
+        "context-entry",
+        "context-return"
+      ],
+      "prompt": "P is interrupted before B with R = 4. The handler uses R = 30. In the lecture’s two-stack model, trace the save and restore in each direction. B doubles R. What does P get?",
+      "model": "Entry saves P’s return state and registers on P’s stack, keeps its pointer, selects the kernel stack and restores the kernel context. To return, the kernel saves its working state and stack pointer, selects P’s frame and restores P’s state. P resumes at B with 4 and doubles it to 8."
     }
   ],
   "exam": [

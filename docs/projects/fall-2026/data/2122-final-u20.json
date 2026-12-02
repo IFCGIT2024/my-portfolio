@@ -1,0 +1,629 @@
+{
+ "lecture": 20,
+ "questions": [
+  {
+   "id": "U20-001",
+   "lecture": 20,
+   "section": "Control flow",
+   "kind": "recall",
+   "question": "A trace records each instruction a CPU core executes, in time order, from startup to shutdown. What does that trace describe?",
+   "options": [
+    "The source lines of one running program",
+    "The layout of the call stack",
+    "The interrupt vector table",
+    "The core’s physical control flow"
+   ],
+   "correct": 3,
+   "explanation": "Physical control flow follows the instructions actually executed. It includes time spent in application code and time spent in the kernel.",
+   "source": "Interrutps.pdf, source PDF p. 1-2"
+  },
+  {
+   "id": "U20-002",
+   "lecture": 20,
+   "section": "Control flow",
+   "kind": "list",
+   "question": "Which pair changes control flow through instructions in the program’s ordinary execution path?",
+   "options": [
+    "A timer interrupt and a conditional branch",
+    "A function return and a disk-completion interrupt",
+    "A timer interrupt and a disk-completion interrupt",
+    "A conditional branch and a function return"
+   ],
+   "correct": 3,
+   "explanation": "A branch tests program state, and a return uses a saved return address. A timer or device can signal the CPU independently of either instruction.",
+   "source": "Interrutps.pdf, source PDF p. 2-3"
+  },
+  {
+   "id": "U20-003",
+   "lecture": 20,
+   "section": "Control flow",
+   "kind": "application",
+   "question": "A network adapter finishes receiving data while a user program multiplies two numbers. What makes the adapter event asynchronous with respect to that program?",
+   "options": [
+    "The adapter waits until the program takes its next conditional branch.",
+    "The adapter can signal completion independently of which instruction the program executes.",
+    "The multiplication must fail before the adapter can signal completion.",
+    "The program explicitly calls the handler as part of the multiplication."
+   ],
+   "correct": 1,
+   "explanation": "Network arrival is an external event. A divide-by-zero exception, by comparison, arises from executing a particular instruction.",
+   "source": "Interrutps.pdf, source PDF p. 2-3"
+  },
+  {
+   "id": "U20-004",
+   "lecture": 20,
+   "section": "Control flow",
+   "kind": "list",
+   "question": "Which implementations does the lecture associate with exceptions, signals and C nonlocal jumps, in that order?",
+   "options": [
+    "The interrupt controller alone, the C runtime, then the hardware timer",
+    "Hardware with the OS, the OS, then the C runtime",
+    "The OS, the C runtime, then the interrupt controller",
+    "The C runtime, hardware with the OS, then the OS"
+   ],
+   "correct": 1,
+   "explanation": "Hardware and kernel code cooperate on low-level exceptions. The OS implements signals, and the C runtime provides setjmp and longjmp.",
+   "source": "Interrutps.pdf, source PDF p. 3"
+  },
+  {
+   "id": "U20-005",
+   "lecture": 20,
+   "section": "Control flow",
+   "kind": "application",
+   "question": "On one core, a trace shows instructions from program A, then the kernel, then program B. How can A later continue as if it had its own CPU?",
+   "options": [
+    "The OS can save A’s execution state and restore it when A runs again.",
+    "B can keep A’s instruction pointer in the shared CPU register while B executes.",
+    "The OS can reload A’s executable and start at its first instruction on every turn.",
+    "A can keep executing instructions on that core throughout B’s turn."
+   ],
+   "correct": 0,
+   "explanation": "A’s state can survive in memory while the core executes other instructions. Restoring that state lets A continue from its saved position.",
+   "source": "Interrutps.pdf, source PDF p. 3-5,21"
+  },
+  {
+   "id": "U20-006",
+   "lecture": 20,
+   "section": "Kernel and processes",
+   "kind": "recall",
+   "question": "Which ability distinguishes supervisor mode in the lecture’s two-mode CPU model?",
+   "options": [
+    "Keeping intermediate arithmetic results in registers",
+    "Executing privileged instructions needed to manage protected resources",
+    "Reading the running program’s own variables",
+    "Branching to another instruction in the running program"
+   ],
+   "correct": 1,
+   "explanation": "User mode supports ordinary computation. The processor reserves privileged operations, including protected device control, for supervisor mode.",
+   "source": "Interrutps.pdf, source PDF p. 8-9"
+  },
+  {
+   "id": "U20-007",
+   "lecture": 20,
+   "section": "Kernel and processes",
+   "kind": "list",
+   "question": "Which sequence matches the simplified boot timeline?",
+   "options": [
+    "Start the kernel, start the first user process, then load the kernel into memory.",
+    "Start the first user process, use it to initialize the kernel, then load the kernel.",
+    "Load the kernel into memory, initialize its data structures, then start the first process.",
+    "Initialize a user process, run its first system call, then create the kernel’s data structures."
+   ],
+   "correct": 2,
+   "explanation": "Kernel initialization prepares the execution environment the first process needs. The resident kernel remains available to handle later events.",
+   "source": "Interrutps.pdf, source PDF p. 9-10"
+  },
+  {
+   "id": "U20-008",
+   "lecture": 20,
+   "section": "Kernel and processes",
+   "kind": "recall",
+   "question": "What distinguishes a process from the executable file used to start it?",
+   "options": [
+    "A process is the kernel routine that loads every executable.",
+    "A process is an executing instance with its own state in memory.",
+    "A process is one CPU instruction from the executable.",
+    "A process is the on-disk file containing the machine instructions."
+   ],
+   "correct": 1,
+   "explanation": "Two launches of the same executable can produce distinct processes. Each instance can be at a different point in the program.",
+   "source": "Interrutps.pdf, source PDF p. 9,11"
+  },
+  {
+   "id": "U20-009",
+   "lecture": 20,
+   "section": "Kernel and processes",
+   "kind": "application",
+   "question": "A user-mode process wants to read from a protected device. Which path fits the lecture’s protection model?",
+   "options": [
+    "Call an arbitrary address inside the kernel as an ordinary function.",
+    "Request the operation through a system call so the kernel can mediate it.",
+    "Read the device’s privileged registers directly with an ordinary user-mode load.",
+    "Set the CPU’s privilege level by assigning to a variable in the program."
+   ],
+   "correct": 1,
+   "explanation": "A controlled entry lets the kernel evaluate the request and access the protected device on the process’s behalf.",
+   "source": "Interrutps.pdf, source PDF p. 8-9,11"
+  },
+  {
+   "id": "U20-010",
+   "lecture": 20,
+   "section": "Kernel and processes",
+   "kind": "list",
+   "question": "The lecture’s hardware model shows CPU registers and RAM. During user execution, where are the live instruction pointer and the resident kernel code, respectively?",
+   "options": [
+    "In the program’s saved stack frame and only on disk",
+    "In a CPU register and only on disk",
+    "In the vector table and in a CPU register",
+    "In a CPU register and in RAM"
+   ],
+   "correct": 3,
+   "explanation": "The diagram’s PC identifies an instruction address. Kernel code and user code are shown in RAM, and privilege controls access to protected memory.",
+   "source": "Interrutps.pdf, source PDF p. 7-9,11"
+  },
+  {
+   "id": "U20-011",
+   "lecture": 20,
+   "section": "Kernel and processes",
+   "kind": "recall",
+   "question": "A user process is currently executing. In what sense is the kernel still resident?",
+   "options": [
+    "Its instructions must be executing on that core at the same instant.",
+    "It must be loaded from disk again before each interrupt handler can run.",
+    "Its core code remains in memory and can receive control when needed.",
+    "Its code is stored in the current process’s general-purpose registers."
+   ],
+   "correct": 2,
+   "explanation": "Residence describes where kernel code is kept. A core can execute user instructions while kernel code remains available in memory.",
+   "source": "Interrutps.pdf, source PDF p. 9-11"
+  },
+  {
+   "id": "U20-012",
+   "lecture": 20,
+   "section": "Exceptions and dispatch",
+   "kind": "recall",
+   "question": "The lecture uses the term “exception” for several kinds of events. What happens when the processor takes one during user execution?",
+   "options": [
+    "The scheduler must immediately start a different process.",
+    "The CPU always restarts the process at its entry point.",
+    "The current function always returns to its caller.",
+    "An event transfers control to a designated kernel handler."
+   ],
+   "correct": 3,
+   "explanation": "Examples include a processor-detected problem or a device-completion notification. The handler and the event determine what happens next.",
+   "source": "Interrutps.pdf, source PDF p. 3,12-13"
+  },
+  {
+   "id": "U20-013",
+   "lecture": 20,
+   "section": "Exceptions and dispatch",
+   "kind": "application",
+   "question": "In the keyboard diagram, a key press ultimately causes a handler to run. Which ordered path connects the key press to that handler?",
+   "options": [
+    "User process calls the handler → kernel generates the key press → controller restores the user stack.",
+    "Keyboard reads the handler address → user process writes the ID → CPU polls the user stack.",
+    "Keyboard signals the interrupt controller → CPU receives the interrupt ID → CPU selects the handler using the table.",
+    "CPU sends an ID to the keyboard → controller reads the process stack → keyboard calls the handler."
+   ],
+   "correct": 2,
+   "explanation": "The programmable interrupt controller delivers the notification to the CPU. The CPU uses the event’s vector to locate the corresponding handler.",
+   "source": "Interrutps.pdf, source PDF p. 6,13-15"
+  },
+  {
+   "id": "U20-014",
+   "lecture": 20,
+   "section": "Exceptions and dispatch",
+   "kind": "application",
+   "question": "A teaching CPU has table entry 5 pointing to address 0x2000 and entry 9 pointing to 0x3000. Its current user PC is 0x1800. Which address begins handler execution for vector 9?",
+   "options": [
+    "0x0009",
+    "0x3000",
+    "0x2000",
+    "0x1800"
+   ],
+   "correct": 1,
+   "explanation": "Vector 9 selects entry 9, whose handler address is 0x3000. The event number and interrupted instruction address play different roles.",
+   "source": "Interrutps.pdf, source PDF p. 13-15"
+  },
+  {
+   "id": "U20-015",
+   "lecture": 20,
+   "section": "Exceptions and dispatch",
+   "kind": "recall",
+   "question": "Why does an interrupt from user execution enter a kernel handler in supervisor mode?",
+   "options": [
+    "Supervisor mode identifies the next user process without consulting the OS.",
+    "The handler may need access to protected device registers and kernel data.",
+    "The interrupted user program must permanently acquire the handler’s privileges.",
+    "Every function call requires supervisor mode to push a return address."
+   ],
+   "correct": 1,
+   "explanation": "The privileged handler services the event. When control returns to user code, the user-mode restrictions apply again.",
+   "source": "Interrutps.pdf, source PDF p. 8-9,14-15"
+  },
+  {
+   "id": "U20-016",
+   "lecture": 20,
+   "section": "Exceptions and dispatch",
+   "kind": "list",
+   "question": "Across the exception cases in the lecture, which set gives the possible outcomes for the affected instruction stream?",
+   "options": [
+    "Return to the caller, rerun the entire function, or always stay in supervisor mode.",
+    "Retry the current instruction, restart at program entry, or always run a new process.",
+    "Retry the current instruction, continue at the next instruction, or end the affected execution.",
+    "Continue at the next instruction, repeat the handler forever, or always reboot the machine."
+   ],
+   "correct": 2,
+   "explanation": "A repaired fault can allow a retry. A completed instruction can be followed by the next one. An unrecoverable condition can end execution.",
+   "source": "Interrutps.pdf, source PDF p. 12,15"
+  },
+  {
+   "id": "U20-017",
+   "lecture": 20,
+   "section": "Exceptions and dispatch",
+   "kind": "application",
+   "question": "The load instruction at PC 0x40 causes a page fault before it reads its operand. The kernel makes the missing page available. The following instruction is at 0x44. Where should this thread resume to complete the load?",
+   "options": [
+    "At program entry, to rerun initialization",
+    "At 0x44, to skip the load",
+    "At 0x40, to retry the load",
+    "At the page-fault handler’s first instruction, to repeat the handler"
+   ],
+   "correct": 2,
+   "explanation": "The load did not complete on its first attempt. Retrying it after the repair produces the value the following instructions expect.",
+   "source": "Interrutps.pdf, source PDF p. 12"
+  },
+  {
+   "id": "U20-018",
+   "lecture": 20,
+   "section": "Exceptions and dispatch",
+   "kind": "application",
+   "question": "Instruction A has completed. An external interrupt is accepted immediately before instruction B starts. The kernel returns to the same user thread with its state restored. Which user instruction executes next?",
+   "options": [
+    "B, the pending next instruction",
+    "The user function’s first instruction",
+    "A, the instruction that already completed",
+    "The instruction after B"
+   ],
+   "correct": 0,
+   "explanation": "The interruption occurred at the boundary before B. Resuming there preserves A’s completed effects and executes B exactly once.",
+   "source": "Interrutps.pdf, source PDF p. 12,15"
+  },
+  {
+   "id": "U20-019",
+   "lecture": 20,
+   "section": "Timers and scheduling",
+   "kind": "recall",
+   "question": "A user program loops forever without making a system call. What gives the kernel a regular opportunity to regain control on this core?",
+   "options": [
+    "The next request the process makes to a file",
+    "A system call inserted automatically into every loop iteration",
+    "A programmable hardware timer generating interrupts",
+    "A return instruction at the end of the user program"
+   ],
+   "correct": 2,
+   "explanation": "A timer can signal the CPU independently of the instruction stream. The kernel can then decide which process should run.",
+   "source": "Interrutps.pdf, source PDF p. 16-18"
+  },
+  {
+   "id": "U20-020",
+   "lecture": 20,
+   "section": "Timers and scheduling",
+   "kind": "application",
+   "question": "A periodic timer is armed at time 0 with a 10 ms period. Its first interrupt occurs at 10 ms. With no delayed or missed ticks, how many interrupts have occurred by 35 ms?",
+   "options": [
+    "35",
+    "2",
+    "3",
+    "4"
+   ],
+   "correct": 2,
+   "explanation": "The timer fires at 10, 20 and 30 ms. The next deadline is 40 ms, beyond the end of the interval.",
+   "source": "Interrutps.pdf, source PDF p. 17-18"
+  },
+  {
+   "id": "U20-021",
+   "lecture": 20,
+   "section": "Timers and scheduling",
+   "kind": "application",
+   "question": "A timer trace records 12 interrupt-handler entries. Must the OS have switched to a different user process 12 times?",
+   "options": [
+    "Yes. The timer itself selects a new process at every tick.",
+    "Yes. Each handler entry terminates the interrupted process.",
+    "No. After any tick, the kernel can resume the process that was interrupted.",
+    "No. A timer interrupt cannot transfer control to the kernel."
+   ],
+   "correct": 2,
+   "explanation": "A tick records an opportunity to schedule. Only a scheduling decision to run a different process changes which user process receives the CPU.",
+   "source": "Interrutps.pdf, source PDF p. 16-18,21"
+  },
+  {
+   "id": "U20-022",
+   "lecture": 20,
+   "section": "Timers and scheduling",
+   "kind": "list",
+   "question": "In the lecture’s timer example, which division of responsibilities fits the hardware and OS?",
+   "options": [
+    "The kernel waits for the process to yield, then starts the timer so the interrupt controller can choose a process.",
+    "The timer chooses the process, interrupt hardware delivers that choice, and the kernel resumes the chosen process.",
+    "The timer generates the event, interrupt hardware delivers it, and the kernel decides what runs afterward.",
+    "The timer generates the event, the interrupt controller chooses the next process, and the kernel restores that process."
+   ],
+   "correct": 2,
+   "explanation": "The timer supplies periodic events. The interrupt path gives software control, so scheduling policy belongs to the OS.",
+   "source": "Interrutps.pdf, source PDF p. 6,13-14,17-18"
+  },
+  {
+   "id": "U20-023",
+   "lecture": 20,
+   "section": "Traps and system calls",
+   "kind": "recall",
+   "question": "What makes a deliberate system-call trap synchronous with the calling program?",
+   "options": [
+    "The request can only be issued when another process finishes.",
+    "A device chooses an arbitrary instruction boundary for the request.",
+    "The hardware timer must reach its next deadline first.",
+    "The transfer happens because the program executes a specific request instruction."
+   ],
+   "correct": 3,
+   "explanation": "The caller intentionally enters the kernel at a particular point in its instruction stream. A peripheral can raise an external interrupt independently.",
+   "source": "Interrutps.pdf, source PDF p. 19-20"
+  },
+  {
+   "id": "U20-024",
+   "lecture": 20,
+   "section": "Traps and system calls",
+   "kind": "application",
+   "question": "In the lecture’s software-interrupt example, assume a permitted INT instruction specifies vector 42. What does 42 select?",
+   "options": [
+    "System call number 42 in every operating system",
+    "Entry 42 in the interrupt table",
+    "User process number 42",
+    "The instruction at memory address 42"
+   ],
+   "correct": 1,
+   "explanation": "The vector identifies an interrupt entry point. A system-call number identifies a requested kernel service according to the calling interface.",
+   "source": "Interrutps.pdf, source PDF p. 13,19-20"
+  },
+  {
+   "id": "U20-025",
+   "lecture": 20,
+   "section": "Traps and system calls",
+   "kind": "list",
+   "question": "For the Linux x86-64 system-call table shown in the slides, which services do numbers 0, 1, 2 and 3 identify, in order?",
+   "options": [
+    "read, write, open, close",
+    "write, read, close, open",
+    "open, close, read, write",
+    "read, open, write, close"
+   ],
+   "correct": 0,
+   "explanation": "The slide assigns 0 to read, 1 to write, 2 to open and 3 to close. These assignments belong to the displayed system-call interface.",
+   "source": "Interrutps.pdf, source PDF p. 19"
+  },
+  {
+   "id": "U20-026",
+   "lecture": 20,
+   "section": "Traps and system calls",
+   "kind": "application",
+   "question": "In the Linux x86-64 table shown, 57 is fork, 59 is execve, 60 is _exit and 62 is kill. A parent creates a child, then the child loads a different executable. Which calls accomplish those two steps?",
+   "options": [
+    "57, then 59",
+    "62, then 59",
+    "57, then 60",
+    "59, then 57"
+   ],
+   "correct": 0,
+   "explanation": "fork creates the child. A successful execve replaces the calling child’s program image with the selected executable.",
+   "source": "Interrutps.pdf, source PDF p. 19"
+  },
+  {
+   "id": "U20-027",
+   "lecture": 20,
+   "section": "Traps and system calls",
+   "kind": "application",
+   "question": "A process wants the OS to send a signal to a second process. Which listed Linux x86-64 system call matches that request?",
+   "options": [
+    "kill (62)",
+    "execve (59)",
+    "stat (4)",
+    "fork (57)"
+   ],
+   "correct": 0,
+   "explanation": "kill asks the kernel to send a signal. The choice of signal determines its effect. stat obtains file information, fork creates a child and execve loads a program.",
+   "source": "Interrutps.pdf, source PDF p. 3,19"
+  },
+  {
+   "id": "U20-028",
+   "lecture": 20,
+   "section": "Traps and system calls",
+   "kind": "application",
+   "question": "A program asks the kernel to start a disk read. Later the disk reports that the read finished. How do the two kernel entries differ?",
+   "options": [
+    "The program’s system call causes the first entry, and a device interrupt causes the second.",
+    "Both entries are caused by an explicit request instruction from the user program.",
+    "A timer tick causes the first entry, and a branch in user code causes the completion entry.",
+    "The disk causes the first entry, and a second user-mode request causes the completion entry."
+   ],
+   "correct": 0,
+   "explanation": "The program chooses when to request I/O. The device reports completion when the operation finishes, independently of the instruction currently executing.",
+   "source": "Interrutps.pdf, source PDF p. 12,16,19-20"
+  },
+  {
+   "id": "U20-029",
+   "lecture": 20,
+   "section": "Saving and restoring contexts",
+   "kind": "recall",
+   "question": "In the lecture’s context-switch example, why does the saved state include registers and flags as well as a return instruction address?",
+   "options": [
+    "The CPU has to recompile the interrupted program before resuming it.",
+    "Subsequent instructions can depend on intermediate values and the results of earlier comparisons.",
+    "Registers and flags collectively identify the interrupt-vector number.",
+    "The return address alone always reconstructs earlier arithmetic results."
+   ],
+   "correct": 1,
+   "explanation": "The instruction address identifies where to resume. The restored registers and status flags supply the data and conditions that the resumed code expects.",
+   "source": "Interrutps.pdf, source PDF p. 7,21-22,25,28"
+  },
+  {
+   "id": "U20-030",
+   "lecture": 20,
+   "section": "Saving and restoring contexts",
+   "kind": "list",
+   "question": "Starting in the kernel, which sequence matches the lecture’s two-stack model for returning to a selected process?",
+   "options": [
+    "Save kernel state, select the process stack, restore process state, return from the interrupt.",
+    "Select the process stack, save kernel state there, restore kernel state, return from the interrupt.",
+    "Restore process state, save it on the kernel stack, select the kernel stack, return to user mode.",
+    "Return to user mode, save the kernel state, select the process stack, restore process state."
+   ],
+   "correct": 0,
+   "explanation": "Saving the outgoing context protects it for the next entry. Selecting the incoming stack before restoring registers gives the CPU the selected process’s values.",
+   "source": "Interrutps.pdf, source PDF p. 22-24,29"
+  },
+  {
+   "id": "U20-031",
+   "lecture": 20,
+   "section": "Saving and restoring contexts",
+   "kind": "list",
+   "question": "Starting at an interrupt in user code, which sequence brings back the kernel’s saved context in the lecture’s two-stack model?",
+   "options": [
+    "Select the kernel stack, save process state there, restore process state and continue in user code.",
+    "Restore process state, discard its stack pointer, select the kernel stack and return to user code.",
+    "Save process state, retain its stack pointer, select the kernel stack, restore kernel state.",
+    "Restore kernel state from the process stack, save process state, then select the kernel stack."
+   ],
+   "correct": 2,
+   "explanation": "The process must remain resumable after its CPU registers are reused. Its saved stack pointer locates that state, while the kernel stack holds the values to restore next.",
+   "source": "Interrutps.pdf, source PDF p. 23-26,29"
+  },
+  {
+   "id": "U20-032",
+   "lecture": 20,
+   "section": "Saving and restoring contexts",
+   "kind": "application",
+   "question": "In the lecture’s two-stack example, saving process A leaves its stack pointer at 0x7200. The saved kernel stack pointer is 0x9B00. Which pointer is kept for A, and which becomes active to restore the kernel?",
+   "options": [
+    "Keep 0x9B00 for A and activate 0x9B00.",
+    "Keep 0x7200 for A and activate 0x7200.",
+    "Keep 0x9B00 for A and activate 0x7200.",
+    "Keep 0x7200 for A and activate 0x9B00."
+   ],
+   "correct": 3,
+   "explanation": "The saved process pointer locates A’s register values for a later resume. The kernel restores its own values from 0x9B00.",
+   "source": "Interrutps.pdf, source PDF p. 23,25-27"
+  },
+  {
+   "id": "U20-033",
+   "lecture": 20,
+   "section": "Saving and restoring contexts",
+   "kind": "application",
+   "question": "A toy context-save routine pushes R1 = 7 and then R2 = 12 onto a stack. Once that same saved stack is active again, which two pops restore both registers correctly?",
+   "options": [
+    "Pop into R2, then pop into R1.",
+    "Pop twice into R1, then copy R1 into R2.",
+    "Pop into R1, then pop into R2.",
+    "Pop twice into R2, then copy R2 into R1."
+   ],
+   "correct": 0,
+   "explanation": "A stack returns the most recently pushed value first. The first pop yields 12 for R2, and the second yields 7 for R1.",
+   "source": "Interrutps.pdf, source PDF p. 25-28"
+  },
+  {
+   "id": "U20-034",
+   "lecture": 20,
+   "section": "Saving and restoring contexts",
+   "kind": "application",
+   "question": "Immediately before a timer interrupt, A’s R1 holds 17. The handler temporarily uses R1 for 99. It resumes A without changing A’s saved state. What must A see in R1?",
+   "options": [
+    "17",
+    "99",
+    "0",
+    "116"
+   ],
+   "correct": 0,
+   "explanation": "A’s saved context contains 17. Restoring that context discards the handler’s temporary value and preserves the interrupted computation.",
+   "source": "Interrutps.pdf, source PDF p. 21,25-26,28"
+  },
+  {
+   "id": "U20-035",
+   "lecture": 20,
+   "section": "Saving and restoring contexts",
+   "kind": "application",
+   "question": "A comparison left the zero flag set. An interrupt occurs before the following branch-on-zero. The handler clears the live flag and returns without restoring the saved flags. What error can A observe?",
+   "options": [
+    "The branch will take the handler address from the interrupt table.",
+    "The branch must still be taken because it reads the original operands again.",
+    "The instruction pointer must reset to the comparison automatically.",
+    "The branch can fall through even though A’s comparison found equality."
+   ],
+   "correct": 3,
+   "explanation": "A conditional branch can read the CPU flag produced by the comparison. Losing that saved flag changes the program’s control flow despite restoring its instruction address.",
+   "source": "Interrutps.pdf, source PDF p. 21-22,25,28"
+  },
+  {
+   "id": "U20-036",
+   "lecture": 20,
+   "section": "Saving and restoring contexts",
+   "kind": "recall",
+   "question": "In the slide’s context-switch routine, what information does the process stack pointer returned to the kernel preserve?",
+   "options": [
+    "Which process the timer must select next",
+    "Which vector number caused every earlier interrupt",
+    "The address of the kernel interrupt handler’s first instruction",
+    "Where the interrupted process’s saved register frame can be found"
+   ],
+   "correct": 3,
+   "explanation": "The active stack has already moved to the kernel’s stack. Retaining the process’s saved pointer gives the kernel a way to find that context again.",
+   "source": "Interrutps.pdf, source PDF p. 25-26"
+  },
+  {
+   "id": "U20-037",
+   "lecture": 20,
+   "section": "Saving and restoring contexts",
+   "kind": "application",
+   "question": "A timer interrupts A. A’s saved return PC is 0x1100. B previously stopped with a saved return PC of 0x2400. The kernel selects and restores B. Which user address executes first, and where will A resume later if its saved state is unchanged?",
+   "options": [
+    "B at 0x2400 now, A at 0x1100 later",
+    "B at 0x2400 now, A at 0x2400 later",
+    "B at 0x1100 now, A at 0x2400 later",
+    "B at 0x1100 now, A at 0x1100 later"
+   ],
+   "correct": 0,
+   "explanation": "The return path uses the selected process’s saved PC. Scheduling B keeps A’s saved location available for A’s own future turn.",
+   "source": "Interrutps.pdf, source PDF p. 18,21-24,27-29"
+  },
+  {
+   "id": "U20-038",
+   "lecture": 20,
+   "section": "Saving and restoring contexts",
+   "kind": "recall",
+   "question": "What is the role of the return-from-interrupt instruction at the end of the lecture’s process-restore path?",
+   "options": [
+    "Select a different user process according to the timer period.",
+    "Restore the saved control state, including the return instruction address and status flags, and resume execution.",
+    "Look up the exception number and enter its handler again.",
+    "Copy the user program’s executable from disk into RAM."
+   ],
+   "correct": 1,
+   "explanation": "General registers are restored before the interrupt return. The return uses the interrupted execution’s saved control state to resume at the recorded address.",
+   "source": "Interrutps.pdf, source PDF p. 25,27-28"
+  },
+  {
+   "id": "U20-039",
+   "lecture": 20,
+   "section": "Saving and restoring contexts",
+   "kind": "application",
+   "question": "The kernel intends to resume B. In the lecture’s two-stack model it mistakenly selects A’s saved stack just before restoring registers. A and B have different saved PCs and registers. Which state does this restore path actually load?",
+   "options": [
+    "B’s saved registers and A’s return PC",
+    "A’s saved registers and B’s return PC",
+    "B’s saved registers and B’s return PC",
+    "A’s saved registers and A’s return PC"
+   ],
+   "correct": 3,
+   "explanation": "Both the register restores and the interrupt return read the selected context. Changing a scheduler label cannot make a restore from A’s stack load B’s saved values.",
+   "source": "Interrutps.pdf, source PDF p. 22-24,27-29"
+  }
+ ]
+}

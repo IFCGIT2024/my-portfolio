@@ -10,7 +10,8 @@
     'Split the program into source files and an interface. Follow an edit through compilation and linking.',
     'Retrieve the machine-level rules from Assembly Lab. Use the linked original lessons for any rule you want to practise again.',
     'Translate a C declaration into locations and loads. Check the bounds of the particular object being accessed.',
-    'Turn your address sequence into fetched blocks, hits and misses. Use compatible units to compare performance.'
+    'Turn your address sequence into fetched blocks, hits and misses. Use compatible units to compare performance.',
+    'Follow an event from the running process into the kernel. Use the two saved stacks to predict which instruction and register values the process will see when it resumes.'
   ];
   const byId = new Map(lessons.map((lesson, i) => [lesson.id, i]));
   const key = 'csci2122.systems-lab.v1';
@@ -104,23 +105,27 @@
   }
   function renderLesson(l, tab) {
     const n=byId.get(l.id);
+    const lecture = systemsCourse.lectureResources?.[l.chapter];
+    const source = lecture && l.sourcePage
+      ? '<a href="'+project('fall-2026/'+lecture.pdf)+'#page='+l.sourcePage+'">'+html(l.source)+' ↗</a>'
+      : html(l.source);
     const tabs='<nav class="heading-nav" aria-label="Lesson activity"><a href="#'+l.id+'" '+(tab==='lesson'?'aria-current="page"':'')+'>Lesson</a><a href="#'+l.id+'/practice" '+(tab==='practice'?'aria-current="page"':'')+'>Practice</a><span class="study-note">Step '+(n+1)+' of '+lessons.length+'</span></nav>';
     let content;
     if (tab==='lesson') {
       content='<details class="chapter-overview"><summary>How this chapter fits</summary><p>'+html(chapterGoals[l.chapter])+'</p></details><section class="worked-example"><h2>Worked example</h2><pre><code>'+html(l.example)+'</code></pre><ol>'+l.steps.map(s=>'<li>'+html(s)+'</li>').join('')+'</ol></section>'
-        +experiment(l.id)+assemblyLinks(l)
+        +experiment(l)+assemblyLinks(l)
         +(l.listing?'<details class="resources"><summary>'+html(l.listing.title)+'</summary><pre><code>'+html(l.listing.code)+'</code></pre></details>':'')
-        +'<p class="source-note">'+html(l.source)+'</p><a class="cta" href="#'+l.id+'/practice">Try it yourself →</a>';
+        +'<p class="source-note">'+source+'</p><a class="cta" href="#'+l.id+'/practice">Try it yourself →</a>';
     } else {
       const previous=state.attempts[l.id];
       content='<details class="chapter-overview" open><summary>Starting example</summary><pre><code>'+html(l.example)+'</code></pre></details><form id="concept-form">'+choices('concept',l.question,l.options,previous)+'<button class="primary" type="submit">Check answer</button><p class="response" id="feedback" role="status"></p></form>'
         +lookupSkills(l).map(({s,i})=>'<section class="task"><h2>Explain it from memory</h2>'+recall(s,i)+'<a href="#checklist/'+i+'">Open this checklist item →</a></section>').join('')
-        +assemblyLinks(l);
+        +assemblyLinks(l)+(lecture?'<p class="resource-row"><a href="'+project('fall-2026/csci2122-final.html?unit='+lecture.unit+'#practice')+'">Practise this lecture in the final review ↗</a></p>':'');
     }
     const prev=n ? lessonLink(lessons[n-1].id,'← Previous lesson') : '';
     const next=n+1<lessons.length ? lessonLink(lessons[n+1].id,'Next lesson →') : lessonLink('checklist','Review the checklist →');
     app.innerHTML=heading(chapters[l.chapter],l.title,tab==='lesson'?l.intro:'Use the starting example below. Change the condition named in the question and predict the result.')+tabs+content+'<nav class="footer-nav" aria-label="Lesson order"><span>'+prev+'</span>'+next+'</nav>';
-    if (tab==='lesson') wireExperiment(l.id);
+    if (tab==='lesson') wireExperiment(l);
     else {
       function feedback(choice) {
         const right=choice===l.answer;
@@ -163,7 +168,7 @@
       (graded?'<p class="response" role="status"><strong>'+correct+' / '+exam.length+' correct</strong></p>':'<p id="answered" aria-live="polite"></p>')+
       '<form id="exam-form">'+rows+'<div class="button-row">'+(graded?'<button type="button" data-retry>Start a fresh attempt</button>':'<button class="primary" type="submit">Grade my exam</button>')+'<span id="exam-feedback" role="status"></span></div></form>'+
       '<details class="resources"><summary>More portfolio practice</summary><div class="resource-row">'+[
-        ['quiz.html?course=2122','CSCI 2122 practice test'],['midterm.html','Midterm builder'],['a2-recall.html','C recall'],['drill.html','Bits and pointers']
+        ['quiz.html?course=2122','CSCI 2122 practice test'],['csci2122-final.html?unit=20#practice','Interrupts lecture practice'],['midterm.html','Midterm builder'],['a2-recall.html','C recall'],['drill.html','Bits and pointers']
       ].map(([path,label])=>'<a href="'+project('fall-2026/'+path)+'">'+label+' ↗</a>').join('')+'</div></details>';
     if (!graded) updateAnswered();
     $('exam-form').onsubmit=e=>{
@@ -192,12 +197,28 @@
   app.addEventListener('click',e=>{
     if(e.target.closest('[data-retry]')){state.examAnswers={};state.submitted=false;save();render(true);}
   });
-  function experiment(id) {
+  function experiment({id, trace}) {
+    if (trace) return '<details class="experiment"><summary>Trace both stacks step by step</summary><div class="lab-controls"><button type="button" id="previous-state">Back one step</button><button type="button" id="next-state">Next step</button></div><div id="switch-state" aria-live="polite"></div></details>';
     if(id==='bit-order') return '<details class="experiment"><summary>Try a bit position</summary><div class="lab-controls"><label>Position <input type="number" min="0" max="31" value="12" id="bit-pos"></label><label>Numbering <select id="bit-order"><option>LSB-first</option><option>MSB-first</option></select></label></div><p id="bit-output" aria-live="polite"></p></details>';
     if(id==='direct'||id==='ways') return '<details class="experiment"><summary>Step through the cache</summary><p>Read byte addresses 0, 1, 7, 8, 0 from a cold eight-byte cache.</p><div class="lab-controls"><label>Geometry <select id="cache-ways"><option value="1">4 sets, one way</option><option value="2">2 sets, two ways</option></select></label><button id="back-access">Back</button><button id="next-access">Read next byte</button></div><div id="trace" aria-live="polite"></div></details>';
     return '';
   }
-  function wireExperiment(id) {
+  function wireExperiment({id, trace}) {
+    if (trace) {
+      let step = 0;
+      const show = () => {
+        const frame = trace[step];
+        const rows = [['Active stack', frame.active], ['Process P', frame.process], ['Kernel', frame.kernel]];
+        $('switch-state').innerHTML = '<p><strong>Step '+(step+1)+' of '+trace.length+'.</strong> '+html(frame.event)+'</p><table aria-label="Stack state"><tbody>'+
+          rows.map(([label, value])=>'<tr><th scope="row">'+html(label)+'</th><td>'+html(value)+'</td></tr>').join('')+'</tbody></table>';
+        $('previous-state').disabled = step === 0;
+        $('next-state').disabled = step === trace.length-1;
+      };
+      $('previous-state').onclick = () => { step--; show(); };
+      $('next-state').onclick = () => { step++; show(); };
+      show();
+      return;
+    }
     if (id==='bit-order') {
       const update=()=>{
         const p=$('bit-pos').valueAsNumber;

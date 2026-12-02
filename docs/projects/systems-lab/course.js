@@ -36,7 +36,40 @@ const systemsCourse = {
         "11"
       ],
       "answer": 1,
-      "reason": "Only the object on the left receives the new value."
+      "reason": "Only the object on the left receives the new value.",
+      "overview": "A variable name gives you a way to refer to a stored value. Read an assignment in two steps. First evaluate the expression on the right using the current values. Then store the result in the object named on the left. This also explains how a statement such as x = x + 1 can use x twice and still have a well-defined effect.",
+      "visual": {
+        "type": "trace",
+        "title": "Two names, two stored values",
+        "columns": [
+          "Statement just executed",
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            "int x = 3;",
+            "3",
+            "Not declared yet"
+          ],
+          [
+            "int y = x;",
+            "3",
+            "3"
+          ],
+          [
+            "x = 8;",
+            "8",
+            "3"
+          ],
+          [
+            "x = x + 1;",
+            "9",
+            "3"
+          ]
+        ],
+        "caption": "The last row adds one more statement to the example. It reads 8 from x, computes 9, and writes only to x."
+      }
     },
     {
       "id": "decisions",
@@ -56,7 +89,33 @@ const systemsCourse = {
         "0"
       ],
       "answer": 2,
-      "reason": "The comparison fails. Control goes directly to the else block."
+      "reason": "The comparison fails. Control goes directly to the else block.",
+      "overview": "Draw an if statement as a fork followed by a place where the paths meet. Evaluate the condition using the values at the fork, take the matching path, and carry its new values to the next statement. A change inside one branch does not make C go back and test the condition again. Trying one input on each side exercises both paths.",
+      "visual": {
+        "type": "compare",
+        "title": "Two inputs reach the same line by different paths",
+        "columns": [
+          "Starting n",
+          "n == 2",
+          "Executed assignment",
+          "n after the if"
+        ],
+        "rows": [
+          [
+            "2",
+            "True",
+            "n = n + 3",
+            "5"
+          ],
+          [
+            "7",
+            "False",
+            "n = 0",
+            "0"
+          ]
+        ],
+        "caption": "Both paths continue after the whole if/else. Each run executes exactly one of the two assignments."
+      }
     },
     {
       "id": "loops",
@@ -76,7 +135,45 @@ const systemsCourse = {
         "5"
       ],
       "answer": 0,
-      "reason": "The extra equality admits i=3. The next test sees 4 and fails."
+      "reason": "The extra equality admits i=3. The next test sees 4 and fails.",
+      "overview": "When a loop count is surprising, record a row each time execution arrives at the test. Each true row contributes one pass through the body. The final false row explains the value left in the counter when the loop ends. This makes an off-by-one error visible even when the body has no output.",
+      "visual": {
+        "type": "trace",
+        "title": "Count successful tests of i < 3",
+        "columns": [
+          "i at the test",
+          "Test result",
+          "Body runs",
+          "i after this visit"
+        ],
+        "rows": [
+          [
+            "0",
+            "True",
+            "Pass 1",
+            "1"
+          ],
+          [
+            "1",
+            "True",
+            "Pass 2",
+            "2"
+          ],
+          [
+            "2",
+            "True",
+            "Pass 3",
+            "3"
+          ],
+          [
+            "3",
+            "False",
+            "Exit",
+            "3"
+          ]
+        ],
+        "caption": "Execution reaches the test four times. Only the first three visits enter the body."
+      }
     },
     {
       "id": "functions",
@@ -96,7 +193,79 @@ const systemsCourse = {
         "6"
       ],
       "answer": 2,
-      "reason": "The returned 7 is discarded, and the assignment inside the function targeted v."
+      "reason": "The returned 7 is discarded, and the assignment inside the function targeted v.",
+      "overview": "Keep the caller’s variables and the callee’s parameters on separate lines when you trace a call. The argument expression supplies the initial parameter value. The return expression supplies a value back to the call site. Use the call.c program from the section overview to inspect both values while the call is in progress. Build it with gcc -g -O0 call.c -o call and open gdb ./call.",
+      "visual": {
+        "type": "trace",
+        "title": "Inspect the call to plus_one(6) in GDB",
+        "columns": [
+          "GDB command",
+          "What to look for"
+        ],
+        "rows": [
+          [
+            "break plus_one",
+            "Set a breakpoint at the function entry."
+          ],
+          [
+            "run",
+            "Execution stops inside plus_one."
+          ],
+          [
+            "print v",
+            "The parameter starts at 6."
+          ],
+          [
+            "up",
+            "Select the frame that called plus_one."
+          ],
+          [
+            "print x",
+            "The caller still holds 6."
+          ],
+          [
+            "down",
+            "Return to the frame with parameter v."
+          ]
+        ],
+        "caption": "Changing the selected frame changes which local names GDB can inspect. Use finish from plus_one to run until it returns 7."
+      },
+      "picture": {
+        "title": "A copy enters the call and a result comes back",
+        "lanes": [
+          {
+            "label": "Argument",
+            "cells": [
+              {
+                "text": "x = 6",
+                "detail": "caller",
+                "link": "→"
+              },
+              {
+                "text": "v = 6",
+                "detail": "parameter copy",
+                "tone": "accent"
+              }
+            ]
+          },
+          {
+            "label": "Return",
+            "cells": [
+              {
+                "text": "v = 7",
+                "detail": "inside plus_one",
+                "link": "→",
+                "tone": "accent"
+              },
+              {
+                "text": "y = 7",
+                "detail": "caller receives result"
+              }
+            ]
+          }
+        ],
+        "caption": "The parameter v has its own lifetime. The caller receives 7 in y and still has 6 in x."
+      }
     },
     {
       "id": "address",
@@ -116,7 +285,33 @@ const systemsCourse = {
         "An address"
       ],
       "answer": 0,
-      "reason": "Reading through p reads the current contents of x."
+      "reason": "Reading through p reads the current contents of x.",
+      "overview": "A pointer and its target occupy different places in memory. Ask two questions in order. Which address is stored in the pointer? What object lives at that address? A write through *p answers both questions before storing the value. For that write to be valid, p must point to a live int that the program is allowed to modify.",
+      "visual": {
+        "type": "memory",
+        "title": "Follow the stored address to the object",
+        "columns": [
+          "Object",
+          "Example address",
+          "Before *p = 9",
+          "After *p = 9"
+        ],
+        "rows": [
+          [
+            "p",
+            "0x2000",
+            "0x1000",
+            "0x1000"
+          ],
+          [
+            "x",
+            "0x1000",
+            "4",
+            "9"
+          ]
+        ],
+        "caption": "These addresses are illustrative. Follow the value 0x1000 from the p row to the address of x to find the destination of the write."
+      }
     },
     {
       "id": "aliases",
@@ -136,7 +331,89 @@ const systemsCourse = {
         "5, 5"
       ],
       "answer": 1,
-      "reason": "Both arrows now end at b before the write. Draw them before assigning through q."
+      "reason": "Both arrows now end at b before the write. Draw them before assigning through q.",
+      "overview": "Give each pointer its own entry in a trace, even when both currently point at the same object. For an assignment to a pointer, replace the address in that pointer’s entry. For an assignment through a pointer, use its current address to choose the object to update. This distinction is enough to predict which later reads will see the change.",
+      "visual": {
+        "type": "trace",
+        "title": "Rebinding p leaves q pointing at a",
+        "columns": [
+          "Completed action",
+          "p points to",
+          "q points to",
+          "Values (a, b)"
+        ],
+        "rows": [
+          [
+            "Initialize a, b, p, q",
+            "a",
+            "a",
+            "(2, 8)"
+          ],
+          [
+            "p = &b",
+            "b",
+            "a",
+            "(2, 8)"
+          ],
+          [
+            "*q = 5",
+            "b",
+            "a",
+            "(5, 8)"
+          ]
+        ],
+        "caption": "Read down the q column. The address copied into q continues to locate a through both later assignments."
+      },
+      "picture": {
+        "title": "Follow the arrows after p is reassigned",
+        "lanes": [
+          {
+            "label": "After q = p",
+            "cells": [
+              {
+                "text": "p and q",
+                "detail": "both hold &a",
+                "link": "→"
+              },
+              {
+                "text": "a = 2",
+                "detail": "same target",
+                "tone": "accent"
+              }
+            ]
+          },
+          {
+            "label": "After p = &b",
+            "cells": [
+              {
+                "text": "p",
+                "detail": "holds &b",
+                "link": "→"
+              },
+              {
+                "text": "b = 8",
+                "detail": "new target"
+              }
+            ]
+          },
+          {
+            "label": "Store *q = 5",
+            "cells": [
+              {
+                "text": "q",
+                "detail": "still holds &a",
+                "link": "→"
+              },
+              {
+                "text": "a = 5",
+                "detail": "updated target",
+                "tone": "accent"
+              }
+            ]
+          }
+        ],
+        "caption": "Assigning a new address to p leaves q pointing at a. The arrow from q tells you which object the final store changes."
+      }
     },
     {
       "id": "arrays",
@@ -156,7 +433,83 @@ const systemsCourse = {
         "9"
       ],
       "answer": 0,
-      "reason": "Two int elements span 2 × 4 bytes."
+      "reason": "Two int elements span 2 × 4 bytes.",
+      "overview": "An index measures a distance in elements. To locate an element from a byte address, multiply its index by the size of one element and add that offset to the base address. Pointer arithmetic already applies this scale in C. If p points to an int, p + 1 advances over a whole int. Adding a byte count to p would apply the scale a second time.",
+      "visual": {
+        "type": "memory",
+        "title": "Move the same array to byte address 200",
+        "columns": [
+          "Element",
+          "Byte addresses (decimal)",
+          "Offset from base",
+          "Value"
+        ],
+        "rows": [
+          [
+            "a[0]",
+            "200–203",
+            "0 bytes",
+            "4"
+          ],
+          [
+            "a[1]",
+            "204–207",
+            "4 bytes",
+            "8"
+          ],
+          [
+            "a[2]",
+            "208–211",
+            "8 bytes",
+            "9"
+          ]
+        ],
+        "caption": "The value of an element and the byte address where that value begins answer different questions about the same row."
+      },
+      "picture": {
+        "title": "Lay three ints out in increasing byte addresses",
+        "lanes": [
+          {
+            "label": "Array a",
+            "cells": [
+              {
+                "text": "a[0] = 4",
+                "detail": "bytes 100–103"
+              },
+              {
+                "text": "a[1] = 8",
+                "detail": "bytes 104–107",
+                "tone": "accent"
+              },
+              {
+                "text": "a[2] = 9",
+                "detail": "bytes 108–111"
+              }
+            ]
+          },
+          {
+            "label": "Read *(p + 1)",
+            "cells": [
+              {
+                "text": "p = 100",
+                "detail": "starting address",
+                "link": "→"
+              },
+              {
+                "text": "104",
+                "detail": "add 1 × 4 bytes",
+                "link": "→"
+              },
+              {
+                "text": "8",
+                "detail": "read the int",
+                "tone": "accent"
+              }
+            ]
+          }
+        ],
+        "caption": "p holds address 100. Moving it by one int reaches address 104, where the stored value is 8. Each block below represents four bytes."
+      }
     },
     {
       "id": "bounds",
@@ -176,7 +529,40 @@ const systemsCourse = {
         "a[3]"
       ],
       "answer": 1,
-      "reason": "end[-1] means *(end-1), which designates the existing element at index 2."
+      "reason": "end[-1] means *(end-1), which designates the existing element at index 2.",
+      "overview": "A half-open range includes the first element and stops just before the end marker. For an array of length n, index n can describe that boundary, while the last stored element has index n − 1. Check whether an element exists before reading it. An out-of-bounds read is undefined behavior even if it happens to print a plausible value during a test.",
+      "visual": {
+        "type": "memory",
+        "title": "Which positions belong to a three-element array?",
+        "columns": [
+          "Pointer expression",
+          "Position",
+          "Permitted use"
+        ],
+        "rows": [
+          [
+            "a",
+            "Element 0",
+            "Read or write a[0]."
+          ],
+          [
+            "a + 2",
+            "Element 2",
+            "Read or write a[2]."
+          ],
+          [
+            "a + 3",
+            "One past the last element",
+            "Compare with an iterator or step back."
+          ],
+          [
+            "a + 4",
+            "Beyond the permitted boundary",
+            "Forming this pointer is undefined."
+          ]
+        ],
+        "caption": "The one-past position is a valid stopping marker. Subtracting one from that marker reaches the final stored element."
+      }
     },
     {
       "id": "strings",
@@ -196,7 +582,40 @@ const systemsCourse = {
         "8 and 2"
       ],
       "answer": 2,
-      "reason": "The declaration reserves eight cells. The first zero is at index 2."
+      "reason": "The declaration reserves eight cells. The first zero is at index 2.",
+      "overview": "A character array has a storage size, while the string it currently holds has a length. The length is determined by scanning forward until the first zero byte. Bytes beyond that point can still belong to the array. When you change a terminator, draw every byte first and then mark where a string operation such as strlen will stop.",
+      "visual": {
+        "type": "memory",
+        "title": "Shorten “cat” by writing a zero at index 1",
+        "columns": [
+          "Byte index",
+          "Original byte",
+          "After word[1] = 0"
+        ],
+        "rows": [
+          [
+            "0",
+            "'c'",
+            "'c'"
+          ],
+          [
+            "1",
+            "'a'",
+            "0 (terminator)"
+          ],
+          [
+            "2",
+            "'t'",
+            "'t'"
+          ],
+          [
+            "3",
+            "0 (terminator)",
+            "0"
+          ]
+        ],
+        "caption": "After the edit strlen returns 1. The t in byte 2 is still present and sizeof word still reports 4 bytes."
+      }
     },
     {
       "id": "parameter-size",
@@ -216,7 +635,40 @@ const systemsCourse = {
         "9"
       ],
       "answer": 1,
-      "reason": "Changing the caller’s allocation does not change the parameter type."
+      "reason": "Changing the caller’s allocation does not change the parameter type.",
+      "overview": "Decide where the expression sizeof is evaluated. At the array’s declaration the compiler knows the size of the whole array. In a function declared with an array parameter, the parameter has pointer type. A useful interface therefore passes a pointer and a count together. The caller can compute the count while it still has the array declaration in scope.",
+      "visual": {
+        "type": "compare",
+        "title": "Count five ints at the call site",
+        "columns": [
+          "Where evaluated",
+          "Expression",
+          "Result in the course model"
+        ],
+        "rows": [
+          [
+            "Caller",
+            "sizeof a",
+            "20 bytes for five ints"
+          ],
+          [
+            "Caller",
+            "sizeof a / sizeof a[0]",
+            "5 elements"
+          ],
+          [
+            "Inside visit",
+            "sizeof v",
+            "8 bytes for an int pointer"
+          ],
+          [
+            "Inside visit",
+            "sizeof v[0]",
+            "4 bytes for one int"
+          ]
+        ],
+        "caption": "Pass the caller’s count as a separate argument. A declaration written as int v[5] in the parameter list still uses a pointer."
+      }
     },
     {
       "id": "line-buffer",
@@ -236,7 +688,33 @@ const systemsCourse = {
         "strcmp(a,b) == 0"
       ],
       "answer": 2,
-      "reason": "strcmp from <string.h> compares the terminated sequences. a==b compares their addresses here."
+      "reason": "strcmp from <string.h> compares the terminated sequences. a==b compares their addresses here.",
+      "overview": "Think about who owns the characters after each input operation. Keeping a pointer to a reusable buffer gives you a way to examine its current contents. Keeping an independent copy lets you revisit an earlier line after another read. Only process a successful read, and make sure the destination has room for every character you copy, including the terminating zero.",
+      "visual": {
+        "type": "memory",
+        "title": "Two successful reads using one input buffer",
+        "columns": [
+          "Checkpoint",
+          "line contains",
+          "alias sees",
+          "first contains"
+        ],
+        "rows": [
+          [
+            "Copy the first line and set alias",
+            "red\\n",
+            "red\\n",
+            "red\\n"
+          ],
+          [
+            "Read again into line",
+            "blue\\n",
+            "blue\\n",
+            "red\\n"
+          ]
+        ],
+        "caption": "Here \\n denotes a single newline. Each displayed string also has a terminating zero. The separate first array keeps its original bytes."
+      }
     },
     {
       "id": "rmdup",
@@ -260,6 +738,44 @@ const systemsCourse = {
       "listing": {
         "title": "A complete C99 line filter",
         "code": "#include <stdio.h>\n#include <string.h>\n\n/* Course bounds: at most 1000 lines, each shorter than 255 characters. */\nint main(void) {\n    char saved[1000][256];\n    char line[256];\n    int used = 0;\n    while (fgets(line, sizeof line, stdin)) {\n        int row = 0;\n        while (row < used && strcmp(saved[row], line) != 0) {\n            ++row;\n        }\n        if (row == used) {\n            strcpy(saved[used], line);\n            ++used;\n            fputs(line, stdout);\n        }\n    }\n    return 0;\n}\n"
+      },
+      "overview": "Turn the specification “keep the first occurrence” into a property you can check after each input line. Rows below count contain exactly the distinct lines seen so far, in the order first seen. A match leaves that prefix alone. A new line extends it by one if capacity remains. This property suggests tests for empty input, repeated lines, and a new line following a repeat.",
+      "visual": {
+        "type": "trace",
+        "title": "Track the occupied rows while filtering four lines",
+        "columns": [
+          "Incoming line",
+          "Match in occupied rows",
+          "Rows after this step",
+          "Output this step"
+        ],
+        "rows": [
+          [
+            "red",
+            "No occupied rows",
+            "red",
+            "red"
+          ],
+          [
+            "blue",
+            "No match",
+            "red, blue",
+            "blue"
+          ],
+          [
+            "red",
+            "Row 0",
+            "red, blue",
+            "Nothing"
+          ],
+          [
+            "gold",
+            "No match",
+            "red, blue, gold",
+            "gold"
+          ]
+        ],
+        "caption": "Each label denotes a complete input line. A match means strcmp returned 0. Check that count is below 1000 before copying a new row."
       }
     },
     {
@@ -280,7 +796,33 @@ const systemsCourse = {
         "53"
       ],
       "answer": 2,
-      "reason": "The nibbles are 3 and 5. In base 16 that gives 3×16+5."
+      "reason": "The nibbles are 3 and 5. In base 16 that gives 3×16+5.",
+      "overview": "Choose the width first, then decide whether the question asks for a bit pattern or a number. To translate binary to hexadecimal, group bits into fours from the right. To translate unsigned binary to decimal, add the place values at positions containing a one. Leading zeros preserve a requested display width. They are especially useful when several fields share a byte.",
+      "visual": {
+        "type": "bits",
+        "title": "Decode 1010 0110 in two four-bit pieces",
+        "columns": [
+          "Positions",
+          "Bits",
+          "Hex digit",
+          "Contribution to the byte"
+        ],
+        "rows": [
+          [
+            "7–4",
+            "1010",
+            "A (10)",
+            "10 × 16 = 160"
+          ],
+          [
+            "3–0",
+            "0110",
+            "6",
+            "6 × 1 = 6"
+          ]
+        ],
+        "caption": "The upper group supplies the sixteens place and the lower group supplies the ones place. Together they give 0xA6, or 166 unsigned."
+      }
     },
     {
       "id": "signed",
@@ -300,7 +842,105 @@ const systemsCourse = {
         "−1"
       ],
       "answer": 0,
-      "reason": "The unsigned value is 254. Subtract 256 for an eight-bit signed field."
+      "reason": "The unsigned value is 254. Subtract 256 for an eight-bit signed field.",
+      "overview": "Write the width above a signed field before interpreting its first bit. With five bits the leftmost position is worth −16 in two’s complement, while the four remaining positions keep their usual positive weights. Pairing two patterns that differ only in that leftmost bit makes the sign change easy to see and helps you spot a mistaken unsigned interpretation.",
+      "visual": {
+        "type": "bits",
+        "title": "Interpret four different five-bit patterns",
+        "columns": [
+          "Pattern",
+          "Top bit’s signed contribution",
+          "Lower four bits",
+          "Signed total"
+        ],
+        "rows": [
+          [
+            "00001",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "10001",
+            "−16",
+            "1",
+            "−15"
+          ],
+          [
+            "01111",
+            "0",
+            "15",
+            "15"
+          ],
+          [
+            "11111",
+            "−16",
+            "15",
+            "−1"
+          ]
+        ],
+        "caption": "Under unsigned interpretation, a leading one in this same position contributes +16. The declared width tells you which bit carries that weight."
+      },
+      "picture": {
+        "title": "Assign weights to the five bits in 10001",
+        "lanes": [
+          {
+            "label": "Five-bit signed",
+            "cells": [
+              {
+                "text": "1",
+                "detail": "−16",
+                "tone": "accent"
+              },
+              {
+                "text": "0",
+                "detail": "+8"
+              },
+              {
+                "text": "0",
+                "detail": "+4"
+              },
+              {
+                "text": "0",
+                "detail": "+2"
+              },
+              {
+                "text": "1",
+                "detail": "+1",
+                "tone": "accent"
+              }
+            ]
+          },
+          {
+            "label": "Five-bit unsigned",
+            "cells": [
+              {
+                "text": "1",
+                "detail": "+16",
+                "tone": "accent"
+              },
+              {
+                "text": "0",
+                "detail": "+8"
+              },
+              {
+                "text": "0",
+                "detail": "+4"
+              },
+              {
+                "text": "0",
+                "detail": "+2"
+              },
+              {
+                "text": "1",
+                "detail": "+1",
+                "tone": "accent"
+              }
+            ]
+          }
+        ],
+        "caption": "Read from the most significant bit on the left. Only the highlighted positions contribute. Signed and unsigned interpretations differ in the weight of the leftmost position."
+      }
     },
     {
       "id": "convert",
@@ -320,7 +960,39 @@ const systemsCourse = {
         "0xFE00"
       ],
       "answer": 1,
-      "reason": "The source value is 254 and the new high bits are zero."
+      "reason": "The source value is 254 and the new high bits are zero.",
+      "overview": "Write down the source type, the destination type, and the value you expect to preserve. Widening can carry every source value in these examples. For a narrower unsigned destination, count how many low bits fit or take the value modulo the number of destination patterns. Finally interpret the resulting bits at their new width to check the conversion.",
+      "visual": {
+        "type": "bits",
+        "title": "Three conversions under the course’s integer model",
+        "columns": [
+          "Source",
+          "Destination",
+          "Resulting bits (hex)",
+          "Resulting value"
+        ],
+        "rows": [
+          [
+            "Signed 8-bit 0xFA",
+            "Signed 16-bit",
+            "0xFFFA",
+            "−6"
+          ],
+          [
+            "Unsigned 8-bit 0xFA",
+            "Unsigned 16-bit",
+            "0x00FA",
+            "250"
+          ],
+          [
+            "Unsigned 16-bit 0x12FE",
+            "Unsigned 8-bit",
+            "0xFE",
+            "254"
+          ]
+        ],
+        "caption": "The first two rows start with the same low eight bits. The source type determines which value the widening conversion must carry forward."
+      }
     },
     {
       "id": "promotions",
@@ -340,7 +1012,33 @@ const systemsCourse = {
         "True; signed always wins"
       ],
       "answer": 0,
-      "reason": "0x7FFFFFFF is representable in a 32-bit signed int. The U suffix never set its high bit."
+      "reason": "0x7FFFFFFF is representable in a 32-bit signed int. The U suffix never set its high bit.",
+      "overview": "Predicting an integer comparison starts before the comparison operator runs. Find the declared types of both operands, promote narrow types, then find the common type used for the operation. Write both converted values in that type. This sequence explains how a negative signed value can become a large positive value in a mixed comparison on the course machine.",
+      "visual": {
+        "type": "compare",
+        "title": "Compare −1 with two variables that both hold 1",
+        "columns": [
+          "Original expression",
+          "Common type",
+          "Values compared",
+          "Result"
+        ],
+        "rows": [
+          [
+            "x < s",
+            "32-bit int",
+            "−1 and 1",
+            "True"
+          ],
+          [
+            "x < u",
+            "32-bit unsigned int",
+            "4294967295 and 1",
+            "False"
+          ]
+        ],
+        "caption": "Here x is int, s is unsigned short, and u is unsigned int. On the course machine int represents every possible unsigned short value."
+      }
     },
     {
       "id": "unsigned-loop",
@@ -360,7 +1058,40 @@ const systemsCourse = {
         "2"
       ],
       "answer": 1,
-      "reason": "Its first test is 1<1. There is one element and no adjacent pair."
+      "reason": "Its first test is 1<1. There is one element and no adjacent pair.",
+      "overview": "For a loop that processes adjacent pairs, picture the right-hand member of each pair as the loop counter. Its first possible index is 1. Once that index is inside the array, subtracting one safely locates the left-hand member. Test lengths 0, 1, and 2 when debugging a bound. They cover an empty array, an unpaired element, and the first real pair.",
+      "visual": {
+        "type": "trace",
+        "title": "Visit neighboring elements in a four-element array",
+        "columns": [
+          "Right index j",
+          "Test j < 4",
+          "Pair of indices used"
+        ],
+        "rows": [
+          [
+            "1",
+            "True",
+            "(0, 1)"
+          ],
+          [
+            "2",
+            "True",
+            "(1, 2)"
+          ],
+          [
+            "3",
+            "True",
+            "(2, 3)"
+          ],
+          [
+            "4",
+            "False",
+            "Loop exits"
+          ]
+        ],
+        "caption": "The loop body uses j − 1 only after the test succeeds. The condition itself never has to subtract from the unsigned length."
+      }
     },
     {
       "id": "shift",
@@ -380,7 +1111,35 @@ const systemsCourse = {
         "1u << 5"
       ],
       "answer": 2,
-      "reason": "The place value is 2 to the fifth power, or 32."
+      "reason": "The place value is 2 to the fifth power, or 32.",
+      "overview": "Mark the starting position of a single one and follow it across the available bit positions. Moving left doubles its weight for each step that keeps it in range. Moving right halves the unsigned value and discards any remainder. Keep the type and width in sight. For the course’s 32-bit unsigned int, a shift count must be between 0 and 31 inclusive.",
+      "visual": {
+        "type": "bits",
+        "title": "Track the low eight bits of 5u in three independent expressions",
+        "columns": [
+          "Expression",
+          "Low eight bits",
+          "Unsigned decimal"
+        ],
+        "rows": [
+          [
+            "5u",
+            "0000 0101",
+            "5"
+          ],
+          [
+            "5u << 1",
+            "0000 1010",
+            "10"
+          ],
+          [
+            "5u >> 1",
+            "0000 0010",
+            "2"
+          ]
+        ],
+        "caption": "Each expression starts again at 5u. In the right shift the one in position 0 drops out instead of wrapping around to a high position."
+      }
     },
     {
       "id": "mask",
@@ -400,7 +1159,39 @@ const systemsCourse = {
         "16"
       ],
       "answer": 1,
-      "reason": "Bit zero is set, but bit four is clear."
+      "reason": "Bit zero is set, but bit four is clear.",
+      "overview": "Build a test that tells you whether a particular bit is set. First write a mask with a single one at that position. AND the input with the mask, then compare the result with zero to obtain a C truth value. To check the parentheses, choose two test bytes where bit zero and the bit you want to inspect have opposite values.",
+      "visual": {
+        "type": "bits",
+        "title": "Separate the selected value from its truth value",
+        "columns": [
+          "Input (low 8 bits)",
+          "Mask for bit 4",
+          "Input & mask",
+          "(input & mask) != 0"
+        ],
+        "rows": [
+          [
+            "0001 0000",
+            "0001 0000",
+            "0001 0000",
+            "1"
+          ],
+          [
+            "0000 0010",
+            "0001 0000",
+            "0000 0000",
+            "0"
+          ],
+          [
+            "0001 0001",
+            "0001 0000",
+            "0001 0000",
+            "1"
+          ]
+        ],
+        "caption": "Bit 4 contributes 16 when it survives the AND. The final comparison converts that nonzero result to 1."
+      }
     },
     {
       "id": "modify",
@@ -420,7 +1211,40 @@ const systemsCourse = {
         "0x5C"
       ],
       "answer": 2,
-      "reason": "The two intermediate states are 0x1C and 0x5C."
+      "reason": "The two intermediate states are 0x1C and 0x5C.",
+      "overview": "Choose the operation by the state you want after the edit. Use OR to require a one, AND with the inverted mask to require a zero, or XOR to reverse the old value. With a single-bit mask, all of the other positions pass through unchanged. Trace the target bit separately from those neighbors to verify that each assignment does just one job.",
+      "visual": {
+        "type": "bits",
+        "title": "Apply a bit-4 mask to the same byte in sequence",
+        "columns": [
+          "Operation",
+          "Low eight bits afterward",
+          "Bit 4"
+        ],
+        "rows": [
+          [
+            "Start at 0x57",
+            "0101 0111",
+            "1"
+          ],
+          [
+            "Clear with x &= ~m",
+            "0100 0111",
+            "0"
+          ],
+          [
+            "Flip with x ^= m",
+            "0101 0111",
+            "1"
+          ],
+          [
+            "Set with x |= m",
+            "0101 0111",
+            "1"
+          ]
+        ],
+        "caption": "The mask m is 0x10. Look across the bit strings for the one column that can change as the operations run."
+      }
     },
     {
       "id": "bit-order",
@@ -440,7 +1264,45 @@ const systemsCourse = {
         "Byte 1 becomes 0x01"
       ],
       "answer": 0,
-      "reason": "Position 8 begins the second byte. MSB-first slot 0 selects shift 7."
+      "reason": "Position 8 begins the second byte. MSB-first slot 0 selects shift 7.",
+      "overview": "Number the bits in the stream separately from their weights inside a byte. The quotient of a global position divided by eight identifies the byte. The remainder identifies how far along you are in that byte. Then apply the format’s bit-order rule. Both orders visit the same bytes in this example, but they start from opposite ends of each byte.",
+      "visual": {
+        "type": "bits",
+        "title": "Find a mask on either side of a byte boundary",
+        "columns": [
+          "Global position",
+          "Byte index / slot",
+          "LSB-first mask",
+          "MSB-first mask"
+        ],
+        "rows": [
+          [
+            "6",
+            "0 / 6",
+            "0x40",
+            "0x02"
+          ],
+          [
+            "7",
+            "0 / 7",
+            "0x80",
+            "0x01"
+          ],
+          [
+            "9",
+            "1 / 1",
+            "0x02",
+            "0x40"
+          ],
+          [
+            "12",
+            "1 / 4",
+            "0x10",
+            "0x08"
+          ]
+        ],
+        "caption": "Slots restart at zero in each byte. In the LSB-first column slot k has mask 1u << k. In the MSB-first column it has mask 1u << (7 − k)."
+      }
     },
     {
       "id": "cursor",
@@ -460,7 +1322,108 @@ const systemsCourse = {
         "1 and 10"
       ],
       "answer": 2,
-      "reason": "The last bit of the first byte is 0. The second byte begins 01. Joined, 001 is 1, and 7+3=10."
+      "reason": "The last bit of the first byte is 0. The second byte begins 01. Joined, 001 is 1, and 7+3=10.",
+      "overview": "Separate two pieces of state as you decode a field. The cursor tells you where to read next, and the accumulator holds the value of the bits already read. For this MSB-first format, each new bit shifts the accumulator left once before filling its low position. Crossing a byte boundary changes where you fetch the bit. The arithmetic continues from the same accumulator.",
+      "visual": {
+        "type": "trace",
+        "title": "Build the five-bit field starting at position 6",
+        "columns": [
+          "Position read",
+          "Byte index / slot",
+          "Bit read",
+          "New accumulator"
+        ],
+        "rows": [
+          [
+            "6",
+            "0 / 6",
+            "1",
+            "0 × 2 + 1 = 1"
+          ],
+          [
+            "7",
+            "0 / 7",
+            "0",
+            "1 × 2 + 0 = 2"
+          ],
+          [
+            "8",
+            "1 / 0",
+            "0",
+            "2 × 2 + 0 = 4"
+          ],
+          [
+            "9",
+            "1 / 1",
+            "1",
+            "4 × 2 + 1 = 9"
+          ],
+          [
+            "10",
+            "1 / 2",
+            "0",
+            "9 × 2 + 0 = 18"
+          ]
+        ],
+        "caption": "With bytes 10110110 and 01010111, the selected bits spell 10010. After five reads the cursor points to position 11."
+      },
+      "picture": {
+        "title": "Take five consecutive bits across two bytes",
+        "lanes": [
+          {
+            "label": "Byte 0",
+            "cells": [
+              {
+                "text": "101101",
+                "detail": "positions 0–5",
+                "tone": "muted"
+              },
+              {
+                "text": "10",
+                "detail": "positions 6–7",
+                "tone": "accent"
+              }
+            ]
+          },
+          {
+            "label": "Byte 1",
+            "cells": [
+              {
+                "text": "010",
+                "detail": "positions 8–10",
+                "tone": "accent"
+              },
+              {
+                "text": "10111",
+                "detail": "positions 11–15",
+                "tone": "muted"
+              }
+            ]
+          },
+          {
+            "label": "Five-bit field",
+            "cells": [
+              {
+                "text": "10",
+                "detail": "from byte 0",
+                "link": "+",
+                "tone": "accent"
+              },
+              {
+                "text": "010",
+                "detail": "from byte 1",
+                "link": "→",
+                "tone": "accent"
+              },
+              {
+                "text": "10010",
+                "detail": "18 unsigned"
+              }
+            ]
+          }
+        ],
+        "caption": "Read high bits first within each byte. Joining the selected suffix and prefix gives 10010. The following unread bit is at position 11."
+      }
     },
     {
       "id": "length-field",
@@ -480,7 +1443,39 @@ const systemsCourse = {
         "−1 and 5"
       ],
       "answer": 0,
-      "reason": "Length 1 consumes five bits. One signed data bit 1 has weight −1. Reading it advances to 6."
+      "reason": "Length 1 consumes five bits. One signed data bit 1 has weight −1. Reading it advances to 6.",
+      "overview": "A length-prefixed stream tells the decoder where each record ends while it is being read. First check that a complete header is available. Decode its unsigned length. A zero header stops the decoder. For a nonzero length, check that the declared number of data bits remains, then decode those bits using the field’s signed rule. The next header begins immediately after that field.",
+      "visual": {
+        "type": "flow",
+        "title": "Decode the stream 00011 101 00000",
+        "columns": [
+          "Purpose",
+          "Positions read",
+          "Bits",
+          "Decision"
+        ],
+        "rows": [
+          [
+            "Read a width",
+            "0–4",
+            "00011",
+            "Length is 3 bits."
+          ],
+          [
+            "Read signed data",
+            "5–7",
+            "101",
+            "Unsigned 5 minus 8 gives −3."
+          ],
+          [
+            "Read the next width",
+            "8–12",
+            "00000",
+            "Zero length ends the stream."
+          ]
+        ],
+        "caption": "Spaces show field boundaries for this trace. The decoder recovers those boundaries by advancing the cursor after each read."
+      }
     },
     {
       "id": "pack",
@@ -504,6 +1499,44 @@ const systemsCourse = {
       "listing": {
         "title": "Pack and unpack signed fields in C99",
         "code": "#include <assert.h>\n#include <limits.h>\n#include <stdint.h>\n#include <stddef.h>\n#include <stdio.h>\n\n/* Preconditions: eight-bit bytes, 1 <= n <= 64, enough buffer bytes.\n   Bit 0 is the low bit of byte 0. */\nstatic unsigned bit_at(const unsigned char *buf, unsigned i) {\n    return (buf[i / 8] >> (i % 8)) & 1u;\n}\n\nstatic int64_t unpack_signed(const unsigned char *buf, unsigned n) {\n    /* Begin with the signed contribution of the leading bit.\n       Appending each lower bit doubles the prefix, then adds the bit. */\n    int64_t value = bit_at(buf, n - 1) ? -1 : 0;\n    for (unsigned remaining = n - 1; remaining > 0; --remaining) {\n        value = value * 2 + bit_at(buf, remaining - 1);\n    }\n    return value;\n}\n\nstatic unsigned pack_signed(int64_t value, unsigned char *buf) {\n    uint64_t u = (uint64_t)value;\n    unsigned n = 64;\n    while (n > 1 && ((u >> (n-1)) & 1u) == ((u >> (n-2)) & 1u)) {\n        --n;\n    }\n    for (unsigned i = 0; i < (n + 7) / 8; ++i) buf[i] = 0;\n    for (unsigned i = 0; i < n; ++i) {\n        if ((u >> i) & 1u) buf[i / 8] |= 1u << (i % 8);\n    }\n    return n;\n}\n\n/* Compare two signed n-bit patterns WITHOUT comparing x and y with <.\n   Flip their sign bit so negative patterns sort before positive ones.\n   Compare the resulting bits from high to low. */\nstatic int less_signed_field(uint64_t x, uint64_t y, unsigned n) {\n    uint64_t sign = UINT64_C(1) << (n - 1);\n    x ^= sign;\n    y ^= sign;\n    for (unsigned left = n; left > 0; --left) {\n        unsigned bx = (unsigned)((x >> (left-1)) & 1u);\n        unsigned by = (unsigned)((y >> (left-1)) & 1u);\n        if (bx != by) return !bx;\n    }\n    return 0;\n}\n\nint main(void) {\n    unsigned char buf[8];\n    int64_t cases[] = {0, -1, 1, -2, 127, -128, 128, -129,\n                       INT64_MAX, INT64_MIN};\n    for (size_t i = 0; i < sizeof cases / sizeof cases[0]; ++i) {\n        unsigned n = pack_signed(cases[i], buf);\n        assert(unpack_signed(buf, n) == cases[i]);\n        printf(\"%lld uses %u bits\\n\", (long long)cases[i], n);\n    }\n    assert(less_signed_field(0x10, 0x0F, 5)); /* -16 < 15 */\n    assert(!less_signed_field(0x0F, 0x10, 5));\n}\n"
+      },
+      "overview": "Choose the smallest width whose signed range includes your value. At width w the range runs from −2^(w−1) through 2^(w−1) − 1. Once you have a candidate pattern, decode it at that width and check that you recover the original value. Dropping another leading bit is safe only if the shorter pattern still decodes to that same value.",
+      "visual": {
+        "type": "bits",
+        "title": "Shorten the eight-bit representation of −3",
+        "columns": [
+          "Width",
+          "Candidate pattern",
+          "Decoded value",
+          "Keep shortening?"
+        ],
+        "rows": [
+          [
+            "8 bits",
+            "1111 1101",
+            "−3",
+            "The leading ones repeat."
+          ],
+          [
+            "4 bits",
+            "1101",
+            "−3",
+            "The first two bits still match."
+          ],
+          [
+            "3 bits",
+            "101",
+            "−3",
+            "Removing the next leading bit changes the sign."
+          ],
+          [
+            "2 bits",
+            "01",
+            "+1",
+            "Too short for −3."
+          ]
+        ],
+        "caption": "Three bits are sufficient. The leading one in 101 carries weight −4, and the low one adds 1."
       }
     },
     {
@@ -524,7 +1557,40 @@ const systemsCourse = {
         "7"
       ],
       "answer": 0,
-      "reason": "The structs have separate storage. Updating b.x leaves the copied-from field alone."
+      "reason": "The structs have separate storage. Updating b.x leaves the copied-from field alone.",
+      "overview": "Read a field expression in two steps. First locate the struct object, then select the named part inside it. If you assign a Point to a second Point, each object has its own x and y. If two pointers refer to the first Point, a write through either pointer changes that one shared object.",
+      "visual": {
+        "type": "memory",
+        "title": "Which Point changes after a field assignment?",
+        "columns": [
+          "Operation",
+          "a (x, y)",
+          "b (x, y)"
+        ],
+        "rows": [
+          [
+            "struct Point a = {2, 5};",
+            "(2, 5)",
+            "—"
+          ],
+          [
+            "struct Point b = a;",
+            "(2, 5)",
+            "(2, 5)"
+          ],
+          [
+            "struct Point *p = &a;",
+            "(2, 5)",
+            "(2, 5)"
+          ],
+          [
+            "p->y = 7;",
+            "(2, 7)",
+            "(2, 5)"
+          ]
+        ],
+        "caption": "The pointer p leads to a. The earlier struct assignment gave b its own pair of integers."
+      }
     },
     {
       "id": "lifetime",
@@ -544,7 +1610,35 @@ const systemsCourse = {
         "An ordinary local array"
       ],
       "answer": 1,
-      "reason": "The static object’s lifetime continues even though its name is scoped to the function."
+      "reason": "The static object’s lifetime continues even though its name is scoped to the function.",
+      "overview": "To trace two calls, ask when each variable comes into existence and when its initializer runs. A local variable declared static can remember a value between calls even though its name is visible only inside the function. An ordinary local starts a fresh lifetime each time execution enters its block. This distinction explains many counters that seem to reset unexpectedly.",
+      "visual": {
+        "type": "trace",
+        "title": "Two counters across three calls",
+        "columns": [
+          "Call number",
+          "static int n (after ++n)",
+          "int x = 0 (after ++x)"
+        ],
+        "rows": [
+          [
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "2",
+            "1"
+          ],
+          [
+            "3",
+            "3",
+            "1"
+          ]
+        ],
+        "caption": "Imagine both declarations inside the same function. The initializer for x runs on every call. The static integer starts at zero only once."
+      }
     },
     {
       "id": "allocate",
@@ -564,7 +1658,40 @@ const systemsCourse = {
         "48"
       ],
       "answer": 2,
-      "reason": "sizeof *p follows the pointed-to type through a type change."
+      "reason": "sizeof *p follows the pointed-to type through a type change.",
+      "overview": "Choose an element count before computing a byte count. After a successful allocation, initialize each element before reading it. A useful bounds check is to sketch the occupied byte ranges and mark the address immediately after them. C permits forming that one-past pointer for comparisons, but a read or write through it is outside the allocation.",
+      "visual": {
+        "type": "memory",
+        "title": "Three allocated ints, starting at byte address 0x1000",
+        "columns": [
+          "Expression",
+          "Byte addresses",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "p[0]",
+            "0x1000–0x1003",
+            "First int"
+          ],
+          [
+            "p[1]",
+            "0x1004–0x1007",
+            "Second int"
+          ],
+          [
+            "p[2]",
+            "0x1008–0x100B",
+            "Last int"
+          ],
+          [
+            "p + 3",
+            "0x100C",
+            "One-past pointer"
+          ]
+        ],
+        "caption": "In the course model each int occupies four bytes. The example can write p[2] after checking that malloc succeeded."
+      }
     },
     {
       "id": "list",
@@ -584,7 +1711,97 @@ const systemsCourse = {
         "head->prev"
       ],
       "answer": 1,
-      "reason": "Nodes can be anywhere in allocated storage. The stored next link supplies the address."
+      "reason": "Nodes can be anywhere in allocated storage. The stored next link supplies the address.",
+      "overview": "Check a doubly linked list by taking a round trip. Starting at head, follow next to tail. Starting at tail, follow prev back to head. The two walks should visit the same nodes in opposite orders. This test catches cases where forward printing looks correct even though an insertion left a backward link pointing to the wrong node.",
+      "visual": {
+        "type": "memory",
+        "title": "Inspect a list whose nodes occupy separate allocations",
+        "columns": [
+          "Node address",
+          "Payload",
+          "prev",
+          "next"
+        ],
+        "rows": [
+          [
+            "0x1200",
+            "A",
+            "NULL",
+            "0x3000"
+          ],
+          [
+            "0x3000",
+            "B",
+            "0x1200",
+            "0x1800"
+          ],
+          [
+            "0x1800",
+            "C",
+            "0x3000",
+            "NULL"
+          ]
+        ],
+        "caption": "Here head is 0x1200 and tail is 0x1800. Following next gives A, B, C even though the addresses are out of numerical order."
+      },
+      "picture": {
+        "title": "Walk the same two nodes in opposite directions",
+        "lanes": [
+          {
+            "label": "Follow next",
+            "cells": [
+              {
+                "text": "head",
+                "detail": "start",
+                "link": "→"
+              },
+              {
+                "text": "A",
+                "detail": "A.next = B",
+                "link": "→",
+                "tone": "accent"
+              },
+              {
+                "text": "B",
+                "detail": "B.next = NULL",
+                "link": "→"
+              },
+              {
+                "text": "NULL",
+                "detail": "end",
+                "tone": "muted"
+              }
+            ]
+          },
+          {
+            "label": "Follow prev",
+            "cells": [
+              {
+                "text": "tail",
+                "detail": "start",
+                "link": "→"
+              },
+              {
+                "text": "B",
+                "detail": "B.prev = A",
+                "link": "→"
+              },
+              {
+                "text": "A",
+                "detail": "A.prev = NULL",
+                "link": "→",
+                "tone": "accent"
+              },
+              {
+                "text": "NULL",
+                "detail": "end",
+                "tone": "muted"
+              }
+            ]
+          }
+        ],
+        "caption": "The nodes can occupy separate allocations. head and tail identify the endpoints. NULL ends each walk."
+      }
     },
     {
       "id": "insert",
@@ -604,7 +1821,40 @@ const systemsCourse = {
         "A.next and tail"
       ],
       "answer": 2,
-      "reason": "A stays the head. The new last node has prev=A and next=NULL."
+      "reason": "A stays the head. The new last node has prev=A and next=NULL.",
+      "overview": "An insertion replaces one neighboring pair with two pairs. Keep a reference to the right-hand node before overwriting the link that reaches it. Once the new node points to both neighbors, update each neighbor to point back to it. At a list boundary, head or tail plays the role of the missing neighbor’s link.",
+      "visual": {
+        "type": "trace",
+        "title": "Insert B between A and C",
+        "columns": [
+          "Write completed",
+          "Forward from A",
+          "Backward from C"
+        ],
+        "rows": [
+          [
+            "Start",
+            "A → C",
+            "C → A"
+          ],
+          [
+            "B.prev = A, B.next = C",
+            "A → C",
+            "C → A"
+          ],
+          [
+            "A.next = B",
+            "A → B → C",
+            "C → A"
+          ],
+          [
+            "C.prev = B",
+            "A → B → C",
+            "C → B → A"
+          ]
+        ],
+        "caption": "B has a link to each neighbor after the second row. The two full walks agree only after both neighbors have been updated."
+      }
     },
     {
       "id": "unlink",
@@ -624,7 +1874,45 @@ const systemsCourse = {
         "NULL, B, A"
       ],
       "answer": 0,
-      "reason": "B is the only remaining node. Its reverse link must stop at NULL."
+      "reason": "B is the only remaining node. Its reverse link must stop at NULL.",
+      "overview": "Deleting the final node is a good test of a general unlink routine. Both neighbors are absent, so the statements that would normally update neighbors must instead update the list’s two endpoints. Copy anything the caller will need while the node is still alive. After free, follow only links saved in other live objects.",
+      "visual": {
+        "type": "trace",
+        "title": "Remove the only node N from a doubly linked list",
+        "columns": [
+          "Step",
+          "head",
+          "tail"
+        ],
+        "rows": [
+          [
+            "Before removal",
+            "N",
+            "N"
+          ],
+          [
+            "Read N.prev and N.next (both NULL)",
+            "N",
+            "N"
+          ],
+          [
+            "Set head to the saved right neighbor",
+            "NULL",
+            "N"
+          ],
+          [
+            "Set tail to the saved left neighbor",
+            "NULL",
+            "NULL"
+          ],
+          [
+            "Release N",
+            "NULL",
+            "NULL"
+          ]
+        ],
+        "caption": "The empty-list test now succeeds from either end. Omitting the tail update would leave it referring to released storage."
+      }
     },
     {
       "id": "ownership",
@@ -644,7 +1932,40 @@ const systemsCourse = {
         "Nobody calls free on that int"
       ],
       "answer": 2,
-      "reason": "That int has automatic storage. The caller controls its lifetime and free requires allocated storage."
+      "reason": "That int has automatic storage. The caller controls its lifetime and free requires allocated storage.",
+      "overview": "Give each allocation a named owner as soon as it succeeds. If a node borrows a caller’s buffer, destroying the node leaves that buffer under the caller’s control. If the node owns a private string copy, the destructor must release both allocations. Decide the rule when designing the interface so insertion, removal, and cleanup agree.",
+      "visual": {
+        "type": "compare",
+        "title": "What should a list destructor release?",
+        "columns": [
+          "Object",
+          "Owner in this example",
+          "Destructor action"
+        ],
+        "rows": [
+          [
+            "List node A",
+            "List",
+            "Save A.next before releasing A"
+          ],
+          [
+            "Private copy of \"Ada\"",
+            "Node A",
+            "Free the copy before A"
+          ],
+          [
+            "List node B",
+            "List",
+            "Save B.next before releasing B"
+          ],
+          [
+            "Buffer borrowed by B",
+            "Caller",
+            "Leave the buffer with its owner"
+          ]
+        ],
+        "caption": "These ownership labels are example contracts. A list that supports a mix of owned and borrowed payloads needs a way to tell which cleanup applies."
+      }
     },
     {
       "id": "list-rmdup",
@@ -668,6 +1989,39 @@ const systemsCourse = {
       "listing": {
         "title": "Filter repeated lines with owned nodes in C99",
         "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* Each node owns its text. A singly linked chain suffices for this search. */\nstruct Node {\n    char *text;\n    struct Node *next;\n};\n\nint main(void) {\n    struct Node *head = NULL;\n    struct Node *tail = NULL;\n    char line[256];\n    int status = 0;\n\n    while (fgets(line, sizeof line, stdin)) {\n        struct Node *seen = head;\n        while (seen && strcmp(seen->text, line) != 0) {\n            seen = seen->next;\n        }\n        if (seen) continue;\n\n        struct Node *node = malloc(sizeof *node);\n        if (!node) {\n            status = 1;\n            break;\n        }\n        node->text = malloc(strlen(line) + 1);\n        if (!node->text) {\n            free(node);\n            status = 1;\n            break;\n        }\n        strcpy(node->text, line);\n        node->next = NULL;\n        if (tail) tail->next = node;\n        else head = node;\n        tail = node;\n        fputs(node->text, stdout);\n    }\n    while (head) {\n        struct Node *next = head->next;\n        free(head->text);\n        free(head);\n        head = next;\n    }\n    return status || ferror(stdin);\n}\n"
+      },
+      "overview": "Turn the specification into an invariant you can test after every input line. The list should contain exactly the different lines seen so far, in first-seen order. Give each stored string its own bytes before reading the next line into the reusable buffer. Try an empty input, then a repeated line separated by a different line.",
+      "visual": {
+        "type": "trace",
+        "title": "Test a first-seen-lines filter one input at a time",
+        "columns": [
+          "Buffer now holds",
+          "List of owned strings",
+          "New output"
+        ],
+        "rows": [
+          [
+            "No input yet",
+            "Empty",
+            "—"
+          ],
+          [
+            "Ada",
+            "Ada",
+            "Ada"
+          ],
+          [
+            "Lin",
+            "Ada → Lin",
+            "Lin"
+          ],
+          [
+            "Ada",
+            "Ada → Lin",
+            "—"
+          ]
+        ],
+        "caption": "If the first node stores the reusable buffer’s address, reading Lin changes what that node sees. The comparison now reports a match, and the filter wrongly skips Lin."
       }
     },
     {
@@ -692,6 +2046,34 @@ const systemsCourse = {
       "listing": {
         "title": "Read, compare and release the points in C99",
         "code": "#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct { double x, y; } point;\n\nstatic double distance_squared(point a, point b) {\n    double dx = a.x - b.x;\n    double dy = a.y - b.y;\n    return dx*dx + dy*dy;\n}\n\nint main(void) {\n    size_t n;\n    if (scanf(\"%zu\", &n) != 1 || n < 2 || n > SIZE_MAX / sizeof(point))\n        return 1;\n    point *p = malloc(n * sizeof *p);\n    if (!p) return 1;\n    for (size_t i = 0; i < n; ++i) {\n        if (scanf(\"%lf%lf\", &p[i].x, &p[i].y) != 2) {\n            free(p);\n            return 1;\n        }\n    }\n    size_t first = 0, second = 1;\n    double best = distance_squared(p[first], p[second]);\n    for (size_t i = 0; i < n; ++i) {\n        for (size_t j = i + 1; j < n; ++j) {\n            double d = distance_squared(p[i], p[j]);\n            if (d < best) { best = d; first = i; second = j; }\n        }\n    }\n    printf(\"%.2f %.2f\\n%.2f %.2f\\n\", p[first].x, p[first].y,\n           p[second].x, p[second].y);\n    free(p);\n    return 0;\n}\n"
+      },
+      "overview": "Write down which pairs a specification allows before coding the loops. For distinct point indices, starting j at i + 1 visits each unordered pair once. Record the winning indices alongside their distance so you can return the requested points. Use small bounded coordinates when checking the algorithm by hand. A strict comparison preserves the first pair when two distances tie.",
+      "visual": {
+        "type": "trace",
+        "title": "Keep the first closest pair in a tie",
+        "columns": [
+          "Pair of indices",
+          "Squared distance",
+          "Best pair so far"
+        ],
+        "rows": [
+          [
+            "(0, 1)",
+            "(0 − 2)² = 4",
+            "(0, 1)"
+          ],
+          [
+            "(0, 2)",
+            "(0 − 4)² = 16",
+            "(0, 1)"
+          ],
+          [
+            "(1, 2)",
+            "(2 − 4)² = 4",
+            "(0, 1)"
+          ]
+        ],
+        "caption": "The points are (0, 0), (2, 0), and (4, 0). Using < in the update preserves the first distance of 4."
       }
     },
     {
@@ -712,7 +2094,94 @@ const systemsCourse = {
         "Reading the header guard"
       ],
       "answer": 0,
-      "reason": "The linker combines external definitions from the separately compiled objects."
+      "reason": "The linker combines external definitions from the separately compiled objects.",
+      "overview": "Diagnose a build error by identifying which artifact the tool was trying to produce. A missing header can stop preprocessing. A syntax error can stop compilation even if the header was found. An unresolved function can stop linking after both source files compile. GCC’s stop options let you inspect each intermediate result and see how far the build got.",
+      "visual": {
+        "type": "flow",
+        "title": "Inspect each stage of the C build",
+        "columns": [
+          "Stage",
+          "Command on Linux",
+          "Output"
+        ],
+        "rows": [
+          [
+            "Preprocess",
+            "gcc -E main.c -o main.i",
+            "Expanded C source"
+          ],
+          [
+            "Compile",
+            "gcc -S main.i -o main.s",
+            "Assembly text"
+          ],
+          [
+            "Assemble",
+            "gcc -c main.s -o main.o",
+            "Relocatable object"
+          ],
+          [
+            "Link",
+            "gcc main.o stack.o -o demo",
+            "Executable demo"
+          ]
+        ],
+        "caption": "Run these in order with stack.o already built for the final command. A successful compile can leave references for the linker to resolve."
+      },
+      "picture": {
+        "title": "Two translation units meet at the linker",
+        "lanes": [
+          {
+            "label": "Client",
+            "cells": [
+              {
+                "text": "main.c",
+                "detail": "includes declarations",
+                "link": "→"
+              },
+              {
+                "text": "main.o",
+                "detail": "refers to stack_size"
+              }
+            ]
+          },
+          {
+            "label": "Implementation",
+            "cells": [
+              {
+                "text": "stack.c",
+                "detail": "defines the function",
+                "link": "→"
+              },
+              {
+                "text": "stack.o",
+                "detail": "defines stack_size"
+              }
+            ]
+          },
+          {
+            "label": "Link inputs",
+            "cells": [
+              {
+                "text": "main.o",
+                "detail": "client object",
+                "link": "+"
+              },
+              {
+                "text": "stack.o",
+                "detail": "implementation object",
+                "link": "→"
+              },
+              {
+                "text": "demo",
+                "detail": "executable",
+                "tone": "accent"
+              }
+            ]
+          }
+        ],
+        "caption": "Each .c file produces its own object. At link time the call from main.o can be resolved to the function definition in stack.o."
+      }
     },
     {
       "id": "interface",
@@ -732,7 +2201,40 @@ const systemsCourse = {
         "Both calls become private helpers"
       ],
       "answer": 1,
-      "reason": "Each .c is preprocessed separately and can acquire its own external definition."
+      "reason": "Each .c is preprocessed separately and can acquire its own external definition.",
+      "overview": "Think of a module as a promise to its callers. If stack_size is declared in a public header, callers can compile against its name, argument list, and result type. Include that same header in the implementation so the compiler can diagnose a definition that disagrees. Keep helper functions local to the translation unit when clients have no reason to call them.",
+      "visual": {
+        "type": "compare",
+        "title": "Trace a call across a module boundary",
+        "columns": [
+          "Location",
+          "What appears here",
+          "Role"
+        ],
+        "rows": [
+          [
+            "stack.h",
+            "int stack_size(void);",
+            "Public declaration"
+          ],
+          [
+            "main.c",
+            "#include \"stack.h\"",
+            "Checks the call against the header"
+          ],
+          [
+            "stack.c",
+            "#include \"stack.h\"",
+            "Checks the definition against it"
+          ],
+          [
+            "stack.c",
+            "static int count_nodes(void)",
+            "Private helper used by stack_size"
+          ]
+        ],
+        "caption": "Changing how count_nodes works requires no edits to callers when stack_size continues to meet its published contract."
+      }
     },
     {
       "id": "handle",
@@ -752,7 +2254,40 @@ const systemsCourse = {
         "0"
       ],
       "answer": 2,
-      "reason": "Both handle values now designate the same state. A second constructor call would create separate state."
+      "reason": "Both handle values now designate the same state. A second constructor call would create separate state.",
+      "overview": "An opaque stack needs one stable identity per stack even when its top changes. In this implementation the handle identifies a slot that holds the current top pointer. A push allocates a node, puts the old top in the node’s next field, and writes the new node into the slot. Save the caller’s handle across pushes so later operations find the same slot.",
+      "visual": {
+        "type": "memory",
+        "title": "Two stack handles identify different top-pointer slots",
+        "columns": [
+          "Operation",
+          "Top stored in slot a",
+          "Top stored in slot b"
+        ],
+        "rows": [
+          [
+            "Create both stacks",
+            "NULL",
+            "NULL"
+          ],
+          [
+            "Push X onto a",
+            "Node X",
+            "NULL"
+          ],
+          [
+            "Push Y onto b",
+            "Node X",
+            "Node Y"
+          ],
+          [
+            "Push Z onto a",
+            "Node Z → X",
+            "Node Y"
+          ]
+        ],
+        "caption": "The values a and b still identify their original slots. Each arrow in the last two columns follows a node’s next link."
+      }
     },
     {
       "id": "make",
@@ -772,7 +2307,40 @@ const systemsCourse = {
         "Only demo"
       ],
       "answer": 1,
-      "reason": "Only main.o lists main.c. Its new timestamp makes demo stale next."
+      "reason": "Only main.o lists main.c. Its new timestamp makes demo stale next.",
+      "overview": "Read a Makefile as a dependency graph. Start at the requested target and inspect its prerequisites. A changed header matters to every object whose source includes it. Those object files, in turn, matter to the executable. With complete dependencies and ordinary file timestamps, make recompiles the affected translation units and links the updated objects.",
+      "visual": {
+        "type": "compare",
+        "title": "Predict a rebuild after one file changes",
+        "columns": [
+          "Newer file",
+          "Objects recompiled",
+          "Final step"
+        ],
+        "rows": [
+          [
+            "main.c",
+            "main.o",
+            "Relink demo"
+          ],
+          [
+            "names.h",
+            "names.o",
+            "Relink demo"
+          ],
+          [
+            "common.h",
+            "main.o and names.o",
+            "Relink demo"
+          ],
+          [
+            "Nothing newer",
+            "None",
+            "Keep existing demo"
+          ]
+        ],
+        "caption": "Each row starts from the same up-to-date build and uses the prerequisites in the worked Makefile."
+      }
     },
     {
       "id": "operands",
@@ -802,7 +2370,45 @@ const systemsCourse = {
           "id": "swap-complete",
           "title": "Complete the swap and explain every state"
         }
-      ]
+      ],
+      "overview": "Read the mnemonic, count its explicit operands, then mark any implicit inputs. In a two-address instruction such as addq %rcx,%rax, the destination also supplies an input. A ret has no explicit operands and still reads the stack. Operand count and instruction length answer different questions. x86-64 instructions vary in length. For comparison, Arm A64 uses four bytes per instruction. Its three-address ADD X0, X1, X2 places the sum of X1 and X2 in X0.",
+      "visual": {
+        "type": "compare",
+        "title": "Count written operands and encoded bytes separately",
+        "columns": [
+          "x86-64 instruction",
+          "Explicit operands",
+          "Machine bytes (hex)",
+          "Size"
+        ],
+        "rows": [
+          [
+            "ret",
+            "0",
+            "c3",
+            "1 byte"
+          ],
+          [
+            "pushq %rax",
+            "1",
+            "50",
+            "1 byte"
+          ],
+          [
+            "addq %rcx,%rax",
+            "2",
+            "48 01 c8",
+            "3 bytes"
+          ],
+          [
+            "addq $8,%rax",
+            "2",
+            "48 83 c0 08",
+            "4 bytes"
+          ]
+        ],
+        "caption": "Both add instructions read and update RAX. The immediate 8 is encoded in the final instruction itself. The q suffix describes operand width."
+      }
     },
     {
       "id": "lea",
@@ -832,7 +2438,40 @@ const systemsCourse = {
           "id": "lea-arithmetic",
           "title": "Use address arithmetic on ordinary numbers"
         }
-      ]
+      ],
+      "overview": "A scaled index expresses the same arithmetic as array indexing. On the course machine, if base points to four-byte ints, index i contributes 4 × i bytes. Work out the byte address once, then inspect the instruction. LEA places that address in a register. A load takes an extra step and reads the value stored there.",
+      "visual": {
+        "type": "memory",
+        "title": "Calculate the address of a[3] before loading it",
+        "columns": [
+          "Element",
+          "Byte address",
+          "Stored int"
+        ],
+        "rows": [
+          [
+            "a[0]",
+            "0x1000",
+            "14"
+          ],
+          [
+            "a[1]",
+            "0x1004",
+            "21"
+          ],
+          [
+            "a[2]",
+            "0x1008",
+            "30"
+          ],
+          [
+            "a[3]",
+            "0x100C",
+            "42"
+          ]
+        ],
+        "caption": "With %rdi = 0x1000 and %rsi = 3, leaq (%rdi,%rsi,4),%rax yields 0x100C. movl (%rdi,%rsi,4),%edx loads 42."
+      }
     },
     {
       "id": "flags",
@@ -862,7 +2501,39 @@ const systemsCourse = {
           "id": "ordered-branches",
           "title": "Signed and unsigned need different conditions"
         }
-      ]
+      ],
+      "overview": "Look at the bit patterns before choosing a branch mnemonic. The same comparison can order them differently when interpreted as signed or unsigned integers. After cmp, identify the destination and source in AT&T order, decide which interpretation the C types require, and locate any intervening instruction that writes the flags before the jump consumes them.",
+      "visual": {
+        "type": "compare",
+        "title": "Interpret one comparison two ways",
+        "columns": [
+          "Interpretation",
+          "Destination and source",
+          "Condition",
+          "Branch taken?"
+        ],
+        "rows": [
+          [
+            "Signed 8-bit",
+            "−1 and 1",
+            "jl (less)",
+            "Yes"
+          ],
+          [
+            "Unsigned 8-bit",
+            "255 and 1",
+            "jb (below)",
+            "No"
+          ],
+          [
+            "Equality",
+            "0xFF and 0x01",
+            "je (equal)",
+            "No"
+          ]
+        ],
+        "caption": "Each row starts after cmpb $1,%al with AL = 0xFF. The comparison is identical in all three rows. Only the branch condition changes."
+      }
     },
     {
       "id": "loop-recall",
@@ -896,7 +2567,45 @@ const systemsCourse = {
           "id": "for-loop",
           "title": "Separate initialize, test, body and update"
         }
-      ]
+      ],
+      "overview": "A backward jump marks a possible repetition. To reconstruct a loop, find its first entry and the branch that decides whether the body runs again. Record the incoming values, each body update, and the first failed test. That failed test explains why the final values may lie outside the range for which the body executes.",
+      "visual": {
+        "type": "trace",
+        "title": "Recover the loop with a = 2 and initial b = 5",
+        "columns": [
+          "Boundary",
+          "b",
+          "result",
+          "Decision"
+        ],
+        "rows": [
+          [
+            "Before first body",
+            "5",
+            "5",
+            "Enter"
+          ],
+          [
+            "After body 1",
+            "3",
+            "10",
+            "Repeat"
+          ],
+          [
+            "After body 2",
+            "1",
+            "20",
+            "Repeat"
+          ],
+          [
+            "After body 3",
+            "−1",
+            "40",
+            "Return 40"
+          ]
+        ],
+        "caption": "The body multiplies result by 2 and subtracts 2 from b. Starting with b = 0 would return immediately at the entry test."
+      }
     },
     {
       "id": "call",
@@ -930,7 +2639,95 @@ const systemsCourse = {
           "id": "saved-registers",
           "title": "Respect the caller’s saved values"
         }
-      ]
+      ],
+      "overview": "Keep two records when tracing a call. The calling convention tells you where arguments and results travel. The call instruction records where execution will continue by pushing the following instruction’s address. The callee can compute its result without changing that saved address. Once its temporary stack space is released, ret uses the address at the top to resume the caller.",
+      "visual": {
+        "type": "trace",
+        "title": "Follow one call to a function that adds 3",
+        "columns": [
+          "Execution point",
+          "RSP",
+          "Argument or result",
+          "Control"
+        ],
+        "rows": [
+          [
+            "Just before call",
+            "0x1000",
+            "RDI = 7",
+            "Call starts at 0x400"
+          ],
+          [
+            "Callee entry",
+            "0x0FF8",
+            "RDI = 7",
+            "[RSP] holds 0x405"
+          ],
+          [
+            "After leaq 3(%rdi),%rax",
+            "0x0FF8",
+            "RAX = 10",
+            "Ready for ret"
+          ],
+          [
+            "Back in caller",
+            "0x1000",
+            "RAX = 10",
+            "Next instruction at 0x405"
+          ]
+        ],
+        "caption": "This example uses a five-byte near call and a callee with no local stack allocation. RAX carries the result and the saved address determines where it is used."
+      },
+      "picture": {
+        "title": "The return address connects the stack to the caller",
+        "lanes": [
+          {
+            "label": "Caller",
+            "cells": [
+              {
+                "text": "call f",
+                "detail": "RSP = 0x1000",
+                "link": "→"
+              },
+              {
+                "text": "f begins",
+                "detail": "RSP = 0x0FF8",
+                "tone": "accent"
+              }
+            ]
+          },
+          {
+            "label": "Top of stack in f",
+            "cells": [
+              {
+                "text": "RSP",
+                "detail": "points here",
+                "link": "→"
+              },
+              {
+                "text": "0x0FF8–0x0FFF",
+                "detail": "8 bytes hold 0x405",
+                "tone": "accent"
+              }
+            ]
+          },
+          {
+            "label": "Return path",
+            "cells": [
+              {
+                "text": "ret",
+                "detail": "reads saved address",
+                "link": "→"
+              },
+              {
+                "text": "RIP = 0x405",
+                "detail": "caller resumes"
+              }
+            ]
+          }
+        ],
+        "caption": "The diagram follows control at a call boundary. In this example, RSP decreases by eight on call. When f has restored its stack and executes ret, RSP returns to 0x1000."
+      }
     },
     {
       "id": "frames",
@@ -960,7 +2757,45 @@ const systemsCourse = {
           "id": "frame-register-names",
           "title": "Distinguish stack top from frame reference"
         }
-      ]
+      ],
+      "overview": "At a recursive call, suspend the parent’s unfinished work and start a new invocation with its own argument. On return, write the child’s result into the parent’s pending computation. Drawing the unfinished expressions lets you distinguish the total number of calls from the maximum number active at once. Assume calls are executed as written for this source-level trace.",
+      "visual": {
+        "type": "trace",
+        "title": "Follow factorial(3) down and back up",
+        "columns": [
+          "Event",
+          "Active arguments, outermost first",
+          "Pending work or result"
+        ],
+        "rows": [
+          [
+            "Enter fact(3)",
+            "3",
+            "Needs 3 × fact(2)"
+          ],
+          [
+            "Enter fact(2)",
+            "3, 2",
+            "Needs 2 × fact(1)"
+          ],
+          [
+            "Enter fact(1)",
+            "3, 2, 1",
+            "Base case returns 1"
+          ],
+          [
+            "Resume fact(2)",
+            "3, 2",
+            "Returns 2 × 1 = 2"
+          ],
+          [
+            "Resume fact(3)",
+            "3",
+            "Returns 3 × 2 = 6"
+          ]
+        ],
+        "caption": "Here the base case is n = 1. Three fact invocations are simultaneously active at peak depth, excluding their caller."
+      }
     },
     {
       "id": "inline",
@@ -994,7 +2829,35 @@ const systemsCourse = {
           "id": "inline-earlyclobber",
           "title": "Protect a later input from an early output write"
         }
-      ]
+      ],
+      "overview": "Treat the assembly template as code the compiler can schedule only from the declarations you supply. List what must be available on entry, what changes, and which implicit machine state the instruction affects. A multiplication that reads and replaces a C variable needs a read-write operand. A flags clobber tells GCC that earlier condition codes cannot be relied on afterward.",
+      "visual": {
+        "type": "compare",
+        "title": "Trace the operands in the inline multiply",
+        "columns": [
+          "Contract entry",
+          "On entry",
+          "After imulq"
+        ],
+        "rows": [
+          [
+            "Operand 0, \"+r\"(a)",
+            "a supplies 13",
+            "Writes 91 back to a"
+          ],
+          [
+            "Operand 1, \"r\"(b)",
+            "b supplies 7",
+            "b stays 7"
+          ],
+          [
+            "Clobber, \"cc\"",
+            "No C value supplied",
+            "Condition codes may change"
+          ]
+        ],
+        "caption": "In the template imulq %1,%0, operand 1 supplies the multiplier and operand 0 supplies the other factor and receives the product."
+      }
     },
     {
       "id": "counter",
@@ -1028,7 +2891,33 @@ const systemsCourse = {
           "id": "counter-delta",
           "title": "Turn readings into a documented interval"
         }
-      ]
+      ],
+      "overview": "A timestamp-counter reading is a snapshot in ticks. Combine its two halves before comparing samples, since the low half can wrap between reads. For a timing experiment, repeat the same workload and record what interval the two reads cover. RDTSC alone does not serialize surrounding instructions, and its tick rate can differ from the core’s current clock rate.",
+      "visual": {
+        "type": "bits",
+        "title": "Recover an interval when the low 32 bits roll over",
+        "columns": [
+          "Sample",
+          "High 32 bits",
+          "Low 32 bits",
+          "Combined count (hex)"
+        ],
+        "rows": [
+          [
+            "Start",
+            "0x00000001",
+            "0xFFFFFFFE",
+            "0x00000001FFFFFFFE"
+          ],
+          [
+            "End",
+            "0x00000002",
+            "0x00000003",
+            "0x0000000200000003"
+          ]
+        ],
+        "caption": "Subtract the full end and start counts to obtain 5 ticks. Widen the unsigned high half to 64 bits before shifting it left by 32."
+      }
     },
     {
       "id": "rows",
@@ -1048,7 +2937,33 @@ const systemsCourse = {
         "4"
       ],
       "answer": 1,
-      "reason": "One row spans 28 bytes, which is seven four-byte elements."
+      "reason": "One row spans 28 bytes, which is seven four-byte elements.",
+      "overview": "Treat a rectangular C array as a sequence of whole rows. Moving one row down skips every element in the current row. Moving one column right skips one element. Keep the two distances in bytes until you know the element size. That gives you a way to recover a declaration from an address calculation and to check an index before using it.",
+      "visual": {
+        "type": "memory",
+        "title": "Find a[1][2] in int a[2][3]",
+        "columns": [
+          "Row",
+          "Column 0",
+          "Column 1",
+          "Column 2"
+        ],
+        "rows": [
+          [
+            "a[0]",
+            "0x100",
+            "0x104",
+            "0x108"
+          ],
+          [
+            "a[1]",
+            "0x10C",
+            "0x110",
+            "0x114"
+          ]
+        ],
+        "caption": "Each cell gives the starting byte address of a four-byte int. From 0x100, skip 12 bytes for the first row and 8 for two columns. The result is 0x114."
+      }
     },
     {
       "id": "row-pointers",
@@ -1074,7 +2989,74 @@ const systemsCourse = {
           "id": "array-layout",
           "title": "An array is a sequence of equal-sized elements"
         }
-      ]
+      ],
+      "overview": "A table of row pointers lets each row live in a different place and even have a different length. Draw the table and the row storage separately. To evaluate a subscript, locate the pointer slot, read the address stored there, and then count elements from that address. Each subscript must be within the corresponding table or row.",
+      "visual": {
+        "type": "memory",
+        "title": "Two reads to find rows[1][2]",
+        "columns": [
+          "Place in memory",
+          "Address (bytes)",
+          "Contents"
+        ],
+        "rows": [
+          [
+            "Pointer slot rows[1]",
+            "160 + 8 = 168",
+            "16 (row base)"
+          ],
+          [
+            "Row element rows[1][2]",
+            "16 + 2 × 4 = 24",
+            "37 (example int)"
+          ]
+        ],
+        "caption": "The first read supplies the base for the second. With 37 stored at address 24, the expression evaluates to 37."
+      },
+      "picture": {
+        "title": "Follow rows[1][2] through a pointer table",
+        "lanes": [
+          {
+            "label": "Pointer slots",
+            "cells": [
+              {
+                "text": "rows[0]",
+                "detail": "at 160: holds 36"
+              },
+              {
+                "text": "rows[1]",
+                "detail": "at 168: holds 16",
+                "tone": "accent"
+              },
+              {
+                "text": "rows[2]",
+                "detail": "at 176: holds 56"
+              }
+            ]
+          },
+          {
+            "label": "Follow slot 1",
+            "cells": [
+              {
+                "text": "168",
+                "detail": "address of pointer",
+                "link": "→"
+              },
+              {
+                "text": "16",
+                "detail": "row base",
+                "link": "→"
+              },
+              {
+                "text": "24",
+                "detail": "address of element 2",
+                "tone": "accent"
+              }
+            ]
+          }
+        ],
+        "caption": "The first memory read yields a row address. Use that address as the base for the second read. The example gives no value for the int at address 24."
+      }
     },
     {
       "id": "padding",
@@ -1094,7 +3076,84 @@ const systemsCourse = {
         "12"
       ],
       "answer": 0,
-      "reason": "Fields occupy offsets 0–3, 4–5 and 6–7. Eight is already a multiple of four."
+      "reason": "Fields occupy offsets 0–3, 4–5 and 6–7. Eight is already a multiple of four.",
+      "overview": "A record must place each field at an address its type can use. Picture a cursor at the first unused byte. Move it to the next allowed offset, place the field, and advance by the field’s size. At the end, align the whole record so each element of an array can use that same layout.",
+      "visual": {
+        "type": "memory",
+        "title": "Byte map of two adjacent records",
+        "columns": [
+          "Byte offsets from a",
+          "Contents",
+          "Reason"
+        ],
+        "rows": [
+          [
+            "0–1",
+            "a[0].i",
+            "short occupies 2 bytes"
+          ],
+          [
+            "2–3",
+            "Padding",
+            "Align the float to 4"
+          ],
+          [
+            "4–7",
+            "a[0].v",
+            "float occupies 4 bytes"
+          ],
+          [
+            "8–9",
+            "a[0].j",
+            "short occupies 2 bytes"
+          ],
+          [
+            "10–11",
+            "Padding",
+            "Round total size to 12"
+          ],
+          [
+            "12–13",
+            "a[1].i",
+            "Next record begins"
+          ]
+        ],
+        "caption": "The two shorts and float hold eight bytes of field data. Internal and trailing padding bring the stride to twelve bytes under the course ABI."
+      },
+      "picture": {
+        "title": "Map all 12 bytes of one struct T",
+        "lanes": [
+          {
+            "label": "Increasing offset",
+            "cells": [
+              {
+                "text": "short i",
+                "detail": "bytes 0–1"
+              },
+              {
+                "text": "padding",
+                "detail": "bytes 2–3",
+                "tone": "muted"
+              },
+              {
+                "text": "float v",
+                "detail": "bytes 4–7",
+                "tone": "accent"
+              },
+              {
+                "text": "short j",
+                "detail": "bytes 8–9"
+              },
+              {
+                "text": "padding",
+                "detail": "bytes 10–11",
+                "tone": "muted"
+              }
+            ]
+          }
+        ],
+        "caption": "The float must start at an offset divisible by four in this layout. The final two padding bytes make the next array element begin 12 bytes after the first."
+      }
     },
     {
       "id": "offset-list",
@@ -1124,7 +3183,40 @@ const systemsCourse = {
           "id": "pointer-load",
           "title": "Parentheses make MOV read memory"
         }
-      ]
+      ],
+      "overview": "Before naming an assembly operation, ask which object the base register currently addresses. A load from a link field can make the next instruction operate on an entirely different node. Write down the base, offset, and field after every pointer load. The same offset zero names a different value whenever the base changes.",
+      "visual": {
+        "type": "memory",
+        "title": "The store reaches the successor",
+        "columns": [
+          "Byte address",
+          "Field",
+          "Before → after"
+        ],
+        "rows": [
+          [
+            "0x100",
+            "first.value",
+            "9 → 9"
+          ],
+          [
+            "0x108",
+            "first.next",
+            "0x200 → 0x200"
+          ],
+          [
+            "0x200",
+            "second.value",
+            "5 → 0"
+          ],
+          [
+            "0x208",
+            "second.next",
+            "NULL → NULL"
+          ]
+        ],
+        "caption": "With %rdi = 0x100, loading 8(%rdi) puts 0x200 in %rax. The store through (%rax) writes the eight-byte value at 0x200."
+      }
     },
     {
       "id": "hierarchy",
@@ -1144,7 +3236,35 @@ const systemsCourse = {
         "3"
       ],
       "answer": 0,
-      "reason": "Blocks are aligned groups 0–3, 4–7, 8–11, and so on."
+      "reason": "Blocks are aligned groups 0–3, 4–7, 8–11, and so on.",
+      "overview": "A load names a byte address. The hierarchy determines how far the request travels to obtain that byte. In a simple read-allocate hierarchy, the first cache level holding the block can supply it, and copies can be installed closer to the core. Keeping nearby bytes together makes a second access cheap when the new line is still resident.",
+      "visual": {
+        "type": "flow",
+        "title": "One load of byte 6",
+        "columns": [
+          "Level visited",
+          "What happens in this example"
+        ],
+        "rows": [
+          [
+            "L1 cache · SRAM",
+            "Lookup misses. Request the block from L2."
+          ],
+          [
+            "L2 cache · SRAM",
+            "Lookup misses. Request the block from RAM."
+          ],
+          [
+            "Main memory · DRAM",
+            "Supplies the four-byte block at addresses 4–7."
+          ],
+          [
+            "Back at the core",
+            "The filled L1 line supplies byte 6 to the load."
+          ]
+        ],
+        "caption": "These are teaching-sized blocks. A second load of byte 7 can use the same L1 line. If L2 had already held the block, the first load could have avoided a DRAM access."
+      }
     },
     {
       "id": "locality",
@@ -1164,7 +3284,33 @@ const systemsCourse = {
         "4 bytes"
       ],
       "answer": 1,
-      "reason": "One point spans 6×4 bytes in this layout."
+      "reason": "One point spans 6×4 bytes in this layout.",
+      "overview": "Start with the inner loop because it runs to completion while the outer index stays fixed. Turn its first few subscripts into byte addresses and group those addresses by cache block. Accesses that consume several elements from one block can share a fill. The same number of loads can therefore produce different miss counts.",
+      "visual": {
+        "type": "compare",
+        "title": "Four reads of an aligned int a[4][4]",
+        "columns": [
+          "Inner walk",
+          "Byte addresses",
+          "Blocks visited",
+          "Cold misses"
+        ],
+        "rows": [
+          [
+            "Across row 0",
+            "0, 4, 8, 12",
+            "0, 0, 0, 0",
+            "1 of 4"
+          ],
+          [
+            "Down column 0",
+            "0, 16, 32, 48",
+            "0, 1, 2, 3",
+            "4 of 4"
+          ]
+        ],
+        "caption": "Each walk starts independently with an empty cache, a 16-byte block, four-byte ints, and no prefetching. These counts describe the four reads shown."
+      }
     },
     {
       "id": "geometry",
@@ -1184,7 +3330,30 @@ const systemsCourse = {
         "8"
       ],
       "answer": 0,
-      "reason": "There are S×E=4 lines, each holding eight data bytes."
+      "reason": "There are S×E=4 lines, each holding eight data bytes.",
+      "overview": "Read cache geometry as a storage layout. A set is a group of possible homes for a block, and a way is one home in that group. Once the address selects a set, count the ways to see how many competing blocks can stay there. Count the data bytes across every way and set to find the cache capacity.",
+      "visual": {
+        "type": "memory",
+        "title": "A full two-set, two-way cache",
+        "columns": [
+          "Set",
+          "Way 0 · byte range",
+          "Way 1 · byte range"
+        ],
+        "rows": [
+          [
+            "0",
+            "Block 0 · 0–3",
+            "Block 2 · 8–11"
+          ],
+          [
+            "1",
+            "Block 1 · 4–7",
+            "Block 3 · 12–15"
+          ]
+        ],
+        "caption": "Each range is one four-byte block. The cache holds 2 × 2 × 4 = 16 data bytes. Block 4 (bytes 16–19) also maps to set 0, so installing it here would replace one of that set’s two blocks."
+      }
     },
     {
       "id": "decode",
@@ -1204,7 +3373,77 @@ const systemsCourse = {
         "2,0,0"
       ],
       "answer": 1,
-      "reason": "Block 4 maps to set 0 and has tag 1. Address 8 begins the block."
+      "reason": "Block 4 maps to set 0 and has tag 1. Address 8 begins the block.",
+      "overview": "Separate the jobs of the address fields. A lookup uses the set index to choose where to search, the tag to check which block is there, and the offset to select the requested byte. Compare two nearby addresses and two further apart. Only certain field changes can turn an access into a lookup for another block.",
+      "visual": {
+        "type": "bits",
+        "title": "Three addresses in a four-bit address space",
+        "columns": [
+          "Byte address",
+          "Tag · 1 bit",
+          "Set · 2 bits",
+          "Offset · 1 bit"
+        ],
+        "rows": [
+          [
+            "4 = 0100",
+            "0",
+            "10",
+            "0"
+          ],
+          [
+            "12 = 1100",
+            "1",
+            "10",
+            "0"
+          ],
+          [
+            "13 = 1101",
+            "1",
+            "10",
+            "1"
+          ]
+        ],
+        "caption": "With four sets and two-byte blocks, bytes 12 and 13 share a block. Byte 4 selects the same set but needs a different tag."
+      },
+      "picture": {
+        "title": "Cut byte address 13 into lookup fields",
+        "lanes": [
+          {
+            "label": "Address fields",
+            "cells": [
+              {
+                "text": "1",
+                "detail": "tag bit 3"
+              },
+              {
+                "text": "10",
+                "detail": "set bits 2–1",
+                "tone": "accent"
+              },
+              {
+                "text": "1",
+                "detail": "offset bit 0"
+              }
+            ]
+          },
+          {
+            "label": "Block in memory",
+            "cells": [
+              {
+                "text": "byte 12",
+                "detail": "offset 0"
+              },
+              {
+                "text": "byte 13",
+                "detail": "offset 1",
+                "tone": "accent"
+              }
+            ]
+          }
+        ],
+        "caption": "Address 13 is 1101₂. Search set 2 for a valid line with tag 1. On a hit, offset 1 selects the second byte of its two-byte block."
+      }
     },
     {
       "id": "direct",
@@ -1224,7 +3463,51 @@ const systemsCourse = {
         "Hit in set 0"
       ],
       "answer": 2,
-      "reason": "Byte 8 just installed block 4, which contains both 8 and 9."
+      "reason": "Byte 8 just installed block 4, which contains both 8 and 9.",
+      "overview": "In a direct-mapped cache, a block has exactly one possible home. Track each set independently. After a miss, cross out its old occupant and write in the arriving block. This makes a common surprise visible: two recently used addresses can keep evicting each other while other cache lines remain empty.",
+      "visual": {
+        "type": "trace",
+        "title": "Why a repeated zero misses",
+        "columns": [
+          "Read byte",
+          "Selected set",
+          "Result",
+          "Resident block afterward"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "Miss",
+            "Set 0 holds block 0"
+          ],
+          [
+            "1",
+            "0",
+            "Hit",
+            "Set 0 holds block 0"
+          ],
+          [
+            "7",
+            "3",
+            "Miss",
+            "Set 3 holds block 3"
+          ],
+          [
+            "8",
+            "0",
+            "Miss",
+            "Set 0 holds block 4"
+          ],
+          [
+            "0",
+            "0",
+            "Miss",
+            "Set 0 holds block 0"
+          ]
+        ],
+        "caption": "Four initially empty sets, one line per set, two bytes per block. Byte 8 displaces the block containing byte 0. The earlier access to set 3 has no bearing on the final miss."
+      }
     },
     {
       "id": "ways",
@@ -1244,7 +3527,40 @@ const systemsCourse = {
         "Block 3"
       ],
       "answer": 1,
-      "reason": "The final access refreshed block 0. Block 4 was used less recently. Block 3 is in a different set."
+      "reason": "The final access refreshed block 0. Block 4 was used less recently. Block 3 is in a different set.",
+      "overview": "In a set-associative cache using least recently used (LRU) replacement, keep a short list of its residents in order from least to most recently used. A hit moves the accessed block to the recent end. On a miss, evict the oldest only when all ways are occupied. A read in a different set leaves this set’s order untouched.",
+      "visual": {
+        "type": "trace",
+        "title": "Watch recency change in set 0",
+        "columns": [
+          "Read byte",
+          "Set 0, oldest → newest",
+          "Effect"
+        ],
+        "rows": [
+          [
+            "0",
+            "[0]",
+            "Install block 0"
+          ],
+          [
+            "8",
+            "[0, 4]",
+            "Install block 4"
+          ],
+          [
+            "0",
+            "[4, 0]",
+            "Hit refreshes block 0"
+          ],
+          [
+            "4",
+            "[0, 2]",
+            "Block 2 replaces block 4"
+          ]
+        ],
+        "caption": "The entries in brackets are block numbers. This cache has two sets, two ways, and two bytes per block. All four reads map to set 0."
+      }
     },
     {
       "id": "misses",
@@ -1264,7 +3580,39 @@ const systemsCourse = {
         "Compulsory"
       ],
       "answer": 2,
-      "reason": "It is the first reference to block 2, even though installing it evicts block 0."
+      "reason": "It is the first reference to block 2, even though installing it evicts block 0.",
+      "overview": "Classify only after deciding that the real cache missed. First ask whether this block has appeared before. If it has, replay the same history in a fully associative LRU cache with the same total number of lines. This comparison lets you distinguish a collision caused by the mapping from a working set too large for the available storage.",
+      "visual": {
+        "type": "compare",
+        "title": "Classify the final access in three cold traces",
+        "columns": [
+          "Block trace",
+          "Two-line direct map",
+          "Two-line fully associative LRU",
+          "Final miss"
+        ],
+        "rows": [
+          [
+            "0, 2",
+            "Miss",
+            "Miss",
+            "Compulsory · first 2"
+          ],
+          [
+            "0, 2, 0",
+            "Miss",
+            "Hit",
+            "Conflict · blocks share set 0"
+          ],
+          [
+            "0, 1, 2, 0",
+            "Miss",
+            "Miss",
+            "Capacity · 0 was evicted"
+          ]
+        ],
+        "caption": "Each row is a fresh run. The direct map has two sets and one line per set. Compare the last access in the two caches after feeding both the entire row."
+      }
     },
     {
       "id": "amat",
@@ -1284,7 +3632,39 @@ const systemsCourse = {
         "101 cycles/reference"
       ],
       "answer": 0,
-      "reason": "One miss per hundred references adds one cycle on average to the one-cycle lookup."
+      "reason": "One miss per hundred references adds one cycle on average to the one-cycle lookup.",
+      "overview": "Think of the average as a bill for a batch of memory references. Charge every reference the regular lookup time, then charge each miss its additional penalty. Divide the total cycles by the number of references. This approach keeps the denominator visible and makes it easy to check a shortcut that uses a hit or miss percentage.",
+      "visual": {
+        "type": "trace",
+        "title": "Account for 100 references",
+        "columns": [
+          "Charge",
+          "How many?",
+          "Cycles each",
+          "Total cycles"
+        ],
+        "rows": [
+          [
+            "Cache lookup",
+            "100 references",
+            "2",
+            "200"
+          ],
+          [
+            "Extra wait on a miss",
+            "5 misses",
+            "40",
+            "200"
+          ],
+          [
+            "Combined",
+            "100 references",
+            "4 on average",
+            "400"
+          ]
+        ],
+        "caption": "Five misses out of 100 give a 5% miss rate. Total cost is 400 cycles for 100 references, or 4 cycles/reference. The 40-cycle penalty here is additional to the lookup."
+      }
     },
     {
       "id": "cpi",
@@ -1304,7 +3684,33 @@ const systemsCourse = {
         "They tie at 950 ps/instruction"
       ],
       "answer": 2,
-      "reason": "190×(4+1) and 200×(4+0.75) both equal 950."
+      "reason": "190×(4+1) and 200×(4+0.75) both equal 950.",
+      "overview": "CPI connects a mathematical prediction to hardware counts. On Linux with performance counters available, run perf stat -r 5 -e cycles:u,instructions:u -- perf bench mem memcpy -s 16MB -l 200. Divide user-mode cycles by retired user-mode instructions. To find where cycles accumulate, run perf record -e cycles:u -- perf bench mem memcpy -s 16MB -l 200, then perf report. A routine’s share of sampled cycles tells you where to investigate.",
+      "visual": {
+        "type": "compare",
+        "title": "Read counters for the same workload",
+        "columns": [
+          "Illustrative run",
+          "User cycles",
+          "User instructions",
+          "Cycles/instruction"
+        ],
+        "rows": [
+          [
+            "Version A",
+            "12 million",
+            "8 million",
+            "1.50"
+          ],
+          [
+            "Version B",
+            "10 million",
+            "8 million",
+            "1.25"
+          ]
+        ],
+        "caption": "These are example counts. With the same clock period, instruction count, and completed work, B uses fewer CPU cycles. For a real comparison, keep the input and build settings fixed and check elapsed time across repetitions."
+      }
     },
     {
       "id": "writes",
@@ -1324,7 +3730,45 @@ const systemsCourse = {
         "Install the block and defer the write"
       ],
       "answer": 0,
-      "reason": "No-write-allocate determines the miss path. A later read of that block can still miss."
+      "reason": "No-write-allocate determines the miss path. A later read of that block can still miss.",
+      "overview": "A store can leave two levels temporarily holding different values. Track the value in the cached line and at the next level separately. Write-back marks the line dirty so eviction will preserve the update. Whether a missed store installs that line in the first place is a separate choice called the allocation policy.",
+      "visual": {
+        "type": "trace",
+        "title": "Store 9 into a write-back, write-allocate cache",
+        "columns": [
+          "Event",
+          "Value in cache",
+          "Dirty bit",
+          "Value at next level"
+        ],
+        "rows": [
+          [
+            "Before store",
+            "Line absent",
+            "—",
+            "3"
+          ],
+          [
+            "Fill on store miss",
+            "3",
+            "0",
+            "3"
+          ],
+          [
+            "Complete store",
+            "9",
+            "1",
+            "3"
+          ],
+          [
+            "Write back and evict",
+            "Line absent",
+            "—",
+            "9"
+          ]
+        ],
+        "caption": "The changed byte reaches the next level when the dirty block is written back. A hit between the store and eviction can already read 9 from this cache."
+      }
     },
     {
       "id": "interrupt-flow",
@@ -1346,7 +3790,40 @@ const systemsCourse = {
       ],
       "answer": 1,
       "reason": "The divide exception is synchronous. The CPU encounters the problem as it tries to execute that particular instruction.",
-      "sourcePage": 1
+      "sourcePage": 1,
+      "overview": "Draw a single timeline for the core and label the owner of each executed instruction. A branch changes where the same program runs. A device interrupt inserts kernel instructions between two steps of that program. Asking what triggered the transfer helps distinguish an asynchronous device event from an exception raised by the instruction currently executing.",
+      "visual": {
+        "type": "trace",
+        "title": "P’s instructions pause while the disk is serviced",
+        "columns": [
+          "Core timeline",
+          "Who executes?",
+          "What changes?"
+        ],
+        "rows": [
+          [
+            "A completes",
+            "Process P",
+            "B is next in P."
+          ],
+          [
+            "Disk signals completion",
+            "Hardware event",
+            "The CPU accepts the interrupt before B."
+          ],
+          [
+            "Handler runs",
+            "Kernel",
+            "Records completion and handles the request."
+          ],
+          [
+            "Return to P",
+            "Process P",
+            "B now executes."
+          ]
+        ],
+        "caption": "The disk event itself is a signal from hardware. The handler is code executed on the core. This timeline assumes the kernel resumes P after handling the interrupt."
+      }
     },
     {
       "id": "process-privilege",
@@ -1368,7 +3845,40 @@ const systemsCourse = {
       ],
       "answer": 2,
       "reason": "The buffer belongs to P and permits reading. Managing the interrupt table or the disk controller requires kernel privileges in this model.",
-      "sourcePage": 6
+      "sourcePage": 6,
+      "overview": "A process has an execution state and access to particular resources. When an operation changes which programs exist or which resources they control, user code goes through the kernel. For example, a shell can launch a command by creating a child and having the child load the executable. Track the process ID across both operations to see what changes.",
+      "visual": {
+        "type": "flow",
+        "title": "A shell launches and waits for a command",
+        "columns": [
+          "Actor",
+          "Operation",
+          "Result in this example"
+        ],
+        "rows": [
+          [
+            "Shell · PID 70",
+            "fork()",
+            "Creates child PID 71."
+          ],
+          [
+            "Child · PID 71",
+            "execve(…) succeeds",
+            "PID 71 now runs the command."
+          ],
+          [
+            "Shell · PID 70",
+            "waitpid(71, …)",
+            "Waits if the child is still running."
+          ],
+          [
+            "Child exits",
+            "Kernel records status",
+            "The parent can collect the exit status."
+          ]
+        ],
+        "caption": "The process IDs are illustrative. fork creates the second process. A successful execve replaces its program image while preserving its PID. The parent may reach waitpid before the child reaches execve."
+      }
     },
     {
       "id": "interrupt-dispatch",
@@ -1390,7 +3900,81 @@ const systemsCourse = {
       ],
       "answer": 0,
       "reason": "The reported vector selects entry 4, which names the timer handler. P’s program counter identifies its place in P, while the table entry identifies kernel code.",
-      "sourcePage": 12
+      "sourcePage": 12,
+      "overview": "Treat the interrupt vector as a table index. The controller reports an event, the CPU uses the vector to locate the entry, and the entry identifies kernel code that knows how to service that event. Keep three values separate on paper: the incoming vector, the handler’s entry address, and the interrupted program’s resume address.",
+      "visual": {
+        "type": "flow",
+        "title": "Vector lookup after instruction A",
+        "columns": [
+          "Stage",
+          "Example value",
+          "Use"
+        ],
+        "rows": [
+          [
+            "Incoming interrupt",
+            "Vector 11",
+            "Select entry 11."
+          ],
+          [
+            "Teaching table entry 11",
+            "Handler at 0x8000",
+            "Begin the keyboard handler."
+          ],
+          [
+            "Saved user PC",
+            "B at 0x1204",
+            "Resume B if P is selected."
+          ]
+        ],
+        "caption": "Vector 11 and the two addresses are illustrative. A vector selects kernel code. The separate saved PC determines where the interrupted user stream can continue."
+      },
+      "picture": {
+        "title": "Trace a keyboard event to its handler",
+        "lanes": [
+          {
+            "label": "Device path",
+            "cells": [
+              {
+                "text": "Key arrives",
+                "detail": "keyboard",
+                "link": "→"
+              },
+              {
+                "text": "Controller",
+                "detail": "reports vector 11",
+                "link": "→"
+              },
+              {
+                "text": "CPU",
+                "detail": "uses table entry 11",
+                "tone": "accent"
+              }
+            ]
+          },
+          {
+            "label": "Control path",
+            "cells": [
+              {
+                "text": "A completes",
+                "detail": "user code",
+                "link": "→"
+              },
+              {
+                "text": "Keyboard handler",
+                "detail": "kernel code",
+                "link": "→",
+                "tone": "accent"
+              },
+              {
+                "text": "B begins",
+                "detail": "user code resumes"
+              }
+            ]
+          }
+        ],
+        "caption": "This example assigns vector 11 to the keyboard. If the kernel resumes the interrupted process, the saved return state leads back to the pending instruction B."
+      }
     },
     {
       "id": "timer-trap",
@@ -1412,7 +3996,35 @@ const systemsCourse = {
       ],
       "answer": 1,
       "reason": "The timer keeps time independently of P. Its interrupt allows the kernel to make a scheduling decision while P is still runnable.",
-      "sourcePage": 16
+      "sourcePage": 16,
+      "overview": "Identify who initiated the trip into the kernel. A program can request a read while executing a system-call instruction. Later, a device may signal that the requested input arrived. A timer can also interrupt a running task and let the kernel reconsider which task should run. These three events can all occur over the lifetime of a blocking read.",
+      "visual": {
+        "type": "compare",
+        "title": "Three ways the kernel gets involved in one read",
+        "columns": [
+          "Event",
+          "Trigger",
+          "Possible kernel action"
+        ],
+        "rows": [
+          [
+            "P asks for input",
+            "P executes a system call",
+            "Start I/O and block P while it waits."
+          ],
+          [
+            "Timer tick",
+            "Hardware timer expires",
+            "Resume the current task or schedule another."
+          ],
+          [
+            "Device completion",
+            "Device raises an interrupt",
+            "Mark the waiting task runnable."
+          ]
+        ],
+        "caption": "This example assumes the requested data requires device I/O. Waking P makes it eligible to run. The scheduler determines when it resumes."
+      }
     },
     {
       "id": "context-entry",
@@ -1434,7 +4046,40 @@ const systemsCourse = {
       ],
       "answer": 2,
       "reason": "P’s register value was saved before the working context changed. The pointer to that frame lets the return path recover 13.",
-      "sourcePage": 21
+      "sourcePage": 21,
+      "overview": "A saved context answers two questions: what values will the interrupted computation need, and how will the kernel find them again? In the lecture’s two-stack model, keep the pointer to the saved process frame before changing the active stack. The kernel can then use the same physical registers for its own work while P’s saved values remain in memory.",
+      "visual": {
+        "type": "trace",
+        "title": "Preserve P’s register before using the kernel stack",
+        "columns": [
+          "Point in the lecture model",
+          "Active stack",
+          "Where is P’s R = 7?"
+        ],
+        "rows": [
+          [
+            "P computes",
+            "Process stack",
+            "Live in register R"
+          ],
+          [
+            "Entry saves P",
+            "Process stack",
+            "Stored in P’s frame"
+          ],
+          [
+            "Select kernel stack",
+            "Kernel stack",
+            "Still in P’s frame"
+          ],
+          [
+            "Kernel sets R = 90",
+            "Kernel stack",
+            "Saved 7 is reachable via P’s saved stack pointer"
+          ]
+        ],
+        "caption": "The saved pointer locates P’s register values and resume state. Changing the active stack changes where current stack operations go."
+      }
     },
     {
       "id": "context-return",
@@ -1500,7 +4145,33 @@ const systemsCourse = {
           "kernel": "The kernel’s saved R is still 90."
         }
       ],
-      "sourcePage": 23
+      "sourcePage": 23,
+      "overview": "Predict a return by looking at the process the scheduler selected. Its saved frame supplies both the registers and the instruction address. In the lecture’s two-stack model, write those values down before executing a single user instruction. That separates the effect of restoring the context from the effect of the first instruction after the return.",
+      "visual": {
+        "type": "compare",
+        "title": "Two possible returns from the same timer interrupt",
+        "columns": [
+          "Chosen frame",
+          "Restored PC and register",
+          "First instruction",
+          "R afterward"
+        ],
+        "rows": [
+          [
+            "Process P",
+            "0x1100, R = 7",
+            "Add 1 to R",
+            "8"
+          ],
+          [
+            "Process Q",
+            "0x2400, R = 3",
+            "Double R",
+            "6"
+          ]
+        ],
+        "caption": "These rows are alternative scheduler choices. At either return, the resumed process gets its own saved register value even if the kernel was using R = 90."
+      }
     }
   ],
   "skills": [

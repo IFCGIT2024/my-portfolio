@@ -1,18 +1,7 @@
 'use strict';
 (() => {
   const { chapters, lessons, skills, exam } = systemsCourse;
-  const chapterGoals = [
-    'Start with a value and follow a program one statement at a time. Later you will trace the same changes in memory and registers.',
-    'Use addresses to explain which object changes. Then apply that reasoning to arrays, strings and repeated input.',
-    'Read the bits at a stated width. Then decide which type C actually compares.',
-    'Build a mask for one bit, then combine individual bits into signed records that cross byte boundaries.',
-    'Use object lifetime to decide what survives a call. Apply that decision to linked nodes and their payloads.',
-    'Split the program into source files and an interface. Follow an edit through compilation and linking.',
-    'Retrieve the machine-level rules from Assembly Lab. Use the linked original lessons for any rule you want to practise again.',
-    'Translate a C declaration into locations and loads. Check the bounds of the particular object being accessed.',
-    'Turn your address sequence into fetched blocks, hits and misses. Use compatible units to compare performance.',
-    'Follow an event from the running process into the kernel. Use the two saved stacks to predict which instruction and register values the process will see when it resumes.'
-  ];
+  const { sections, outcomes } = systemsGuide;
   const byId = new Map(lessons.map((lesson, i) => [lesson.id, i]));
   const key = 'csci2122.systems-lab.v1';
   const $ = id => document.getElementById(id);
@@ -24,7 +13,7 @@
     return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
   }
   const state = {
-    last: byId.has(saved.last) ? saved.last : lessons[0].id,
+    last: byId.has(saved.last) ? saved.last : null,
     attempts: record(saved.attempts), mastered: record(saved.mastered),
     notes: record(saved.notes), examAnswers: record(saved.examAnswers),
     submitted: saved.submitted === true
@@ -37,9 +26,14 @@
     if (!storageOK) $('storage-status').textContent = 'Progress available for this session';
   }
   function route() {
-    const [id, tab] = location.hash.slice(1).split('/');
-    if (id === 'checklist' || id === 'exam') return { id, tab };
-    return { id: byId.has(id) ? id : state.last, tab: tab === 'practice' ? 'practice' : 'lesson' };
+    const [id, tab, part] = location.hash.slice(1).split('/');
+    if (id === 'course' || id === 'checklist' || id === 'exam') return { id, tab };
+    if (id === 'section') {
+      const section = Number(tab) - 1;
+      return Number.isInteger(section) && sections[section] ? { id, section, activity:part==='activity' } : { id: 'course' };
+    }
+    const lesson = byId.has(id) ? id : state.last;
+    return lesson ? { id: lesson, tab: tab === 'practice' ? 'practice' : 'lesson' } : { id: 'course' };
   }
   function lessonLink(id, text, cls = '') {
     return '<a class="'+cls+'" href="#'+id+'">'+html(text)+'</a>';
@@ -55,17 +49,23 @@
   }
   function outline() {
     const term = $('search').value.trim().toLowerCase();
-    const { id } = route();
-    const active = lessons[byId.get(id)];
+    const { id, section } = route();
+    if (id === 'course') $('course-home').setAttribute('aria-current', 'page');
+    else $('course-home').removeAttribute('aria-current');
+    const activeChapter = id === 'section' ? section : lessons[byId.get(id)]?.chapter;
     const parts = chapters.map((title, n) => {
-      const hits = lessons.filter(l => l.chapter===n && (title+' '+l.title+' '+l.source+' '+l.intro).toLowerCase().includes(term));
-      if (!hits.length) return '';
-      const isOpen = term || active?.chapter === n;
-      return '<details class="chapter" '+(isOpen?'open':'')+'><summary><span class="chapter-number">'+String(n+1).padStart(2,'0')+'</span><span>'+html(title)+'</span></summary><div class="chapter-lessons">'+hits.map(l =>
+      const sectionText = [title, sections[n].question, ...sections[n].targets.map(target => target[0])].join(' ').toLowerCase();
+      const matchesSection = sectionText.includes(term);
+      const hits = lessons.filter(l => l.chapter === n && (title+' '+l.title+' '+l.source+' '+l.intro+' '+l.overview).toLowerCase().includes(term));
+      if (!hits.length && !matchesSection) return '';
+      const open = term || activeChapter === n;
+      const current = id === 'section' && section === n ? 'aria-current="page"' : '';
+      const front = '<a class="lesson-link section-front" href="#section/'+(n+1)+'" '+current+'>Section overview</a>';
+      return '<details class="chapter" '+(open?'open':'')+'><summary><span class="chapter-number">'+String(n+1).padStart(2,'0')+'</span><span>'+html(title)+'</span></summary><div class="chapter-lessons">'+front+hits.map(l =>
         '<a class="lesson-link" href="#'+l.id+'" '+(l.id===id?'aria-current="page"':'')+'>'+html(l.title)+(state.attempts[l.id]===l.answer?'<span class="read-mark" aria-label="Check correct">✓</span>':'')+'</a>'
       ).join('')+'</div></details>';
     });
-    $('outline').innerHTML = parts.join('') || '<p class="search-empty">No matching lessons.</p>';
+    $('outline').innerHTML = parts.join('') || '<p class="search-empty">No matching sections or lessons.</p>';
     progress();
   }
   function menu(open) {
@@ -103,6 +103,80 @@
   function recall(s,i) {
     return '<div class="recall"><p>'+html(s.prompt)+'</p><label for="note-'+i+'">Your explanation</label><textarea id="note-'+i+'" data-note="'+i+'" maxlength="5000" placeholder="Work it out from memory…">'+html(state.notes[i]||'')+'</textarea><details><summary>Compare your explanation</summary><p>'+html(s.model)+'</p></details></div>';
   }
+  function breadcrumbs(chapter, includeSection) {
+    return '<nav class="guide-crumbs" aria-label="Breadcrumb">'+lessonLink('course','Course overview')+
+      (includeSection?'<span aria-hidden="true">/</span>'+lessonLink('section/'+(chapter+1),chapters[chapter]):'')+'</nav>';
+  }
+
+  function renderCourse() {
+    const sectionLinks=sections.map((section,n)=>
+      '<li><a href="#section/'+(n+1)+'"><span class="map-number">'+String(n+1).padStart(2,'0')+'</span><span><strong>'+html(chapters[n])+'</strong><span class="map-question">'+html(section.question)+'</span></span></a></li>'
+    ).join('');
+    const groups = [...new Set(Object.values(outcomes).map(([group])=>group))];
+    const alignment=groups.map(group=>{
+      const rows=Object.entries(outcomes).filter(([,outcome])=>outcome[0]===group).map(([id,[,text]])=>{
+        const links=sections.flatMap((section,n)=>section.targets.some(target=>target[2]===id)?[lessonLink('section/'+(n+1),chapters[n])]:[]);
+        return '<li>'+html(text)+'<div class="outcome-links">'+links.join(' · ')+'</div></li>';
+      }).join('');
+      return '<h3>'+html(group)+'</h3><ul>'+rows+'</ul>';
+    }).join('');
+    const resume=state.last?lessonLink(state.last,'Resume · '+lessons[byId.get(state.last)].title,'resume-link'):'';
+    app.innerHTML=heading('CSCI 2122 · Guided course','Systems programming','Follow a C program from its source code to the instructions, memory and operating-system services that make it run.')+
+      '<div class="guide-actions">'+lessonLink('section/1','Start with Reading C','cta')+resume+'</div>'+
+      '<section class="section-map"><h2>Course sections</h2><ol>'+sectionLinks+'</ol></section>'+
+      '<details class="alignment"><summary>Course description and learning outcomes</summary><p>The course introduces tools and techniques for low-level programming in C and x86-64 assembly, memory hierarchies, performance measurement and exceptional control flow.</p><h3>Across the course</h3><ul><li>Manipulate data and code at the machine level.</li><li>Implement and debug moderately complex programs in a low-level language such as C.</li><li>Explain how system structures, including the memory hierarchy and process control, affect program execution.</li></ul>'+alignment+'<p class="source-note">Prerequisites: CSCI 1110 and CSCI 1120. Exclusion: CSCI 2121.</p></details>'+
+      '<section class="course-reading"><h2>Course texts</h2><ul><li>R. Bryant and D. O’Hallaron, <a href="https://csapp.cs.cmu.edu/3e/">Computer Systems: A Programmer’s Perspective</a>, 3rd edition, Pearson (2016).</li><li>S. J. Matthews, T. Newhall and K. C. Webb, <a href="https://diveintosystems.org/book/">Dive Into Systems</a>, version 1.2.</li></ul></section>';
+  }
+
+  function practical(activity,open) {
+    if (!activity) return '';
+    const code=activity.code?'<pre><code>'+html(activity.code)+'</code></pre>':'';
+    return '<details class="section-activity"'+(open?' open':'')+'><summary>'+html(activity.title)+'</summary><p>'+html(activity.description)+'</p>'+code+
+      '<pre><code>'+html(activity.commands)+'</code></pre><ol>'+activity.steps.map(step=>'<li>'+html(step)+'</li>').join('')+'</ol></details>';
+  }
+
+  function renderSection(n, activity) {
+    const section=sections[n], units=lessons.filter(l=>l.chapter===n);
+    const goals=section.targets.map(([task,id])=>'<li>'+html(task)+' '+lessonLink(id,'Lesson · '+lessons[byId.get(id)].title)+(section.tryIt?.lesson===id?lessonLink('section/'+(n+1)+'/activity',section.tryIt.title):'')+'</li>').join('');
+    const standards=[...new Set(section.targets.map(target=>target[2]))].map(id=>
+      '<li><strong>'+html(outcomes[id][0])+'</strong> · '+html(outcomes[id][1])+'</li>').join('');
+    const list=units.map(l=>'<li>'+lessonLink(l.id,l.title)+(state.attempts[l.id]===l.answer?'<span class="completed">Check correct</span>':'')+'</li>').join('');
+    const previous=n===0?lessonLink('course','Course overview'):lessonLink('section/'+n,'Previous section · '+chapters[n-1]);
+    const next=n+1<sections.length?lessonLink('section/'+(n+2),'Next section · '+chapters[n+1]):lessonLink('checklist','Master checklist');
+    app.innerHTML=breadcrumbs(n,false)+heading('Section '+(n+1)+' of '+sections.length+' · '+units.length+' lessons',chapters[n],section.overview)+
+      '<p class="section-question">'+html(section.question)+'</p><div class="guide-actions">'+lessonLink(units[0].id,'Start the first lesson','cta')+'</div>'+
+      '<section class="section-targets"><h2>What you’ll be able to do</h2><ul>'+goals+'</ul></section>'+
+      '<details class="alignment"><summary>How this section maps to the syllabus</summary><ul>'+standards+'</ul></details>'+
+      '<section class="lesson-sequence"><h2>Lessons in this section</h2><ol>'+list+'</ol></section>'+
+      practical(section.tryIt,activity)+'<nav class="footer-nav" aria-label="Section order">'+previous+next+'</nav>';
+  }
+
+  function spatialExample(picture) {
+    if (!picture) return '';
+    const lanes=picture.lanes.map(lane=>{
+      const cells=lane.cells.map(cell=>'<li><span class="diagram-cell '+(cell.tone||'')+'"><strong>'+html(cell.text)+'</strong>'+
+        (cell.detail?'<small>'+html(cell.detail)+'</small>':'')+'</span>'+(cell.link?'<span class="connector">'+html(cell.link)+'</span>':'')+'</li>').join('');
+      return '<div class="diagram-lane"><span class="lane-label">'+html(lane.label)+'</span><ul>'+cells+'</ul></div>';
+    }).join('');
+    return '<figure class="spatial-example"><figcaption>'+html(picture.title)+'</figcaption>'+lanes+'<p>'+html(picture.caption)+'</p></figure>';
+  }
+
+  function visualExample(visual,picture) {
+    const {type,title,columns,rows,caption}=visual;
+    let graphic;
+    if (type==='flow') {
+      graphic='<ol class="flow-stages">'+rows.map(row=>'<li><strong>'+html(row[0])+'</strong><dl>'+row.slice(1).map((text,i)=>
+        '<div><dt>'+html(columns[i+1])+'</dt><dd>'+html(text)+'</dd></div>').join('')+'</dl></li>').join('')+'</ol>';
+    } else {
+      const headings=columns.map(text=>'<th scope="col">'+html(text)+'</th>').join('');
+      const body=rows.map(row=>'<tr><th scope="row">'+html(row[0])+'</th>'+row.slice(1).map(text=>'<td>'+html(text)+'</td>').join('')+'</tr>').join('');
+      graphic='<div class="figure-grid"><table aria-label="'+html(title)+'"><thead><tr>'+headings+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+    }
+    const controls=type==='trace'?'<div class="trace-controls"><button type="button" data-trace-toggle aria-pressed="false">Step through trace</button><button type="button" data-trace-move="-1" hidden>Previous step</button><button type="button" data-trace-move="1" hidden>Next step</button><span class="trace-status" role="status"></span></div>':'';
+    const figure='<figure class="lesson-figure figure-'+type+'"><figcaption>'+html(title)+'</figcaption>'+controls+graphic+'<p>'+html(caption)+'</p></figure>';
+    return spatialExample(picture)+figure;
+  }
+
   function renderLesson(l, tab) {
     const n=byId.get(l.id);
     const lecture = systemsCourse.lectureResources?.[l.chapter];
@@ -112,7 +186,9 @@
     const tabs='<nav class="heading-nav" aria-label="Lesson activity"><a href="#'+l.id+'" '+(tab==='lesson'?'aria-current="page"':'')+'>Lesson</a><a href="#'+l.id+'/practice" '+(tab==='practice'?'aria-current="page"':'')+'>Practice</a><span class="study-note">Step '+(n+1)+' of '+lessons.length+'</span></nav>';
     let content;
     if (tab==='lesson') {
-      content='<details class="chapter-overview"><summary>How this chapter fits</summary><p>'+html(chapterGoals[l.chapter])+'</p></details><section class="worked-example"><h2>Worked example</h2><pre><code>'+html(l.example)+'</code></pre><ol>'+l.steps.map(s=>'<li>'+html(s)+'</li>').join('')+'</ol></section>'
+      content='<div class="lesson-overview">'+l.overview.split(/\n\n/).map(p=>'<p>'+html(p)+'</p>').join('')+'</div>'
+        +visualExample(l.visual,l.picture)
+        +'<section class="worked-example"><h2>Worked example</h2><pre><code>'+html(l.example)+'</code></pre><ol>'+l.steps.map(s=>'<li>'+html(s)+'</li>').join('')+'</ol></section>'
         +experiment(l)+assemblyLinks(l)
         +(l.listing?'<details class="resources"><summary>'+html(l.listing.title)+'</summary><pre><code>'+html(l.listing.code)+'</code></pre></details>':'')
         +'<p class="source-note">'+source+'</p><a class="cta" href="#'+l.id+'/practice">Try it yourself →</a>';
@@ -122,9 +198,14 @@
         +lookupSkills(l).map(({s,i})=>'<section class="task"><h2>Explain it from memory</h2>'+recall(s,i)+'<a href="#checklist/'+i+'">Open this checklist item →</a></section>').join('')
         +assemblyLinks(l)+(lecture?'<p class="resource-row"><a href="'+project('fall-2026/csci2122-final.html?unit='+lecture.unit+'#practice')+'">Practise this lecture in the final review ↗</a></p>':'');
     }
-    const prev=n ? lessonLink(lessons[n-1].id,'← Previous lesson') : '';
-    const next=n+1<lessons.length ? lessonLink(lessons[n+1].id,'Next lesson →') : lessonLink('checklist','Review the checklist →');
-    app.innerHTML=heading(chapters[l.chapter],l.title,tab==='lesson'?l.intro:'Use the starting example below. Change the condition named in the question and predict the result.')+tabs+content+'<nav class="footer-nav" aria-label="Lesson order"><span>'+prev+'</span>'+next+'</nav>';
+    const sectionId='section/'+(l.chapter+1);
+    const activity=sections[l.chapter].tryIt;
+    if (activity?.lesson===l.id) content+='<p class="activity-link">'+lessonLink(sectionId+'/activity',activity.title)+'</p>';
+    const prevLesson=lessons[n-1], nextLesson=lessons[n+1];
+    const prev=prevLesson?.chapter===l.chapter ? lessonLink(prevLesson.id,'← Previous lesson') : lessonLink(sectionId,'Section overview');
+    let next=lessonLink('checklist','Review the checklist →');
+    if (nextLesson) next=nextLesson.chapter===l.chapter ? lessonLink(nextLesson.id,'Next lesson →') : lessonLink('section/'+(nextLesson.chapter+1),'Next section · '+chapters[nextLesson.chapter]);
+    app.innerHTML=breadcrumbs(l.chapter,true)+heading(chapters[l.chapter],l.title,tab==='lesson'?l.intro:'Use the starting example below. Change the condition named in the question and predict the result.')+tabs+content+'<nav class="footer-nav" aria-label="Lesson order"><span>'+prev+'</span>'+next+'</nav>';
     if (tab==='lesson') wireExperiment(l);
     else {
       function feedback(choice) {
@@ -195,6 +276,24 @@
     }
   });
   app.addEventListener('click',e=>{
+    const traceButton=e.target.closest('[data-trace-toggle], [data-trace-move]');
+    if (traceButton) {
+      const figure=traceButton.closest('figure');
+      const rows=[...figure.querySelectorAll('tbody tr')];
+      const toggle=figure.querySelector('[data-trace-toggle]');
+      const enabled=toggle.getAttribute('aria-pressed')==='true';
+      const active=traceButton===toggle?!enabled:enabled;
+      const step=traceButton===toggle?0:Number(figure.dataset.step)+Number(traceButton.dataset.traceMove);
+      figure.dataset.step=step;
+      toggle.setAttribute('aria-pressed',String(active));
+      toggle.textContent=active?'Show full trace':'Step through trace';
+      for (const button of figure.querySelectorAll('[data-trace-move]')) {
+        button.hidden=!active;
+        button.disabled=button.dataset.traceMove==='-1'?step===0:step===rows.length-1;
+      }
+      rows.forEach((row,i)=>{row.hidden=active && i>step;row.classList.toggle('current-step',active && i===step);});
+      figure.querySelector('.trace-status').textContent=active?'Step '+(step+1)+' of '+rows.length+' · '+rows[step].cells[0].textContent:'';
+    }
     if(e.target.closest('[data-retry]')){state.examAnswers={};state.submitted=false;save();render(true);}
   });
   function experiment({id, trace}) {
@@ -253,13 +352,19 @@
     $('cache-ways').onchange=show;show();
   }
   function render(focus=false) {
-    const {id,tab}=route();
-    if (id==='exam') examPage();
+    const {id,tab,section,activity}=route();
+    if (id==='course') renderCourse();
+    else if (id==='section') renderSection(section,activity);
+    else if (id==='exam') examPage();
     else if (id==='checklist') checklist(tab);
     else { state.last=id;save();renderLesson(lessons[byId.get(id)],tab); }
     document.title=app.querySelector('h1').textContent+' · Systems Lab';
     outline();menu(false);
     if(focus){window.scrollTo(0,0);app.querySelector('h1').focus({preventScroll:true});}
+    if(id==='section' && activity) {
+      const summary=app.querySelector('.section-activity summary');
+      summary?.focus({preventScroll:true});summary?.scrollIntoView({block:'start'});
+    }
     if(id==='checklist' && /^\d+$/.test(tab||'')) {
       document.getElementById('skill-'+tab)?.scrollIntoView({block:'center'});
     }

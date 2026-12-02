@@ -59,3 +59,37 @@ test('every workbook exam item has an answer, explanation and remedial lesson', 
     assert.ok(ids.has(item.lesson), item.lesson);
   }
 });
+
+const guide = runInNewContext(read('sections.js') + '\nsystemsGuide');
+
+test('each section maps its targets to a local lesson and a syllabus outcome', () => {
+  assert.equal(guide.sections.length, course.chapters.length);
+  assert.equal(guide.sections.length, 10);
+  const mapped = new Set();
+  for (const [n, section] of guide.sections.entries()) {
+    const sectionIds = new Set(course.lessons.filter(l => l.chapter === n).map(l => l.id));
+    assert.ok(section.overview && section.question && section.targets.length);
+    for (const [task, lesson, outcome] of section.targets) {
+      assert.ok(task && sectionIds.has(lesson) && guide.outcomes[outcome], task);
+      mapped.add(outcome);
+    }
+    if (section.tryIt) assert.ok(sectionIds.has(section.tryIt.lesson) && section.tryIt.commands && section.tryIt.steps.length);
+  }
+  assert.equal(mapped.size, 14);
+  assert.deepEqual([...mapped].sort(), Object.keys(guide.outcomes).sort());
+});
+
+test('every lesson has a visual with labelled values and an explanation', () => {
+  const types = new Set(['memory', 'bits', 'compare', 'flow', 'trace']);
+  assert.equal(course.lessons.length, 65);
+  for (const { id, overview, visual, picture } of course.lessons) {
+    assert.ok(overview && visual.title && visual.caption && types.has(visual.type), id);
+    assert.ok(visual.columns.length >= 2 && visual.columns.every(Boolean), id);
+    assert.ok(visual.rows.length >= 2 && visual.rows.every(row =>
+      row.length === visual.columns.length && row.every(cell => typeof cell === 'string' && cell.length)), id);
+    if (picture) {
+      assert.ok(picture.title && picture.caption && picture.lanes.length, id);
+      for (const lane of picture.lanes) assert.ok(lane.label && lane.cells.length && lane.cells.every(cell => cell.text), id);
+    }
+  }
+});

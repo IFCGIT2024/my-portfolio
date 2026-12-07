@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="CSCI 2122 comprehensive exam practice: combined lecture and assignment MCQs, corrected Brightspace review, written problems, short independent rounds and full mock finals."><title>CSCI 2122 · Comprehensive Exam Lab</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6f8;--panel:#fff;--fg:#172b3b;--muted:#526575;--line:#dbe4e9;--nav:#142c3a;--accent:#086d73;--accentbg:#e4f3f1;--good:#187b50;--bad:#a33a36;--warn:#855d16;--code:#edf3f5;--shadow:0 2px 8px #152b3c0b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:7px;background:var(--panel);padding:9px 13px;font-weight:600}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #e9aa4b;outline-offset:2px}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}a{color:var(--accent);text-underline-offset:3px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(27px,3.4vw,40px);letter-spacing:-.045em;line-height:1.1}h2{font-size:23px;line-height:1.25;letter-spacing:-.025em}h3{font-size:17px;line-height:1.4}p:last-child{margin-bottom:0}.layout{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}aside{background:var(--nav);color:#ecf4f6;position:sticky;top:0;height:100vh;overflow-y:auto;padding:25px 18px;display:flex;flex-direction:column;gap:22px}.brand small{color:#9cb9c6;letter-spacing:.11em;font-weight:800;font-size:11px}.brand h2{margin-top:7px;font-size:23px}.brand p{color:#b5c8d2;font-size:12px}.navtitle{font-size:11px;letter-spacing:.12em;color:#9cb9c6;font-weight:800;margin:0 0 8px}.nav{display:grid;gap:4px}aside button{background:transparent;border:0;color:#dce9ee;text-align:left;font-weight:500;display:flex;gap:12px;align-items:center;padding:10px 12px}aside button.active,aside button:hover{background:#254959;color:#fff}aside .navcount{margin-left:auto;color:#b5d8dc;font-size:12px}aside .bottom{margin-top:auto;color:#a9bec8;font-size:12px}.main{min-width:0;padding:32px clamp(20px,4vw,58px) 60px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:24px}.topbar .kicker{color:var(--accent);letter-spacing:.11em;font-size:11px;font-weight:850}.topbar .actions{display:flex;gap:8px;align-items:center}.muted{color:var(--muted);font-size:13px}.intro{max-width:850px;font-size:16px;color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:22px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}.stat{padding:18px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.stat b{display:block;font-size:29px;letter-spacing:-.04em;color:var(--accent)}.stat span{font-size:13px;color:var(--muted)}.groupcard{display:flex;flex-direction:column;gap:8px;margin:0;padding:17px}.groupcard h3{margin:0}.groupcard .meta{font-size:12px;color:var(--muted)}.groupcard .grow{flex:1}.groupcard button{align-self:start}.progress{height:6px;background:#dbe6e9;border-radius:6px;overflow:hidden}.progress>div{height:100%;background:var(--accent)}.filters{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:14px;margin-bottom:16px}.filters label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted);font-weight:750;letter-spacing:.04em;text-transform:uppercase}.filters input,.filters select{border:1px solid var(--line);border-radius:6px;padding:9px;background:var(--panel);font-size:14px;min-width:0;max-width:100%;text-transform:none}.filters .search{flex:1;min-width:190px}.filters input{width:100%}.filters select{max-width:235px}.question{scroll-margin-top:15px}.qhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;color:var(--muted);font-size:12px}.pill{display:inline-block;background:var(--code);border-radius:5px;padding:3px 7px;font-size:11px;font-weight:650;color:var(--muted)}.qstem{font-size:16px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.opts{display:grid;gap:8px;margin-top:14px}.opt{display:flex;align-items:flex-start;text-align:left;gap:10px;font-weight:500;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;width:100%}.letter{flex:0 0 24px;text-align:center;line-height:24px;border:1px solid var(--line);border-radius:5px;font-size:12px;font-weight:800}.opt.selected{border:2px solid var(--accent);background:var(--accentbg);padding:11px 13px}.opt.correct{border-color:var(--good);background:#e8f6ee;color:#185d3c}.opt.incorrect{border-color:var(--bad);background:#fceeea;color:#843832}.feedback{border-left:3px solid var(--accent);padding:12px 15px;background:var(--accentbg);border-radius:0 7px 7px 0;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere}.feedback.bad{border-color:var(--bad);background:#fff0eb}.feedback b{display:block;margin-bottom:4px}.caveat{border-left:3px solid #c59a4b;padding:9px 12px;background:#fff7e7;color:#664c1a;margin:12px 0;font-size:13px;white-space:pre-wrap}.source{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:12px;color:var(--muted)}.source p{margin:0 0 5px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}.spacer{margin-top:12px}details{border:1px solid var(--line);border-radius:8px;padding:11px 13px;margin-top:12px}summary{cursor:pointer;font-weight:700;color:var(--accent)}details[open] summary{margin-bottom:10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:15px;font:13.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;margin:12px 0}textarea{resize:vertical;border:1px solid var(--line);background:var(--panel);border-radius:8px;width:100%;min-height:150px;padding:12px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}.rubric{display:grid;gap:6px;margin-top:10px}.rubric label{display:flex;gap:9px;align-items:flex-start}.rubric input{accent-color:var(--accent);margin-top:5px}.steps{padding-left:23px;margin:10px 0}.steps li{margin:6px 0}.examhead{background:var(--nav);color:#edf5f6;border-radius:10px;padding:18px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:8px;z-index:10}.examhead h3{margin:0}.clock{font-size:25px;font-weight:750;font-variant-numeric:tabular-nums}.examnav{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:12px}.examnav button{padding:7px 3px;font-size:12px}.examnav button.done{background:var(--accentbg);border-color:#a6cfc8}.examnav button.current{border:2px solid var(--accent);padding:6px 2px}.notice{font-size:13px;color:var(--muted);margin:12px 0}.sectionlabel{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-top:27px}.mobile{display:none}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}.small{font-size:12px}.tag{font-size:12px;color:var(--accent);font-weight:700}.danger{color:var(--bad)}.no-results{padding:30px;text-align:center;color:var(--muted)}.sourceblock{border-left:3px solid var(--line);padding:4px 14px;margin:16px 0}.sourceblock h3{margin-bottom:5px}.sourceblock p{font-size:14px}.footer{color:var(--muted);font-size:12px;margin-top:25px}.linklike{border:0;background:none;color:var(--accent);padding:0;text-decoration:underline}.answer-reveal{color:var(--good);font-weight:700}.hidden{display:none!important}body.dark{color-scheme:dark;--bg:#10232c;--panel:#19333f;--fg:#ebf3f5;--muted:#a6bdc6;--line:#35515b;--nav:#0d2029;--accent:#60c3c1;--accentbg:#234d50;--good:#73d8a5;--bad:#f2a29c;--warn:#e2bd78;--code:#223e4a;--shadow:none}body.dark button.primary{color:#10252a}body.dark .opt.correct{background:#204a39;color:#b9ebcc}body.dark .opt.incorrect,body.dark .feedback.bad{background:#58332e;color:#ffe0d9}body.dark .caveat{background:#4a3c24;color:#f3d9a5}body.dark .progress{background:#385360}@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:215px minmax(0,1fr)}}@media(max-width:720px){.layout{display:block}aside{position:fixed;z-index:20;left:0;top:0;width:255px;transform:translateX(-100%);transition:transform .18s}aside.open{transform:translateX(0);box-shadow:0 0 0 100vw #0005}.mobile{display:inline-block}.main{padding:18px 14px 40px}.grid{grid-template-columns:1fr}.card{padding:16px}.filters label{flex:1;min-width:120px}.filters select{width:100%;max-width:none}.topbar{margin-bottom:19px}.stats{gap:8px}.stat{padding:12px}.examnav{grid-template-columns:repeat(7,minmax(0,1fr))}}@media print{aside,.topbar,.filters,.pager,button,.examhead,.examnav{display:none!important}.layout{display:block}.main{padding:0}.card{box-shadow:none;break-inside:avoid}body{background:white;color:black}.grid{display:block}.card{margin:8px 0}.opts .opt{display:block!important;border:0;padding:3px}.feedback{background:white}}
+.br-original{display:block;width:100%;max-width:850px;height:auto;margin:12px auto;background:#fff;border:1px solid #d9dee5;border-radius:8px}.br-text{white-space:pre-wrap}.br-original+ .br-original{margin-top:3px}
+.skip-link{position:fixed;top:-100px;left:12px;z-index:100;background:var(--panel);padding:12px}.skip-link:focus{top:10px}.portfolio-back{display:block;color:#b5d8dc;font-size:12px;margin:0 0 15px;text-decoration:none}.hero-label{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--accent);margin-bottom:14px}.study-path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}.study-path button{text-align:left;display:flex;flex-direction:column;gap:9px;padding:20px 17px;min-width:0}.study-path span{color:var(--accent);font-size:10px;letter-spacing:.1em}.study-path b{font-size:17px;line-height:1.3}.study-path small{font-weight:400;color:var(--muted);font-size:12px}.update-card{border-left:4px solid var(--accent)}.lesson-links{padding-left:20px;margin:5px 0 15px}.lesson-links li{margin:6px 0}.menu-shade{position:fixed;inset:0;width:100%;height:100%;background:#0007;border:0;border-radius:0;z-index:19}.menu-shade[hidden]{display:none}.main h1{max-width:900px}.nav button{min-height:40px}.source a,.source p,td{overflow-wrap:anywhere}.row label input{padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);max-width:100%}.footer{max-width:850px}@media(max-width:1100px){.study-path{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){aside.open{box-shadow:none}.topbar{align-items:flex-start}.topbar .kicker{display:none}.topbar .actions{gap:5px}.topbar button{font-size:12px}.study-path{gap:8px}.study-path button{padding:14px 12px}.study-path b{font-size:15px}.main{width:100%;overflow-x:hidden}.card.filters label{min-width:0;flex-basis:100%}.stats b{font-size:25px}.examnav button{min-height:37px}.row label{max-width:100%}}@media print{.study-path,.menu-shade,.skip-link{display:none!important}}
+.rapid-path{list-style:none;counter-reset:rapid-step;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:0;margin:20px 0}
+.rapid-path li{counter-increment:rapid-step;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--code);font-size:13px}
+.rapid-path li::before{content:counter(rapid-step);display:block;color:var(--accent);font-size:20px;font-weight:800;margin-bottom:6px}
+.rapid-path strong,.rapid-path span{display:block}.rapid-path strong{margin-bottom:6px}
+.rapid-filters{padding-left:0;padding-right:0}.rapid-filters select{min-width:180px}
+.rapid-guide td:nth-child(2){min-width:240px}.rapid-guide td:nth-child(3){min-width:170px}
+.rapid-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1050px){.rapid-path{grid-template-columns:1fr}.rapid-path li{display:grid;grid-template-columns:30px 1fr;gap:0 10px}.rapid-path li::before{grid-row:span 2}.rapid-filters{display:grid}.rapid-filters select{width:100%;max-width:100%}}
+</style></head><body>
+<a class="skip-link" href="#app">Skip to study content</a><button class="menu-shade" id="menu-shade" aria-label="Close menu" hidden></button>
+<div class="layout"><aside id="sidebar" aria-label="Study navigation"><button id="menu-close" class="mobile" aria-label="Close menu">Close menu ×</button><div class="brand"><a class="portfolio-back" href="https://ifcgit2024.github.io/my-portfolio/">← Mizel Cluett</a><small>FALL 2026 · SYSTEMS</small><h2>CSCI 2122<br>Exam Lab</h2><p>Source-grounded practice · x86-64 / C</p></div><div><div class="navtitle">Study workspace</div><nav class="nav" id="nav"></nav></div><div class="bottom">Your answers are stored locally in this browser when storage is available. No login, upload or server needed.<br><br>Independent study resource · v3<br><a class="portfolio-back" href="https://ifcgit2024.github.io/my-portfolio/docs/projects/fall-2026/index.html">Course hub ↗</a></div></aside><main class="main"><div class="topbar"><div class="row"><button class="mobile" id="menu" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button><div class="kicker">DALHOUSIE / SYSTEMS PROGRAMMING</div></div><div class="actions"><button id="theme" aria-label="Toggle theme">Theme</button><button id="export" title="Save progress as JSON">Export progress</button></div></div><div id="app" tabindex="-1"></div><div class="footer">Not an official exam or marking key. Reference classifications reflect the evidence available. Original variants are independently authored; historical-only topics are separated.</div></main></div>
+<script id="data" type="application/json">__LAB_DATA__</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('data').textContent), G=D.groups, Q=new Map(D.questions.map(x=>[x.id,x])), W=new Map(D.written.map(x=>[x.id,x])), reserved=new Set(D.reserved), wreserved=new Set(D.writtenReserved);
+const core=D.questions.filter(q=>!reserved.has(q.id)&&q.group!=='FLOAT'), hist=D.questions.filter(q=>q.group==='FLOAT'), written=D.written.filter(w=>!wreserved.has(w.id));
+const app=document.getElementById('app'); const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const nl=s=>esc(s).replace(/\n/g,'<br>');const A=['A','B','C','D','E'];
+let storeOK = true;
+const STORAGE_KEY = 'csci2122_exam_lab_2026_v1';
+const plain = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+function cleanChoices(value, allowed) {
+  const result = {};
+  if (!plain(value)) return result;
+  for (const [id, choice] of Object.entries(value)) {
+    const q = Q.get(id);
+    if (q && (!allowed || allowed.has(id)) && Number.isInteger(choice) && choice >= 0 && choice < q.options.length) result[id] = choice;
+  }
+  return result;
+}
+function cleanWritten(value, allowed) {
+  const result = {};
+  if (!plain(value)) return result;
+  for (const [id, draft] of Object.entries(value)) {
+    if (!W.has(id) || (allowed && !allowed.has(id)) || !plain(draft)) continue;
+    result[id] = {text: typeof draft.text === 'string' ? draft.text.slice(0,100000) : '', rubric: Array.isArray(draft.rubric) ? [...new Set(draft.rubric.filter(n => Number.isInteger(n) && n >= 0 && n < 5))] : []};
+  }
+  return result;
+}
+function cleanState(value) {
+  const x = plain(value) ? value : {}, result = {answers: cleanChoices(x.answers), written: cleanWritten(x.written), exams: {}, dark: x.dark === true, legacy: {}, legacyImported: x.legacyImported === true, contentRevision: typeof x.contentRevision === 'string' ? x.contentRevision : ''};
+  for (const exam of D.exams) {
+    const saved = x.exams?.[exam.id];
+    if (!plain(saved) || !Number.isFinite(saved.started) || saved.started <= 0) continue;
+    result.exams[exam.id] = {started: saved.started, answers: cleanChoices(saved.answers,new Set(exam.mcq)), written: cleanWritten(saved.written,new Set(exam.written)), submitted: saved.submitted === true, revisionExcluded: Array.isArray(saved.revisionExcluded) ? saved.revisionExcluded.filter(id => exam.mcq.includes(id) && (D.invalidatedResponses || []).includes(id)) : [], pos: Number.isInteger(saved.pos) ? Math.max(0,Math.min(54,saved.pos)) : 0};
+  }
+  if (plain(x.legacy)) for (const [id, p] of Object.entries(x.legacy)) {
+    if (Q.has(id) && plain(p) && Number.isInteger(p.attempts) && p.attempts > 0 && Number.isInteger(p.correctAttempts) && p.correctAttempts >= 0 && p.correctAttempts <= p.attempts && typeof p.lastCorrect === 'boolean') result.legacy[id] = {attempts:p.attempts,correctAttempts:p.correctAttempts,lastCorrect:p.lastCorrect};
+  }
+  const br = plain(x.brightspace) ? x.brightspace : {};
+  result.brightspace = {answers:{},drafts:{},rubrics:{},submitted:br.submitted === true,mode:br.mode === 'test' ? 'test' : 'study'};
+  for (const q of D.brightspace.mcq) if (q.choices.includes(br.answers?.[q.id])) result.brightspace.answers[q.id] = br.answers[q.id];
+  for (const q of D.brightspace.written) {
+    if (typeof br.drafts?.[q.id] === 'string') result.brightspace.drafts[q.id] = br.drafts[q.id].slice(0,100000);
+    if (Array.isArray(br.rubrics?.[q.id])) result.brightspace.rubrics[q.id] = [...new Set(br.rubrics[q.id].filter(n => Number.isInteger(n) && n >= 0 && n < 5))];
+  }
+  if (plain(x.ui)) result.ui = x.ui;
+  if (plain(x.rapid)) result.rapid = x.rapid; // The rapid mode validates its own saved session.
+  if (result.contentRevision !== D.contentRevision) {
+    for (const id of D.invalidatedResponses || []) {
+      delete result.answers[id];
+      for (const [examId,exam] of Object.entries(result.exams)) {
+        if (exam.submitted && D.exams.find(e=>e.id===examId)?.mcq.includes(id)) exam.revisionExcluded=[...new Set([...(exam.revisionExcluded||[]),id])];
+        delete exam.answers[id];
+      }
+      if (plain(result.rapid?.answers)) delete result.rapid.answers[id];
+    }
+    result.contentRevision = D.contentRevision;
+  }
+  return result;
+}
+function load() {
+  try { return cleanState(JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); }
+  catch { storeOK = false; return cleanState({}); }
+}
+let state = load();
+function save() {
+  try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); }
+  catch { storeOK = false; }
+}
+function picked(q) { return state.answers[q.id]; }
+function attempted(q) { return Number.isInteger(picked(q)) || typeof state.legacy?.[q.id]?.lastCorrect === 'boolean'; }
+function isCorrect(q) { return Number.isInteger(picked(q)) ? q.options[picked(q)]?.correct === true : state.legacy?.[q.id]?.lastCorrect === true; }
+function importLectureProgress() {
+  let legacy;
+  try { legacy = JSON.parse(localStorage.getItem('csci2122-final-v1') || '{}'); }
+  catch { return 0; }
+  if (!plain(legacy)) return 0;
+  state.legacy ??= {};
+  let count = 0;
+  for (const [oldId,p] of Object.entries(plain(legacy.progress) ? legacy.progress : {})) {
+    const id = D.integration.aliases.find(a => a.sourceId === oldId)?.targetId || oldId;
+    if (!Q.has(id) || !plain(p) || !Number.isInteger(p.attempts) || p.attempts <= 0 || !Number.isInteger(p.correctAttempts) || p.correctAttempts < 0 || p.correctAttempts > p.attempts || typeof p.lastCorrect !== 'boolean') continue;
+    if (!attempted(Q.get(id))) count++;
+    if (!state.legacy[id] || p.attempts >= state.legacy[id].attempts) state.legacy[id] = {attempts:p.attempts,correctAttempts:p.correctAttempts,lastCorrect:p.lastCorrect};
+  }
+  state.legacyImported = true;
+  save();
+  return count;
+}
+if (!state.legacyImported) importLectureProgress();
+
+let mode='home', filt={group:'ALL',skill:'ALL',type:'ALL',status:'ALL',search:''},page=0, pageSize=12, wcat='ALL',wsearch='',rsearch='',rdoc='ALL',rpage=0,wpage=0,activeExam=null,examPos=0,examReview=false,expanded=new Set(),examTimer=null;
+const navItems=[['home','Overview',''],['lectures','Learn by lecture',20],['rapid','10–15 minute practice',''],['bright','Brightspace review',46],['bank','MCQ practice',core.length],['written','Written practice',written.length],['review','Course review key',D.review.length],['mock','Mock finals',3],['audit','Corrections & assumptions',15],['sources','Sources & coverage',''],['historical','Historical supplement',hist.length],['progress','Progress & mistakes','']];
+function qcard(q,idx,opts={}){let locked=opts.exam&&!opts.review, chosen=opts.exam?state.exams[activeExam]?.answers?.[q.id]:picked(q);let shown=!locked&&(Number.isInteger(chosen)||opts.review);let good=shown&&q.options[chosen]?.correct;let head=opts.exam?`Question ${idx+1}`:q.id;return `<article class="card question" id="q-${q.id}"><div class="qhead"><b>${esc(head)}</b>${locked?'':`<span class="pill">${esc(G[q.group].title)}</span><span class="pill">${esc(q.type)}</span>`}${shown?`<span class="${good?'answer-reveal':'danger'}">${good?'Correct':'Review this'}</span>`:''}</div><div class="qstem">${esc(q.stem)}</div>${!opts.exam&&!Number.isInteger(chosen)&&state.legacy?.[q.id]?`<p class="notice">Imported lecture history: last answered ${state.legacy[q.id].lastCorrect?'correctly':'incorrectly'}. Choose an answer here to practise again.</p>`:''}<div class="opts" role="group" aria-label="Answer choices">${q.options.map((o,i)=>`<button class="opt ${chosen===i?'selected':''} ${shown?(o.correct?'correct':chosen===i?'incorrect':''):''}" ${opts.review?'disabled':''} data-q="${q.id}" data-choice="${i}" aria-pressed="${chosen===i}"><span class="letter">${A[i]}</span><span>${esc(o.text)}</span></button>`).join('')}</div>${shown?`<div class="feedback ${good?'':'bad'}"><b>${good?'Correct':'Correct answer: '+esc(q.answer)}</b>${esc(q.explanation)}</div>${q.caveat?`<div class="caveat">${esc(q.caveat)}</div>`:''}${meta(q)}${!opts.exam?`<div class="row spacer"><button data-clear="${q.id}">Try again</button></div>`:''}`:(!locked?`<details ${expanded.has(q.id)?'open':''} data-detail="${q.id}"><summary>Show hint / source reference</summary><p>${esc(G[q.group].method)}</p>${meta(q)}${q.caveat?`<div class="caveat">${esc(q.caveat)}</div>`:''}</details>`:'')}</article>`}
+function wstate(w,exam){if(exam){const e=state.exams[activeExam];e.written??={};return e.written[w.id]??(e.written[w.id]={text:'',rubric:[]})}return state.written[w.id]??(state.written[w.id]={text:'',rubric:[]})}
+function wcard(w,opts={}){const s=wstate(w,opts.exam),locked=opts.exam&&!opts.review,open=!locked&&(expanded.has(w.id)||opts.review),rubric=s.rubric||[];return `<article class="card" id="w-${w.id}"><div class="qhead"><b>${esc(opts.number?'Written '+opts.number:w.id)}</b><span class="pill">${esc(w.category)}</span><span class="pill">10 min target</span></div><h3>${esc(w.title)}</h3><div class="qstem">${esc(w.stem)}</div><div class="spacer"><textarea data-write="${w.id}" placeholder="Write your solution or reasoning here…" ${opts.review?'readonly':''}>${esc(s.text)}</textarea></div>${locked?'':`<div class="row spacer">${opts.review?'':`<button class="primary" data-reveal="${w.id}">${open?'Hide solution':'Reveal solution'}</button>`}<span class="muted">${rubric.length}/5 self-marked</span></div>${open?`<div class="feedback"><b>Method</b>${w.steps.map((v,i)=>`${i+1}. ${esc(v)}`).join('\n')}</div><pre>${esc(w.solution)}</pre>${w.caveat?`<div class="caveat">${esc(w.caveat)}</div>`:''}<b>Self-mark against 5 points</b><div class="rubric">${w.rubric.map((v,i)=>`<label><input type="checkbox" data-rubric="${w.id}" value="${i}" ${rubric.includes(i)?'checked':''}>${esc(v)}</label>`).join('')}</div><div class="source"><p><b>Course anchor:</b> ${esc(w.anchor)}</p><p>${esc(G[w.group].text)}</p></div>`:''}`}</article>`}
+function select(id,lab,vals,value){return `<label>${lab}<select id="${id}">${vals.map(([v,t])=>`<option value="${esc(v)}" ${v===value?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`}
+function writtenPage(){let list=written.filter(w=>(wcat==='ALL'||w.category===wcat)&&[w.id,w.title,w.stem,w.anchor].join(' ').toLowerCase().includes(wsearch.toLowerCase()));let pages=Math.max(1,Math.ceil(list.length/6));wpage=Math.min(wpage,pages-1);return `<h1>Written practice</h1><p class="intro">Five families, short exam-sized exercises. Write your own answer first; reveal the solution and score yourself using the five-point practice rubric.</p><div class="card filters"><label class="search">Search<input id="wsearch" placeholder="E.g. append, sign extension, cache" value="${esc(wsearch)}"></label>${select('wcat','Family',[['ALL','All five families'],...Object.entries(D.writtenGroups)],wcat)}</div><p class="muted">${list.length} matching problems · Page ${wpage+1} of ${pages}</p>${list.slice(wpage*6,(wpage+1)*6).map(w=>wcard(w)).join('')||'<div class="card no-results">No matching problems.</div>'}<div class="pager"><button data-wpage="-1" ${wpage===0?'disabled':''}>← Previous</button><span>${wpage+1} / ${pages}</span><button data-wpage="1" ${wpage===pages-1?'disabled':''}>Next →</button></div>`}
+function reviewPage(){const list=D.review.filter(r=>(rdoc==='ALL'||r.doc===rdoc)&&[r.prompt,r.answer,r.skill,r.id,r.note].join(' ').toLowerCase().includes(rsearch.toLowerCase()));let pages=Math.max(1,Math.ceil(list.length/12));rpage=Math.min(rpage,pages-1);return `<h1>Current course review key</h1><p class="intro">41 final-review items and 21 midterm practice items. These are reworded answer-reference cards, not a verbatim official marking key. Flagged ambiguities identify course-model answers versus C or hardware guarantees.</p><div class="card filters"><label class="search">Search<input id="rsearch" placeholder="E.g. FINAL-13, bitmap, MID-10" value="${esc(rsearch)}"></label>${select('rdoc','Paper',[['ALL','Both papers'],['FINAL','Final review Part 1'],['MID','Midterm sample']],rdoc)}</div><p class="muted">${list.length} reference cards · Page ${rpage+1} of ${pages}</p>${list.slice(rpage*12,(rpage+1)*12).map(r=>`<div class="card"><div class="qhead"><b>${r.id}</b><span class="pill">${esc(r.skill)}</span>${r.note?'<span class="pill">Read caveat</span>':''}</div><div class="qstem">${esc(r.prompt)}</div><details data-detail="${r.id}" ${expanded.has(r.id)?'open':''}><summary>Show independent answer</summary><p>${esc(r.answer)}</p>${r.note?`<div class="caveat">${esc(r.note)}</div>`:''}<div class="source"><b>Course evidence:</b> ${esc(r.sourceRef||G[r.group].lectures)}<br><b>Textbook reading:</b> ${esc(G[r.group].text)}</div><button class="spacer" data-group="${r.group}" data-skill="${esc(r.skill)}">Practice related family</button></details></div>`).join('')||'<div class="card no-results">No matching cards.</div>'}<div class="pager"><button data-rpage="-1" ${rpage===0?'disabled':''}>← Previous</button><span>${rpage+1} / ${pages}</span><button data-rpage="1" ${rpage===pages-1?'disabled':''}>Next →</button></div>`}
+function examState(id){return state.exams[id]}
+function mockHome(){return `<h1>Three full mock finals</h1><p class="intro">Each mock contains 50 multiple-choice questions and five written problems, separate from the ordinary practice pool. Feedback stays hidden until submission. A three-hour timer is a practice assumption, not an official exam duration.</p><div class="grid">${D.exams.map(e=>{let s=examState(e.id);return `<div class="card groupcard"><div class="tag">${e.id}</div><h3>${esc(e.title)}</h3><p class="grow">50 MCQs + one written problem from each of A1, A2, A3, A4 and assembly. Suggested: 110 min MCQ, 50 min written, 20 min check.</p><div class="muted">${s?.submitted?`Submitted · ${examScore(e,s)}/${examTotal(e,s)} MCQ`:s?`${Object.keys(s.answers||{}).length}/50 answered · saved`:'Not started'}</div><button class="primary" data-start="${e.id}">${s?.submitted?'Review results':s?'Resume exam':'Start timed exam'}</button>${s?`<button data-restart="${e.id}">Restart this mock</button>`:''}</div>`}).join('')}</div><div class="card"><h2>Practice distribution</h2><p>These weights are a representative design choice; they are not confirmed professor weights.</p><div class="tablewrap"><table><thead><tr><th>Topic</th><th>Questions per mock</th></tr></thead><tbody>${Object.entries(D.weights).map(([k,v])=>`<tr><td>${esc(G[k].title)}</td><td>${v}</td></tr>`).join('')}</tbody></table></div></div>`}
+function examTotal(e,s){return e.mcq.length-(s.revisionExcluded||[]).length}
+function examScore(e,s){return e.mcq.filter(id=>!(s.revisionExcluded||[]).includes(id)&&Q.get(id).options[s.answers[id]]?.correct).length}
+function clockText(ms){const t=Math.max(0,Math.ceil(ms/1000));return [Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function startExam(id,restart=false){if(restart&&!confirm('Restart this mock? Its answers and written drafts will be erased.'))return;if(restart||!state.exams[id])state.exams[id]={started:Date.now(),answers:{},written:{},submitted:false};activeExam=id;examReview=!!state.exams[id].submitted;examPos=state.exams[id].pos||0;expanded=new Set();save();render();window.scrollTo(0,0)}
+function examPage(){const e=D.exams.find(e=>e.id===activeExam),s=examState(activeExam);if(!e||!s)return mockHome();let review=s.submitted;let all=[...e.mcq,...e.written];examPos=Math.max(0,Math.min(54,examPos));const id=all[examPos];let count=e.mcq.filter(id=>Number.isInteger(s.answers[id])).length,wcount=e.written.filter(id=>(s.written[id]?.text||'').trim()).length;return `<div class="row between" style="margin-bottom:12px"><button id="exitMock">← All mocks</button><span class="muted">${esc(e.title)}</span></div>${review?`<div class="card"><h2>Mock results</h2>${s.revisionExcluded?.length?`<p class="caveat">Content update: ${esc(s.revisionExcluded.join(", "))} changed after this attempt. Its old response is excluded from this saved score, so the denominator is ${examTotal(e,s)}. Other answers are preserved. Restart the mock to attempt all 50 current questions.</p>`:''}<div class="stats" style="margin:8px 0"><div class="stat"><b>${examScore(e,s)}/${examTotal(e,s)}</b><span>MCQ score</span></div><div class="stat"><b>${e.written.reduce((n,id)=>n+(s.written[id]?.rubric?.length||0),0)}/25</b><span>Written self-mark</span></div><div class="stat"><b>${count}/50</b><span>Answered</span></div><div class="stat"><b>${wcount}/5</b><span>Written drafts</span></div></div><p class="muted">Unanswered questions receive 0. Written marks are your own self-assessment, not automatic grading.</p></div>`:`<div class="examhead"><div><h3>${e.id} · in progress</h3><span>${count}/50 MCQ · ${wcount}/5 written</span></div><div class="clock" id="clock">${clockText(s.started+e.minutes*60000-Date.now())}</div><button class="primary" id="submitExam">Submit exam</button></div>`}<div class="card"><div class="row between"><b>${examPos+1} / 55</b><span class="muted">${review?'Answer review':'Select a question to navigate'}</span></div><div class="examnav">${all.map((id,i)=>{let done=i<50?Number.isInteger(s.answers[id]):(s.written[id]?.text||'').trim().length>0;return `<button class="${done?'done':''} ${i===examPos?'current':''}" data-exampos="${i}" title="${i<50?'MCQ':'Written'} ${i<50?i+1:i-49}">${i<50?i+1:'W'+(i-49)}</button>`}).join('')}</div></div>${examPos<50?qcard(Q.get(id),examPos,{exam:true,review}):wcard(W.get(id),{exam:true,review,number:examPos-49})}<div class="pager"><button data-examstep="-1" ${examPos===0?'disabled':''}>← Previous</button><span>${examPos+1} / 55</span><button data-examstep="1" ${examPos===54?'disabled':''}>Next →</button></div>`}
+function rerenderKeep(){let scroll=window.scrollY;render();window.scrollTo(0,scroll)}
+function updateInput(id,val){let selStart=document.activeElement?.selectionStart,selEnd=document.activeElement?.selectionEnd;render();let el=document.getElementById(id);if(el){el.focus();try{el.setSelectionRange(selStart,selEnd)}catch(e){}}}
+function exportProgress(){const b=new Blob([JSON.stringify({version:D.version,state},null,2)],{type:'application/json'});const url=URL.createObjectURL(b);let a=document.createElement('a');a.href=url;a.download='CSCI2122_progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.go){if(d.go==='historical'){filt={group:'ALL',skill:'ALL',type:'ALL',status:'ALL',search:''}}setMode(d.go);return}if(d.group){setMode(d.group==='FLOAT'?'historical':'bank',d.group);if(d.skill&&core.some(q=>q.group===d.group&&q.skill===d.skill)){filt.skill=d.skill;render()}return}if(d.q){const q=Q.get(d.q);if(!q)return;const choice=Number(d.choice);if(mode==='mock'&&activeExam){let s=state.exams[activeExam];if(s.submitted)return;s.answers[q.id]=choice}else state.answers[q.id]=choice;save();rerenderKeep();return}if(d.clear){delete state.answers[d.clear];delete state.legacy[d.clear];save();rerenderKeep();return}if(d.reveal){if(expanded.has(d.reveal))expanded.delete(d.reveal);else expanded.add(d.reveal);rerenderKeep();return}if(d.page!==undefined){page+=Number(d.page);render();window.scrollTo(0,0);return}if(d.wpage!==undefined){wpage+=Number(d.wpage);render();window.scrollTo(0,0);return}if(d.rpage!==undefined){rpage+=Number(d.rpage);render();window.scrollTo(0,0);return}if(d.start){startExam(d.start);return}if(d.restart){startExam(d.restart,true);return}if(d.exampos!==undefined||d.examstep!==undefined){examPos=d.exampos!==undefined?Number(d.exampos):examPos+Number(d.examstep);state.exams[activeExam].pos=examPos;save();render();window.scrollTo(0,0);return}switch(b.id){case 'menu':document.getElementById('sidebar').classList.toggle('open');break;case 'theme':document.body.classList.toggle('dark');state.dark=document.body.classList.contains('dark');save();break;case 'export':case 'export2':exportProgress();break;case 'importButton':document.getElementById('importFile').click();break;case 'resetProgress':if(confirm('Erase all saved answers, drafts and mock attempts?')){state=cleanState({dark:state.dark,legacyImported:true,contentRevision:D.contentRevision});activeExam=null;brMode='study';save();render()}break;case 'resetFilters':filt={group:'ALL',skill:'ALL',type:'ALL',status:'ALL',search:''};page=0;render();break;case 'mistakes':case 'unattempted':filt={group:'ALL',skill:'ALL',type:'ALL',status:b.id==='mistakes'?'WRONG':'NEW',search:''};setMode('bank');break;case 'submitExam':if(confirm('Submit this practice exam? Unanswered MCQs are marked incorrect; written answers will be self-marked.')){state.exams[activeExam].submitted=true;save();render();window.scrollTo(0,0)}break;case 'exitMock':activeExam=null;examReview=false;render();window.scrollTo(0,0);break}});
+document.addEventListener('input',e=>{let el=e.target,id=el.id;if(el.dataset.write){const w=W.get(el.dataset.write);let s=wstate(w,mode==='mock'&&!!activeExam);s.text=el.value;save();return}if(id==='search'){filt.search=el.value;page=0;updateInput(id,el.value)}else if(id==='wsearch'){wsearch=el.value;wpage=0;updateInput(id,el.value)}else if(id==='rsearch'){rsearch=el.value;rpage=0;updateInput(id,el.value)}});
+document.addEventListener('change',async e=>{let el=e.target,id=el.id;if(['group','skill','type','status','relation'].includes(id)){filt[id]=el.value;if(id==='group')filt.skill='ALL';page=0;render()}else if(id==='wcat'){wcat=el.value;wpage=0;render()}else if(id==='rdoc'){rdoc=el.value;rpage=0;render()}else if(el.dataset.rubric){let s=wstate(W.get(el.dataset.rubric),mode==='mock'&&!!activeExam);let a=new Set(s.rubric||[]);if(el.checked)a.add(Number(el.value));else a.delete(Number(el.value));s.rubric=[...a];save();rerenderKeep()}else if(id==='importFile'&&el.files[0]){try{let imported=JSON.parse(await el.files[0].text());let x=imported.state;if(!x||!x.answers||!x.written||!x.exams)throw Error('Invalid backup');if(confirm('Replace current progress with this backup?')){state=cleanState(x);save();applyRoute();document.body.classList.toggle('dark',!!state.dark);render()}}catch(err){alert('Could not load the progress file.')}}});
+
+// Current Brightspace original-paper review. Separate state; old practice and mock progress preserved.
+let brKind='mcq',brPos=0,brMode=state.brightspace.mode,brSearch='',brFilter='ALL',brRelated=false,brHidden=new Set();
+function brStore(){return state.brightspace??(state.brightspace={answers:{},drafts:{},rubrics:{},submitted:false})}
+function brItems(){let list=D.brightspace[brKind],term=brSearch.toLowerCase();return list.filter(q=>(brFilter==='ALL'||(brFilter==='FLAG'&&brKind==='mcq'&&!q.key)||(brFilter==='NEW'&&(brKind==='mcq'?!brStore().answers[q.id]:!brStore().drafts[q.id])))&&[q.id,q.number,q.prompt,q.title,q.skill,q.originalText,q.sourceRef,q.evidence].join(' ').toLowerCase().includes(term))}
+function brightPage(){let st=brStore(),list=brItems();brPos=Math.max(0,Math.min(brPos,list.length-1));let q=list[brPos];let locked=brMode==='test'&&!st.submitted;let scored=D.brightspace.mcq.filter(q=>q.key),done=D.brightspace.mcq.filter(q=>st.answers[q.id]).length,correct=scored.filter(q=>st.answers[q.id]===q.key).length;let show=!locked&&!brHidden.has(q?.id)&&(brKind==='mcq'?(!!st.answers[q?.id]||expanded.has(q?.id)||st.submitted):expanded.has(q?.id)||st.submitted);
+return `<h1>Brightspace final review</h1><p class="intro">Study the 41 original MCQs and five written tasks with the corrected course explanations. Scored answers state their interpretation; missing-choice and assumption-dependent items remain unscored. These solutions are independent, not the instructor's official key.</p><div class="card"><div class="row"><button class="${brKind==='mcq'?'primary':''}" data-brkind="mcq">Part 1 · 41 MCQs</button><button class="${brKind==='written'?'primary':''}" data-brkind="written">Part 2 · 5 written</button><button data-brmode="${brMode==='study'?'test':'study'}">${brMode==='study'?'Start closed-answer attempt':'Switch to study mode'}</button>${locked?'<button class="primary" data-brsubmit="1">Submit review</button>':''}</div><p class="muted">${done}/41 MCQs attempted · ${locked?'Answers hidden until submission':`${correct}/${scored.length} scored questions correct (unattempted count as incorrect)`} · ${41-scored.length} unresolved / missing-choice items excluded from score. Written tasks are self-marked.</p><div class="row"><label>Search original review<input id="brsearch" value="${esc(brSearch)}" placeholder="Question number, source, skill"></label>${select('brfilter','Show',[['ALL','All questions'],['NEW','Unattempted'],['FLAG','Ambiguous / unscored MCQs']],brFilter)}</div><div class="row spacer">${list.map((x,i)=>`<button data-brpos="${i}" aria-label="Question ${x.number}" class="${i===brPos?'primary':''}">${x.number}${brKind==='mcq'&&st.answers[x.id]?' •':''}</button>`).join('')}</div></div>${!q?'<div class="card">No matching questions. Clear filters.</div>':`<article class="card" id="bright-q"><div class="qhead"><b>Part ${brKind==='mcq'?'1':'2'} · Question ${q.number}</b><span class="pill">PDF p. ${esc(q.pages)}</span>${!locked&&brKind==='mcq'&&!q.key?'<span class="pill">Unscored — caveat</span>':''}</div>${q.contextImage?`<details><summary>Referenced preceding assembly listing</summary><img class="br-original" src="${q.contextImage}" alt="Referenced assembly code"></details>`:''}${q.images.map((src,i)=>`<img class="br-original" src="${src}" alt="Original question ${q.number}, excerpt ${i+1}">`).join('')}<details><summary>Extracted text (diagram remains in image)</summary><pre class="br-text">${esc(q.originalText)}</pre></details>${brKind==='mcq'?`<div class="row spacer" role="group" aria-label="Select answer from the original choices">${q.choices.map(c=>`<button class="${st.answers[q.id]===c?'primary':''}" data-branswer="${c}" ${brMode==='test'&&st.submitted?'disabled':''}>${c}</button>`).join('')}<button data-brclear="1">Clear choice</button></div>`:`<textarea data-brdraft="${q.id}" placeholder="Write your solution before revealing the key…">${esc(st.drafts[q.id]||'')}</textarea>`}${locked?'':`<div class="row spacer"><button class="primary" data-brreveal="${q.id}">${show?'Solution shown':'Reveal solution and source'}</button><button data-brrelated="1">Related practice</button></div>${show?`<div class="feedback"><b>${brKind==='mcq'?(q.key?`Expected ${q.key}${st.answers[q.id]?(st.answers[q.id]===q.key?' · Correct':' · Review your choice'):''}`:`Unscored · ${esc(q.intended)}`):'Solving method'}</b>${brKind==='mcq'?esc(q.answer)+(q.steps?.length?'\n\n'+q.steps.map((x,i)=>`${i+1}. ${esc(x)}`).join('\n'):''):q.steps.map((x,i)=>`${i+1}. ${esc(x)}`).join('\n')}</div>${brKind==='written'?`<pre>${esc(q.solution)}</pre><h3>Self-check · 5 points</h3><div class="rubric">${q.rubric.map((x,i)=>`<label><input type="checkbox" data-brrubric="${q.id}" value="${i}" ${(st.rubrics[q.id]||[]).includes(i)?'checked':''}>${esc(x)}</label>`).join('')}</div>`:''}${q.assumptions?.length?`<div class="source"><b>Assumptions used</b><ul>${q.assumptions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${q.note?`<div class="caveat">${esc(q.note)}</div>`:''}${brSource(q)}`:''}`}${brRelated&&!locked?`<div class="source"><b>Related independent drills (not copied source questions)</b>${q.related.map(id=>`<div class="spacer"><button data-brdrill="${id}">${esc(id)} · ${esc(brKind==='mcq'?Q.get(id)?.skill:W.get(id)?.title)}</button></div>`).join('')}</div>`:''}<div class="pager"><button data-brstep="-1" ${brPos===0?'disabled':''}>← Previous</button><span>${brPos+1} / ${list.length}</span><button data-brstep="1" ${brPos===list.length-1?'disabled':''}>Next →</button></div></article>`}${locked?'':`<div class="card"><h2>Source investigation</h2><p>Primary: current review, assignments, labs and handouts. CS:APP 3e is the confirmed textbook; Dive into Systems 1.2 is the confirmed supplementary text. The closest exercise match in this review is Q9 ↔ HW 2.69 (rotation); Q14 is the A2 protocol, Q23–24 use the ticks() handout, and Q34 expressly names Lab 9. A4 overlaps closely with historical course assignments and textbook exercise families; that does not establish a verbatim source for the review.</p><details><summary>Open 46-item evidence cross-reference</summary><div class="tablewrap"><table><thead><tr><th>Question</th><th>Relationship</th><th>Source / reading</th></tr></thead><tbody>${[...D.brightspace.mcq,...D.brightspace.written].map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.evidence)}</td><td>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.sourceRef)}</a>`:esc(x.sourceRef)}<br><span class="muted">${esc(x.reason)}</span></td></tr>`).join('')}</tbody></table></div></details></div>`}`}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||mode!=='bright')return;let d=b.dataset,st=brStore(),q=brItems()[brPos];if(d.brkind){brKind=d.brkind;brPos=0;brFilter='ALL';brSearch='';brRelated=false;render()}else if(d.brmode){if(d.brmode==='test'){if(!confirm('Start a closed-answer review? Existing Brightspace choices and drafts will be cleared; other practice progress is kept.'))return;state.brightspace={answers:{},drafts:{},rubrics:{},submitted:false};brSearch='';brFilter='ALL';brPos=0;brKind='mcq';expanded=new Set();brHidden.clear()}brMode=d.brmode;brRelated=false;save();render()}else if(d.brsubmit){if(confirm('Submit this review and reveal the independent keys?')){st.submitted=true;save();render()}}else if(d.brpos!==undefined||d.brstep!==undefined){brPos=d.brpos!==undefined?Number(d.brpos):brPos+Number(d.brstep);brRelated=false;render();document.getElementById('bright-q')?.scrollIntoView({block:'start'})}else if(d.branswer&&q){if(brMode==='test'&&st.submitted)return;st.answers[q.id]=d.branswer;brHidden.delete(q.id);save();rerenderKeep()}else if(d.brclear&&q){if(brMode==='test'&&st.submitted)return;delete st.answers[q.id];expanded.delete(q.id);brHidden.delete(q.id);save();rerenderKeep()}else if(d.brreveal){if(brHidden.has(d.brreveal)){brHidden.delete(d.brreveal);expanded.add(d.brreveal)}else if(expanded.has(d.brreveal)||st.answers[d.brreveal]||st.submitted){expanded.delete(d.brreveal);brHidden.add(d.brreveal)}else expanded.add(d.brreveal);rerenderKeep()}else if(d.brrelated){brRelated=!brRelated;rerenderKeep()}else if(d.brdrill){let id=d.brdrill;if(Q.has(id)){setMode('bank',Q.get(id).group);filt.search=id;filt.relation='ALL';render()}else if(W.has(id)){setMode('written');wcat='ALL';wsearch=id;render()}}});
+document.addEventListener('input',e=>{if(e.target.dataset.brdraft){brStore().drafts[e.target.dataset.brdraft]=e.target.value;save()}else if(e.target.id==='brsearch'){brSearch=e.target.value;brPos=0;updateInput('brsearch',brSearch)}});
+document.addEventListener('change',e=>{let t=e.target;if(t.id==='brfilter'){brFilter=t.value;brPos=0;render()}else if(t.dataset.brrubric){let st=brStore(),a=new Set(st.rubrics[t.dataset.brrubric]||[]);t.checked?a.add(Number(t.value)):a.delete(Number(t.value));st.rubrics[t.dataset.brrubric]=[...a];save()}});
+const SITE = 'https://ifcgit2024.github.io/my-portfolio/';
+function siteLink(path) { return new URL(path, SITE).href; }
+function nav() {
+  document.getElementById('nav').innerHTML = navItems.map(([k,label,n]) => `<button data-go="${k}" class="${mode===k?'active':''}" ${mode===k?'aria-current="page"':''}>${esc(label)} ${n?`<span class="navcount">${n}</span>`:''}</button>`).join('');
+}
+function setMode(m,group) {
+  mode = navItems.some(x => x[0] === m) ? m : 'home';
+  page=0;wpage=0;rpage=0;expanded=new Set();
+  if (mode === 'bank' && filt.group === 'FLOAT') filt={group:'ALL',skill:'ALL',type:'ALL',status:'ALL',search:'',lecture:'ALL',relation:'ALL'};
+  if (group) filt={group,skill:'ALL',type:'ALL',status:'ALL',search:'',lecture:'ALL',relation:'ALL'};
+  if (mode === 'mock') { activeExam=null;examReview=false; }
+  closeMenu();
+  history.replaceState(null,'','#'+mode);
+  render();window.scrollTo(0,0);
+}
+function closeMenu() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('menu').setAttribute('aria-expanded','false');
+  document.getElementById('menu-shade').hidden=true;
+}
+function meta(q) {
+  const g=G[q.group];
+  const unit=D.integration.units.find(u=>u.lecture===q.lectureUnit);
+  return `<div class="source"><p><b>Source:</b> ${esc(q.relation)} · ${esc(q.anchor||g.course)}</p><p><b>Lecture:</b> ${esc(q.lectureTitle || g.lectures)}</p><p><b>Textbook reading:</b> ${esc(g.text)}</p>${q.sourceUrl?`<p><a href="${esc(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open cited lecture page ↗</a></p>`:''}${unit?`<p><button class="linklike" data-lesson-unit="${unit.lecture}">See this lecture's walkthroughs and source notes</button></p>`:''}${q.auditNote?`<p><b>Updated:</b> ${esc(q.auditNote)}</p>`:''}</div>`;
+}
+function home() {
+  const answered=core.filter(attempted), correct=answered.filter(isCorrect).length;
+  return `<div class="hero-label">CSCI 2122 · COMPREHENSIVE EXAM LAB</div><h1>Understand it.<br>Practise it. Recall it.</h1><p class="intro">Your lecture bank, assignment practice and corrected Brightspace review in one workspace. Learn a pattern, try a short round without help, then test the full 50-MCQ + 5-written format.</p>
+  <div class="stats"><div class="stat"><b>${core.length.toLocaleString()}</b><span>MCQs in ordinary practice</span></div><div class="stat"><b>${written.length}</b><span>Written practice problems</span></div><div class="stat"><b>41 + 5</b><span>Original review questions</span></div><div class="stat"><b>3 × 55</b><span>Reserved mock questions</span></div></div>
+  <div class="study-path"><button data-go="lectures"><span>01 · LEARN</span><b>Lecture walkthroughs</b><small>20 source sections + specialist labs</small></button><button data-go="bright"><span>02 · CHECK</span><b>Corrected course review</b><small>Answers, assumptions and exact references</small></button><button data-go="rapid"><span>03 · RECALL</span><b>10–15 minute practice</b><small>Answer independently, review afterward</small></button><button data-go="mock"><span>04 · APPLY</span><b>A full mock final</b><small>50 MCQs + five written problems</small></button></div>
+  <div class="card"><div class="row between"><div><h2>Continue your practice</h2><p class="muted">${answered.length} of ${core.length} attempted · ${answered.length?Math.round(100*correct/answered.length):0}% latest correct results</p></div><div class="row"><button class="primary" data-go="bank">Open combined question bank</button><button data-go="written">Write a solution</button></div></div><div class="progress"><div style="width:${100*answered.length/core.length}%"></div></div><p class="notice">${Object.keys(state.legacy||{}).length ? 'Earlier lecture-quiz results are included; new answers in this lab take priority. ' : ''}Progress is local to this browser. Use Export / Import to bring a downloaded lab's progress onto the live site.</p></div>
+  <div class="card update-card"><div class="tag">REVIEW UPDATE · 7 DECEMBER 2026</div><h2>The course evidence changes the answer.</h2><p>Q1 follows Lecture 1's distinction between context and representation. Q13's computed mask is missing from the choices. Q34's spatial locality depends on the indices visited. The recovered interrupts lecture also supports Q40's course answer.</p><p>${D.brightspace.mcq.filter(q=>q.key).length} review MCQs have a scored, stated interpretation; ${D.brightspace.mcq.filter(q=>!q.key).length} remain unscored with their assumptions or defects explained. These are independent solutions, not an official instructor key.</p><div class="row"><button data-go="audit">See the correction table</button><button data-go="bright">Work through the original questions</button></div></div>
+  <div class="sectionlabel">Choose a concept</div><div class="grid">${Object.entries(G).filter(([k])=>k!=='FLOAT').map(([k,g])=>{const qs=core.filter(q=>q.group===k),done=qs.filter(attempted).length;return `<div class="card groupcard"><div class="tag">${esc(k)} · ${qs.length} MCQs</div><h3>${esc(g.title)}</h3><div class="meta">${esc(g.course)}</div><p class="small grow">${esc(g.method)}</p><div class="progress"><div style="width:${qs.length?100*done/qs.length:0}%"></div></div><span class="muted">${done}/${qs.length} attempted</span><button data-group="${k}">Practise this topic</button></div>`}).join('')}</div>`;
+}
+function matchesQuestion(q) {
+  const term=filt.search.trim().toLowerCase();
+  return (filt.group==='ALL'||mode==='historical'||q.group===filt.group) && (filt.skill==='ALL'||q.skill===filt.skill) && (filt.type==='ALL'||q.type===filt.type) && (!filt.relation||filt.relation==='ALL'||q.relation===filt.relation) && (!filt.lecture||filt.lecture==='ALL'||String(q.lectureUnit)===filt.lecture) && (filt.status==='ALL'||(filt.status==='NEW'&&!attempted(q))||(filt.status==='WRONG'&&attempted(q)&&!isCorrect(q))||(filt.status==='RIGHT'&&isCorrect(q))) && [q.id,q.skill,q.stem,q.anchor,q.relation,q.lectureTitle,G[q.group].title,G[q.group].lectures,G[q.group].text,G[q.group].course].join(' ').toLowerCase().includes(term);
+}
+function bank() {
+  const historical=mode==='historical',list=historical?hist:core;
+  const skills=[...new Set(list.filter(q=>(filt.group==='ALL'||q.group===filt.group)&&(!filt.lecture||filt.lecture==='ALL'||String(q.lectureUnit)===filt.lecture)).map(q=>q.skill))].sort();
+  const filtered=list.filter(matchesQuestion),pages=Math.max(1,Math.ceil(filtered.length/pageSize));page=Math.max(0,Math.min(page,pages-1));
+  return `<h1>${historical?'Historical floating-point supplement':'The combined MCQ bank'}</h1><p class="intro">${historical?'These 18 optional drills are outside the core practice and mocks; current-term coverage is unconfirmed.':'Study the assignment and textbook variants together with the portfolio lecture questions. Every item keeps its original ID and source reference.'}</p><div class="card filters"><label class="search">Search<input id="search" placeholder="Question ID, concept, assignment or source" value="${esc(filt.search)}"></label>${historical?'':select('group','Topic',[['ALL','All topics'],...Object.entries(G).filter(([k])=>k!=='FLOAT').map(([k,g])=>[k,g.title])],filt.group)}${historical?'':select('lecture','Lecture source',[['ALL','All source sections'],...D.integration.units.map(u=>[String(u.lecture),u.title])],filt.lecture||'ALL')}${select('skill','Skill',[['ALL','All skills'],...skills.map(x=>[x,x])],filt.skill)}${select('type','Question type',[['ALL','All types'],...[...new Set(list.map(x=>x.type))].sort().map(x=>[x,x])],filt.type)}${select('relation','Question collection',[['ALL','All collections'],...[...new Set(list.map(x=>x.relation))].sort().map(x=>[x,x])],filt.relation||'ALL')}${select('status','Status',[['ALL','All'],['NEW','Unattempted'],['WRONG','Mistakes'],['RIGHT','Correct']],filt.status)}<button id="resetFilters">Reset</button></div><div class="row between"><p class="muted">${filtered.length} matching questions · Page ${page+1} of ${pages}</p><div class="row"><button id="download-selection">Download questions only</button><button id="download-selection-key">Download answer key</button></div></div>${filtered.slice(page*pageSize,(page+1)*pageSize).map(q=>qcard(q,0)).join('')||'<div class="card no-results">No questions match. Try clearing the lecture or topic filter.</div>'}<div class="pager"><button data-page="-1" ${page===0?'disabled':''}>← Previous</button><span>${page+1} / ${pages}</span><button data-page="1" ${page===pages-1?'disabled':''}>Next →</button></div>`;
+}
+let lectureSearch='',lectureFocus=null;
+function lecturesPage() {
+  const units=D.integration.units.filter(u=>(lectureFocus===null||u.lecture===lectureFocus) && [u.title,...u.topics].join(' ').toLowerCase().includes(lectureSearch.toLowerCase()));
+  return `<h1>Learn by lecture</h1><p class="intro">Open the lesson, work the source section, then mix the topic with related assignment questions. Lecture numbers are taken from the source titles; handouts have their own sections.</p><div class="card filters"><label class="search">Find a lecture or concept<input id="lecture-search-v3" value="${esc(lectureSearch)}" placeholder="Pointers, make, cache, interrupts…"></label>${lectureFocus!==null?'<button id="all-lecture-sections">All lectures</button>':''}<button data-go="rapid">Quick solving guide & practice</button></div><div class="grid">${units.map(u=>`<article class="card groupcard"><div class="tag">${u.importedCount} imported MCQs${u.excludedAliases?.length?' + one shared question':''}</div><h2>${esc(u.title)}</h2><p class="meta">${esc(u.sourceFile)} · ${u.pages} PDF pages</p><ul class="lesson-links">${u.walkthroughs.map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a></li>`).join('')}</ul><div class="grow"></div><button class="primary" data-practice-unit="${u.lecture}">Practise this source section</button>${u.sourceUrl?`<a href="${esc(u.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open original lecture PDF ↗</a>`:''}<a href="${esc(u.questionListUrl)}" target="_blank" rel="noopener noreferrer">Printable lecture questions ↗</a></article>`).join('')}</div><div class="card"><h2>Additional current evidence</h2><p>The corrected review also uses Lecture 1's representation examples, Lecture 22's process-state sequence, Lab 9's file assumptions and index chasing, and CS:APP's file-I/O and cache discussions. Open the correction table for exact pages and the consequences for each question.</p><button data-go="audit">Open source-linked corrections</button></div><h2>Specialist practice on the portfolio</h2><p class="intro">These tools retain their own progress and interaction styles. Their question counts are not added to the combined bank total.</p><div class="grid">${D.integration.tools.filter(t=>t.id!=='legacy-final').map(t=>`<div class="card groupcard"><h3><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.title)} ↗</a></h3><p class="grow">${esc(t.description)}</p>${t.count!==null&&t.count!==undefined?`<span class="tag">${esc(t.count)} ${esc(t.countLabel)}</span>`:''}</div>`).join('')}</div>`;
+}
+const STATUS_LABELS={resolved:'Resolved from course evidence','course-model':'Scored under stated course model',ambiguous:'Assumption-dependent · unscored','missing-option':'Missing correct choice · unscored','needs-source':'More source evidence needed'};
+function auditPage() {
+  const items=D.brightspace.mcq.filter(q=>q.auditStatus);
+  return `<h1>Review corrections & assumptions</h1><p class="intro">The 15 questions we revisited, with the revised result and the exact course reference. A caveat does not automatically make a question unusable: ${items.filter(q=>q.key).length} now have a scored course interpretation. The other ${items.filter(q=>!q.key).length} stay outside the review score.</p><div class="card"><p><b>Reading the sources:</b> lecture references use physical PDF page numbers. CS:APP page references identify the third Global edition and give printed/PDF page numbers where available. A chapter or exercise match supports a concept; it does not prove where the instructor obtained an exam question.</p></div><div class="tablewrap card"><table><thead><tr><th>Question</th><th>Revised result</th><th>Why / source</th></tr></thead><tbody>${items.map(q=>`<tr><td><button class="linklike" data-review-question="${q.number}">Q${q.number}</button><br><span class="small">${esc(STATUS_LABELS[q.auditStatus]||q.auditStatus)}</span></td><td><b>${q.key?'Expected '+esc(q.key):esc(q.intended)}</b><p>${esc(q.auditSummary||q.answer)}</p></td><td>${esc(q.sourceRef)}<br><button class="linklike spacer" data-review-question="${q.number}">Read the full reasoning beside the question</button></td></tr>`).join('')}</tbody></table></div><div class="card"><h2>What the score means</h2><p>The original review has ${D.brightspace.mcq.filter(q=>q.key).length} scored questions and ${D.brightspace.mcq.filter(q=>!q.key).length} unscored questions. Original letter choices remain in their original order. Unscored items still support attempts, notes and related practice; they cannot count against your score.</p><button class="primary" data-go="bright">Start the corrected review</button></div>`;
+}
+function brSource(q) {
+  return `<div class="source"><p><b>Original question:</b> ${brKind==='mcq'?'revQnew(1).pdf':'reviewWrittenQuestions(1).pdf'}, PDF p. ${esc(q.pages)} · Q${q.number}</p>${q.auditStatus?`<p><b>Assessment:</b> ${esc(STATUS_LABELS[q.auditStatus]||q.auditStatus)}</p>`:''}<p><b>Course / textbook evidence:</b> ${esc(q.sourceRef)}</p>${q.references?.length?`<ul>${q.references.map(ref=>`<li>${ref.url?`<a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer">${esc(ref.label||ref.title||ref.reference)}</a>`:esc(ref.label||ref.title||ref.reference)}${ref.finding?' — '+esc(ref.finding):''}</li>`).join('')}</ul>`:''}<p><b>Source relationship:</b> ${esc(q.evidence)}. ${esc(q.reason)}</p>${q.url?`<p><a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">Open supporting source ↗</a></p>`:''}</div>`;
+}
+function sources() {
+  return `<h1>Sources & coverage</h1><p class="intro">Trace each explanation back to the course and its reading. Authored variants, original review questions and historical material have different purposes and are labeled separately.</p><div class="card"><h2>What was combined</h2><div class="tablewrap"><table><thead><tr><th>Collection</th><th>Included here</th><th>How it is used</th></tr></thead><tbody><tr><td>Downloaded Exam Lab</td><td>750 MCQs + 66 written</td><td>582 ordinary MCQs, 150 reserved mock MCQs, 18 historical supplements; 51 ordinary written + 15 mock written.</td></tr><tr><td>Portfolio lecture bank</td><td>951 imported MCQs + one shared duplicate</td><td>Original U IDs and source pages retained. U06-009 shares MOD-014's stem and correct concept.</td></tr><tr><td>Brightspace final review</td><td>41 MCQs + 5 written</td><td>Original question images, independent solutions and a revised source audit.</td></tr><tr><td>Earlier review cards</td><td>62 references</td><td>Reworded final and midterm summaries; final cards agree with the corrected original review.</td></tr><tr><td>Specialist portfolio tools</td><td>Linked from Learn by lecture</td><td>Interactive Systems/Assembly lessons, syntax, C recall, midterm and basic drills keep their existing progress.</td></tr></tbody></table></div><p class="notice">${D.questions.length.toLocaleString()} authored MCQ records in total: ${core.length.toLocaleString()} ordinary practice + ${D.reserved.length} reserved for mocks + ${hist.length} historical supplements. Numerical variants can test the same skill. These totals do not assert exhaustive coverage of every lecture or predict the final.</p></div><div class="card"><h2>Course model</h2><p>C99 on the course's Linux x86-64 model: 8-bit bytes, 32-bit int, 64-bit long/pointers, System V argument registers and AT&T source–destination syntax, unless an item states otherwise. Mathematical mod, C remainder, signed shifts, char signedness and file-open flags are made explicit where they affect an answer.</p><p>Three hours is a practice-planning assumption in the full mocks, not a confirmed exam duration. Topic weights are practice design choices.</p></div><div class="card"><h2>Lecture and textbook map</h2><div class="tablewrap"><table><thead><tr><th>Topic</th><th>Course evidence</th><th>Textbook reading</th><th>Practice / mock MCQs</th></tr></thead><tbody>${Object.entries(G).map(([k,g])=>`<tr><td><button class="linklike" data-group="${k}">${esc(g.title)}</button></td><td>${esc(g.lectures)}<br><span class="muted">${esc(g.course)}</span></td><td>${esc(g.text)}</td><td>${D.questions.filter(q=>q.group===k&&!reserved.has(q.id)).length} / ${D.questions.filter(q=>q.group===k&&reserved.has(q.id)).length}</td></tr>`).join('')}</tbody></table></div></div><div class="card"><h2>Readings and provenance</h2>${D.sources.map(s=>`<div class="sourceblock"><div class="tag">${esc(s.status)}</div><h3>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a>`:esc(s.title)}</h3><p>${esc(s.details)}</p></div>`).join('')}</div>`;
+}
+function progress() {
+  const a=core.filter(attempted),ok=a.filter(isCorrect).length,wt=written.filter(w=>(state.written[w.id]?.text||'').trim()).length;
+  return `<h1>Progress & mistakes</h1><div class="stats"><div class="stat"><b>${a.length}</b><span>Core questions attempted</span></div><div class="stat"><b>${ok}</b><span>Latest results correct</span></div><div class="stat"><b>${a.length-ok}</b><span>Questions to retry</span></div><div class="stat"><b>${wt}</b><span>Written drafts saved</span></div></div><div class="card"><h2>Choose the next step</h2><div class="row"><button class="primary" id="mistakes">Retry mistakes</button><button id="unattempted">Unattempted MCQs</button><button data-go="rapid">An independent short round</button></div><div class="tablewrap spacer"><table><thead><tr><th>Topic</th><th>Attempted</th><th>Latest correct</th></tr></thead><tbody>${Object.entries(G).filter(([k])=>k!=='FLOAT').map(([k,g])=>{const qs=core.filter(q=>q.group===k),tried=qs.filter(attempted);return `<tr><td><button class="linklike" data-group="${k}">${esc(g.title)}</button></td><td>${tried.length}/${qs.length}</td><td>${tried.length?Math.round(100*tried.filter(isCorrect).length/tried.length)+'%':'—'}</td></tr>`}).join('')}</tbody></table></div></div><div class="card"><h2>Bring your progress with you</h2><p><a href="https://ifcgit2024.github.io/my-portfolio/docs/projects/fall-2026/csci2122-exam-lab.html" download="CSCI2122_Exam_Lab_v3.html">Download the standalone HTML lab</a> to study offline. The linked portfolio lessons and external readings require a connection.</p><p>Export includes answers, written drafts, mock attempts, Brightspace review and the short round. Import accepts an earlier Exam Lab backup. A downloaded file and the live website use different browser storage; export and import bridge them.</p><div class="row"><button id="export2">Export progress</button><button id="importButton">Import progress</button><input class="hidden" id="importFile" type="file" accept="application/json,.json"><button id="import-lecture-progress">Read earlier lecture-quiz results</button></div><p class="notice">${Object.keys(state.legacy||{}).length} earlier lecture results retained as history. Their original selected option was not recorded, so no answer choice is invented. A new answer here takes priority. Other portfolio tools keep their own saved state.</p><p role="status" id="migration-message" class="notice"></p><p class="notice">${storeOK?'Browser storage is enabled.':'Browser storage is unavailable. Export before closing this page.'}</p><button id="resetProgress" class="danger">Reset this Exam Lab's progress</button></div>`;
+}
+function render() {
+  if(examTimer){clearInterval(examTimer);examTimer=null;}
+  nav();
+  const views={home,lectures:lecturesPage,audit:auditPage,rapid:rapidPage,bright:brightPage,bank,historical:bank,written:writtenPage,review:reviewPage,sources,progress,mock:()=>activeExam?examPage():mockHome()};
+  app.innerHTML=(views[mode]||home)();
+  state.ui={mode,brKind,brPos,brSearch,brFilter,activeExam,examPos,filt};state.brightspace.mode=brMode;save();
+  if(mode==='mock'&&activeExam&&!state.exams[activeExam]?.submitted){examTimer=setInterval(()=>{const e=D.exams.find(e=>e.id===activeExam),s=state.exams[activeExam];if(!e||!s)return;const ms=s.started+e.minutes*60000-Date.now(),el=document.getElementById('clock');if(el)el.textContent=clockText(ms);if(ms<=0){s.submitted=true;save();render();}},1000);}
+  if(mode==='rapid') examTimer=setInterval(()=>tickRapid(),1000);
+}
+function applyRoute() {
+  const hash=location.hash.slice(1),parts=hash.split('?'),requested=parts[0],params=new URLSearchParams(parts[1]||'');
+  const ui=state.ui||{};
+  mode=navItems.some(n=>n[0]===requested)?requested:navItems.some(n=>n[0]===ui.mode)?ui.mode:'home';
+  if(plain(ui.filt)) filt={group:'ALL',skill:'ALL',type:'ALL',status:'ALL',search:'',lecture:'ALL',relation:'ALL',...Object.fromEntries(Object.entries(ui.filt).filter(([k,v])=>['group','skill','type','status','search','lecture','relation'].includes(k)&&typeof v==='string'))};
+  if(!G[filt.group]&&filt.group!=='ALL')filt.group='ALL';
+  brMode=state.brightspace.mode;
+  brKind=ui.brKind==='written'?'written':'mcq';
+  brPos=Number.isInteger(ui.brPos)?Math.max(0,ui.brPos):0;
+  brSearch=typeof ui.brSearch==='string'?ui.brSearch:'';
+  brFilter=['ALL','NEW','FLAG'].includes(ui.brFilter)?ui.brFilter:'ALL';
+  if(mode==='mock'&&D.exams.some(e=>e.id===ui.activeExam)&&state.exams[ui.activeExam]){activeExam=ui.activeExam;examPos=state.exams[activeExam].pos||0;}
+  if(mode==='bright'&&params.has('question')){brKind='mcq';brSearch='';brFilter='ALL';brPos=Math.max(0,Math.min(40,Number(params.get('question'))-1||0));}
+  if(mode==='bank'&&params.has('unit')){const u=D.integration.units.find(u=>u.lecture===Number(params.get('unit')));if(u)filt={group:'ALL',skill:'ALL',type:'ALL',status:'ALL',search:'',lecture:String(u.lecture),relation:'ALL'};}
+  if ((mode==='bank'&&params.has('unit'))||(mode==='bright'&&params.has('question'))) history.replaceState(null,'','#'+mode);
+}
+function downloadText(name,text) {
+  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.addEventListener('click',event=>{
+  const b=event.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.practiceUnit){setMode('bank');filt={group:'ALL',skill:'ALL',type:'ALL',status:'ALL',search:'',lecture:String(d.practiceUnit),relation:'ALL'};history.replaceState(null,'','#bank');render();}
+  if(d.lessonUnit){lectureFocus=Number(d.lessonUnit);lectureSearch='';setMode('lectures');}
+  if(d.reviewQuestion){setMode('bright');brKind='mcq';brSearch='';brFilter='ALL';brPos=Number(d.reviewQuestion)-1;history.replaceState(null,'','#bright');render();}
+  if(b.id==='all-lecture-sections'){lectureFocus=null;lectureSearch='';render();}
+  if(b.id==='import-lecture-progress'){const n=importLectureProgress();render();document.getElementById('migration-message').textContent=n+' additional results imported; existing lab answers were kept.';}
+  if(b.id==='download-selection'||b.id==='download-selection-key'){
+    const showKey=b.id.endsWith('-key'),qs=(mode==='historical'?hist:core).filter(matchesQuestion);
+    const text='CSCI 2122 — '+(showKey?'Independent answer key':'Practice questions')+'\n'+qs.length+' items\n\n'+qs.map(q=>q.id+' · '+q.skill+'\n'+q.stem+'\n'+(showKey?'Answer: '+q.answer+'\n'+q.explanation+'\n'+(q.caveat?q.caveat+'\n':'')+'Source: '+q.anchor:q.options.map((o,i)=>String.fromCharCode(65+i)+'. '+o.text).join('\n'))).join('\n\n');
+    downloadText('CSCI2122_'+(showKey?'answers':'questions')+'.txt',text);
+  }
+  if(b.id==='menu'){const open=document.getElementById('sidebar').classList.contains('open');b.setAttribute('aria-expanded',String(open));document.getElementById('menu-shade').hidden=!open;}
+  if(b.id==='menu-shade'||b.id==='menu-close')closeMenu();
+});
+document.addEventListener('input',event=>{if(event.target.id==='lecture-search-v3'){lectureSearch=event.target.value;updateInput('lecture-search-v3',lectureSearch);}});
+document.addEventListener('change',event=>{if(event.target.id==='lecture'){filt.lecture=event.target.value;filt.group='ALL';filt.skill='ALL';page=0;render();}if(event.target.id==='group'){filt.lecture='ALL';render();}});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
+window.addEventListener('hashchange',()=>{applyRoute();render();});
+
+// Short independent practice. The host owns D, G, Q, core, state and rendering.
+// Keep this source inside the host script, before its initial render().
+let rapidShowSetup = false;
+let rapidSettings = { group: 'ALL', count: 10 };
+const rapidCoreIds = new Set(core.map(q => q.id));
+
+function rapidSession() {
+  const s = state.rapid;
+  if (!s || s.version !== 1 || !Array.isArray(s.ids) || ![10, 15].includes(s.ids.length)
+      || new Set(s.ids).size !== s.ids.length || s.ids.some(id => !rapidCoreIds.has(id))
+      || !s.answers || Array.isArray(s.answers) || typeof s.answers !== 'object'
+      || !Number.isInteger(s.pos) || s.pos < 0 || s.pos >= s.ids.length
+      || !Number.isFinite(s.started) || !Number.isFinite(s.deadline)
+      || s.deadline - s.started !== s.ids.length * 60000
+      || typeof s.submitted !== 'boolean') return null;
+  if (!Object.entries(s.answers).every(([id, choice]) => s.ids.includes(id)
+      && Number.isInteger(choice) && choice >= 0 && choice < Q.get(id).options.length)) return null;
+  return s;
+}
+
+function rapidShuffle(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function rapidPool(group) {
+  return core.filter(q => (group === 'ALL' || q.group === group)
+    && (!Number.isFinite(q.seconds) || q.seconds <= 60));
+}
+
+function rapidPick(pool, count) {
+  // Prefer compact prompts; in a mixed round, rotate through shuffled topics.
+  const buckets = new Map();
+  for (const q of rapidShuffle(pool)) {
+    if (!buckets.has(q.group)) buckets.set(q.group, []);
+    buckets.get(q.group).push(q);
+  }
+  for (const bucket of buckets.values()) bucket.sort((a, b) =>
+    Number(b.stem.length <= 500 && /recall|recognition|application|list/i.test(b.type))
+    - Number(a.stem.length <= 500 && /recall|recognition|application|list/i.test(a.type)));
+  const groups = rapidShuffle([...buckets.keys()]);
+  const ids = [];
+  while (ids.length < count && groups.some(group => buckets.get(group).length)) {
+    for (const group of groups) {
+      const q = buckets.get(group).shift();
+      if (q) ids.push(q.id);
+      if (ids.length === count) break;
+    }
+  }
+  return rapidShuffle(ids);
+}
+
+function rapidScore(s) {
+  return s.ids.filter(id => Q.get(id).options[s.answers[id]]?.correct === true).length;
+}
+
+function finishRapid(expired = false, shouldRender = true) {
+  const s = rapidSession();
+  if (!s || s.submitted) return false;
+  s.submitted = true;
+  s.expired = !!expired;
+  s.submittedAt = Date.now();
+  state.answers ??= {};
+  // Only real responses become the latest practice answer. Skips preserve prior work.
+  for (const [id, choice] of Object.entries(s.answers)) state.answers[id] = choice;
+  save();
+  if (shouldRender && mode === 'rapid') {
+    rapidShowSetup = false;
+    render();
+    return true;
+  }
+  return false;
+}
+
+function tickRapid() {
+  const s = rapidSession();
+  if (!s || s.submitted) return false;
+  const remaining = s.deadline - Date.now();
+  if (remaining <= 0) return finishRapid(true, true);
+  const clock = document.getElementById('rapid-clock');
+  if (clock) clock.textContent = clockText(remaining);
+  return false;
+}
+
+function startRapid() {
+  const count = Number(rapidSettings.count);
+  const group = rapidSettings.group;
+  if (![10, 15].includes(count) || (group !== 'ALL' && !G[group])) return;
+  const pool = rapidPool(group);
+  if (pool.length < count) return;
+  const previous = rapidSession();
+  if (previous && !previous.submitted
+      && !confirm('Replace the unfinished short round? Its unsubmitted choices will be cleared. Other practice progress is kept.')) return;
+  const started = Date.now();
+  state.rapid = {
+    version: 1, ids: rapidPick(pool, count), answers: {}, pos: 0,
+    started, deadline: started + count * 60000, submitted: false, group
+  };
+  rapidShowSetup = false;
+  save();
+  render();
+  document.getElementById('rapid-question')?.focus({ preventScroll: true });
+}
+
+function rapidGuide() {
+  return `<section class="card rapid-guide" aria-labelledby="rapid-guide-title">
+    <h2 id="rapid-guide-title">A quick route from question to answer</h2>
+    <p>Use this before starting a round. During the timed round, work from memory.</p>
+    <ol class="rapid-path">
+      <li><strong>Name the target.</strong><span>Are you finding a value, address, output, mask, access sequence, or miss count?</span></li>
+      <li><strong>Fix the model.</strong><span>Write down the stated width, signedness, layout, cache rules, or file-open mode.</span></li>
+      <li><strong>Choose one method.</strong><span>Use the matching row below. Follow the actual operation in the code.</span></li>
+      <li><strong>Do the smallest trace.</strong><span>Track only the values or addresses needed to answer the question.</span></li>
+      <li><strong>Check the result.</strong><span>Check units, bounds, sign and the exact quantity requested. If an assumption is missing, test two valid cases.</span></li>
+    </ol>
+    <div class="tablewrap"><table><thead><tr><th>Question family</th><th>Fast solving steps</th><th>Course / textbook reference</th></tr></thead><tbody>
+      <tr><td>Bits and masks</td><td>Find the containing word and bit offset → form the one-bit mask → complement only if requested → apply the operator. Keep the mask separate from the resulting array value.</td><td>Lecture 6, PDF pp. 9–12; CS:APP §2.1.7</td></tr>
+      <tr><td>Signed integers</td><td>For two's complement, fix the bit width → read the unsigned pattern → subtract 2<sup>w</sup> if the sign bit is set. For conversions, determine truncation or extension before interpreting the value.</td><td>Lecture 5, integer representation and conversions; CS:APP §§2.2–2.3</td></tr>
+      <tr><td>Pointers and arrays</td><td>Draw the object and its pointer separately → scale an index by the element size → distinguish rebinding a pointer from writing through it.</td><td>Lecture 3, PDF pp. 6–9; CS:APP §§3.4, 3.8</td></tr>
+      <tr><td>Cache calculation</td><td>Block = floor(address / B) → set = block mod S → tag = floor(block / S). Check valid bits and the matching tag; update the set using the stated replacement and write policies.</td><td>Cache I / Cache II; CS:APP §6.4</td></tr>
+      <tr><td>Locality</td><td>Write the actual visited indices. An i++ scan visits adjacent elements; i = data[i] follows the data. Look separately for nearby addresses and repeated accesses.</td><td>Cache II, slide 18; Lab 9, PDF p. 3; CS:APP §6.2</td></tr>
+      <tr><td>File I/O</td><td>Identify open flags → decide whether open succeeds or returns −1 → follow the stated error path → distinguish read returning 0 at EOF from an error.</td><td>Lab 9, PDF pp. 2–3; CS:APP §10.3, Global edition printed pp. 929–931</td></tr>
+      <tr><td>Assembly and calls</td><td>Identify source and destination → compute an address separately from a load → trace the comparison and branch → track argument registers, return register and active stack frames.</td><td>Assembly / Procedures lectures; CS:APP §§3.4–3.7</td></tr>
+    </tbody></table></div>
+    <p class="muted spacer">These steps organize the course methods. Timing is a practice target; written proofs, complete functions and long cache traces belong in Written practice or a full mock.</p>
+  </section>`;
+}
+
+function rapidSetupPage(savedRound) {
+  const pool = rapidPool(rapidSettings.group);
+  if (pool.length < rapidSettings.count && pool.length >= 10) rapidSettings.count = 10;
+  return `<h1>10–15 minute independent practice</h1>
+    <p class="intro">Choose a short round, close your notes, and answer without hints. Solutions and source references appear after you submit or time runs out.</p>
+    <section class="card">
+      <h2>Set up a round</h2>
+      <div class="filters rapid-filters">
+        <label for="rapid-group">Topic<select id="rapid-group"><option value="ALL">Mixed topics</option>${Object.entries(G).filter(([group]) => group !== 'FLOAT').map(([group, info]) => `<option value="${esc(group)}" ${rapidSettings.group === group ? 'selected' : ''}>${esc(info.title)}</option>`).join('')}</select></label>
+        <label for="rapid-count">Round length<select id="rapid-count">${[10, 15].map(n => `<option value="${n}" ${rapidSettings.count === n ? 'selected' : ''} ${pool.length < n ? 'disabled' : ''}>${n} questions · ${n} minutes</option>`).join('')}</select></label>
+      </div>
+      <p class="muted">${pool.length} eligible questions. Each round uses distinct questions from the practice bank; compact recall and application prompts are preferred. Reserved mock questions are kept for the full mocks.</p>
+      <div class="row spacer"><button class="primary" data-rapid-start="1" ${pool.length < rapidSettings.count ? 'disabled' : ''}>Start ${rapidSettings.count}-minute round</button>${savedRound ? `<button data-rapid-resume="1">${savedRound.submitted ? 'Review last round' : 'Resume saved round'}</button>` : ''}</div>
+      <p class="notice">The timer keeps running if you leave this page or close the tab. Progress is saved on this device when browser storage is available. These limits are practice choices, not the official final-exam duration.</p>
+    </section>${!savedRound || savedRound.submitted ? rapidGuide() : '<p class="notice">The solving guide is hidden until the current round is submitted.</p>'}`;
+}
+
+function rapidPage() {
+  let s = rapidSession();
+  if (s && !s.submitted && Date.now() >= s.deadline) {
+    finishRapid(true, false);
+    s = rapidSession();
+  }
+  if (!s || rapidShowSetup) return rapidSetupPage(s);
+  const q = Q.get(s.ids[s.pos]);
+  const chosen = s.answers[q.id];
+  const answered = Object.keys(s.answers).length;
+  const review = s.submitted;
+  const correct = review && q.options[chosen]?.correct === true;
+  return `<h1>${review ? 'Short-round results' : 'Independent practice'}</h1>
+    ${review ? `<section class="card"><div class="stats"><div class="stat"><b>${rapidScore(s)}/${s.ids.length}</b><span>Correct answers</span></div><div class="stat"><b>${answered}</b><span>Answered</span></div><div class="stat"><b>${s.ids.length - answered}</b><span>Unanswered</span></div><div class="stat"><b>${s.ids.length} min</b><span>Practice limit</span></div></div><p>${s.expired ? 'Time ended and your saved choices were submitted.' : 'Your round is submitted.'} Unanswered questions receive zero in this round. Submitted choices are now included in your practice progress.</p><button class="spacer" data-rapid-setup="1">Set up another round</button></section>`
+    : `<div class="examhead"><div><h2>${s.ids.length} questions · no hints</h2><span>${answered}/${s.ids.length} answered</span></div><div class="clock" id="rapid-clock" role="timer" aria-label="Time remaining">${clockText(s.deadline - Date.now())}</div><button class="primary" data-rapid-submit="1">Submit round</button></div>`}
+    <section class="card"><div class="row between"><strong>Question ${s.pos + 1} of ${s.ids.length}</strong><span class="muted">${review ? 'Choose a question to review' : 'You can skip, return, and change choices before submitting'}</span></div>
+      <nav class="examnav rapid-nav" aria-label="Short-round questions">${s.ids.map((id, i) => `<button class="${Number.isInteger(s.answers[id]) ? 'done' : ''} ${i === s.pos ? 'current' : ''}" data-rapid-pos="${i}" aria-label="Question ${i + 1}${Number.isInteger(s.answers[id]) ? ', answered' : ', unanswered'}" ${i === s.pos ? 'aria-current="step"' : ''}>${i + 1}</button>`).join('')}</nav>
+    </section>
+    <article class="card question"><div class="qhead">${review ? `<b>${esc(q.id)}</b><span class="pill">${esc(G[q.group].title)}</span><span class="${correct ? 'answer-reveal' : 'danger'}">${correct ? 'Correct' : Number.isInteger(chosen) ? 'Review your choice' : 'Unanswered'}</span>` : '<span>Work independently. Feedback appears after submission.</span>'}</div>
+      <h2 class="qstem" id="rapid-question" tabindex="-1">${esc(q.stem)}</h2>
+      <div class="opts" role="group" aria-label="Answer choices">${q.options.map((option, i) => `<button class="opt ${chosen === i ? 'selected' : ''} ${review ? option.correct ? 'correct' : chosen === i ? 'incorrect' : '' : ''}" data-rapid-choice="${i}" aria-pressed="${chosen === i}" ${review ? 'disabled' : ''}><span class="letter">${String.fromCharCode(65 + i)}</span><span>${esc(option.text)}</span></button>`).join('')}</div>
+      ${review ? `<div class="feedback ${correct ? '' : 'bad'}"><b>Correct answer: ${esc(q.answer)}</b>${esc(q.explanation)}</div>${q.caveat ? `<div class="caveat">${esc(q.caveat)}</div>` : ''}${meta(q)}` : ''}
+      <div class="pager"><button data-rapid-step="-1" ${s.pos === 0 ? 'disabled' : ''}>← Previous</button><span>${s.pos + 1} / ${s.ids.length}</span><button data-rapid-step="1" ${s.pos === s.ids.length - 1 ? 'disabled' : ''}>Next →</button></div>
+      ${review ? '' : '<div class="row"><button data-rapid-clear="1">Clear this choice</button><button data-rapid-setup="1">Round settings</button></div>'}
+    </article>${review ? `<details><summary>Review the quick solving method</summary>${rapidGuide()}</details>` : ''}`;
+}
+
+document.addEventListener('change', event => {
+  if (mode !== 'rapid') return;
+  if (event.target.id === 'rapid-group') {
+    rapidSettings.group = event.target.value === 'ALL' || G[event.target.value] ? event.target.value : 'ALL';
+    render();
+  } else if (event.target.id === 'rapid-count') {
+    const count = Number(event.target.value);
+    if ([10, 15].includes(count)) rapidSettings.count = count;
+    render();
+  }
+});
+
+document.addEventListener('click', event => {
+  if (mode !== 'rapid') return;
+  const button = event.target.closest('button');
+  if (!button || button.disabled) return;
+  const d = button.dataset;
+  if (d.rapidStart) { startRapid(); return; }
+  if (d.rapidSetup) { rapidShowSetup = true; render(); return; }
+  if (d.rapidResume) { rapidShowSetup = false; render(); return; }
+  const s = rapidSession();
+  if (!s) return;
+  if (!s.submitted && Date.now() >= s.deadline) { finishRapid(true); return; }
+  if (d.rapidPos !== undefined || d.rapidStep !== undefined) {
+    const pos = d.rapidPos !== undefined ? Number(d.rapidPos) : s.pos + Number(d.rapidStep);
+    if (!Number.isInteger(pos) || pos < 0 || pos >= s.ids.length) return;
+    s.pos = pos;
+    save();
+    render();
+    document.getElementById('rapid-question')?.focus({ preventScroll: true });
+  } else if (d.rapidChoice !== undefined && !s.submitted) {
+    const choice = Number(d.rapidChoice);
+    const q = Q.get(s.ids[s.pos]);
+    if (!Number.isInteger(choice) || choice < 0 || choice >= q.options.length) return;
+    s.answers[q.id] = choice;
+    save();
+    const scroll = window.scrollY;
+    render();
+    window.scrollTo(0, scroll);
+    document.querySelector(`[data-rapid-choice="${choice}"]`)?.focus({ preventScroll: true });
+  } else if (d.rapidClear && !s.submitted) {
+    delete s.answers[s.ids[s.pos]];
+    save();
+    render();
+  } else if (d.rapidSubmit && !s.submitted) {
+    if (confirm('Submit this short round and reveal the explanations? Unanswered questions receive zero.')) finishRapid();
+  }
+});
+
+document.addEventListener('toggle',e=>{const id=e.target.dataset?.detail;if(id){if(e.target.open)expanded.add(id);else expanded.delete(id)}},true);document.body.classList.toggle('dark',!!state.dark);applyRoute();render();
+</script></body></html>

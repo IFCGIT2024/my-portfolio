@@ -155,12 +155,20 @@ const PROJECTS = [
     icon: "📚",
   },
   {
+    id: "systems-lab",
+    title: "CSCI 2122 · Systems Lab",
+    description: "Step-by-step lessons, the professor’s final review, a shared master checklist and mixed exams.",
+    path: "docs/projects/systems-lab/index.html#course",
+    tags: ["CSCI 2122", "C", "Systems Programming", "Practice Exams"],
+    icon: "📚",
+  },
+  {
     id: "assembly-lab",
     title: "C → x86 Assembly Lab",
     description:
-      "Translate C into 32-bit AT&T assembly with execution-based feedback, branch and loop tests, pointer exercises, and concept questions. Runs entirely in your browser.",
+      "Translate C into x86 assembly using AT&T syntax with execution-based feedback, branch and loop tests, pointer exercises, and concept questions. Runs entirely in your browser.",
     path: "docs/projects/assembly-lab/index.html",
-    tags: ["CSCI 1120", "Assembly", "C", "Practice Exams", "Interactive"],
+    tags: ["CSCI 2122", "Assembly", "C", "Practice Exams", "Interactive"],
     badge: "New",
     badgeColor: "#5a42d6",
     icon: "⚙",

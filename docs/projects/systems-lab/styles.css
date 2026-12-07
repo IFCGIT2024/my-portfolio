@@ -117,3 +117,23 @@ details.experiment { padding:11px 14px; background:#f7f9f7; border:1px solid var
 }
 .section-activity summary { scroll-margin-top:calc(var(--header) + 1rem); }
 .activity-link { margin:1.25rem 0; }
+
+.header-links [aria-current] {color:var(--accent-dark);font-weight:700;text-decoration:underline;text-underline-offset:.4em}
+.course-summary {display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;padding:.75rem 1rem;background:var(--accent-soft);border-left:3px solid var(--accent);font-size:.9rem}
+.course-summary a {color:var(--accent-dark);text-decoration:none}
+.study-tabs {display:flex;flex-wrap:wrap;gap:.15rem .9rem;border-bottom:1px solid var(--border);margin:1.5rem 0}
+.study-tabs a {padding:.4rem 0;color:var(--muted);font-weight:600;font-size:.9rem;text-decoration:none}
+.study-tabs a[aria-current] {color:var(--accent-dark);box-shadow:inset 0 -2px var(--accent)}
+.review-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0 1.5rem}
+.review-choice {border:1px solid var(--border);border-radius:5px;padding:.85rem 1rem;font-weight:600;text-decoration:none;background:#f7faf8}
+.review-choice:hover {background:var(--accent-soft)}
+.topic-index {padding-left:1.8rem}.topic-index li {padding:.32rem 0 .32rem .3rem}
+.topic-index li::marker {color:var(--muted);font-size:.86rem}
+.review-rows {list-style:none;padding:0;margin:.75rem 0 1.35rem}
+.review-rows li {border-top:1px solid var(--border);padding:.55rem 0}
+.review-rows span {display:block;color:var(--muted);font-size:.88rem}
+.connected-practice {margin:1.5rem 0}.connected-practice h2 {font-size:1.1rem}
+.master-group {border-top:1px solid var(--border);padding:.6rem 0}
+.master-group > summary {font-weight:650;padding:.4rem 0}.master-group > summary span {float:right;font-size:.82rem;color:var(--muted);padding:0 .5rem}
+.master-group .skill {margin-left:.8rem}.preserve-lines {white-space:pre-line}
+@media(max-width:580px){.review-pair{grid-template-columns:1fr}.study-tabs{gap:0 .9rem}.site-header .header-caption{display:none}.site-header .brand-group{width:auto}}

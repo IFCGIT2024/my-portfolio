@@ -35,7 +35,8 @@
   }
   function route() {
     const [id, tab, part] = location.hash.slice(1).split('/');
-    if (id === 'course' || id === 'checklist' || id === 'exam') return { id, tab };
+    if (!id) return {id:'course'};
+    if (['course','checklist','exam','practice','review'].includes(id)) return { id, tab };
     if (id === 'section') {
       const section = Number(tab) - 1;
       return Number.isInteger(section) && sections[section] ? { id, section, activity:part==='activity' } : { id: 'course' };
@@ -116,6 +117,94 @@
       (includeSection?'<span aria-hidden="true">/</span>'+lessonLink('section/'+(chapter+1),chapters[chapter]):'')+'</nav>';
   }
 
+  const papers = 'fall-2026/csci2122-exam-lab.html';
+  const groupsByChapter = ['C','C','INT','BIT','LIST','MOD','ASM','LAY','CACHE','OS'];
+  const groupByLesson = {
+    'byte-meaning':'SYS', build:'SYS', lifetime:'MEM', allocate:'MEM', ownership:'MEM',
+    'debug-tools':'DEBUG', 'file-descriptor':'DEBUG', flags:'FLOW', 'loop-recall':'FLOW',
+    call:'PROC', frames:'PROC', inline:'INLINE', counter:'INLINE'
+  };
+  function toolLink(path, label, origin='', cls='') {
+    const url=new URL(project(path), location.href);
+    if(origin) url.searchParams.set('from',origin);
+    return '<a class="'+cls+'" href="'+html(url.href)+'">'+html(label)+'</a>';
+  }
+  function originalLink(q,origin) {
+    const written=q.kind==='written';
+    return toolLink(papers+'#bright?'+(written?'written':'question')+'='+q.number,
+      (written?'Written ':'MCQ ')+q.number+' · '+q.title,origin);
+  }
+  function rows(items) { return '<ul class="review-rows">'+items.map(item=>'<li>'+item+'</li>').join('')+'</ul>'; }
+  function navTabs(tab) {
+    return '<nav class="study-tabs" aria-label="Practice collections">'+[['papers','Professor’s review'],['drills','Question banks & drills'],['exams','Practice tests'],['sources','Lecture references']].map(([id,label])=>
+      '<a href="#practice/'+id+'" '+(tab===id?'aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav>';
+  }
+  function practicePage(selection) {
+    const tab=['drills','exams','sources'].includes(selection)?selection:'papers';
+    const from='practice/'+tab;
+    const tool=(path,label)=>toolLink(path,label,from);
+    const bank=(mode,label)=>tool(papers+'#'+mode,label);
+    const linked=(id,label)=>tool(reviewIndex.tools[id],label);
+    let content;
+    if(tab==='papers') {
+      content='<h2>Work through the professor’s papers</h2><p>Answer in paper order, or choose a concept below for a worked example first. The written solutions include a self-marking rubric.</p>'+
+        '<div class="review-pair">'+toolLink(papers+'#bright?question=1','Part 1 · 41 multiple-choice questions',from,'review-choice')+toolLink(papers+'#bright?written=1','Part 2 · 5 written problems',from,'review-choice')+'</div>'+
+        '<details class="resources"><summary>Extra cache and assembly practice</summary><p>Part 2 says separate cache-code analysis and C ↔ assembly exercises will follow. For now, try the course’s '+lessonLink('review/performance','cache traversal trace')+' and '+lessonLink('review/control','assembly-to-C loop')+'.</p></details>'+
+        '<h2>Review by concept</h2><ol class="topic-index">'+reviewIndex.topics.map(t=>'<li>'+lessonLink('review/'+t.id,t.title)+'</li>').join('')+'</ol>'+
+        '<details class="resources"><summary>Answers and assumptions</summary><p>33 MCQs have independent scored interpretations. Eight have missing information or a missing choice. Check the reasoning beside each original.</p>'+bank('audit','See the question-by-question corrections')+'</details>';
+    } else if(tab==='drills') {
+      content='<h2>Choose the kind of practice you need</h2>'+rows([
+        bank('bank','Combined multiple-choice bank')+'<span>Filter by topic or lecture. Review missed questions after answering.</span>',
+        bank('written','Written problem bank')+'<span>Write a solution, then compare it with the rubric.</span>',
+        bank('progress','Progress and mistakes')+'<span>Revisit earlier answers and export or import your exam progress.</span>'])+
+        '<h2>Focused drills</h2>'+rows([
+          linked('basics','Quick number conversions')+'<span>Short generated repetitions in binary, hex, two’s complement and masks.</span>',
+          linked('drill','Full-pass number trainer')+'<span>Work systematically through every value in a selected pattern.</span>',
+          linked('syntax','C syntax repetition')+'<span>Recognize declarations, expressions and library calls. This older drill specifies C17.</span>',
+          linked('a1','A1 · C foundations')+'<span>Follow the assignment’s progression from bit operations to small programs.</span>',
+          linked('a2','A2 · C recall')+'<span>Reconstruct syntax and write functions from memory under this drill’s stated C17 assumptions.</span>',
+          linked('assembly-lab','C → Assembly Lab')+'<span>Trace registers, predict instructions and practise C ↔ assembly translation.</span>'])+
+        '<details class="resources"><summary>Earlier general practice</summary><p>'+linked('general','Open the original eight-question C quiz')+'</p></details>';
+    } else if(tab==='exams') {
+      content='<h2>Choose a test</h2>'+rows([
+        lessonLink('exam','Mixed practice exam')+'<span>20 workbook questions · about 30 minutes · review the deciding condition for each answer.</span>',
+        bank('rapid','Timed question round')+'<span>10 questions in 10 minutes or 15 in 15. Feedback follows submission.</span>',
+        bank('mock','Three full mock finals')+'<span>Each has 50 multiple-choice questions and five written problems reserved for that mock.</span>',
+        linked('midterm','Midterm originals and variants')+'<span>Practise the earlier C17 sample-paper formats, including memory traces and C implementations.</span>'])+
+        '<p>'+bank('progress','Review your Exam Lab results')+'</p>';
+    } else {
+      content='<h2>Find a question by lecture</h2><p>The rows open the corresponding part of the combined bank. The printable lecture view uses the same lecture questions.</p>'+
+        rows(reviewIndex.lectures.map(u=>tool(papers+'#bank?unit='+u.number,u.title)))+
+        '<h2>Other course material</h2>'+rows([lessonLink('byte-meaning','Lecture 1 · Bits, context and representation'),lessonLink('review/strings','Lecture 2 · Number and word reversal'),lessonLink('review/locality','Lab 9 · Data-dependent traversal'),lessonLink('fork-exec','Lecture 22 · Processes, fork and exec')])+
+        '<h2>Source documents and keys</h2>'+rows([tool('fall-2026/csci2122-final.html#questions','Printable lecture question lists and answer keys'),bank('sources','Sources and coverage'),bank('review','Reworded final and midterm review cards'),bank('audit','Corrections and course assumptions'),bank('historical','Historical floating-point supplement')]);
+    }
+    app.innerHTML=heading('CSCI 2122','Practice','Use the professor’s original questions to check what the course expects. Use the drills and practice tests to try it on fresh examples.')+navTabs(tab)+content;
+  }
+  function reviewTopic(id) {
+    const pos=reviewIndex.topics.findIndex(t=>t.id===id);
+    if(pos<0) {practicePage('papers');return;}
+    const t=reviewIndex.topics[pos], origin='review/'+id;
+    const originals=reviewIndex.questions.filter(q=>q.topic===id);
+    const check=lessonLink('checklist/'+id,'Check the '+t.skills.length+' related '+(t.skills.length===1?'skill':'skills'));
+    app.innerHTML='<nav class="guide-crumbs">'+lessonLink('practice/papers','Professor’s review')+'</nav>'+
+      heading('Review '+(pos+1)+' of '+reviewIndex.topics.length,t.title,t.teach)+
+      '<section class="worked-example"><h2>Worked example</h2><p>'+html(t.example)+'</p></section>'+
+      '<section class="task"><h2>Change one detail</h2><p>'+html(t.predict)+'</p><details><summary>Check your prediction</summary><p>'+html(t.answer)+'</p></details></section>'+
+      (originals.length?'<h2>Try the original question'+(originals.length===1?'':'s')+'</h2>'+rows(originals.map(q=>originalLink(q,origin))):'')+
+      (t.extra||[]).map(ex=>'<details class="resources"><summary>'+html(ex.title)+'</summary><p class="preserve-lines">'+html(ex.prompt)+'</p><details><summary>Compare your answer</summary><p>'+html(ex.answer)+'</p></details></details>').join('')+
+      '<p class="source-note">'+html(t.source)+'</p><details class="resources"><summary>Revisit the lessons</summary>'+rows(t.lessons.map(id=>lessonLink(id,lessons[byId.get(id)].title)))+'</details><p>'+check+'</p>'+
+      '<nav class="footer-nav">'+(pos?lessonLink('review/'+reviewIndex.topics[pos-1].id,'← Previous concept'):lessonLink('practice/papers','All concepts'))+
+      (pos+1<reviewIndex.topics.length?lessonLink('review/'+reviewIndex.topics[pos+1].id,'Next · '+reviewIndex.topics[pos+1].title+' →'):lessonLink('practice/exams','Choose a practice test →'))+'</nav>';
+  }
+  function lessonPractice(l) {
+    const from=l.id+'/practice',group=groupByLesson[l.id]||groupsByChapter[l.chapter];
+    const originals=reviewIndex.questions.filter(q=>q.lesson===l.id);
+    const testItems=exam.flatMap((q,i)=>q.lesson===l.id?[lessonLink('exam/'+(i+1),'Mixed exam Q'+(i+1)+' · '+q.title)]:[]);
+    return '<section class="connected-practice"><h2>Practise this concept</h2>'+rows([
+      ...originals.map(q=>originalLink(q,from)),...testItems,
+      toolLink(papers+'#bank?group='+group,'More questions on this topic',from)])+'</section>';
+  }
+
   function renderCourse() {
     const sectionLinks=sections.map((section,n)=>
       '<li><a href="#section/'+(n+1)+'"><span class="map-number">'+String(n+1).padStart(2,'0')+'</span><span><strong>'+html(chapters[n])+'</strong><span class="map-question">'+html(section.question)+'</span></span></a></li>'
@@ -128,9 +217,10 @@
       }).join('');
       return '<h3>'+html(group)+'</h3><ul>'+rows+'</ul>';
     }).join('');
-    const resume=state.last?lessonLink(state.last,'Resume · '+lessons[byId.get(state.last)].title,'resume-link'):'';
-    app.innerHTML=heading('CSCI 2122 · Guided course','Systems programming','Follow a C program from its source code to the instructions, memory and operating-system services that make it run.')+
-      '<div class="guide-actions">'+lessonLink('section/1','Start with Reading C','cta')+resume+'<a href="'+project('fall-2026/csci2122-exam-lab.html#guide')+'">Review for the final →</a></div>'+
+    const start=state.last?lessonLink(state.last,'Resume · '+lessons[byId.get(state.last)].title,'cta'):lessonLink('section/1','Start the first section →','cta');
+    app.innerHTML=heading('CSCI 2122','Systems programming','Follow a C program from values and pointers to machine instructions, caches and processes. Each lesson has a worked example and a question you can try on your own.')+
+      '<div class="guide-actions">'+start+lessonLink('practice/papers','Review with the professor’s questions')+'</div>'+
+      '<div class="course-summary"><a href="#checklist"><strong>'+skills.filter((_,i)=>state.mastered[i]).length+' / '+skills.length+'</strong> skills checked</a><a href="#practice/exams">Choose a practice test →</a></div>'+
       '<section class="section-map"><h2>Course sections</h2><ol>'+sectionLinks+'</ol></section>'+
       '<details class="alignment"><summary>Course description and learning outcomes</summary><p>The course introduces tools and techniques for low-level programming in C and x86-64 assembly, memory hierarchies, performance measurement and exceptional control flow.</p><h3>Across the course</h3><ul><li>Manipulate data and code at the machine level.</li><li>Implement and debug moderately complex programs in a low-level language such as C.</li><li>Explain how system structures, including the memory hierarchy and process control, affect program execution.</li></ul>'+alignment+'<p class="source-note">Prerequisites: CSCI 1110 and CSCI 1120. Exclusion: CSCI 2121.</p></details>'+
       '<section class="course-reading"><h2>Course texts</h2><ul><li>R. Bryant and D. O’Hallaron, <a href="https://csapp.cs.cmu.edu/3e/">Computer Systems: A Programmer’s Perspective</a>, 3rd edition, Pearson (2016).</li><li>S. J. Matthews, T. Newhall and K. C. Webb, <a href="https://diveintosystems.org/book/">Dive Into Systems</a>, version 1.2.</li></ul></section>';
@@ -150,13 +240,17 @@
       '<li><strong>'+html(outcomes[id][0])+'</strong> · '+html(outcomes[id][1])+'</li>').join('');
     const list=units.map(l=>'<li>'+lessonLink(l.id,l.title)+(state.attempts[l.id]===l.answer?'<span class="completed">Check correct</span>':'')+'</li>').join('');
     const previous=n===0?lessonLink('course','Course overview'):lessonLink('section/'+n,'Previous section · '+chapters[n-1]);
+    const relevant=reviewIndex.questions.filter(q=>lessons[byId.get(q.lesson)].chapter===n);
+    const chapterTopics=reviewIndex.topics.filter(t=>t.lessons.some(id=>lessons[byId.get(id)].chapter===n));
+    const practice='<details class="resources"><summary>Review and practice for this section</summary>'+
+      rows([...relevant.map(q=>originalLink(q,'section/'+(n+1))),...chapterTopics.map(t=>lessonLink('review/'+t.id,t.title))])+'</details>';
     const next=n+1<sections.length?lessonLink('section/'+(n+2),'Next section · '+chapters[n+1]):lessonLink('checklist','Master checklist');
     app.innerHTML=breadcrumbs(n,false)+heading('Section '+(n+1)+' of '+sections.length+' · '+units.length+' lessons',chapters[n],section.overview)+
       '<p class="section-question">'+html(section.question)+'</p><div class="guide-actions">'+lessonLink(units[0].id,'Start the first lesson','cta')+'</div>'+
       '<section class="section-targets"><h2>What you’ll be able to do</h2><ul>'+goals+'</ul></section>'+
       '<details class="alignment"><summary>How this section maps to the syllabus</summary><ul>'+standards+'</ul></details>'+
       '<section class="lesson-sequence"><h2>Lessons in this section</h2><ol>'+list+'</ol></section>'+
-      practical(section.tryIt,activity)+'<nav class="footer-nav" aria-label="Section order">'+previous+next+'</nav>';
+      practical(section.tryIt,activity)+practice+'<nav class="footer-nav" aria-label="Section order">'+previous+next+'</nav>';
   }
 
   function spatialExample(picture) {
@@ -204,7 +298,7 @@
       const previous=state.attempts[l.id];
       content='<details class="chapter-overview" open><summary>Starting example</summary><pre><code>'+html(l.example)+'</code></pre></details><form id="concept-form">'+choices('concept',l.question,l.options,previous)+'<button class="primary" type="submit">Check answer</button><p class="response" id="feedback" role="status"></p></form>'
         +lookupSkills(l).map(({s,i})=>'<section class="task"><h2>Explain it from memory</h2>'+recall(s,i)+'<a href="#checklist/'+i+'">Open this checklist item →</a></section>').join('')
-        +assemblyLinks(l)+(lecture?'<p class="resource-row"><a href="'+project('fall-2026/csci2122-final.html?unit='+lecture.unit+'#practice')+'">Practise this lecture in the final review ↗</a></p>':'');
+        +assemblyLinks(l)+lessonPractice(l);
     }
     const sectionId='section/'+(l.chapter+1);
     const activity=sections[l.chapter].tryIt;
@@ -231,17 +325,26 @@
     }
   }
   function checklist(tab) {
-    let group='';
-    const rows=skills.map((s,i)=>{
-      const title=s.group===group?'':'<h2>'+html(s.group)+'</h2>';
-      group=s.group;
-      return title+'<section class="skill" id="skill-'+i+'"><label><input type="checkbox" data-skill="'+i+'" '+(state.mastered[i]?'checked':'')+'><span>'+html(s.title)+'</span></label><details '+(String(i)===tab?'open':'')+'><summary>Test this skill</summary>'+recall(s,i)+'<p class="check-links">Review · '+s.lessons.map(id=>lessonLink(id,lessons[byId.get(id)].title)).join(' ')+'</p></details></section>';
+    const topic=reviewIndex.topics.find(t=>t.id===tab);
+    const visible=skills.map((skill,i)=>({skill,i})).filter(({i})=>!topic||topic.skills.includes(i));
+    const groups=[...new Set(visible.map(({skill})=>skill.group))];
+    const lists=groups.map(group=>{
+      const members=visible.filter(({skill})=>skill.group===group);
+      const open=topic||members.some(({i})=>String(i)===tab);
+      return '<details class="master-group" '+(open?'open':'')+'><summary>'+html(group)+'<span data-master-group="'+html(group)+'"></span></summary>'+
+        members.map(({skill:s,i})=>'<section class="skill" id="skill-'+i+'"><label><input type="checkbox" data-skill="'+i+'" '+(state.mastered[i]?'checked':'')+'><span>'+html(s.title)+'</span></label><details '+(String(i)===tab?'open':'')+'><summary>Test this skill</summary>'+recall(s,i)+'<p class="check-links">Revisit · '+s.lessons.map(id=>lessonLink(id,lessons[byId.get(id)].title)).join(' · ')+'</p></details></section>').join('')+'</details>';
     }).join('');
-    app.innerHTML=heading('Exam preparation','Master checklist','Try each task from memory. Compare your reasoning with the model. Check a skill when you can explain a changed example, then revisit it a day later before the mixed exam.')+'<p id="skill-count" role="status"></p>'+rows+'<p>'+lessonLink('exam','Take the mixed exam →','cta')+'</p>';
+    app.innerHTML=heading('CSCI 2122',topic?topic.title+' · checklist':'Master checklist','Open a topic. Explain a changed example from memory, compare your reasoning, then check the skill.')+
+      (topic?'<p>'+lessonLink('review/'+topic.id,'← Back to this review')+' · '+lessonLink('checklist','Show all skills')+'</p>':'')+
+      '<p id="skill-count" role="status"></p>'+lists+'<p>'+lessonLink('exam','Take the mixed practice exam →','cta')+'</p>';
     updateMastery();
   }
   function updateMastery() {
     $('skill-count').textContent=skills.filter((s,i)=>state.mastered[i]).length+' of '+skills.length+' skills checked';
+    for(const count of app.querySelectorAll('[data-master-group]')){
+      const boxes=Array.from(count.closest('details').querySelectorAll('[data-skill]'));
+      count.textContent=boxes.filter(b=>b.checked).length+' / '+boxes.length;
+    }
   }
   function examPage() {
     const graded=state.submitted;
@@ -363,10 +466,17 @@
     const {id,tab,section,activity}=route();
     if (id==='course') renderCourse();
     else if (id==='section') renderSection(section,activity);
+    else if (id==='practice') practicePage(tab);
+    else if (id==='review') reviewTopic(tab);
     else if (id==='exam') examPage();
     else if (id==='checklist') checklist(tab);
     else { state.last=id;save();renderLesson(lessons[byId.get(id)],tab); }
     document.title=app.querySelector('h1').textContent+' · Systems Lab';
+    const area=id==='checklist'?'checklist':['exam','practice','review'].includes(id)?'practice':'learn';
+    for(const a of document.querySelectorAll('[data-area]')){
+      if(a.dataset.area===area) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    }
     outline();menu(false);
     if(focus){window.scrollTo(0,0);app.querySelector('h1').focus({preventScroll:true});}
     if(id==='section' && activity) {

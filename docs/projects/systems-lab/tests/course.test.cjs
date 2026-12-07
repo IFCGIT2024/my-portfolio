@@ -24,7 +24,7 @@ test('every lesson has a unique route, a worked trace and a changed example', ()
 });
 
 test('each master skill has recall criteria and a route back to a lesson', () => {
-  assert.equal(course.skills.length, 42);
+  assert.equal(course.skills.length, 47);
   assert.equal(new Set(course.skills.map(s => s.title)).size, course.skills.length);
   for (const skill of course.skills) {
     assert.ok(skill.prompt && skill.model && skill.lessons.length);
@@ -33,10 +33,11 @@ test('each master skill has recall criteria and a route back to a lesson', () =>
 });
 
 test('interrupt lessons extend the course and keep saved workbook checklist indices intact', () => {
-  assert.equal(course.lessons[58].id, 'writes');
+  assert.ok(ids.has('writes'));
+  assert.equal(course.skills[41].lessons.at(-1), 'context-return');
   assert.deepEqual([...course.skills[37].lessons], ['writes']);
   const chapter = course.chapters.indexOf('Interrupts and context switches');
-  const lessons = course.lessons.filter(lesson => lesson.chapter === chapter);
+  const lessons = course.lessons.filter(lesson => lesson.chapter === chapter && lesson.sourcePage);
   assert.equal(lessons.length, 6);
   assert.equal(course.lectureResources[chapter].unit, 20);
   const recallLessons = new Set(course.skills.slice(38).flatMap(skill => [...skill.lessons]));
@@ -81,7 +82,7 @@ test('each section maps its targets to a local lesson and a syllabus outcome', (
 
 test('every lesson has a visual with labelled values and an explanation', () => {
   const types = new Set(['memory', 'bits', 'compare', 'flow', 'trace']);
-  assert.equal(course.lessons.length, 65);
+  assert.equal(course.lessons.length, 70);
   for (const { id, overview, visual, picture } of course.lessons) {
     assert.ok(overview && visual.title && visual.caption && types.has(visual.type), id);
     assert.ok(visual.columns.length >= 2 && visual.columns.every(Boolean), id);

@@ -106,7 +106,9 @@ test('unavailable/corrupt storage cannot block practice, and navigation preserve
     const {e, answer} = load(setup); answer(); assert.equal(e.score.textContent, '1 / 1');
     if (setup.blocked) assert.match(e['storage-note'].textContent, /could not be saved/);
   }
-  for (const name of ['index.html', 'quiz.html', 'midterm.html']) assert.match(fs.readFileSync(path.join(root, name), 'utf8'), /href="basics.html"/);
+  for (const name of ['index.html', 'quiz.html', 'midterm.html']) assert.match(fs.readFileSync(path.join(root, name), 'utf8'), /href="\.\.\/systems-lab\/index\.html#practice"/);
+  const links = JSON.parse(fs.readFileSync(path.join(root,'data','2122-exam-lab-integration.json'),'utf8')).tools;
+  assert.ok(links.some(link=>link.id==='basics' && link.url.endsWith('/basics.html')));
   const html = fs.readFileSync(path.join(root, 'basics.html'), 'utf8');
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]); assert.equal(ids.length, new Set(ids).size);
   for (const match of html.matchAll(/(?:src|href)="([^"?#]+)(?:\?[^"#]*)?"/g)) {

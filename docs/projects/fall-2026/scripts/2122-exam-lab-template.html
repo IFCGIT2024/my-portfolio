@@ -13,9 +13,18 @@
 .rapid-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:1050px){.rapid-path{grid-template-columns:1fr}.rapid-path li{display:grid;grid-template-columns:30px 1fr;gap:0 10px}.rapid-path li::before{grid-row:span 2}.rapid-filters{display:grid}.rapid-filters select{width:100%;max-width:100%}}
 .guide-index li,.guide-list li,.guide-skills li{margin:.55rem 0}.guide-skills{padding-left:0;list-style:none}.guide-skills label{display:flex;gap:.5rem;align-items:baseline}.guide-skills details{margin:.2rem 0 .7rem 1.4rem}.guide-skills input{width:auto}.guide-list small{color:var(--muted)}
+__COURSE_NAV_CSS__
+body:not(.dark){--bg:#fff;--panel:#fff;--fg:#263332;--muted:#52665e;--line:#dce5df;--accent:#087052;--nav:#f6f8f6}
+body:not(.dark) aside,body:not(.dark) aside h2,body:not(.dark) .nav button{color:#26453a}
+body:not(.dark) .nav button.active,body:not(.dark) .nav button:hover{color:#06553e;background:#e0f0e8}
+body:not(.dark) aside .navtitle,body:not(.dark) aside .bottom,body:not(.dark) aside .brand small,body:not(.dark) .portfolio-back,body:not(.dark) aside summary{color:#496256}
+body:not(.dark) .navcount{color:#245641;background:#e4eee8}
+aside{border-right:1px solid var(--line)}.nav details{margin:.65rem 0}.nav summary{padding:.5rem .3rem;font-size:.87rem;cursor:pointer}.nav details button{width:100%;text-align:left}
+.main{align-self:start;margin:0 auto}.brand h2{font-size:1.4rem}.topbar .kicker{letter-spacing:.04em}.course-tool-nav{position:relative}
 </style></head><body>
 <a class="skip-link" href="#app">Skip to study content</a><button class="menu-shade" id="menu-shade" aria-label="Close menu" hidden></button>
-<div class="layout"><aside id="sidebar" aria-label="Study navigation"><button id="menu-close" class="mobile" aria-label="Close menu">Close menu ×</button><div class="brand"><a class="portfolio-back" href="https://ifcgit2024.github.io/my-portfolio/">← Mizel Cluett</a><small>FALL 2026 · SYSTEMS</small><h2>CSCI 2122<br>Exam Lab</h2><p>Source-grounded practice · x86-64 / C</p></div><div><div class="navtitle">Study workspace</div><nav class="nav" id="nav"></nav></div><div class="bottom">Your answers are stored locally in this browser when storage is available. No login, upload or server needed.<br><br>Independent study resource · v3<br><a class="portfolio-back" href="https://ifcgit2024.github.io/my-portfolio/docs/projects/fall-2026/index.html">Course hub ↗</a></div></aside><main class="main"><div class="topbar"><div class="row"><button class="mobile" id="menu" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button><div class="kicker">DALHOUSIE / SYSTEMS PROGRAMMING</div></div><div class="actions"><button id="theme" aria-label="Toggle theme">Theme</button><button id="export" title="Save progress as JSON">Export progress</button></div></div><div id="app" tabindex="-1"></div><div class="footer">Not an official exam or marking key. Reference classifications reflect the evidence available. Original variants are independently authored; historical-only topics are separated.</div></main></div>
+<header class="course-tool-nav" aria-label="Course workspace"><a class="course-brand" data-course-route="course"><b aria-hidden="true">C</b> Systems Lab</a><nav class="course-tabs" aria-label="Course workspace"><a data-course-route="course">Learn</a><a data-course-route="practice" aria-current="location">Practice</a><a data-course-route="checklist">Checklist</a></nav></header><p class="course-backline"><a id="lesson-return" hidden>← Back to lesson</a></p>
+<div class="layout"><aside id="sidebar" aria-label="Study navigation"><button id="menu-close" class="mobile" aria-label="Close menu">Close menu ×</button><div class="brand"><a class="portfolio-back" href="https://ifcgit2024.github.io/my-portfolio/">← Mizel Cluett</a><small>FALL 2026 · SYSTEMS</small><h2>Exam practice</h2><p>CSCI 2122 · Systems programming</p></div><div><div class="navtitle">Study workspace</div><nav class="nav" id="nav"></nav></div><div class="bottom">Your answers are stored locally in this browser when storage is available. No login, upload or server needed.<br><br>Independent study resource · v3<br><a class="portfolio-back" href="https://ifcgit2024.github.io/my-portfolio/docs/projects/fall-2026/index.html">Course hub ↗</a></div></aside><main class="main"><div class="topbar"><div class="row"><button class="mobile" id="menu" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button><div class="kicker">CSCI 2122 / PRACTICE</div></div><div class="actions"><button id="theme" aria-label="Toggle theme">Theme</button><button id="export" title="Save progress as JSON">Export progress</button></div></div><div id="app" tabindex="-1"></div><div class="footer">Not an official exam or marking key. Reference classifications reflect the evidence available. Original variants are independently authored; historical-only topics are separated.</div></main></div>
 <script id="data" type="application/json">__LAB_DATA__</script>
 <script>
 'use strict';
@@ -107,7 +116,7 @@ function importLectureProgress() {
 if (!state.legacyImported) importLectureProgress();
 
 let mode='home', filt={group:'ALL',skill:'ALL',type:'ALL',status:'ALL',search:''},page=0, pageSize=12, wcat='ALL',wsearch='',rsearch='',rdoc='ALL',rpage=0,wpage=0,activeExam=null,examPos=0,examReview=false,expanded=new Set(),examTimer=null;
-const navItems=[['home','Overview',''],['guide','Professor review path',''],['lectures','Learn by lecture',20],['rapid','10–15 minute practice',''],['bright','Brightspace review',46],['bank','MCQ practice',core.length],['written','Written practice',written.length],['review','Course review key',D.review.length],['mock','Mock finals',3],['audit','Corrections & assumptions',15],['sources','Sources & coverage',''],['historical','Historical supplement',hist.length],['progress','Progress & mistakes','']];
+const navItems=[['home','Practice overview',''],['guide','Professor review path',''],['lectures','Learn by lecture',20],['rapid','10–15 minute practice',''],['bright','Professor’s papers',46],['bank','MCQ practice',core.length],['written','Written practice',written.length],['review','Reworded review cards',D.review.length],['mock','Mock finals',3],['audit','Corrections & assumptions',15],['sources','Sources & coverage',''],['historical','Historical supplement',hist.length],['progress','Progress & mistakes','']];
 function qcard(q,idx,opts={}){let locked=opts.exam&&!opts.review, chosen=opts.exam?state.exams[activeExam]?.answers?.[q.id]:picked(q);let shown=!locked&&(Number.isInteger(chosen)||opts.review);let good=shown&&q.options[chosen]?.correct;let head=opts.exam?`Question ${idx+1}`:q.id;return `<article class="card question" id="q-${q.id}"><div class="qhead"><b>${esc(head)}</b>${locked?'':`<span class="pill">${esc(G[q.group].title)}</span><span class="pill">${esc(q.type)}</span>`}${shown?`<span class="${good?'answer-reveal':'danger'}">${good?'Correct':'Review this'}</span>`:''}</div><div class="qstem">${esc(q.stem)}</div>${!opts.exam&&!Number.isInteger(chosen)&&state.legacy?.[q.id]?`<p class="notice">Imported lecture history: last answered ${state.legacy[q.id].lastCorrect?'correctly':'incorrectly'}. Choose an answer here to practise again.</p>`:''}<div class="opts" role="group" aria-label="Answer choices">${q.options.map((o,i)=>`<button class="opt ${chosen===i?'selected':''} ${shown?(o.correct?'correct':chosen===i?'incorrect':''):''}" ${opts.review?'disabled':''} data-q="${q.id}" data-choice="${i}" aria-pressed="${chosen===i}"><span class="letter">${A[i]}</span><span>${esc(o.text)}</span></button>`).join('')}</div>${shown?`<div class="feedback ${good?'':'bad'}"><b>${good?'Correct':'Correct answer: '+esc(q.answer)}</b>${esc(q.explanation)}</div>${q.caveat?`<div class="caveat">${esc(q.caveat)}</div>`:''}${meta(q)}${!opts.exam?`<div class="row spacer"><button data-clear="${q.id}">Try again</button></div>`:''}`:(!locked?`<details ${expanded.has(q.id)?'open':''} data-detail="${q.id}"><summary>Show hint / source reference</summary><p>${esc(G[q.group].method)}</p>${meta(q)}${q.caveat?`<div class="caveat">${esc(q.caveat)}</div>`:''}</details>`:'')}</article>`}
 function wstate(w,exam){if(exam){const e=state.exams[activeExam];e.written??={};return e.written[w.id]??(e.written[w.id]={text:'',rubric:[]})}return state.written[w.id]??(state.written[w.id]={text:'',rubric:[]})}
 function wcard(w,opts={}){const s=wstate(w,opts.exam),locked=opts.exam&&!opts.review,open=!locked&&(expanded.has(w.id)||opts.review),rubric=s.rubric||[];return `<article class="card" id="w-${w.id}"><div class="qhead"><b>${esc(opts.number?'Written '+opts.number:w.id)}</b><span class="pill">${esc(w.category)}</span><span class="pill">10 min target</span></div><h3>${esc(w.title)}</h3><div class="qstem">${esc(w.stem)}</div><div class="spacer"><textarea data-write="${w.id}" placeholder="Write your solution or reasoning here…" ${opts.review?'readonly':''}>${esc(s.text)}</textarea></div>${locked?'':`<div class="row spacer">${opts.review?'':`<button class="primary" data-reveal="${w.id}">${open?'Hide solution':'Reveal solution'}</button>`}<span class="muted">${rubric.length}/5 self-marked</span></div>${open?`<div class="feedback"><b>Method</b>${w.steps.map((v,i)=>`${i+1}. ${esc(v)}`).join('\n')}</div><pre>${esc(w.solution)}</pre>${w.caveat?`<div class="caveat">${esc(w.caveat)}</div>`:''}<b>Self-mark against 5 points</b><div class="rubric">${w.rubric.map((v,i)=>`<label><input type="checkbox" data-rubric="${w.id}" value="${i}" ${rubric.includes(i)?'checked':''}>${esc(v)}</label>`).join('')}</div><div class="source"><p><b>Course anchor:</b> ${esc(w.anchor)}</p><p>${esc(G[w.group].text)}</p></div>`:''}`}</article>`}
@@ -200,14 +209,35 @@ window.addEventListener('storage', event=>{
 });
 function originalGuideLink(q) {
   const step=guided.steps.find(s=>s[brKind].includes(Number(q.number)));
-  return step?'<p><a href="'+guideHref(step.id)+'">Review the concept · '+esc(step.title)+'</a></p>':'';
+  if(!step) return '';
+  const idx=step[brKind].indexOf(Number(q.number));
+  const lesson=step.questionLessons[brKind][idx];
+  const review=hostedCourse?systemsPage('review/'+step.id):guideHref(step.id);
+  return '<p><a href="'+review+'">Review the concept · '+esc(step.title)+'</a> · <a href="'+systemsPage(lesson)+'">Lesson · '+esc(guided.lessonTitles[lesson])+'</a></p>';
 }
 
 function nav() {
-  document.getElementById('nav').innerHTML = navItems.map(([k,label,n]) => `<button data-go="${k}" class="${mode===k?'active':''}" ${mode===k?'aria-current="page"':''}>${esc(label)} ${n?`<span class="navcount">${n}</span>`:''}</button>`).join('');
+  const entries=new Map(navItems.map(([id,label])=>[id,label]));
+  const button=id=>'<button data-go="'+id+'" class="'+(mode===id?'active':'')+'" '+(mode===id?'aria-current="page"':'')+'>'+esc(entries.get(id))+'</button>';
+  const archive=['lectures','review','audit','sources','historical'];
+  document.getElementById('nav').innerHTML=['bright','bank','written','rapid','mock','progress'].map(button).join('')+
+    '<details '+(archive.includes(mode)?'open':'')+'><summary>Lectures and references</summary>'+archive.map(button).join('')+'</details>'+
+    '<div class="navtitle">Study routes</div>'+button('home')+button('guide');
 }
+const hostedCourse = /^https?:$/.test(location.protocol) && (location.pathname||'').includes('/projects/fall-2026/');
+function setCourseLinks() {
+  for(const a of document.querySelectorAll('[data-course-route]')) a.href=systemsPage(a.dataset.courseRoute);
+  const from=new URLSearchParams(location.search||'').get('from')||'';
+  if (/^[a-z][a-z0-9-]*(\/[a-z0-9-]+){0,2}$/.test(from)) {
+    const back=document.getElementById('lesson-return');
+    back.href=systemsPage(from);back.hidden=false;
+    back.textContent=from.startsWith('review/')?'← Review concept':from.startsWith('practice')?'← Practice collection':from.startsWith('section/')?'← Course section':'← Lesson practice';
+  }
+}
+setCourseLinks();
 function setMode(m,group) {
   mode = navItems.some(x => x[0] === m) ? m : 'home';
+  if(hostedCourse && (mode==='guide'||mode==='home')){location.assign(systemsPage('practice'));return;}
   if (mode==='guide') guideStep='';
   page=0;wpage=0;rpage=0;expanded=new Set();
   if (mode === 'bank' && filt.group === 'FLOAT') filt={group:'ALL',skill:'ALL',type:'ALL',status:'ALL',search:'',lecture:'ALL',relation:'ALL'};
@@ -229,12 +259,9 @@ function meta(q) {
 }
 function home() {
   const answered=core.filter(attempted), correct=answered.filter(isCorrect).length;
-  return `<div class="hero-label">CSCI 2122 · COMPREHENSIVE EXAM LAB</div><h1>Understand it.<br>Practise it. Recall it.</h1><p class="intro">Your lecture bank, assignment practice and corrected Brightspace review in one workspace. Learn a pattern, try a short round without help, then test the full 50-MCQ + 5-written format.</p>
-  <div class="stats"><div class="stat"><b>${core.length.toLocaleString()}</b><span>MCQs in ordinary practice</span></div><div class="stat"><b>${written.length}</b><span>Written practice problems</span></div><div class="stat"><b>41 + 5</b><span>Original review questions</span></div><div class="stat"><b>3 × 55</b><span>Reserved mock questions</span></div></div>
-  <div class="study-path"><button data-go="guide"><span>01 · LEARN</span><b>Professor review path</b><small>Follow the original questions concept by concept</small></button><button data-go="bright"><span>02 · CHECK</span><b>Corrected course review</b><small>Answers, assumptions and exact references</small></button><button data-go="rapid"><span>03 · RECALL</span><b>10–15 minute practice</b><small>Answer independently, review afterward</small></button><button data-go="mock"><span>04 · APPLY</span><b>A full mock final</b><small>50 MCQs + five written problems</small></button></div>
-  <div class="card"><div class="row between"><div><h2>Continue your practice</h2><p class="muted">${answered.length} of ${core.length} attempted · ${answered.length?Math.round(100*correct/answered.length):0}% latest correct results</p></div><div class="row"><button class="primary" data-go="bank">Open combined question bank</button><button data-go="written">Write a solution</button></div></div><div class="progress"><div style="width:${100*answered.length/core.length}%"></div></div><p class="notice">${Object.keys(state.legacy||{}).length ? 'Earlier lecture-quiz results are included; new answers in this lab take priority. ' : ''}Progress is local to this browser. Use Export / Import to bring a downloaded lab's progress onto the live site.</p></div>
-  <div class="card update-card"><div class="tag">REVIEW UPDATE · 7 DECEMBER 2026</div><h2>The course evidence changes the answer.</h2><p>Q1 follows Lecture 1's distinction between context and representation. Q13's computed mask is missing from the choices. Q34's spatial locality depends on the indices visited. The recovered interrupts lecture also supports Q40's course answer.</p><p>${D.brightspace.mcq.filter(q=>q.key).length} review MCQs have a scored, stated interpretation; ${D.brightspace.mcq.filter(q=>!q.key).length} remain unscored with their assumptions or defects explained. These are independent solutions, not an official instructor key.</p><div class="row"><button data-go="audit">See the correction table</button><button data-go="bright">Work through the original questions</button></div></div>
-  <div class="sectionlabel">Choose a concept</div><div class="grid">${Object.entries(G).filter(([k])=>k!=='FLOAT').map(([k,g])=>{const qs=core.filter(q=>q.group===k),done=qs.filter(attempted).length;return `<div class="card groupcard"><div class="tag">${esc(k)} · ${qs.length} MCQs</div><h3>${esc(g.title)}</h3><div class="meta">${esc(g.course)}</div><p class="small grow">${esc(g.method)}</p><div class="progress"><div style="width:${qs.length?100*done/qs.length:0}%"></div></div><span class="muted">${done}/${qs.length} attempted</span><button data-group="${k}">Practise this topic</button></div>`}).join('')}</div>`;
+  return '<h1>CSCI 2122 exam practice</h1><p class="intro">Answer an original question, practise a topic or take a timed test. Your responses are saved in this browser.</p>'+
+    '<div class="card"><h2>Continue studying</h2><p>'+answered.length+' questions attempted · '+correct+' latest answers correct</p><div class="row"><button class="primary" data-go="bright">Professor’s papers</button><button data-go="bank">Multiple-choice bank</button><button data-go="written">Written problems</button></div></div>'+
+    '<div class="card"><h2>Study from the course</h2><p><a href="'+systemsPage('course')+'">Guided lessons</a> · <a href="'+systemsPage('checklist')+'">Master checklist</a> · <a href="'+systemsPage('exam')+'">Mixed practice exam</a></p><button data-go="guide">Review the papers by concept</button></div>';
 }
 function matchesQuestion(q) {
   const term=filt.search.trim().toLowerCase();
@@ -277,6 +304,10 @@ function render() {
 }
 function applyRoute() {
   const hash=location.hash.slice(1),parts=hash.split('?'),requested=parts[0],params=new URLSearchParams(parts[1]||'');
+  if(hostedCourse && requested==='guide'){
+    const step=guided.steps.find(s=>s.id===params.get('step'));
+    location.replace(systemsPage(step?'review/'+step.id:'practice/papers'));return;
+  }
   const ui=state.ui||{};
   guideStep=params.get('step')||'';
   mode=navItems.some(n=>n[0]===requested)?requested:navItems.some(n=>n[0]===ui.mode)?ui.mode:'home';
@@ -294,8 +325,11 @@ function applyRoute() {
     brPos=Math.max(0,D.brightspace[brKind].findIndex(q=>Number(q.number)===number));
     brSearch='';brFilter='ALL';brRelated=false;
   }
+  if(mode==='bank'&&G[params.get('group')]&&params.get('group')!=='FLOAT'){
+    filt={group:params.get('group'),skill:'ALL',type:'ALL',status:'ALL',search:'',lecture:'ALL',relation:'ALL'};page=0;
+  }
   if(mode==='bank'&&params.has('unit')){const u=D.integration.units.find(u=>u.lecture===Number(params.get('unit')));if(u)filt={group:'ALL',skill:'ALL',type:'ALL',status:'ALL',search:'',lecture:String(u.lecture),relation:'ALL'};}
-  if ((mode==='bank'&&params.has('unit'))||(mode==='bright'&&(params.has('question')||params.has('written')))) history.replaceState(null,'','#'+mode);
+  if ((mode==='bank'&&(params.has('unit')||params.has('group')))||(mode==='bright'&&(params.has('question')||params.has('written')))) history.replaceState(null,'','#'+mode);
 }
 function downloadText(name,text) {
   const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);

@@ -5,7 +5,7 @@ const systemsCourse = {
     "Integer representation",
     "Masks and bitstreams",
     "Storage and linked structures",
-    "Modules and Makefiles",
+    "Modules, builds and debugging",
     "Assembly recall",
     "Arrays and struct layout",
     "Cache and performance",
@@ -69,6 +69,54 @@ const systemsCourse = {
           ]
         ],
         "caption": "The last row adds one more statement to the example. It reads 8 from x, computes 9, and writes only to x."
+      }
+    },
+    {
+      "id": "byte-meaning",
+      "chapter": 0,
+      "title": "Separate data, meaning and display",
+      "source": "Lecture 1, pp. 5–10 · Professor MCQ 1",
+      "intro": "One byte can represent an integer or a character. First name the bits in storage, then the rule for interpreting them, and finally the format used to print the result.",
+      "example": "unsigned char value = 65;\nprintf(\"%u\", (unsigned)value);  /* 65 */\nprintf(\"%X\", (unsigned)value);  /* 41 */",
+      "steps": [
+        "Decimal uses powers of ten. Hexadecimal uses powers of sixteen, so 0x41 means 4 × 16 + 1 = 65.",
+        "Printing the integer in a new base changes the displayed digits. Interpreting that byte as an ASCII character gives the letter A."
+      ],
+      "question": "A program displays the same integer first as 13 and then as 0x0D. What changed?",
+      "options": [
+        "The stored byte",
+        "The interpretation changed from integer to character",
+        "The display format"
+      ],
+      "answer": 2,
+      "reason": "Both are numerals for thirteen. The data and its interpretation as an integer stay the same.",
+      "overview": "One byte can represent an integer or a character. First name the bits in storage, then the rule for interpreting them, and finally the format used to print the result. Decimal uses powers of ten. Hexadecimal uses powers of sixteen, so 0x41 means 4 × 16 + 1 = 65.",
+      "visual": {
+        "type": "trace",
+        "title": "Trace the example",
+        "columns": [
+          "Stored byte",
+          "Read as",
+          "Display"
+        ],
+        "rows": [
+          [
+            "0x41",
+            "Integer, decimal output",
+            "65"
+          ],
+          [
+            "0x41",
+            "Integer, hexadecimal output",
+            "41"
+          ],
+          [
+            "0x41",
+            "ASCII character",
+            "A"
+          ]
+        ],
+        "caption": "Always identify what both programs believe the bytes represent."
       }
     },
     {
@@ -1915,6 +1963,60 @@ const systemsCourse = {
       }
     },
     {
+      "id": "iterator-cursor",
+      "chapter": 4,
+      "title": "Track the A3 iterator between nodes",
+      "source": "Assignment 3 · iterator practice LIST-013–024",
+      "intro": "Draw a bar between nodes for the iterator position. Track the last node returned by next separately. That second piece of state determines whether set or remove is available.",
+      "example": "Start: | A B C\nnext() → A\nadd(X)\nnext() → ?",
+      "steps": [
+        "At first, next will return A. After it does, the cursor is A | B C and A is the last returned node.",
+        "add(X) inserts immediately before the upcoming B. The cursor now lies after X. Adding invalidates permission to set or remove the previously returned A."
+      ],
+      "question": "After next(), add(X), next() on A B C, which value does the final next return?",
+      "options": [
+        "A",
+        "X",
+        "B",
+        "C"
+      ],
+      "answer": 2,
+      "reason": "B was the upcoming element before insertion and remains the upcoming element afterward.",
+      "overview": "Draw a bar between nodes for the iterator position. Track the last node returned by next separately. That second piece of state determines whether set or remove is available. At first, next will return A. After it does, the cursor is A | B C and A is the last returned node.",
+      "visual": {
+        "type": "trace",
+        "title": "Trace the example",
+        "columns": [
+          "Operation",
+          "List and cursor",
+          "Eligible for set/remove"
+        ],
+        "rows": [
+          [
+            "Start",
+            "| A B C",
+            "None"
+          ],
+          [
+            "next() → A",
+            "A | B C",
+            "A"
+          ],
+          [
+            "add(X)",
+            "A X | B C",
+            "None"
+          ],
+          [
+            "next() → B",
+            "A X B | C",
+            "B"
+          ]
+        ],
+        "caption": "The cursor marks a gap. It can move independently of the node last returned."
+      }
+    },
+    {
       "id": "ownership",
       "chapter": 4,
       "title": "Release each owned object once",
@@ -2340,6 +2442,103 @@ const systemsCourse = {
           ]
         ],
         "caption": "Each row starts from the same up-to-date build and uses the prerequisites in the worked Makefile."
+      }
+    },
+    {
+      "id": "debug-tools",
+      "chapter": 5,
+      "title": "Choose a tool from the symptom",
+      "source": "Professor MCQ 31 · Debugging practice",
+      "intro": "A wrong result can come from a wrong branch or from an invalid memory access. Pick the observation that would distinguish them.",
+      "example": "int a[3] = {2, 4, 6};\nint total = 0;\nfor (int i = 0; i < 2; ++i) total += a[i];",
+      "steps": [
+        "The program should sum three elements. Trace the loop test in a debugger, inspecting i and total. It exits with a legal index check but one element too soon.",
+        "A separate program that reads beyond a heap allocation has a memory-access defect. Memcheck can report the invalid read and where the block was allocated."
+      ],
+      "question": "Your loop reads only the first two of three allocated elements and prints 6. Which observation most directly explains this result?",
+      "options": [
+        "A memory leak report",
+        "The debugger shows the loop condition becomes false at i=2",
+        "The compiler finds an unresolved symbol"
+      ],
+      "answer": 1,
+      "reason": "Every attempted read was in bounds. The exit condition explains the missing six.",
+      "overview": "A wrong result can come from a wrong branch or from an invalid memory access. Pick the observation that would distinguish them. The program should sum three elements. Trace the loop test in a debugger, inspecting i and total. It exits with a legal index check but one element too soon.",
+      "visual": {
+        "type": "trace",
+        "title": "Trace the example",
+        "columns": [
+          "i",
+          "Test i < 2",
+          "total after body"
+        ],
+        "rows": [
+          [
+            "0",
+            "True",
+            "2"
+          ],
+          [
+            "1",
+            "True",
+            "6"
+          ],
+          [
+            "2",
+            "False",
+            "6, loop ends"
+          ]
+        ],
+        "caption": "With i < 3, the final element is included and total becomes 12."
+      }
+    },
+    {
+      "id": "file-descriptor",
+      "chapter": 5,
+      "title": "Follow open, read and close",
+      "source": "Lecture 22, pp. 5–7 · Professor MCQ 32",
+      "intro": "On Linux, open returns a file descriptor on success and −1 on failure. read and close act on the descriptor. Trace the error branch before deciding which calls actually run.",
+      "example": "int fd = open(path, O_RDONLY);\nif (fd == -1) return;  /* in a void function */\nchar ch;\nssize_t n = read(fd, &ch, 1);\nclose(fd);",
+      "steps": [
+        "Assume the path is absent and the caller requests read-only access. open fails. The return statement leaves the function before read or close.",
+        "For a valid descriptor, a read of one byte may return 1 for data, 0 at end-of-file, or −1 on error. An empty file can open successfully."
+      ],
+      "question": "With the code shown, which calls fail if the file exists, is readable and empty, and close succeeds?",
+      "options": [
+        "open",
+        "read",
+        "All three",
+        "None"
+      ],
+      "answer": 3,
+      "reason": "open succeeds. read returns zero for end-of-file, and close succeeds under the stated assumption.",
+      "overview": "On Linux, open returns a file descriptor on success and −1 on failure. read and close act on the descriptor. Trace the error branch before deciding which calls actually run. Assume the path is absent and the caller requests read-only access. open fails. The return statement leaves the function before read or close.",
+      "visual": {
+        "type": "trace",
+        "title": "Trace the example",
+        "columns": [
+          "Path",
+          "open result",
+          "Next observation"
+        ],
+        "rows": [
+          [
+            "Absent, read only",
+            "−1",
+            "Return immediately"
+          ],
+          [
+            "Readable, empty",
+            "Valid descriptor",
+            "read returns 0"
+          ],
+          [
+            "Readable, one byte",
+            "Valid descriptor",
+            "read can return 1"
+          ]
+        ],
+        "caption": "Changing the flags or removing the error check can change which operations fail."
       }
     },
     {
@@ -4172,6 +4371,54 @@ const systemsCourse = {
         ],
         "caption": "These rows are alternative scheduler choices. At either return, the resumed process gets its own saved register value even if the kernel was using R = 90."
       }
+    },
+    {
+      "id": "fork-exec",
+      "chapter": 9,
+      "title": "Follow parent and child after fork",
+      "source": "Lecture 22 Processes, pp. 15–21",
+      "intro": "A successful fork creates a child. Both processes resume after the call. Each sees a different return value, which lets them take different branches.",
+      "example": "pid_t child = fork();\nif (child < 0) { /* handle failure */ }\nelse if (child == 0) { /* child path */ }\nelse { waitpid(child, NULL, 0); }",
+      "steps": [
+        "In the parent, the positive return value identifies the child. In the child, fork returns zero. Either process may be scheduled first.",
+        "A successful exec replaces the program in the calling process while preserving its PID. If the parent waits before the child exits, it may block until the child terminates."
+      ],
+      "question": "Parent PID 42 creates child PID 73. The child successfully calls exec. Which pair is correct?",
+      "options": [
+        "Parent sees 0, child changes PID",
+        "Parent sees 73, child keeps PID 73",
+        "Parent sees 42, child sees 73"
+      ],
+      "answer": 1,
+      "reason": "The parent receives the child PID from fork. exec changes the child’s program image and keeps its PID.",
+      "overview": "A successful fork creates a child. Both processes resume after the call. Each sees a different return value, which lets them take different branches. In the parent, the positive return value identifies the child. In the child, fork returns zero. Either process may be scheduled first.",
+      "visual": {
+        "type": "trace",
+        "title": "Trace the example",
+        "columns": [
+          "Point",
+          "Parent 42",
+          "Child 73"
+        ],
+        "rows": [
+          [
+            "After fork",
+            "Receives 73",
+            "Receives 0"
+          ],
+          [
+            "Child exec succeeds",
+            "May be waiting",
+            "Starts replacement program"
+          ],
+          [
+            "Child finishes",
+            "waitpid can return 73",
+            "Exit status is available"
+          ]
+        ],
+        "caption": "The CPU may switch between existing processes many times without creating a child."
+      }
     }
   ],
   "skills": [
@@ -4571,6 +4818,51 @@ const systemsCourse = {
       ],
       "prompt": "P is interrupted before B with R = 4. The handler uses R = 30. In the lecture’s two-stack model, trace the save and restore in each direction. B doubles R. What does P get?",
       "model": "Entry saves P’s return state and registers on P’s stack, keeps its pointer, selects the kernel stack and restores the kernel context. To return, the kernel saves its working state and stack pointer, selects P’s frame and restores P’s state. P resumes at B with 4 and doubles it to 8."
+    },
+    {
+      "group": "Integer representation, masks and bitstreams",
+      "title": "Distinguish a change in display format from a change in the meaning of stored bits.",
+      "lessons": [
+        "byte-meaning"
+      ],
+      "prompt": "Compare printing byte 0x41 as the integer 65, as the integer 0x41, and as ASCII A.",
+      "model": "The first two displays express the same integer in different bases. Treating it as ASCII applies a character interpretation."
+    },
+    {
+      "group": "Storage lifetime and linked structures",
+      "title": "Trace next, add and remove with both the cursor and the last-returned node.",
+      "lessons": [
+        "iterator-cursor"
+      ],
+      "prompt": "On A B, do next, add(X), remove, next. Which operation lacks permission, and which value does the final next return?",
+      "model": "The intervening add invalidates remove until a successful next. The list is A X B and the final next returns B."
+    },
+    {
+      "group": "Modules, opaque handles and Makefiles",
+      "title": "Choose a debugger or a memory checker using the symptom and a testable prediction.",
+      "lessons": [
+        "debug-tools"
+      ],
+      "prompt": "A correct-sized heap allocation is read at index n in an n-element array. What would you inspect first?",
+      "model": "Use a memory checker for the out-of-bounds read, then inspect the index and terminating condition in a debugger."
+    },
+    {
+      "group": "Modules, opaque handles and Makefiles",
+      "title": "Distinguish an open error, end-of-file and a read error from their return values.",
+      "lessons": [
+        "file-descriptor"
+      ],
+      "prompt": "A missing file is opened O_RDONLY. How do the outcomes differ if the caller ignores the returned −1?",
+      "model": "Checked code stops at open. If an unchecked caller passes −1 to read and close, both calls also fail with an invalid descriptor."
+    },
+    {
+      "group": "Interrupts and context switches",
+      "title": "Distinguish fork, exec, wait and scheduling in one parent/child trace.",
+      "lessons": [
+        "fork-exec"
+      ],
+      "prompt": "A parent launches a child and wants elapsed time through its completion. Where does it take the end timestamp?",
+      "model": "After a successful wait for the intended child. A timestamp immediately after fork can precede most of the child’s work."
     }
   ],
   "exam": [

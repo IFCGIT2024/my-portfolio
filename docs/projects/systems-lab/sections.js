@@ -24,6 +24,7 @@ const systemsGuide = {
       targets: [
         ['Predict the values of two variables after a copy and a later assignment.', 'objects', 'program'],
         ['Trace a branch or loop, including a loop whose body runs zero times.', 'loops', 'errors'],
+        ['Distinguish stored data, interpretation and display format.', 'byte-meaning', 'representation'],
         ['Use a debugger to compare a caller’s variable with a function’s local parameter.', 'functions', 'debugger']
       ],
       tryIt: {
@@ -68,6 +69,7 @@ const systemsGuide = {
       overview: 'A linked structure is a collection of separate objects kept together by addresses. Trace each allocation and link through insertion, removal and cleanup. Then use those rules to write a program that keeps distinct input lines in their original order.',
       targets: [
         ['Calculate an allocation size from the pointed-to type and identify when the object’s lifetime ends.', 'allocate', 'pointers'],
+        ['Trace the A3 iterator’s cursor and last-returned node.', 'iterator-cursor', 'pointers'],
         ['Trace a removal and check head, tail and both neighbours, including a one-node list.', 'unlink', 'pointers'],
         ['Implement, test and clean up a distinct-line filter from an input/output specification.', 'list-rmdup', 'program'],
         ['Explain how retaining an address after free can produce an invalid access.', 'ownership', 'errors']
@@ -87,6 +89,8 @@ const systemsGuide = {
         ['Identify the input and output of preprocessing, compilation, assembly and linking.', 'build', 'build'],
         ['Distinguish a compiler diagnostic about a declaration from a linker error about a missing definition.', 'interface', 'errors'],
         ['Separate a module’s public handle from its private implementation.', 'handle', 'program'],
+        ['Select a debugger or memory checker from a concrete symptom.', 'debug-tools', 'debugger'],
+        ['Trace file open, read, end-of-file and error outcomes.', 'file-descriptor', 'io'],
         ['Determine which targets make must rebuild after a header changes.', 'make', 'build']
       ]
     },
@@ -140,6 +144,7 @@ const systemsGuide = {
         ['Follow a device event through the interrupt controller and vector table to a handler.', 'interrupt-dispatch', 'io'],
         ['Distinguish an asynchronous timer or I/O interrupt from a synchronous system call.', 'timer-trap', 'io'],
         ['Explain how privilege protects device access and how a process requests kernel services.', 'process-privilege', 'processes'],
+        ['Trace fork, exec and wait in a parent and child.', 'fork-exec', 'processes'],
         ['Use the lecture’s two-stack model to predict a process’s registers and next instruction on resumption.', 'context-return', 'processes']
       ]
     }

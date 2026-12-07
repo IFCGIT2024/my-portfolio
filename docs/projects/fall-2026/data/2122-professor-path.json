@@ -4,10 +4,12 @@
     "title": "Read the same bytes two ways",
     "lessons": [
       "objects",
-      "bits"
+      "bits",
+      "byte-meaning"
     ],
     "skills": [
-      3
+      3,
+      42
     ],
     "mcq": [
       1,
@@ -19,7 +21,15 @@
     "teach": "Start by naming the object, its interpretation and its display format. Hexadecimal groups four bits per digit. Byte order describes how a multi-byte object occupies successive memory addresses.",
     "example": "The integer 13 prints as 13 or 0x0D. Both displays still describe the same integer. A two-byte object with value 0x0102 starts with byte 02 on a little-endian machine.",
     "predict": "Could you discover byte order by inspecting the bytes of 0xABCDCDAB?",
-    "answer": "Its bytes read AB CD CD AB in either order. Use a value with distinguishable forward and reverse byte sequences, and inspect memory in increasing address order."
+    "answer": "Its bytes read AB CD CD AB in either order. Use a value with distinguishable forward and reverse byte sequences, and inspect memory in increasing address order.",
+    "questionLessons": {
+      "mcq": [
+        "byte-meaning",
+        "bits",
+        "bits"
+      ],
+      "written": []
+    }
   },
   {
     "id": "build",
@@ -47,7 +57,17 @@
     "teach": "A header lets the compiler check a call. The implementation supplies the body. The linker connects the compiled caller to a definition. Make decides which of those build steps to repeat from the dependencies and timestamps.",
     "example": "Two .c files may include int f(int);. Put the ordinary externally linked body in one .c file. An opaque public handle lets a client call functions while the implementation controls its fields.",
     "predict": "The header is correct, f.o exists, but your final link omits f.o and every library containing f. Which stage reports the missing definition?",
-    "answer": "The linker. A declaration suffices for checking the call. A missing prerequisite in a Makefile is a separate issue and can leave an old object in use."
+    "answer": "The linker. A declaration suffices for checking the call. A missing prerequisite in a Makefile is a separate issue and can leave an old object in use.",
+    "questionLessons": {
+      "mcq": [
+        "build",
+        "interface",
+        "build",
+        "handle",
+        "make"
+      ],
+      "written": []
+    }
   },
   {
     "id": "pointers",
@@ -75,7 +95,16 @@
     "teach": "A pointer holds an address. A function receives a copy of its pointer argument. Draw the parameter and pointee separately. Adding one advances by the size of the pointed-to element within its array.",
     "example": "Inside f(int *p), assigning p = &local redirects this invocation’s copy. Writing *p = 7 before that assignment changes the caller’s object. Reading p alone cannot tell you how the caller allocated the object.",
     "predict": "A valid int array starts at numerical address 0x2000. Where does p+3 point with 4-byte int? What if p is an unsigned char pointer to its first byte?",
-    "answer": "0x200C for the int pointer, 0x2003 for the byte pointer. A one-past pointer may be formed, but dereferencing it is invalid."
+    "answer": "0x200C for the int pointer, 0x2003 for the byte pointer. A one-past pointer may be formed, but dereferencing it is invalid.",
+    "questionLessons": {
+      "mcq": [
+        "aliases",
+        "address",
+        "lifetime",
+        "arrays"
+      ],
+      "written": []
+    }
   },
   {
     "id": "strings",
@@ -112,7 +141,15 @@
         "prompt": "The count is 6. The input begins “The quick brown fox jumped over” and then contains more words. Which six output lines follow the specification?",
         "answer": "over, jumped, fox, brown, quick, The, each on its own line. Read exactly six whitespace-delimited words. Reversing each word’s characters would solve a different problem."
       }
-    ]
+    ],
+    "questionLessons": {
+      "mcq": [
+        "strings"
+      ],
+      "written": [
+        "strings"
+      ]
+    }
   },
   {
     "id": "integers",
@@ -137,7 +174,15 @@
     "teach": "Write the width and signedness before evaluating. A mask keeps a pattern. Conversion or promotion determines how that pattern is interpreted. For rotations, use an unsigned type and keep both shift counts within its width.",
     "example": "On the course machine 0xFF in signed 8-bit char represents −1. In unsigned char it represents 255. With two’s complement, −1 & 127 keeps seven ones and gives 127. C99 computes −1 % 128 as −1.",
     "predict": "A 32-bit unsigned rotate-left moves the high nibble of 0xA1234567 to the low end. What is the result? Why is the printed signed shift a separate question?",
-    "answer": "0x1234567A. The rotation describes a bit pattern. C99 left shift of a negative signed operand is undefined. For an unsigned implementation, handle a rotation of zero separately if the formula would otherwise shift by 32."
+    "answer": "0x1234567A. The rotation describes a bit pattern. C99 left shift of a negative signed operand is undefined. For an unsigned implementation, handle a rotation of zero separately if the formula would otherwise shift by 32.",
+    "questionLessons": {
+      "mcq": [
+        "shift",
+        "convert",
+        "mask"
+      ],
+      "written": []
+    }
   },
   {
     "id": "bitmap",
@@ -162,7 +207,16 @@
     "teach": "Divide the global index by bits per unit to select a byte or word. Use the remainder for the position. Write down which end is position zero before making the mask. XOR toggles, OR sets and AND with a complement clears.",
     "example": "For global index 42 in 32-bit words, the word is 1 and the bit is 10. A one at position 10 is 0x400. Its 32-bit complement is 0xFFFFFBFF. No option in Q13 matches.",
     "predict": "In bytes 00 08, what is the first set bit under MSB-first numbering? What if max is 12 instead of 16?",
-    "answer": "It is index 12 because 0x08 is 00001000, with its one at position 4 from the left. With max=12 the loop checks only indices 0 through 11, so return −1. LSB-first numbering would give 11 for the full scan."
+    "answer": "It is index 12 because 0x08 is 00001000, with its one at position 4 from the left. With max=12 the loop checks only indices 0 through 11, so return −1. LSB-first numbering would give 11 for the full scan.",
+    "questionLessons": {
+      "mcq": [
+        "mask",
+        "modify"
+      ],
+      "written": [
+        "bit-order"
+      ]
+    }
   },
   {
     "id": "stream",
@@ -184,7 +238,13 @@
     "teach": "Keep one bit cursor across the entire buffer. Read the length first, then consume exactly that many payload bits, even when the payload crosses a byte boundary. Interpret the payload according to the problem’s signedness.",
     "example": "In 0x28 0xC0 the MSB-first stream starts 00101 | 00011. The length is five and the payload is three. The cursor now points to global bit 10.",
     "predict": "If that five-bit payload were 11101 instead, what would signed and unsigned interpretations give?",
-    "answer": "Unsigned gives 29. As a five-bit two’s-complement value it gives 29−32 = −3. The next field still starts at bit 10. Signedness changes the value, not the number of consumed bits."
+    "answer": "Unsigned gives 29. As a five-bit two’s-complement value it gives 29−32 = −3. The next field still starts at bit 10. Signedness changes the value, not the number of consumed bits.",
+    "questionLessons": {
+      "mcq": [
+        "length-field"
+      ],
+      "written": []
+    }
   },
   {
     "id": "ownership",
@@ -198,14 +258,16 @@
       "unlink",
       "ownership",
       "list-rmdup",
-      "closest"
+      "closest",
+      "iterator-cursor"
     ],
     "skills": [
       12,
       13,
       14,
       15,
-      28
+      28,
+      43
     ],
     "mcq": [
       18,
@@ -222,6 +284,16 @@
     "answer": "An independent copy survives. Storing only the caller’s pointer aliases the buffer. If the string allocation fails after allocating the node, free the node and leave both list endpoints unchanged.",
     "figures": {
       "BR-W-03": "Figure transcription (two declarations as printed)\n\ntypedef struct linked_list {\n    node_t *head;\n    node_t *tail;\n} linked_list_t;\n\ntypedef struct node {\n    node_t *next;\n    node_t *prev;\n    char *str;\n} node_t;"
+    },
+    "questionLessons": {
+      "mcq": [
+        "frames",
+        "allocate",
+        "unlink"
+      ],
+      "written": [
+        "insert"
+      ]
     }
   },
   {
@@ -229,11 +301,15 @@
     "title": "Identify the first failing operation",
     "lessons": [
       "build",
-      "lifetime"
+      "lifetime",
+      "debug-tools",
+      "file-descriptor"
     ],
     "skills": [
       9,
-      12
+      12,
+      44,
+      45
     ],
     "mcq": [
       31,
@@ -244,7 +320,14 @@
     "teach": "Classify the symptom before choosing a tool. A debugger can stop at a branch and inspect variables. Memcheck can report invalid accesses. For a file, trace open, its return value, the error check, then any subsequent system calls.",
     "example": "Opening a missing path for reading without O_CREAT fails. A caller that checks for a negative result returns before issuing read or close. With O_CREAT and a writable parent directory the initial outcome can change.",
     "predict": "Suppose open fails and the code still passes its return value −1 to read and close. Which calls report errors?",
-    "answer": "All three do in that execution. If the error branch returns immediately, only open is attempted. This is why a single letter for Q32 needs the flags and the control flow."
+    "answer": "All three do in that execution. If the error branch returns immediately, only open is attempted. This is why a single letter for Q32 needs the flags and the control flow.",
+    "questionLessons": {
+      "mcq": [
+        "debug-tools",
+        "file-descriptor"
+      ],
+      "written": []
+    }
   },
   {
     "id": "operands",
@@ -273,7 +356,13 @@
     "teach": "In AT&T notation $ denotes an immediate, % a register, and parentheses a memory address. Compute an effective address first. A load reads memory there. lea only calculates the address. For arrays, derive the byte stride from the element or row type.",
     "example": "With %rdx = 36, addq (%rdx), %rax reads eight bytes beginning at address 36. Knowing %rax = 24 does not supply the contents of that memory. The access can fault if the address is unmapped.",
     "predict": "Change the instruction to addq %rdx, %rax. Then change it to leaq 8(%rdx), %rax. Starting from those same registers, what does each produce?",
-    "answer": "The add gives 60. The lea writes 44. Neither of these two changed instructions reads the memory word at address 36."
+    "answer": "The add gives 60. The lea writes 44. Neither of these two changed instructions reads the memory word at address 36.",
+    "questionLessons": {
+      "mcq": [
+        "operands"
+      ],
+      "written": []
+    }
   },
   {
     "id": "control",
@@ -313,7 +402,19 @@
         "prompt": "Under the SysV x86-64 convention, %rdi holds a nonnegative count. Trace the code for counts 0 and 3, then write the loop in C.\n\nxorl %eax, %eax\njmp .test\n.body: addq %rdi, %rax\n       subq $1, %rdi\n.test: testq %rdi, %rdi\n       jne .body\nret",
         "answer": "For 0 the initial test skips the body and returns 0. For 3 the sum progresses 0, 3, 5, 6. One matching C implementation is unsigned long sum(unsigned long n) { unsigned long a=0; while (n!=0) { a+=n; --n; } return a; }. The initial jump is what permits zero iterations."
       }
-    ]
+    ],
+    "questionLessons": {
+      "mcq": [
+        "flags",
+        "loop-recall",
+        "call",
+        "frames",
+        "call"
+      ],
+      "written": [
+        "loop-recall"
+      ]
+    }
   },
   {
     "id": "contract",
@@ -336,7 +437,14 @@
     "teach": "Read output operands, input operands and clobbers separately. A + operand is read/write. A register altered by the template must be accounted for. Clobbers describe effects the compiler cannot infer from the instruction text.",
     "example": "rdtsc writes the two halves EDX:EAX. In the supplied sequence, shifting the high half left 32 and ORing it with the low half forms the counter. The shift and OR also modify condition flags.",
     "predict": "A template writes its final result to %0 without ever reading its previous value. What is the distinction between the printed +r and a possible =r?",
-    "answer": "The printed +r tells GCC the C operand supplies an input and receives an output, even if the template ignores that input. An output-only register operand uses =r. The listed register clobbers for that original template are rax and rdx."
+    "answer": "The printed +r tells GCC the C operand supplies an input and receives an output, even if the template ignores that input. An output-only register operand uses =r. The listed register clobbers for that original template are rax and rdx.",
+    "questionLessons": {
+      "mcq": [
+        "inline",
+        "counter"
+      ],
+      "written": []
+    }
   },
   {
     "id": "locality",
@@ -363,6 +471,14 @@
     "answer": "Column-first visits the first column in M comparisons. Row-first takes (M−1)N+1. When every element must be read, row-first generally benefits from adjacent elements within each row. Match position can reverse a comparison based only on locality.",
     "figures": {
       "BR-MCQ-39": "Code 1\nint searchgrid(double **grid, int M, int N, double value) {\n    for (int j = 0; j < N; j++) {\n        for (int i = 0; i < M; i++) {\n            if (grid[i][j] == value) return 1;\n        }\n    }\n    return 0;\n}\n\nCode 2\nint searchgrid(double **grid, int M, int N, double value) {\n    for (int i = 0; i < M; i++) {\n        for (int j = 0; j < N; j++) {\n            if (grid[i][j] == value) return 1;\n        }\n    }\n    return 0;\n}"
+    },
+    "questionLessons": {
+      "mcq": [
+        "hierarchy",
+        "locality",
+        "rows"
+      ],
+      "written": []
     }
   },
   {
@@ -393,7 +509,18 @@
     "teach": "Capacity in data bytes equals sets × ways × bytes per line. Offset bits select a byte, index bits select a set, and the remaining high bits form the tag. Ways affect the number of candidate lines searched within a set.",
     "example": "A 64 KiB, four-way cache with 64-byte lines has 65536/(4×64)=256 sets and eight index bits. Q37 gives a different cache with 64 sets: six offset bits + six index bits leave a 20-bit tag in a 32-bit address.",
     "predict": "For Q37’s cache and 0xC001CAFE, compute all three fields. What changes when extracting only the index in written Q4?",
-    "answer": "Tag 0xC001C, set 0x2B (43), offset 0x3E (62). Shift right six and mask with 0x3F for the index. Shifting right twelve gives the tag. In written Q4, e counts index bits and b counts offset bits."
+    "answer": "Tag 0xC001C, set 0x2B (43), offset 0x3E (62). Shift right six and mask with 0x3F for the index. Shifting right twelve gives the tag. In written Q4, e counts index bits and b counts offset bits.",
+    "questionLessons": {
+      "mcq": [
+        "geometry",
+        "geometry",
+        "decode",
+        "ways"
+      ],
+      "written": [
+        "decode"
+      ]
+    }
   },
   {
     "id": "performance",
@@ -425,7 +552,11 @@
         "prompt": "A cold direct-mapped cache has two sets, eight bytes per line, and 4-byte int. int a[2][4] starts at byte address 0. Count data misses in a full traversal, first with the column index varying fastest, then with the row index varying fastest. Ignore all other accesses.",
         "answer": "Row-first reads 0,4,8,12,16,20,24,28. Each pair shares a line: 4 misses. Column-first reads 0,16,4,20,8,24,12,28. Blocks 0 and 2 compete for set 0 and blocks 1 and 3 compete for set 1: 8 misses. With enough ways to hold each competing pair, the repeat reads could hit."
       }
-    ]
+    ],
+    "questionLessons": {
+      "mcq": [],
+      "written": []
+    }
   },
   {
     "id": "interrupt",
@@ -449,17 +580,25 @@
     "teach": "Distinguish a device event from an instruction that requests a service. Both need a path into privileged handling. The interrupt ID selects a vector entry. Saved state makes return possible.",
     "example": "Use the lecture’s event order to compare the choices in Q40. The supported relative order places privileged execution before dispatch and the table lookup before jumping to the handler. Under the course model this selects C.",
     "predict": "If the interrupt handler runs and then the interrupted process resumes, did a different process necessarily receive the CPU?",
-    "answer": "No. The handler may resume the same process. A timer creates an opportunity to schedule another ready process. Handler dispatch and a change of running process are separate decisions."
+    "answer": "No. The handler may resume the same process. A timer creates an opportunity to schedule another ready process. Handler dispatch and a change of running process are separate decisions.",
+    "questionLessons": {
+      "mcq": [
+        "interrupt-dispatch"
+      ],
+      "written": []
+    }
   },
   {
     "id": "context",
     "title": "Restore the right process after an interrupt",
     "lessons": [
       "context-entry",
-      "context-return"
+      "context-return",
+      "fork-exec"
     ],
     "skills": [
-      41
+      41,
+      46
     ],
     "mcq": [
       41
@@ -476,6 +615,12 @@
         "prompt": "Process 42 creates child 73. The child runs a new program; the parent waits for the child. Name each fork return value, the call that loads the program, and the transition when the waiting parent becomes eligible to run.",
         "answer": "The parent receives 73 and the child receives 0. A successful exec replaces the child’s program image and preserves PID 73. If the parent blocks in waitpid, child termination makes the parent ready. Only scheduler dispatch makes it running."
       }
-    ]
+    ],
+    "questionLessons": {
+      "mcq": [
+        "context-return"
+      ],
+      "written": []
+    }
   }
 ]

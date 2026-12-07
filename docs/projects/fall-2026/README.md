@@ -4,6 +4,14 @@ This directory is intentionally self-contained. `index.html` is the course hub a
 
 Each course owns one file in `data/`: `2115.json`, `2122.json`, `2134.json`, or `2141.json`.
 
+## CSCI 2122 course navigation
+
+The portfolio and term hub point to the Systems Lab. Learn contains 70 lessons across ten sections. Practice groups the professor’s papers, focused drills, tests, and lecture references. The master checklist groups 47 recall skills and preserves the original skill indices and notes.
+
+The course review index is generated from the same professor path, original papers, lecture manifest and specialist-tool inventory used by the portable Exam Lab. Rebuild with the command below after changing those sources. Each original question has a specific remedial lesson. The 20-question workbook exam, reserved mock finals, and original papers keep their own purpose and scoring. The printable lecture view is an alternative view of questions included in the combined bank. Reworded answer cards are filed under references. The generated number drills and the specialist Assembly Lab remain separate tools. The TM/RAM Trace Lab belongs to 2115.
+
+The professor path's old hosted URLs resolve to the matching Systems Lab concept. Downloaded Exam Lab HTML keeps its local guide. A course-origin parameter takes students back from a question to the section, concept or lesson they opened it from.
+
 ## CSCI 2122 comprehensive Exam Lab — 2026-12-07
 
 `csci2122-exam-lab.html` combines the corrected downloadable lab with the existing
@@ -12,7 +20,7 @@ The course hub, portfolio landing page and old lecture view link to it; all olde
 routes and their storage keys remain available.
 
 The professor review path at `#guide` connects the two original papers to 17
-short lessons, all 42 master checklist skills and the workbook’s 20-question
+short lessons, all 47 master checklist skills and the workbook’s 20-question
 mixed exam. The step definitions are in `data/2122-professor-path.json`.
 Checkmarks share the Systems Lab storage key on the same browser origin. Each
 step links directly to its original MCQs and written questions. The guide and

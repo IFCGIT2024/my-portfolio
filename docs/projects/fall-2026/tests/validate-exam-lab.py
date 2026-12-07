@@ -76,6 +76,17 @@ assert lessons == set(guided['lessonTitles'])
 assert all(q['lesson'] in lessons for q in guided['mixed'])
 assert [q['number'] for q in guided['mixed']] == list(range(1, 21))
 
+# The native course uses the same topics, originals and lesson targets as the portable guide.
+index_text = (ROOT.parent/'systems-lab'/'review-index.js').read_text()
+index = json.loads(index_text.split('const reviewIndex = ', 1)[1].strip().removesuffix(';'))
+pairs = [(q['kind'], q['number']) for q in index['questions']]
+assert len(pairs) == len(set(pairs)) == 46
+assert all(q['lesson'] in guided['lessonTitles'] for q in index['questions'])
+assert len(index['topics']) == len(steps) == 17
+assert all('trace-lab.html' not in url for url in index['tools'].values())
+# Whitespace and letter case do not create a distinct multiple-choice stem.
+assert len({' '.join(q['stem'].split()).casefold() for q in questions.values()}) == len(questions)
+
 class Links(HTMLParser):
     def __init__(self): super().__init__();self.values=[]
     def handle_starttag(self,tag,attrs):

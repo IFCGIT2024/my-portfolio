@@ -63,6 +63,19 @@ assert 'A4 has strong historical textbook reuse' not in html
 assert '__LAB_DATA__' not in html
 assert 'function examTotal' in html and 'revisionExcluded' in html
 
+# Each original has one route in the guided review. All checklist and mixed-exam targets resolve.
+guided = data['professorPath']
+steps = guided['steps']
+assert len({s['id'] for s in steps}) == len(steps)
+for kind in ('mcq', 'written'):
+    assigned = [n for s in steps for n in s[kind]]
+    assert sorted(assigned) == sorted(int(q['number']) for q in data['brightspace'][kind])
+assert {i for s in steps for i in s['skills']} == set(range(len(guided['skills'])))
+lessons = {lesson for step in steps for lesson in step['lessons']}
+assert lessons == set(guided['lessonTitles'])
+assert all(q['lesson'] in lessons for q in guided['mixed'])
+assert [q['number'] for q in guided['mixed']] == list(range(1, 21))
+
 class Links(HTMLParser):
     def __init__(self): super().__init__();self.values=[]
     def handle_starttag(self,tag,attrs):

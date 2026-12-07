@@ -18,6 +18,29 @@ def build():
     manifest = read('2122-final-manifest.json')
     supplement = read('2122-final-supplement.json')['byUnit']
     data['integration'] = {'units':[], 'tools':metadata['tools'], 'aliases':metadata['aliases'], 'sourceRevision':metadata['generatedFrom'], 'coverage':metadata['coverage']}
+    # Embed the same skill prompts and lesson titles that the Systems Lab uses.
+    course_js = (ROOT.parent/'systems-lab'/'course.js').read_text().strip()
+    course = json.loads(course_js.removeprefix('const systemsCourse = ').removesuffix(';'))
+    steps = read('2122-professor-path.json')
+    titles = {lesson['id']: lesson['title'] for lesson in course['lessons']}
+    for kind in ('mcq', 'written'):
+        numbers = [number for step in steps for number in step[kind]]
+        expected = [int(question['number']) for question in data['brightspace'][kind]]
+        if sorted(numbers) != sorted(expected):
+            raise ValueError(f'Professor path has missing or repeated {kind} questions')
+    if {i for step in steps for i in step['skills']} != set(range(len(course['skills']))):
+        raise ValueError('Professor path must cover the full master checklist')
+    if not all(lesson in titles for step in steps for lesson in step['lessons']):
+        raise ValueError('Unknown Systems Lab lesson')
+    data['professorPath'] = {
+        'steps': steps, 'skills': course['skills'], 'lessonTitles': titles,
+        'mixed': [dict(number=i, title=q['title'], lesson=q['lesson'])
+                  for i, q in enumerate(course['exam'], start=1)]
+    }
+    figures = {key: text for step in steps for key, text in step.get('figures', {}).items()}
+    for question in data['brightspace']['mcq'] + data['brightspace']['written']:
+        if question['id'] in figures:
+            question['figureText'] = figures[question['id']]
     for source in manifest['lectures']:
         unit = copy.deepcopy(source)
         number = unit['lecture']

@@ -11,6 +11,14 @@ lecture bank. It is self-contained and works when downloaded as one HTML file.
 The course hub, portfolio landing page and old lecture view link to it; all older
 routes and their storage keys remain available.
 
+The professor review path at `#guide` connects the two original papers to 17
+short lessons, all 42 master checklist skills and the workbook’s 20-question
+mixed exam. The step definitions are in `data/2122-professor-path.json`.
+Checkmarks share the Systems Lab storage key on the same browser origin. Each
+step links directly to its original MCQs and written questions. The guide and
+original papers work offline in the standalone HTML. Links into the full
+Systems Lab and its mixed exam open the portfolio.
+
 The combined bank has **1,701 authored MCQ records**: 1,533 in ordinary practice,
 150 reserved for three mocks, and 18 clearly marked historical floating-point
 supplements. There are 66 written problems (51 practice, 15 mock), 41 original

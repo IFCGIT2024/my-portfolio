@@ -21,8 +21,16 @@
   const html = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[ch]));
   const portfolioBase = document.documentElement.dataset.portfolioBase || '../';
   const project = path => portfolioBase + path;
-  function save() {
-    try { localStorage.setItem(key, JSON.stringify(state)); } catch { storageOK = false; }
+  function save(changedSkill) {
+    try {
+      const latest=record(JSON.parse(localStorage.getItem(key) || '{}')).mastered;
+      if (latest) {
+        const mastered={...record(latest)};
+        if (changedSkill !== undefined) mastered[changedSkill]=state.mastered[changedSkill];
+        state.mastered=mastered;
+      }
+      localStorage.setItem(key, JSON.stringify(state));
+    } catch { storageOK = false; }
     if (!storageOK) $('storage-status').textContent = 'Progress available for this session';
   }
   function route() {
@@ -122,7 +130,7 @@
     }).join('');
     const resume=state.last?lessonLink(state.last,'Resume · '+lessons[byId.get(state.last)].title,'resume-link'):'';
     app.innerHTML=heading('CSCI 2122 · Guided course','Systems programming','Follow a C program from its source code to the instructions, memory and operating-system services that make it run.')+
-      '<div class="guide-actions">'+lessonLink('section/1','Start with Reading C','cta')+resume+'</div>'+
+      '<div class="guide-actions">'+lessonLink('section/1','Start with Reading C','cta')+resume+'<a href="'+project('fall-2026/csci2122-exam-lab.html#guide')+'">Review for the final →</a></div>'+
       '<section class="section-map"><h2>Course sections</h2><ol>'+sectionLinks+'</ol></section>'+
       '<details class="alignment"><summary>Course description and learning outcomes</summary><p>The course introduces tools and techniques for low-level programming in C and x86-64 assembly, memory hierarchies, performance measurement and exceptional control flow.</p><h3>Across the course</h3><ul><li>Manipulate data and code at the machine level.</li><li>Implement and debug moderately complex programs in a low-level language such as C.</li><li>Explain how system structures, including the memory hierarchy and process control, affect program execution.</li></ul>'+alignment+'<p class="source-note">Prerequisites: CSCI 1110 and CSCI 1120. Exclusion: CSCI 2121.</p></details>'+
       '<section class="course-reading"><h2>Course texts</h2><ul><li>R. Bryant and D. O’Hallaron, <a href="https://csapp.cs.cmu.edu/3e/">Computer Systems: A Programmer’s Perspective</a>, 3rd edition, Pearson (2016).</li><li>S. J. Matthews, T. Newhall and K. C. Webb, <a href="https://diveintosystems.org/book/">Dive Into Systems</a>, version 1.2.</li></ul></section>';
@@ -243,7 +251,7 @@
       const right=selected===q.answer;
       if (right) correct++;
       const feedback=graded?'<div class="response"><strong>'+(right?'Correct.':'Review this one.')+'</strong> '+html(q.options[q.answer])+'. '+html(q.reason)+'<p>Change one detail. '+html(q.variation)+'</p>'+lessonLink(q.lesson,'Review '+lessons[byId.get(q.lesson)].title+' →')+'</div>':'';
-      return '<section class="exam-item"><h2>Question '+(i+1)+'</h2>'+choices('exam-'+i,q.question,q.options,selected,graded)+feedback+'</section>';
+      return '<section class="exam-item" id="mixed-q-'+(i+1)+'"><h2>Question '+(i+1)+'</h2>'+choices('exam-'+i,q.question,q.options,selected,graded)+feedback+'</section>';
     }).join('');
     app.innerHTML=heading('Exam preparation','Mixed practice exam','The workbook’s 20 questions. Give yourself 30 minutes and write down the deciding condition for each choice. Grade when you have answered every question.')+
       (graded?'<p class="response" role="status"><strong>'+correct+' / '+exam.length+' correct</strong></p>':'<p id="answered" aria-live="polite"></p>')+
@@ -270,7 +278,7 @@
     if (e.target.matches('textarea[data-note]')) { state.notes[e.target.dataset.note]=e.target.value; save(); }
   });
   app.addEventListener('change',e=>{
-    if(e.target.matches('[data-skill]')) { state.mastered[e.target.dataset.skill]=e.target.checked;save();updateMastery(); }
+    if(e.target.matches('[data-skill]')) { state.mastered[e.target.dataset.skill]=e.target.checked;save(e.target.dataset.skill);updateMastery(); }
     if(e.target.name?.startsWith('exam-') && !state.submitted) {
       state.examAnswers[Number(e.target.name.slice(5))]=Number(e.target.value);save();updateAnswered();
     }
@@ -365,9 +373,18 @@
       const summary=app.querySelector('.section-activity summary');
       summary?.focus({preventScroll:true});summary?.scrollIntoView({block:'start'});
     }
+    if(id==='exam' && /^\d+$/.test(tab||'')) $('mixed-q-'+tab)?.scrollIntoView({block:'start'});
     if(id==='checklist' && /^\d+$/.test(tab||'')) {
       document.getElementById('skill-'+tab)?.scrollIntoView({block:'center'});
     }
   }
+  window.addEventListener('storage', event=>{
+    if(event.key!==key) return;
+    try { state.mastered=record(JSON.parse(event.newValue || '{}').mastered); } catch { return; }
+    if(route().id==='checklist') {
+      for (const box of app.querySelectorAll('[data-skill]')) box.checked=!!state.mastered[box.dataset.skill];
+      updateMastery();
+    }
+  });
   window.addEventListener('hashchange',()=>render(true));render();
 })();

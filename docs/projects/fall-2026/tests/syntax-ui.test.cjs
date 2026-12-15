@@ -27,10 +27,10 @@ async function load(saved=null,options={}){
  const document=new Element('document');document.hidden=false;document.body=new Element('body');document.getElementById=id=>{assert(elements[id],id);return elements[id];};
  document.createElement=tag=>{const e=new Element(tag);e.document=document;return e;};
  for(const e of Object.values(elements))e.document=document;
- const window=new Element('window');window.SyntaxDrill=core;window.confirm=()=>options.confirm!==false;window.location={reload(){options.reloaded=true;}};
+ const window=new Element('window');window.SyntaxDrill=core;window.confirm=()=>options.confirm!==false;window.location={search:options.search||'',reload(){options.reloaded=true;}};
  const storage=new Map([[KEY,saved],['csci2122-a2-recall-v1','keep-recall']]),timers=new Map();let serial=0;
  vm.runInNewContext(script,{
-  document,window,localStorage:{getItem:k=>{if(options.noStorage)throw Error('blocked');return storage.get(k);},setItem:(k,v)=>{if(options.noStorage)throw Error('blocked');storage.set(k,v);}},
+  document,window,URLSearchParams,localStorage:{getItem:k=>{if(options.noStorage)throw Error('blocked');return storage.get(k);},setItem:(k,v)=>{if(options.noStorage)throw Error('blocked');storage.set(k,v);}},
   fetch:async()=>({ok:!options.failFetch,status:503,json:async()=>options.bank||bank}),
   setTimeout:fn=>{timers.set(++serial,fn);return serial;},clearTimeout:id=>timers.delete(id),
   URL:{createObjectURL:()=> 'blob:fixture',revokeObjectURL(){}},Blob:class{},Date,Math
@@ -44,13 +44,13 @@ async function start(h,topic='declarations',pattern='all',length='10'){
 async function correct(h){const c=h.stored().session.current;await h.e.choices.children[c.order.indexOf(core.find(bank,c.id).correct)].fire('click');}
 
 test('setup exposes the full bank, focused patterns, and an actionable empty missed set',async()=>{
- const h=await load();assert(!h.e.app.hidden);assert.equal(h.e.topic.options.length,31);assert(h.e.pattern.disabled);
- assert.match(h.e['bank-size'].textContent,/294 syntax patterns · 30 topics/);assert.equal(h.e['coverage-rows'].children.length,30);
+ const h=await load();assert(!h.e.app.hidden);assert.equal(h.e.topic.options.length,46);assert(h.e.pattern.disabled);
+ assert.match(h.e['bank-size'].textContent,/476 questions across 45 topics · 182 final exam questions/);assert.equal(h.e['coverage-rows'].children.length,45);
  await h.e['review-missed'].fire('click');assert.match(h.e['setup-message'].textContent,/No missed/);assert(h.e.practice.hidden);
  h.e.topic.value='scanf';await h.e.topic.fire('change');assert(!h.e.pattern.disabled);assert.equal(h.e.pattern.options.length,13);
 });
 
-test('all 294 real prompts render and grade correctly through their shuffled buttons',async()=>{
+test('all real prompts render and grade correctly through their shuffled buttons',async()=>{
  for(const q of bank.questions){
   const db=core.fresh(bank);core.start(bank,db,{topic:q.topic,pattern:q.id,length:'pass'});
   const h=await load(core.serialize(db));await h.e.resume.fire('click');
@@ -107,4 +107,25 @@ test('load and storage failures leave a usable recovery path',async()=>{
  let h=await load(null,{failFetch:true});assert(!h.e.retry.hidden);assert.match(h.e['load-message'].textContent,/HTTP 503/);assert(h.e.app.hidden);
  h=await load(null,{noStorage:true});await start(h);assert(!h.e.practice.hidden);assert.match(h.e['storage-notice'].textContent,/saving is unavailable/);
  h=await load('{bad');assert(!h.e.app.hidden);assert.match(h.e['storage-notice'].textContent,/could not be read/);
+});
+
+
+test('deep links, scope controls, written substeps and per-card assumptions',async()=>{
+ const h=await load(null,{search:'?from=practice%2Fdrills&set=exam'});
+ assert.equal(h.e.topic.options.length,16);
+ assert.equal(h.e['set-exam'].attributes['aria-pressed'],'true');
+ await h.e['set-written'].fire('click');
+ assert.match(h.e['selection-note'].textContent,/30 questions/);
+ assert.deepEqual(h.e.topic.options.slice(1).map(o=>o.textContent.slice(0,2)),['Q1','Q2','Q3','Q4','Q5']);
+ await start(h,'x86-calls','all','pass');
+ assert.equal(h.e.pattern.options.length,7);
+ assert.equal(h.stored().session.limit,6);
+ assert.match(h.e.assumptions.textContent,/AT&T/);
+ assert(h.e['lesson-link'].hidden);await correct(h);
+ assert(!h.e['lesson-link'].hidden);assert.match(h.e['lesson-link'].href,/systems-lab/);
+ await h.e.pause.fire('click');await h.e['set-original'].fire('click');
+ assert.equal(h.e.topic.options.length,31);
+ assert.match(h.e['total-progress'].textContent,/0 . 294/);
+ await h.e['set-exam'].fire('click');assert.match(h.e['total-progress'].textContent,/1 . 182/);
+ await h.e['quick-start'].fire('click');assert.equal(h.stored().session.settings.scope,'all');
 });

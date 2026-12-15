@@ -111,20 +111,21 @@ Shared-engine tests exercise every Module 3 answer with fixed and shuffled
 options, hidden feedback, topic/type filters, single-attempt scoring, and retry
 selection, along with the existing course routes.
 
-## CSCI 2122 C syntax repetition
+## CSCI 2122 C syntax and exam practice
 
-`syntax.html` adds a dedicated multiple-choice memorization drill, linked from the
-2122 hub, practice navigation, and the C recall round summary. It can be used
-independently of recall. The 294 original prompts in `data/2122-syntax.json` cover
-30 topics from the existing foundations, recall and midterm material. Questions
-are self-contained and require no assignment document.
+`syntax.html` offers 476 questions across 45 topics in `data/2122-syntax.json`.
+The first 294 questions keep their original content, IDs and fingerprints.
+The 182 final exam questions cover 15 topics, from pointer traces and string
+reversal through bit streams, builds, x86-64, caches, files and processes.
+They use the ten Systems Lab sections, the 41-question Part 1 review and the
+five Part 2 problems as a guide. Each new question has a worked explanation
+and a related Systems Lab lesson. Machine assumptions appear on each card.
 
-The focus is exact forms: declarations, literals, operators, control flow,
-function signatures, pointer layers and const, arrays, sizes, strings, printf and
-scanf conversions, input, allocation, memory and string calls, structs, typedef,
-linked nodes, masks, field expressions, casts, headers, storage and build commands.
-C17 and the required width assumptions are stated on the page. This is coverage
-of the current practice material, not a claim to cover every feature of C.
+The `set` URL parameter accepts `exam`, `original`, `written` or `all`.
+Written skills is a subset of the exam questions with six multiple-choice
+steps per Part 2 problem. It links back to the full written practice.
+Scores and misses follow the question across sets. Each set has independent
+pass order and progress. Pre-expansion rounds can finish their original pass.
 
 Students can repeat one pattern, select a topic, or mix all topics. Rounds offer
 10, 25, 50, 100, the rest of the current pass, or endless repetition. Each pass

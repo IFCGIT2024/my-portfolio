@@ -160,7 +160,7 @@
         '<h2>Focused drills</h2>'+rows([
           linked('basics','Quick number conversions')+'<span>Short generated repetitions in binary, hex, two’s complement and masks.</span>',
           linked('drill','Full-pass number trainer')+'<span>Work systematically through every value in a selected pattern.</span>',
-          linked('syntax','C syntax repetition')+'<span>Recognize declarations, expressions and library calls. This older drill specifies C17.</span>',
+          linked('syntax','C syntax and exam practice')+'<span>Practise C syntax, trace programs and work through the five written problems in short multiple-choice steps.</span>',
           linked('a1','A1 · C foundations')+'<span>Follow the assignment’s progression from bit operations to small programs.</span>',
           linked('a2','A2 · C recall')+'<span>Reconstruct syntax and write functions from memory under this drill’s stated C17 assumptions.</span>',
           linked('assembly-lab','C → Assembly Lab')+'<span>Trace registers, predict instructions and practise C ↔ assembly translation.</span>'])+

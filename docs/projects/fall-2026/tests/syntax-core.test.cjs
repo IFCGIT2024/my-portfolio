@@ -8,7 +8,7 @@ const correct=db=>db.session.current.order.indexOf(core.find(bank,db.session.cur
 const answer=(db,kind='correct')=>core.submit(bank,db,kind==='reveal'?null:kind==='miss'?(correct(db)+1)%4:correct(db),1000);
 
 test('bank has complete topic coverage, unique choices and no hidden assignment dependency',()=>{
- assert.deepEqual(core.validate(bank),[]);assert.equal(bank.questions.length,294);assert.equal(bank.topics.length,30);
+ assert.deepEqual(core.validate(bank),[]);assert.equal(bank.questions.length,476);assert.equal(bank.topics.length,45);
  for(const t of bank.topics)assert(bank.questions.filter(q=>q.topic===t.id).length>=8,t.id);
  for(const q of bank.questions){
   assert(!/\b(assignment\s+(2|two|document|text)|pdf|provided document|see above)\b/i.test(q.prompt+' '+q.code),q.id);
@@ -32,8 +32,8 @@ test('complete mixed pass covers all patterns exactly once and rotates all topic
  core.start(bank,db,{length:'pass'},1000,random);
  while(!db.session.done){seen.push(db.session.current.id);answer(db);core.next(bank,db,random);}
  assert.equal(seen.length,bank.questions.length);assert.equal(new Set(seen).size,bank.questions.length);
- assert.equal(new Set(seen.slice(0,30).map(id=>core.find(bank,id).topic)).size,30);
- assert.equal(db.session.correct,294);assert.equal(db.session.best,294);
+ assert.equal(new Set(seen.slice(0,bank.topics.length).map(id=>core.find(bank,id).topic)).size,bank.topics.length);
+ assert.equal(db.session.correct,bank.questions.length);assert.equal(db.session.best,bank.questions.length);
 });
 
 test('round boundaries and restored progress retain the remainder of a pass',()=>{
@@ -110,4 +110,57 @@ test('invalid settings fall back safely and stopping a round does not invent an 
  core.start(bank,db,{topic:'bad',pattern:'missing',length:'-3'});
  assert.equal(db.session.limit,25);assert.equal(core.submit(bank,db,9),null);
  core.finish(db);assert(db.session.done);assert.equal(db.session.answered,0);assert.deepEqual(db.records,{});
+});
+
+
+test('scoped passes rotate, survive a reload and share grading across sets',()=>{
+ const db=core.fresh(bank),random=rng();
+ const sets={};
+ for(const [scope,count] of Object.entries({written:30,exam:182,original:294})){
+  core.start(bank,db,{scope,length:'pass'},1000,random);
+  assert.equal(db.session.limit,count);
+  const seen=sets[scope]=new Set();
+  while(!db.session.done){
+   const id=db.session.current.id;seen.add(id);
+   const q=core.find(bank,id);
+   assert.equal(!!bank.topics.find(t=>t.id===q.topic).exam,scope!=='original');
+   if(scope==='written')assert(q.written>=1&&q.written<=5);
+   if(seen.size===2)assert.deepEqual(core.restore(bank,core.serialize(db)),db);
+   answer(db);core.next(bank,db,random);
+  }
+  assert.equal(seen.size,count);
+ }
+ assert([...sets.written].every(id=>sets.exam.has(id)&&db.records[id].attempts===2));
+ assert([...sets.exam].every(id=>!sets.original.has(id)&&core.find(bank,id).lesson));
+ assert.equal(Object.keys(db.records).length,bank.questions.length);
+ for(let i=1;i<=5;++i)assert.equal(bank.questions.filter(q=>q.written===i).length,6);
+});
+
+test('a paused original round migrates without overwriting answers, position or choices',()=>{
+ const old={...bank,topics:bank.topics.slice(0,30),questions:bank.questions.slice(0,294)};
+ const db=core.fresh(old);assert.equal(db.bankStamp,'f2d7f63b');
+ core.start(old,db,{length:'25'},1000,rng());answer(db,'miss');core.next(old,db,rng());
+ delete db.settings.scope;delete db.session.settings.scope;
+ const restored=core.restore(bank,core.serialize(db));
+ assert.deepEqual(restored.records,db.records);assert.deepEqual(restored.decks,db.decks);
+ assert.deepEqual(restored.session.current,db.session.current);
+ assert.equal(restored.session.answered,1);assert.equal(restored.settings.scope,'all');
+ core.start(bank,restored,{scope:'exam',length:'pass'});
+ assert.equal(restored.session.limit,182);
+ assert.equal(core.eligible(bank,restored,{...restored.settings,mode:'missed'}).length,0);
+});
+
+test('written review selects six substeps per problem and respects missed filters',()=>{
+ const db=core.fresh(bank);
+ for(const t of core.stats(bank,db,'written'))assert.equal(t.total,6);
+ for(const id of ['pointer-traces-01','string-traces-07','scanf-02']){
+   core.start(bank,db,{pattern:id});answer(db,'miss');
+ }
+ core.start(bank,db,{scope:'written',mode:'missed',length:'pass'});
+ assert.equal(db.session.current.id,'string-traces-07');
+ answer(db);core.next(bank,db);assert(db.session.done);
+ assert.equal(core.start(bank,db,{scope:'written',mode:'missed'}),null);
+ assert.equal(core.settings(bank,{scope:'exam',topic:'scanf',pattern:'scanf-02'}).topic,'all');
+ assert.equal(core.settings(bank,{scope:'written',pattern:'pointer-traces-01'}).pattern,'all');
+ assert.equal(core.settings(bank,{scope:'other'}).scope,'all');
 });

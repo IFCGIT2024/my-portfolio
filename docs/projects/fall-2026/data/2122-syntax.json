@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "title": "C Syntax Repetition",
-  "description": "Direct multiple-choice practice for C syntax and standard-library calling forms covered by the 2122 foundations, recall and midterm material.",
+  "title": "CSCI 2122 · C syntax and final exam practice",
+  "description": "Original C syntax drills and self-contained final exam practice across the ten Systems Lab sections.",
   "assumptions": [
     "C17. Any standard headers needed by a snippet are included unless the question asks for the header.",
     "Local variables have automatic storage duration unless stated otherwise. Names refer to declared objects of the stated types. Pointers, array indices and arithmetic are valid for their described use unless a question explicitly tests an error.",
-    "Bit-mask questions use 8-bit bytes and 32-bit int/unsigned int when a width is needed. Other type sizes are not assumed."
+    "Bit-mask questions use 8-bit bytes and 32-bit int/unsigned int when a width is needed. Other type sizes are not assumed.",
+    "Final exam topics use the model shown on the current card. GNU assembly, Linux and cache examples state their own conventions."
   ],
   "topics": [
     {
@@ -157,6 +158,111 @@
       "id": "storage-build",
       "title": "30 · Storage, declarations and build commands",
       "reference": "Distinguish declarations from definitions and compiling from linking. GCC commands here are shell commands."
+    },
+    {
+      "id": "pointer-traces",
+      "title": "31 · Trace pointers and memory",
+      "reference": "Draw one arrow per pointer. An assignment to p redirects its arrow. An assignment to *p writes at its destination.",
+      "assumption": "C17 · Linux x86-64 · 8-bit bytes, 4-byte int, 8-byte pointers and size_t. Standard headers included.",
+      "exam": true
+    },
+    {
+      "id": "string-traces",
+      "title": "32 · Strings, copies and reversal",
+      "reference": "Separate the array capacity from the string ending at the first zero byte. Mark that byte before changing an index.",
+      "assumption": "C17 · 8-byte pointers · standard headers included. swap(a, b) exchanges the characters at the two addresses.",
+      "exam": true
+    },
+    {
+      "id": "layout",
+      "title": "33 · Structs, arrays and function pointers",
+      "reference": "Read the declared type before using . or ->. For layouts, align each field, then round the total up to the struct alignment.",
+      "assumption": "C17 · Linux x86-64 · char, int and pointer sizes and alignments are 1, 4 and 8 bytes respectively. No packing.",
+      "exam": true
+    },
+    {
+      "id": "list-updates",
+      "title": "34 · Linked lists, ownership and iterators",
+      "reference": "Draw the links before and after. Test the empty list separately. A copy of an address still reaches the same object.",
+      "assumption": "C17 · Node has char *text and Node *prev, *next. List has Node *head, *tail. Empty lists have two null endpoints. Standard headers included.",
+      "exam": true
+    },
+    {
+      "id": "byte-order",
+      "title": "35 · Representation and byte order",
+      "reference": "Group four bits per hex digit. For a memory dump, label the lowest address first and work with whole bytes.",
+      "assumption": "8-bit bytes · two’s complement for signed numbers · memory dumps run from low to high addresses.",
+      "exam": true
+    },
+    {
+      "id": "integer-bitmaps",
+      "title": "36 · Integer conversions and bitmaps",
+      "reference": "Check the width and signedness first. For a bitmap, divide by the word width and use the remainder as the bit index.",
+      "assumption": "C17 · 8-bit bytes, 16-bit short, 32-bit int and unsigned int · two’s complement · bit 0 at the right of each word.",
+      "exam": true
+    },
+    {
+      "id": "stream-fields",
+      "title": "37 · Bit streams and signed fields",
+      "reference": "Count bits from the left of each byte. Keep a cursor at the next unread bit, and use the field’s own width to decode its sign.",
+      "assumption": "8-bit bytes · zero-based, MSB-first stream · signed fields use two’s complement · p is the next unread bit.",
+      "exam": true
+    },
+    {
+      "id": "build-tools",
+      "title": "38 · Modules, make and debugging",
+      "reference": "Locate the stage or tool first. For make, follow each target back to the files it lists as prerequisites.",
+      "assumption": "C17 · GCC, GNU make with ordinary file targets, GDB and Valgrind on Linux. Assume successful earlier build stages unless stated.",
+      "exam": true
+    },
+    {
+      "id": "x86-operands",
+      "title": "39 · x86-64 operands and addresses",
+      "reference": "Lectures 10, 13–14 · Part 1 Q22, Q30 · Track the operand widths and compute the address before looking up a value.",
+      "assumption": "x86-64 · AT&T syntax · int is 4 bytes and long is 8 bytes.",
+      "exam": true
+    },
+    {
+      "id": "x86-calls",
+      "title": "40 · Calls, stack frames and loops",
+      "reference": "Lectures 11–12 · Part 1 Q25–29 · Part 2 Q5 · Follow argument registers, saved values, labels and the flags used by each branch.",
+      "assumption": "System V x86-64 · AT&T syntax · 64-bit long · conventional %rbp frame when shown.",
+      "exam": true
+    },
+    {
+      "id": "gnu-asm",
+      "title": "41 · GNU inline assembly",
+      "reference": "GNU inline assembly handout · Part 1 Q23–24 · Match each C operand and machine effect to its declaration in the asm statement.",
+      "assumption": "GCC extended asm · x86-64 AT&T syntax · unsigned long is 64 bits.",
+      "exam": true
+    },
+    {
+      "id": "cache-sets",
+      "title": "42 · Cache addresses and sets",
+      "reference": "Divide the byte address by the line size to get the block number. Divide that block number by the set count. The remainder selects the set and the quotient gives the tag.",
+      "assumption": "Byte addresses · zero-based sets · cache sizes count data bytes only · 1 KiB = 1,024 bytes.",
+      "exam": true
+    },
+    {
+      "id": "cache-cost",
+      "title": "43 · Locality, misses and AMAT",
+      "reference": "Trace addresses in execution order. Track which blocks each set holds after each access. For average cost, weigh the extra miss penalty by the fraction of accesses that miss.",
+      "assumption": "Cache traces start empty · reads fill a line on a miss · count only the accesses shown · no prefetching.",
+      "exam": true
+    },
+    {
+      "id": "file-io",
+      "title": "44 · File descriptors and I/O",
+      "reference": "Lab 9 (mycp and jumpy), Lecture 22 pp. 5–7 and Part 1 Q32. Trace the flags, the return value and which calls actually run.",
+      "assumption": "Linux/POSIX · Required headers included. Files are regular files. Offsets are in bytes.",
+      "exam": true
+    },
+    {
+      "id": "process-control",
+      "title": "45 · Interrupts and process control",
+      "reference": "Interrupts pp. 12–29, Lecture 22 pp. 2, 11–21 and Part 1 Q40–41. Track the event, the saved state and which process runs next.",
+      "assumption": "Course model · One CPU core, separate process and kernel stacks, Linux/POSIX calls.",
+      "exam": true
     }
   ],
   "questions": [
@@ -4275,6 +4381,2766 @@
       ],
       "correct": 0,
       "explanation": "A function declaration ending in a semicolon is not its implementation."
+    },
+    {
+      "id": "pointer-traces-01",
+      "topic": "pointer-traces",
+      "prompt": "What are x and y after both writes?",
+      "code": "int x = 4, y = 9;\nint *p = &x;\nint *q = p;\np = &y;\n*p = 6;\n*q = 3;",
+      "options": [
+        "x = 3, y = 6",
+        "x = 4, y = 3",
+        "x = 6, y = 3",
+        "x = 3, y = 9"
+      ],
+      "correct": 0,
+      "explanation": "q copies &x. Only p moves to &y. Follow p to write 6 into y, then follow q to write 3 into x.",
+      "lesson": "aliases"
+    },
+    {
+      "id": "pointer-traces-02",
+      "topic": "pointer-traces",
+      "prompt": "What does the caller print after edit returns?",
+      "code": "void edit(int *p, int *q) {\n    *p = 5;\n    p = q;\n    *p = 7;\n}\n// In main:\nint x = 1, y = 2;\nint *r = &x;\nedit(r, &y);\nprintf(\"%d %d\", *r, y);",
+      "options": [
+        "5 7",
+        "7 7",
+        "1 2",
+        "5 2"
+      ],
+      "correct": 0,
+      "explanation": "The first write changes x. The local p then copies &y, so the second write changes y. The caller’s r still points to x.",
+      "lesson": "functions"
+    },
+    {
+      "id": "pointer-traces-03",
+      "topic": "pointer-traces",
+      "prompt": "What does sizeof *p measure here?",
+      "code": "int *p = NULL;\nsize_t bytes = sizeof *p;",
+      "options": [
+        "4 bytes, the size of int",
+        "8 bytes, the size of p",
+        "0 bytes because p is null",
+        "It must read through NULL and fail."
+      ],
+      "correct": 0,
+      "explanation": "Read the declaration as “p points to int.” For this fixed type, sizeof uses the type of *p without reading memory. sizeof p would give 8.",
+      "lesson": "address"
+    },
+    {
+      "id": "pointer-traces-04",
+      "topic": "pointer-traces",
+      "prompt": "Which statement moves the pointer to the third element without changing any array values?",
+      "code": "int a[4] = {2, 4, 6, 8};\nint *p = a;",
+      "options": [
+        "p = a + 2;",
+        "a = p + 2;",
+        "*p = a[2];",
+        "p = a + 2 * sizeof *p;"
+      ],
+      "correct": 0,
+      "explanation": "Element 0 starts at a. Adding 2 moves two ints, or 8 bytes. The array name cannot be reassigned, and *p = a[2] would overwrite a[0].",
+      "lesson": "arrays"
+    },
+    {
+      "id": "pointer-traces-05",
+      "topic": "pointer-traces",
+      "prompt": "How many bytes separate end from the start of a, and what can you do with end?",
+      "code": "int a[5];\nint *end = a + 5;",
+      "options": [
+        "20 bytes. Use it as a stopping point.",
+        "16 bytes. Read the last int through it.",
+        "5 bytes. Read the next byte through it.",
+        "20 bytes. Read a[5] through it."
+      ],
+      "correct": 0,
+      "explanation": "Five 4-byte steps make 20 bytes. The last int starts at byte 16. The loop can stop when p == end, before trying to read past the array.",
+      "lesson": "bounds"
+    },
+    {
+      "id": "pointer-traces-06",
+      "topic": "pointer-traces",
+      "prompt": "Which values do old, a[0] and a[1] hold, in that order?",
+      "code": "int a[] = {7, 12};\nint *p = a;\nint old = *p++;\n(*p)++;",
+      "options": [
+        "7, 7, 13",
+        "7, 8, 13",
+        "12, 7, 13",
+        "7, 8, 12"
+      ],
+      "correct": 0,
+      "explanation": "*p++ groups as *(p++). It reads 7 using the old pointer and moves p to a[1]. The parentheses in (*p)++ make the second ++ increase 12 to 13.",
+      "lesson": "aliases"
+    },
+    {
+      "id": "pointer-traces-07",
+      "topic": "pointer-traces",
+      "prompt": "Which assignment makes the caller’s pointer r point to y?",
+      "code": "void redirect(int **out, int *target) {\n    /* insert one line */\n}\n// In main:\nint x = 2, y = 7;\nint *r = &x;\nredirect(&r, &y);",
+      "options": [
+        "*out = target;",
+        "**out = *target;",
+        "out = &target;",
+        "*out = &target;"
+      ],
+      "correct": 0,
+      "explanation": "out holds &r. Following one arrow gives the pointer variable r. Store target (which holds &y) there. Following both arrows would reach x.",
+      "lesson": "address"
+    },
+    {
+      "id": "pointer-traces-08",
+      "topic": "pointer-traces",
+      "prompt": "Where do the bytes starting at buf live? You can see only this function.",
+      "code": "void mark(char *buf) {\n    buf[0] = 'X';\n}",
+      "options": [
+        "It depends on what the caller passed.",
+        "Always on the stack",
+        "Always on the heap",
+        "Always in static storage"
+      ],
+      "correct": 0,
+      "explanation": "buf is a local copy of an address. The caller could pass a local array, a writable global array or allocated memory. The declaration alone cannot distinguish them.",
+      "lesson": "lifetime"
+    },
+    {
+      "id": "pointer-traces-09",
+      "topic": "pointer-traces",
+      "prompt": "In the course memory model, which two regions hold the instructions and active call frames for this recursion?",
+      "code": "int sum(int n) {\n    if (n == 0) return 0;\n    return n + sum(n - 1);\n}\n// Assume a stack frame per call, no optimization.",
+      "options": [
+        "Code and stack",
+        "Code and heap",
+        "Heap and static data",
+        "Stack and heap"
+      ],
+      "correct": 0,
+      "explanation": "Every call runs the same instructions in the code region. Each live call has its own stack frame. Calling sum again does not allocate a heap object.",
+      "lesson": "lifetime"
+    },
+    {
+      "id": "pointer-traces-10",
+      "topic": "pointer-traces",
+      "prompt": "How many bytes are requested, and how large is p itself?",
+      "code": "int *p = malloc(6 * sizeof *p);",
+      "options": [
+        "24 requested, 8 for p",
+        "48 requested, 8 for p",
+        "24 requested, 4 for p",
+        "6 requested, 24 for p"
+      ],
+      "correct": 0,
+      "explanation": "Each *p has type int, so the request is 6 × 4 = 24 bytes. The pointer p stores the start address in 8 bytes. The allocation has a separate size.",
+      "lesson": "allocate"
+    },
+    {
+      "id": "pointer-traces-11",
+      "topic": "pointer-traces",
+      "prompt": "Assume malloc succeeded. After free, which statement about q is correct?",
+      "code": "int *p = malloc(sizeof *p);\n*p = 17;\nint *q = p;\nfree(p);\np = NULL;",
+      "options": [
+        "q can no longer be used to read that int.",
+        "q is automatically set to NULL.",
+        "*q is guaranteed to be 17.",
+        "The allocation survives until free(q)."
+      ],
+      "correct": 0,
+      "explanation": "p and q referred to the same allocation. free ends its lifetime once. Assigning NULL to p only changes p. Discard or reset q before using it again.",
+      "lesson": "ownership"
+    },
+    {
+      "id": "pointer-traces-12",
+      "topic": "pointer-traces",
+      "prompt": "Which replacement writes 0xAB into just the second byte of this four-byte buffer?",
+      "code": "void update(void *mem) {\n    /* insert one line */\n}\nunsigned char bytes[4] = {1, 2, 3, 4};\n// Called as update(bytes).",
+      "options": [
+        "((unsigned char *)mem)[1] = 0xAB;",
+        "*(unsigned char *)mem = 0xAB;",
+        "((unsigned char *)mem)[2] = 0xAB;",
+        "mem[1] = 0xAB;"
+      ],
+      "correct": 0,
+      "explanation": "Convert the generic address to unsigned char * so each step is one byte. Index 1 selects the second byte. C17 gives void no element size for indexing.",
+      "lesson": "address"
+    },
+    {
+      "id": "string-traces-01",
+      "topic": "string-traces",
+      "prompt": "In order, what are sizeof a, sizeof p, strlen(a) and the minimum bytes for an independent copy of the string?",
+      "code": "char a[6] = \"cat\";\nchar *p = a;",
+      "options": [
+        "6, 8, 3, 4",
+        "6, 1, 3, 8",
+        "4, 8, 4, 6",
+        "6, 8, 3, 6"
+      ],
+      "correct": 0,
+      "explanation": "a has six slots. p holds an 8-byte address and *p is one char. strlen counts c, a, t. The copy needs those three bytes and a fourth for \\0.",
+      "lesson": "strings"
+    },
+    {
+      "id": "string-traces-02",
+      "topic": "string-traces",
+      "prompt": "What does the call print?",
+      "code": "void show(char s[12]) {\n    printf(\"%zu %zu\", sizeof s, strlen(s));\n}\n// In main:\nchar data[12] = \"hello\";\nshow(data);",
+      "options": [
+        "8 5",
+        "12 5",
+        "8 6",
+        "12 6"
+      ],
+      "correct": 0,
+      "explanation": "In the parameter list, char s[12] becomes char *s. sizeof s therefore gives the pointer size. strlen still follows the address and counts five characters.",
+      "lesson": "parameter-size"
+    },
+    {
+      "id": "string-traces-03",
+      "topic": "string-traces",
+      "prompt": "What does printf display after the second string is copied?",
+      "code": "char a[10] = \"AB\";\nstrcpy(a + 3, \"XY\");\nprintf(\"%s|%s\", a, a + 3);",
+      "options": [
+        "AB|XY",
+        "ABXY|XY",
+        "AB|Y",
+        "ABX|XY"
+      ],
+      "correct": 0,
+      "explanation": "The first six bytes are A B \\0 X Y \\0. The first %s stops at index 2. The second starts at index 3, where X is stored.",
+      "lesson": "strings"
+    },
+    {
+      "id": "string-traces-04",
+      "topic": "string-traces",
+      "prompt": "What does the saved pointer see after the buffer is reused?",
+      "code": "char buf[12] = \"red\";\nchar *saved = buf;\nchar copy[12];\nstrcpy(copy, buf);\nstrcpy(buf, \"blue\");\nprintf(\"%s %s\", saved, copy);",
+      "options": [
+        "blue red",
+        "red red",
+        "blue blue",
+        "red blue"
+      ],
+      "correct": 0,
+      "explanation": "saved still points at buf, whose contents changed to blue. strcpy placed the original characters in a different array named copy.",
+      "lesson": "line-buffer"
+    },
+    {
+      "id": "string-traces-05",
+      "topic": "string-traces",
+      "prompt": "Which line reads a decimal size_t value and a float into these two variables?",
+      "code": "// size_t is unsigned long.\nsize_t n;\nfloat rate;",
+      "options": [
+        "scanf(\"%zu %f\", &n, &rate);",
+        "scanf(\"%zu %lf\", &n, &rate);",
+        "scanf(\"%u %f\", &n, &rate);",
+        "scanf(\"%zu %f\", n, rate);"
+      ],
+      "correct": 0,
+      "explanation": "scanf needs addresses for both destinations. %zu takes size_t *, %f takes float * and %lf takes double *. On this machine size_t is unsigned long.",
+      "lesson": "line-buffer"
+    },
+    {
+      "id": "string-traces-06",
+      "topic": "string-traces",
+      "prompt": "Input is the line shown. Which bytes does the first successful fgets put in s?",
+      "code": "// Input: ABCD followed by a newline\nchar s[4];\nfgets(s, sizeof s, stdin);",
+      "options": [
+        "A B C \\0",
+        "A B C D",
+        "A B \\n \\0",
+        "A B C \\n"
+      ],
+      "correct": 0,
+      "explanation": "fgets can read at most 4 − 1 = 3 characters here. It adds \\0 in slot 3. D and the newline are still waiting in the stream.",
+      "lesson": "line-buffer"
+    },
+    {
+      "id": "string-traces-07",
+      "topic": "string-traces",
+      "prompt": "Reverse the string in place. Which index gives the partner of s[i] in each swap?",
+      "code": "size_t n = strlen(s);\nfor (size_t i = 0; i < n / 2; ++i) {\n    size_t j = /* choose */;\n    char tmp = s[i];\n    s[i] = s[j];\n    s[j] = tmp;\n}",
+      "options": [
+        "n - 1 - i",
+        "n - i",
+        "n / 2 - i",
+        "i + 1"
+      ],
+      "correct": 0,
+      "explanation": "The last character is at n − 1. Starting there and moving left pairs 0 with n − 1, then 1 with n − 2. Index n holds \\0.",
+      "lesson": "strings",
+      "written": 1
+    },
+    {
+      "id": "string-traces-08",
+      "topic": "string-traces",
+      "prompt": "Which condition makes exactly one swap per pair, including when n is 0 or 1?",
+      "code": "size_t n = strlen(s);\nfor (size_t i = 0; /* condition */; ++i)\n    swap(&s[i], &s[n - 1 - i]);",
+      "options": [
+        "i < n / 2",
+        "i <= n / 2",
+        "i < n",
+        "i < n - 1"
+      ],
+      "correct": 0,
+      "explanation": "For n = 5, only i = 0 and 1 need swaps. Integer division gives 5 / 2 = 2. With n = 0 or 1 the bound is zero, so the body never runs.",
+      "lesson": "strings",
+      "written": 1
+    },
+    {
+      "id": "string-traces-09",
+      "topic": "string-traces",
+      "prompt": "Which two statements complete a swap without losing a character?",
+      "code": "// i and j are distinct character positions.\nchar tmp = s[i];\n/* finish the swap */",
+      "options": [
+        "s[i] = s[j]; s[j] = tmp;",
+        "s[i] = s[j]; s[j] = s[i];",
+        "s[j] = tmp; s[i] = s[j];",
+        "s[i] = tmp; s[j] = s[i];"
+      ],
+      "correct": 0,
+      "explanation": "Save the left character first. Copy the right one over it, then put the saved character on the right. Reading the overwritten left slot again would duplicate a character.",
+      "lesson": "strings",
+      "written": 1
+    },
+    {
+      "id": "string-traces-10",
+      "topic": "string-traces",
+      "prompt": "Which return statement gives the caller the start of the reversed string for every input?",
+      "code": "void *reverse(char *s) {\n    char *left = s;\n    size_t n = strlen(s);\n    for (size_t i = 0; i < n / 2; ++i) {\n        swap(left, &s[n - 1 - i]);\n        ++left;\n    }\n    /* return here */\n}",
+      "options": [
+        "return s;",
+        "return left;",
+        "return &s;",
+        "return *s;"
+      ],
+      "correct": 0,
+      "explanation": "s keeps the original address. left advances toward the middle. Returning &s would give the address of a local pointer variable. *s is a character.",
+      "lesson": "strings",
+      "written": 1
+    },
+    {
+      "id": "string-traces-11",
+      "topic": "string-traces",
+      "prompt": "After the first swap, which bytes are in the array?",
+      "code": "char s[] = \"CODE\";\nswap(&s[0], &s[strlen(s) - 1]);",
+      "options": [
+        "E O D C \\0",
+        "E D O C \\0",
+        "\\0 O D E C",
+        "C O D E \\0"
+      ],
+      "correct": 0,
+      "explanation": "strlen gives 4, so the call exchanges positions 0 and 3. O and D stay in place until the next swap. The terminator is untouched.",
+      "lesson": "strings",
+      "written": 1
+    },
+    {
+      "id": "string-traces-12",
+      "topic": "string-traces",
+      "prompt": "Which call gives an in-place reversal function a writable, terminated string?",
+      "code": "void *reverse(char *s);",
+      "options": [
+        "char a[] = \"dog\"; reverse(a);",
+        "char *a = \"dog\"; reverse(a);",
+        "char a[3] = \"dog\"; reverse(a);",
+        "char a[] = \"dog\"; reverse(&a);"
+      ],
+      "correct": 0,
+      "explanation": "The inferred array has four writable bytes, including \\0. A string literal must not be modified. An array of three leaves no room for \\0, and &a points to the whole array.",
+      "lesson": "strings",
+      "written": 1
+    },
+    {
+      "id": "layout-01",
+      "topic": "layout",
+      "prompt": "Which expression gives an int * pointing to the value member of item?",
+      "code": "struct Item { int value; };\nstruct Item item = {6};\nstruct Item *p = &item;",
+      "options": [
+        "&p->value",
+        "p->&value",
+        "&p.value",
+        "p->value"
+      ],
+      "correct": 0,
+      "explanation": "First select p->value, the int inside item. Then take its address. &p->value means &(p->value), the same address as &item.value.",
+      "lesson": "struct"
+    },
+    {
+      "id": "layout-02",
+      "topic": "layout",
+      "prompt": "Which pair of types describes &row and &row.count, in that order?",
+      "code": "struct Row { int count; };\nstruct Row row = {2};",
+      "options": [
+        "struct Row *, int *",
+        "int *, int *",
+        "struct Row, int",
+        "struct Row **, int **"
+      ],
+      "correct": 0,
+      "explanation": "&row points at the entire struct. &row.count points at one int. Their addresses start at the same byte here, but their pointer types describe different objects.",
+      "lesson": "struct"
+    },
+    {
+      "id": "layout-03",
+      "topic": "layout",
+      "prompt": "Where does value start, and how large is one struct Rec including any tail padding?",
+      "code": "struct Rec {\n    char key;\n    int value;\n    char flag;\n};",
+      "options": [
+        "Offset 4, size 12",
+        "Offset 1, size 6",
+        "Offset 4, size 9",
+        "Offset 8, size 16"
+      ],
+      "correct": 0,
+      "explanation": "key takes byte 0. Skip 1–3 to align value at 4. It occupies 4–7 and flag uses 8. Round 9 up to the next multiple of 4 to get 12.",
+      "lesson": "padding"
+    },
+    {
+      "id": "layout-04",
+      "topic": "layout",
+      "prompt": "How many bytes from the start of m does m[2][3] begin?",
+      "code": "int m[4][6];",
+      "options": [
+        "60",
+        "44",
+        "15",
+        "72"
+      ],
+      "correct": 0,
+      "explanation": "Skip two rows of six ints, then three ints in row 2. That is 2 × 6 + 3 = 15 ints, or 15 × 4 = 60 bytes.",
+      "lesson": "rows"
+    },
+    {
+      "id": "layout-05",
+      "topic": "layout",
+      "prompt": "Which operation finds the base of row i when evaluating table[i][j]?",
+      "code": "int **table;  // points to an array of row pointers\n// Each row was allocated separately.",
+      "options": [
+        "Read the pointer stored in table[i].",
+        "Use table itself as the first row of ints.",
+        "Use i times the number of rows as the byte offset.",
+        "Load the int at table[0][i]."
+      ],
+      "correct": 0,
+      "explanation": "table + i locates a pointer slot. Reading that slot gives the row address. Then move j ints along that row. Separately allocated rows need not touch.",
+      "lesson": "row-pointers"
+    },
+    {
+      "id": "layout-06",
+      "topic": "layout",
+      "prompt": "For a contiguous matrix, what is the type of p that allows p + 1 to skip one full row?",
+      "code": "int m[3][5];\n/* declare p and initialize it to m */",
+      "options": [
+        "int (*p)[5] = m;",
+        "int **p = m;",
+        "int *p = m[0];",
+        "int *p[5] = m;"
+      ],
+      "correct": 0,
+      "explanation": "One row has type int[5]. Read (*p)[5] as a pointer to that whole row. One step covers five ints. int *p would step by one int.",
+      "lesson": "rows"
+    },
+    {
+      "id": "layout-07",
+      "topic": "layout",
+      "prompt": "Which C statement is equivalent to these instructions?",
+      "code": "// AT&T x86-64. p is in %rdi and p->next exists.\nstruct Node { int value; struct Node *next; };\nmovq 8(%rdi), %rax\nmovl $9, (%rax)",
+      "options": [
+        "p->next->value = 9;",
+        "p->value = 9;",
+        "p->next = NULL;",
+        "p = p->next;"
+      ],
+      "correct": 0,
+      "explanation": "The 8-byte link starts at offset 8 after padding. movq follows that link into %rax. The store writes 9 at offset 0 of the next node, where value lives.",
+      "lesson": "offset-list"
+    },
+    {
+      "id": "layout-08",
+      "topic": "layout",
+      "prompt": "Which declaration creates a pointer named op that can store the address of add?",
+      "code": "int add(int a, int b);",
+      "options": [
+        "int (*op)(int, int);",
+        "int *op(int, int);",
+        "int (**op)(int, int);",
+        "int (*op)(int *);"
+      ],
+      "correct": 0,
+      "explanation": "Parentheses group *op first. It points to a function taking two ints and returning int. Without those parentheses, int *op(...) declares a function returning int *.",
+      "lesson": "functions"
+    },
+    {
+      "id": "layout-09",
+      "topic": "layout",
+      "prompt": "Which line picks the second function and calls it with 5?",
+      "code": "int twice(int x) { return x * 2; }\nint square(int x) { return x * x; }\nint (*ops[])(int) = {twice, square};",
+      "options": [
+        "int y = ops[1](5);",
+        "int y = ops[0](5);",
+        "int y = ops(1, 5);",
+        "int y = ops[1];"
+      ],
+      "correct": 0,
+      "explanation": "ops[1] holds the address of square. The parentheses call that function, so y becomes 25. ops[0] would call twice.",
+      "lesson": "functions"
+    },
+    {
+      "id": "layout-10",
+      "topic": "layout",
+      "prompt": "Which call lets apply use inc as its callback and return 9?",
+      "code": "int inc(int x) { return x + 1; }\nint apply(int (*fn)(int), int x) {\n    return fn(x);\n}",
+      "options": [
+        "apply(inc, 8)",
+        "apply(inc(8), 8)",
+        "apply(8, inc)",
+        "apply(*inc(8), 8)"
+      ],
+      "correct": 0,
+      "explanation": "Pass the function name inc as the first argument. Inside apply, fn(8) calls inc(8). Calling inc before passing it would supply the integer 9 where a function pointer is expected.",
+      "lesson": "functions"
+    },
+    {
+      "id": "layout-11",
+      "topic": "layout",
+      "prompt": "What is the correct call to sort all 6 ints using the supplied comparison function?",
+      "code": "int a[6] = {7, 3, 2, 8, 0, 1};\nint cmp(const void *x, const void *y);",
+      "options": [
+        "qsort(a, 6, sizeof a[0], cmp);",
+        "qsort(a, sizeof a, 6, cmp);",
+        "qsort(a, 6, sizeof a, cmp);",
+        "qsort(a, 6, sizeof a[0], cmp(a, a));"
+      ],
+      "correct": 0,
+      "explanation": "qsort needs the base address, count, bytes per element and a function pointer. Here they are a, 6, 4 and cmp. sizeof a would be all 24 bytes.",
+      "lesson": "allocate"
+    },
+    {
+      "id": "layout-12",
+      "topic": "layout",
+      "prompt": "Which condition makes the inner loop visit each unordered pair exactly once, without pairing an element with itself?",
+      "code": "for (int i = 0; i < n; ++i)\n    for (int j = 0; j < n; ++j)\n        if (/* choose */) compare(i, j);",
+      "options": [
+        "i < j",
+        "i != j",
+        "i <= j",
+        "i == j"
+      ],
+      "correct": 0,
+      "explanation": "Keep only pairs with the smaller index first. For n = 3 that gives (0,1), (0,2), (1,2). Using != also counts the reversed pairs.",
+      "lesson": "closest"
+    },
+    {
+      "id": "list-updates-01",
+      "topic": "list-updates",
+      "prompt": "The list is empty. Which line makes the new node both the first and last node?",
+      "code": "// List *list and Node *node are valid.\nnode->prev = NULL;\nnode->next = NULL;\n// The string has already been copied.",
+      "options": [
+        "list->head = list->tail = node;",
+        "list->head = node;",
+        "list->tail = node;",
+        "list->head = list->tail = &node;"
+      ],
+      "correct": 0,
+      "explanation": "An empty list has no previous tail to update. Both endpoints must now hold the same Node * address. &node is a Node ** pointing to the pointer variable.",
+      "lesson": "insert",
+      "written": 3
+    },
+    {
+      "id": "list-updates-02",
+      "topic": "list-updates",
+      "prompt": "Which line connects the old last node to the new node before tail changes?",
+      "code": "// list is a nonempty List *. node is a new Node *.\nnode->prev = list->tail;\nnode->next = NULL;\n/* missing line */\nlist->tail = node;",
+      "options": [
+        "list->tail->next = node;",
+        "node->next = list->tail;",
+        "list->tail = node;",
+        "list->head = node;"
+      ],
+      "correct": 0,
+      "explanation": "For A ⇄ B, appending C needs B.next = C and C.prev = B. The first line already sets C.prev. While tail still names B, fill in B.next.",
+      "lesson": "insert",
+      "written": 3
+    },
+    {
+      "id": "list-updates-03",
+      "topic": "list-updates",
+      "prompt": "Which choice gives this node an independent copy of the whole string? Assume allocation succeeds.",
+      "code": "Node *node = malloc(sizeof *node);\nchar src[] = \"oak\";\n// Later the caller will change src[0].",
+      "options": [
+        "node->text = malloc(strlen(src) + 1);\nstrcpy(node->text, src);",
+        "node->text = src;",
+        "node->text = malloc(strlen(src));\nstrcpy(node->text, src);",
+        "node->text = malloc(strlen(src) + 1);"
+      ],
+      "correct": 0,
+      "explanation": "Allocate 3 + 1 bytes for o, a, k and \\0, then copy into them. Assignment alone would leave both names using src. Allocation alone leaves the new bytes uninitialized.",
+      "lesson": "list-rmdup",
+      "written": 3
+    },
+    {
+      "id": "list-updates-04",
+      "topic": "list-updates",
+      "prompt": "Which initializer requests exactly enough storage for the new node, excluding the separate string allocation?",
+      "code": "Node *node = /* choose */;",
+      "options": [
+        "malloc(sizeof *node)",
+        "malloc(sizeof node)",
+        "malloc(sizeof node->text)",
+        "malloc(sizeof *node->text)"
+      ],
+      "correct": 0,
+      "explanation": "The type of *node is Node. sizeof *node includes all three pointer fields and any padding. sizeof node covers just one pointer. The text bytes are allocated separately.",
+      "lesson": "allocate",
+      "written": 3
+    },
+    {
+      "id": "list-updates-05",
+      "topic": "list-updates",
+      "prompt": "What goes in the failure branch to leave the list unchanged and release everything this call successfully allocated?",
+      "code": "// Inside a void append function:\nNode *n = malloc(sizeof *n);\nif (!n) return;\nn->text = malloc(strlen(src) + 1);\nif (!n->text) {\n    /* choose */\n}\n// No links have been changed yet.",
+      "options": [
+        "free(n); return;",
+        "return;",
+        "free(n->text); return;",
+        "free(list->head); return;"
+      ],
+      "correct": 0,
+      "explanation": "The node allocation succeeded. The text allocation failed and returned NULL. Free the unlinked node and return. No existing list node belongs to this failed attempt.",
+      "lesson": "ownership",
+      "written": 3
+    },
+    {
+      "id": "list-updates-06",
+      "topic": "list-updates",
+      "prompt": "Starting empty, what text is stored from head to tail after these two appends?",
+      "code": "// append adds a new node with its own copy of the string.\nchar word[] = \"bat\";\nappend(&list, word);\nword[0] = 'c';\nappend(&list, word);",
+      "options": [
+        "bat → cat",
+        "cat → cat",
+        "cat → bat",
+        "bat → bat"
+      ],
+      "correct": 0,
+      "explanation": "The first append copies bat before the change. Reusing word affects only the source buffer. The second append copies cat into a new tail.",
+      "lesson": "list-rmdup",
+      "written": 3
+    },
+    {
+      "id": "list-updates-07",
+      "topic": "list-updates",
+      "prompt": "Which assignment updates the caller’s head pointer after the new front link is prepared?",
+      "code": "// This example uses only forward links.\nvoid push(Node **head, Node *n) {\n    n->next = *head;\n    /* choose */\n}",
+      "options": [
+        "*head = n;",
+        "head = &n;",
+        "**head = *n;",
+        "*head = &n;"
+      ],
+      "correct": 0,
+      "explanation": "head holds the address of the caller’s pointer. Dereference it once to reach that pointer and store n. Assigning to head alone would just redirect the local parameter.",
+      "lesson": "list"
+    },
+    {
+      "id": "list-updates-08",
+      "topic": "list-updates",
+      "prompt": "Which pair of assignments removes B from the chain while preserving travel in both directions?",
+      "code": "// A ⇄ B ⇄ C. Node *b points to B.",
+      "options": [
+        "b->prev->next = b->next;\nb->next->prev = b->prev;",
+        "b->prev = NULL;\nb->next = NULL;",
+        "b->prev->next = b;\nb->next->prev = b;",
+        "b->prev->next = NULL;\nb->next->prev = NULL;"
+      ],
+      "correct": 0,
+      "explanation": "Start at B and step left to A. Set A.next to C. Step right from B to C and set C.prev to A. A and C now bypass B.",
+      "lesson": "unlink"
+    },
+    {
+      "id": "list-updates-09",
+      "topic": "list-updates",
+      "prompt": "A list contains one node. You remove it and free it. Which endpoint values describe the resulting list?",
+      "code": "// Before removal: list->head == n && list->tail == n",
+      "options": [
+        "Both endpoints are NULL.",
+        "Only head is NULL.",
+        "Only tail is NULL.",
+        "Both still hold the old node address."
+      ],
+      "correct": 0,
+      "explanation": "The sole node was both the first and last. With no remaining node, neither endpoint can identify a live element. Set both to NULL.",
+      "lesson": "unlink"
+    },
+    {
+      "id": "list-updates-10",
+      "topic": "list-updates",
+      "prompt": "What order will you see from head after these assignments?",
+      "code": "// List *s starts as A ⇄ B ⇄ C.\nNode *a = s->head;\ns->head = a->next;\ns->head->prev = NULL;\na->next = NULL;\na->prev = s->tail;\ns->tail->next = a;\ns->tail = a;",
+      "options": [
+        "B → C → A",
+        "A → C → B",
+        "C → A → B",
+        "B → A → C"
+      ],
+      "correct": 0,
+      "explanation": "The first two updates make B the head. A loses its forward link, then C links forward to A. Moving tail to A completes the rotation.",
+      "lesson": "insert"
+    },
+    {
+      "id": "list-updates-11",
+      "topic": "list-updates",
+      "prompt": "What does the last next() return? The bar marks the cursor and next() returns the node on its right, then moves past it.",
+      "code": "Start:  | A B C\nnext()\nadd(X)  // insert at cursor, leave cursor after X\nnext()",
+      "options": [
+        "B",
+        "X",
+        "A",
+        "C"
+      ],
+      "correct": 0,
+      "explanation": "After the first next(), the cursor is A | B C. The insertion leaves A X | B C. The next element is still B.",
+      "lesson": "iterator-cursor"
+    },
+    {
+      "id": "list-updates-12",
+      "topic": "list-updates",
+      "prompt": "Can remove() run immediately after add(X) under this iterator rule?",
+      "code": "Rule: remove needs a last-returned node.\nadd clears the last-returned node.\nStart: | A B\nnext()\nadd(X)\nremove()",
+      "options": [
+        "No. There is no current last-returned node.",
+        "Yes. It removes A.",
+        "Yes. It removes X.",
+        "Yes. It removes B."
+      ],
+      "correct": 0,
+      "explanation": "next() records A. add(X) clears that record. The cursor still has a position, but remove needs a node returned by a later traversal step.",
+      "lesson": "iterator-cursor"
+    },
+    {
+      "id": "byte-order-01",
+      "topic": "byte-order",
+      "prompt": "What does this printf call print when it displays x in decimal and hexadecimal?",
+      "code": "unsigned x = 42u;\nprintf(\"%u %X\", x, x);",
+      "options": [
+        "42 42",
+        "42 2A",
+        "2A 42",
+        "42 0x2A"
+      ],
+      "correct": 1,
+      "explanation": "42 = 2 × 16 + 10, and A is the hex digit for 10. %u prints decimal and %X prints uppercase hex. The format here adds no 0x prefix.",
+      "lesson": "byte-meaning"
+    },
+    {
+      "id": "byte-order-02",
+      "topic": "byte-order",
+      "prompt": "One byte holds 0100 0001. What does it represent as an unsigned integer and as an ASCII character?",
+      "code": "ASCII reference: 'A' = 0x41, 'a' = 0x61",
+      "options": [
+        "41 and 'A'",
+        "65 and 'a'",
+        "65 and 'A'",
+        "97 and 'a'"
+      ],
+      "correct": 2,
+      "explanation": "0100 0001 is 0x41. Its unsigned value is 4 × 16 + 1 = 65. Looking up the same byte in the ASCII table gives 'A'.",
+      "lesson": "byte-meaning"
+    },
+    {
+      "id": "byte-order-03",
+      "topic": "byte-order",
+      "prompt": "Which hexadecimal value matches these 12 bits?",
+      "code": "1011 0000 1101",
+      "options": [
+        "0xB0D",
+        "0xD0B",
+        "0xB13",
+        "0xA0C"
+      ],
+      "correct": 0,
+      "explanation": "Split the bits into groups of four. 1011 is 11 (B), 0000 is 0 and 1101 is 13 (D). Keep the zero between the two other digits.",
+      "lesson": "bits"
+    },
+    {
+      "id": "byte-order-04",
+      "topic": "byte-order",
+      "prompt": "What unsigned decimal value does this hexadecimal number represent?",
+      "code": "0x19C",
+      "options": [
+        "292",
+        "316",
+        "398",
+        "412"
+      ],
+      "correct": 3,
+      "explanation": "The place values from right to left are 1, 16 and 256. C is 12, so the total is 256 + 9 × 16 + 12 = 412.",
+      "lesson": "bits"
+    },
+    {
+      "id": "byte-order-05",
+      "topic": "byte-order",
+      "prompt": "How many different bit patterns fit in a three-byte object?",
+      "code": "",
+      "options": [
+        "24",
+        "16,777,216",
+        "768",
+        "256"
+      ],
+      "correct": 1,
+      "explanation": "Three bytes hold 3 × 8 = 24 bits. Every bit has two choices, so there are 2²⁴ = 16,777,216 patterns, including the all-zero pattern.",
+      "lesson": "bits"
+    },
+    {
+      "id": "byte-order-06",
+      "topic": "byte-order",
+      "prompt": "Which pair gives this byte’s unsigned and signed values, in that order?",
+      "code": "1101 0110",
+      "options": [
+        "214 and −42",
+        "214 and −41",
+        "86 and −86",
+        "−42 and 214"
+      ],
+      "correct": 0,
+      "explanation": "The byte is 0xD6, or 13 × 16 + 6 = 214. Its top bit is 1. For a signed eight-bit value, subtract 256 to get −42.",
+      "lesson": "signed"
+    },
+    {
+      "id": "byte-order-07",
+      "topic": "byte-order",
+      "prompt": "Which eight-bit pattern represents −19 in two’s complement?",
+      "code": "",
+      "options": [
+        "0001 0011",
+        "1001 0011",
+        "1110 1100",
+        "1110 1101"
+      ],
+      "correct": 3,
+      "explanation": "Write +19 as 0001 0011. Flip every bit to get 1110 1100, then add one to get 1110 1101. Choosing 1110 1100 would skip the addition.",
+      "lesson": "signed"
+    },
+    {
+      "id": "byte-order-08",
+      "topic": "byte-order",
+      "prompt": "What is the full range of a signed six-bit two’s-complement field?",
+      "code": "",
+      "options": [
+        "−31 through 31",
+        "0 through 63",
+        "−32 through 31",
+        "−32 through 32"
+      ],
+      "correct": 2,
+      "explanation": "The top bit has weight −32. The five positive weights add to 31. All 64 patterns fall between −32 and 31 inclusive.",
+      "lesson": "signed"
+    },
+    {
+      "id": "byte-order-09",
+      "topic": "byte-order",
+      "prompt": "A little-endian machine stores this integer. Which bytes appear in increasing address order?",
+      "code": "uint32_t x = 0xC05A017Eu;",
+      "options": [
+        "C0 5A 01 7E",
+        "7E 01 5A C0",
+        "E7 10 A5 0C",
+        "01 7E C0 5A"
+      ],
+      "correct": 1,
+      "explanation": "Split the written value into C0, 5A, 01, 7E. Little-endian storage puts the least significant byte, 7E, at the lowest address. Each pair of hex digits stays together.",
+      "lesson": "bits"
+    },
+    {
+      "id": "byte-order-10",
+      "topic": "byte-order",
+      "prompt": "A big-endian machine reads a 32-bit unsigned integer starting at 0x1000. What value does it read?",
+      "code": "Address   0x1000  0x1001  0x1002  0x1003\nByte        04      B2      00      1F",
+      "options": [
+        "0x1F00B204",
+        "0xB2041F00",
+        "0x04B2001F",
+        "0x04B21F00"
+      ],
+      "correct": 2,
+      "explanation": "Big-endian storage puts the most significant byte first. Read 04, B2, 00, 1F from left to right. The 00 byte occupies a full position.",
+      "lesson": "bits"
+    },
+    {
+      "id": "byte-order-11",
+      "topic": "byte-order",
+      "prompt": "Which 32-bit test value lets you distinguish big-endian from little-endian by inspecting all four bytes?",
+      "code": "",
+      "options": [
+        "0x12ABAB12",
+        "0x77777777",
+        "0x00FFFF00",
+        "0x00AABB00"
+      ],
+      "correct": 3,
+      "explanation": "00 AA BB 00 reverses to 00 BB AA 00, so the middle bytes distinguish the orders. Each of the other byte sequences reads the same in reverse.",
+      "lesson": "bits"
+    },
+    {
+      "id": "byte-order-12",
+      "topic": "byte-order",
+      "prompt": "On a little-endian machine, what is the value of p[1] in hex?",
+      "code": "uint32_t x = 0x03147DA2u;\nunsigned char *p = (unsigned char *)&x;",
+      "options": [
+        "0x7D",
+        "0x14",
+        "0xA2",
+        "0x03"
+      ],
+      "correct": 0,
+      "explanation": "Starting at &x, the bytes are A2 7D 14 03. Each unsigned char takes one byte. Index 0 reads A2 and index 1 reads 7D.",
+      "lesson": "bits"
+    },
+    {
+      "id": "integer-bitmaps-01",
+      "topic": "integer-bitmaps",
+      "prompt": "Which hex value is stored in small after narrowing?",
+      "code": "unsigned int x = 0x013Bu;\nunsigned char small = (unsigned char)x;",
+      "options": [
+        "0x01",
+        "0x3B",
+        "0x13",
+        "0xFF"
+      ],
+      "correct": 1,
+      "explanation": "Converting to an eight-bit unsigned type keeps the low eight bits. 0x013B is 315. Its remainder after division by 256 is 59, or 0x3B.",
+      "lesson": "convert"
+    },
+    {
+      "id": "integer-bitmaps-02",
+      "topic": "integer-bitmaps",
+      "prompt": "What bit pattern does wide hold after the signed value is widened?",
+      "code": "signed char c = -6;\nshort wide = c;",
+      "options": [
+        "0x00FA",
+        "0x0006",
+        "0xFFFA",
+        "0x8006"
+      ],
+      "correct": 2,
+      "explanation": "−6 occupies 1111 1010 in eight bits. Widening preserves −6, so the sign bit fills the eight new positions. The result is 1111 1111 1111 1010.",
+      "lesson": "convert"
+    },
+    {
+      "id": "integer-bitmaps-03",
+      "topic": "integer-bitmaps",
+      "prompt": "What are a and b after these assignments?",
+      "code": "unsigned char x = 255;\nint a = x + 1;\nunsigned char b = x + 1;",
+      "options": [
+        "a = 0, b = 0",
+        "a = 256, b = 256",
+        "a = −1, b = 0",
+        "a = 256, b = 0"
+      ],
+      "correct": 3,
+      "explanation": "C promotes x to int before adding, so both sums are 256. The int keeps 256. Storing the second sum in eight unsigned bits wraps 256 to 0.",
+      "lesson": "convert"
+    },
+    {
+      "id": "integer-bitmaps-04",
+      "topic": "integer-bitmaps",
+      "prompt": "Which two comparison results are printed?",
+      "code": "int n = -2;\nunsigned short s = 3;\nunsigned int u = 3;\nprintf(\"%d %d\", n < s, n < u);",
+      "options": [
+        "1 0",
+        "0 1",
+        "1 1",
+        "0 0"
+      ],
+      "correct": 0,
+      "explanation": "Every unsigned short fits in this int, so the first test compares −2 with 3 and succeeds. In the second, −2 converts to unsigned int (4294967294), which exceeds 3.",
+      "lesson": "promotions"
+    },
+    {
+      "id": "integer-bitmaps-05",
+      "topic": "integer-bitmaps",
+      "prompt": "For every unsigned int x, which expression produces the same value as x & 0x7Fu?",
+      "code": "",
+      "options": [
+        "x % 127u",
+        "x / 128u",
+        "x % 128u",
+        "x >> 7"
+      ],
+      "correct": 2,
+      "explanation": "0x7F is 0111 1111. Keeping the low seven bits gives the remainder on division by 2⁷ = 128. For x = 130, the result is 2.",
+      "lesson": "mask"
+    },
+    {
+      "id": "integer-bitmaps-06",
+      "topic": "integer-bitmaps",
+      "prompt": "What are the two results when the input is negative?",
+      "code": "int x = -3;\nint a = x & 0x7F;\nint b = x % 128;",
+      "options": [
+        "a = −3, b = −3",
+        "a = 125, b = −3",
+        "a = 125, b = 125",
+        "a = 3, b = 3"
+      ],
+      "correct": 1,
+      "explanation": "The low byte of −3 is 1111 1101. Masking gives 0111 1101 = 125. C rounds −3 / 128 toward zero, giving quotient 0 and remainder −3.",
+      "lesson": "signed"
+    },
+    {
+      "id": "integer-bitmaps-07",
+      "topic": "integer-bitmaps",
+      "prompt": "What does this four-bit rotation store in r?",
+      "code": "unsigned x = 0xD27A108Bu;\nunsigned r = (x << 4) | (x >> 28);",
+      "options": [
+        "0xD27A1080",
+        "0x27A108B0",
+        "0xBD27A108",
+        "0x27A108BD"
+      ],
+      "correct": 3,
+      "explanation": "The left shift gives 0x27A108B0. The right shift moves the top hex digit D to the bottom. OR combines them into 0x27A108BD.",
+      "lesson": "shift"
+    },
+    {
+      "id": "integer-bitmaps-08",
+      "topic": "integer-bitmaps",
+      "prompt": "A rotate-left function accepts k from 0 through 31. Which value of k makes this expression use an invalid shift count?",
+      "code": "unsigned rotate(unsigned x, unsigned k) {\n    return (x << k) | (x >> (32u - k));\n}",
+      "options": [
+        "0",
+        "1",
+        "16",
+        "31"
+      ],
+      "correct": 0,
+      "explanation": "At k = 0 the right shift count is 32, equal to the operand width. C requires a smaller count. Handle zero first with if (k == 0) return x;",
+      "lesson": "shift"
+    },
+    {
+      "id": "integer-bitmaps-09",
+      "topic": "integer-bitmaps",
+      "prompt": "A bitmap stores 32 bits per word. Which array index and bit index hold global bit 70? Both indices start at zero.",
+      "code": "unsigned words[4];",
+      "options": [
+        "words[1], bit 6",
+        "words[2], bit 7",
+        "words[2], bit 6",
+        "words[3], bit 6"
+      ],
+      "correct": 2,
+      "explanation": "70 = 2 × 32 + 6. Two complete words hold bits 0 through 63. The third word, words[2], begins at 64, so 70 is its bit 6.",
+      "lesson": "modify"
+    },
+    {
+      "id": "integer-bitmaps-10",
+      "topic": "integer-bitmaps",
+      "prompt": "Which 32-bit mask does this code use to clear global bit 42?",
+      "code": "unsigned i = 42u;\nunsigned mask = ~(1u << (i % 32u));",
+      "options": [
+        "0x00000400",
+        "0xFFFFFBFF",
+        "0xFFFFFDFF",
+        "0xFFFFF7FF"
+      ],
+      "correct": 1,
+      "explanation": "42 % 32 is 10. Shifting 1u left by 10 gives 1024, or 0x00000400. Complementing all 32 bits gives 0xFFFFFBFF. AND with this mask clears only bit 10.",
+      "lesson": "modify"
+    },
+    {
+      "id": "integer-bitmaps-11",
+      "topic": "integer-bitmaps",
+      "prompt": "Which statement flips global bit 63 and preserves every other bit of this zero-based bitmap?",
+      "code": "unsigned words[3] = {0u, 0x80000001u, 0u};",
+      "options": [
+        "words[1] |= 1u << 31;",
+        "words[2] ^= 1u;",
+        "words[1] ^= 1u << 30;",
+        "words[1] ^= 1u << 31;"
+      ],
+      "correct": 3,
+      "explanation": "63 = 1 × 32 + 31. XOR with 0x80000000 flips the top bit of words[1], leaving 0x00000001. OR would leave that already-set bit unchanged.",
+      "lesson": "modify"
+    },
+    {
+      "id": "integer-bitmaps-12",
+      "topic": "integer-bitmaps",
+      "prompt": "What does the alphabet mask contain after reading the letters in this word? Assume consecutive lowercase letter codes.",
+      "code": "unsigned mask = 0;\nchar word[] = \"cabca\";\nfor (int i = 0; word[i]; ++i)\n    mask |= 1u << (word[i] - 'a');",
+      "options": [
+        "0x07",
+        "0x0C",
+        "0x02",
+        "0x1F"
+      ],
+      "correct": 0,
+      "explanation": "c, a and b select bits 2, 0 and 1. Their masks are 4, 1 and 2. OR gives 7, and setting c and a again leaves those bits at 1.",
+      "lesson": "mask"
+    },
+    {
+      "id": "stream-fields-01",
+      "topic": "stream-fields",
+      "prompt": "Which byte and mask select stream position 10?",
+      "code": "unsigned char data[3];",
+      "options": [
+        "data[1], 0x04",
+        "data[1], 0x20",
+        "data[2], 0x20",
+        "data[1], 0x10"
+      ],
+      "correct": 1,
+      "explanation": "10 = 1 × 8 + 2. Use byte 1 and count two positions from its leftmost bit. That leaves a shift of 7 − 2 = 5, so the mask is 1u << 5 = 0x20.",
+      "lesson": "bit-order",
+      "written": 2
+    },
+    {
+      "id": "stream-fields-02",
+      "topic": "stream-fields",
+      "prompt": "Search all 24 bits from left to right. What is the index of the first 1?",
+      "code": "unsigned char data[] = {0x00, 0x12, 0x80};",
+      "options": [
+        "4",
+        "9",
+        "11",
+        "12"
+      ],
+      "correct": 2,
+      "explanation": "Skip the eight zeros in the first byte. The second byte is 0001 0010. It starts with three more zeros, placing the first 1 at index 8 + 3 = 11.",
+      "lesson": "bit-order",
+      "written": 2
+    },
+    {
+      "id": "stream-fields-03",
+      "topic": "stream-fields",
+      "prompt": "Search only the first max bits. What index does the first 1 have? Return −1 if the search finds none.",
+      "code": "unsigned char data[] = {0x00, 0x08};\nint max = 12;",
+      "options": [
+        "−1",
+        "12",
+        "11",
+        "0"
+      ],
+      "correct": 0,
+      "explanation": "The second byte is 0000 1000. Its first 1 is at index 8 + 4 = 12. The first 12 bits have indices 0 through 11, so that 1 lies outside the search.",
+      "lesson": "bit-order",
+      "written": 2
+    },
+    {
+      "id": "stream-fields-04",
+      "topic": "stream-fields",
+      "prompt": "Which loop header searches indices 0 through max − 1, stopping at the first 1? Assume 0 ≤ max ≤ 80.",
+      "code": "int first_one(const unsigned char *data, int max) {\n    /* loop header */ {\n        if (data[i / 8] & (1u << (7 - i % 8)))\n            return i;\n    }\n    return -1;\n}",
+      "options": [
+        "for (int i = 1; i <= max; ++i)",
+        "for (int i = 0; i <= max; ++i)",
+        "for (int i = 0; i < max / 8; ++i)",
+        "for (int i = 0; i < max; ++i)"
+      ],
+      "correct": 3,
+      "explanation": "Start at bit 0 and stop before index max. With max = 0 the loop runs zero times. The body already converts the bit index to a byte index.",
+      "lesson": "bit-order",
+      "written": 2
+    },
+    {
+      "id": "stream-fields-05",
+      "topic": "stream-fields",
+      "prompt": "Read five bits starting at p = 6. What unsigned value and next position do you get?",
+      "code": "bytes: 1010 0110  1100 0001",
+      "options": [
+        "value = 6, p = 11",
+        "value = 22, p = 11",
+        "value = 22, p = 10",
+        "value = 24, p = 13"
+      ],
+      "correct": 1,
+      "explanation": "Take the last two bits of the first byte (10) and the first three bits of the next byte (110). Joined, 10110 is 16 + 4 + 2 = 22. The cursor advances to 6 + 5 = 11.",
+      "lesson": "cursor"
+    },
+    {
+      "id": "stream-fields-06",
+      "topic": "stream-fields",
+      "prompt": "Read a five-bit unsigned length, then that many unsigned data bits. What is the first data value?",
+      "code": "bytes: 0x2B 0x40\nbits:  0010 1011  0100 0000",
+      "options": [
+        "5",
+        "3",
+        "13",
+        "−3"
+      ],
+      "correct": 2,
+      "explanation": "The first five bits are 00101, so read five more. They are 011 from the first byte and 01 from the second. Together 01101 is 8 + 4 + 1 = 13.",
+      "lesson": "length-field"
+    },
+    {
+      "id": "stream-fields-07",
+      "topic": "stream-fields",
+      "prompt": "Read a five-bit unsigned length, then a signed field of that width, including its sign bit. What value and next p result?",
+      "code": "p = 0\nbytes: 0x36 0xA0\nbits:  0011 0110  1010 0000",
+      "options": [
+        "value = −11, p = 11",
+        "value = 53, p = 11",
+        "value = −11, p = 12",
+        "value = −21, p = 10"
+      ],
+      "correct": 0,
+      "explanation": "00110 gives width 6. The next six bits are 110101, or 53 unsigned. Its first bit is 1, so subtract 2⁶ = 64 to get −11. The next p is 5 + 6 = 11.",
+      "lesson": "length-field"
+    },
+    {
+      "id": "stream-fields-08",
+      "topic": "stream-fields",
+      "prompt": "Each record starts with a five-bit length. A length of zero ends the stream. What does the decoder output?",
+      "code": "length | signed data | next length | leftover bits\n 00011 |     000     |    00000    | 111",
+      "options": [
+        "No values",
+        "0, 0",
+        "0, −1",
+        "One value, 0"
+      ],
+      "correct": 3,
+      "explanation": "The first length is 3, so 000 is a valid three-bit payload with value 0. The next length is zero. Stop there and ignore the leftover bits.",
+      "lesson": "length-field"
+    },
+    {
+      "id": "stream-fields-09",
+      "topic": "stream-fields",
+      "prompt": "Each of these groups is a signed payload. What are their values in order?",
+      "code": "1    01    10    101",
+      "options": [
+        "1, 1, 2, 5",
+        "−1, 1, −2, −3",
+        "−1, 1, 2, −5",
+        "0, 1, −2, −1"
+      ],
+      "correct": 1,
+      "explanation": "A leading 1 has negative weight. The groups represent −1, +1, −2 and −4 + 1 = −3. Each group has its own width.",
+      "lesson": "signed"
+    },
+    {
+      "id": "stream-fields-10",
+      "topic": "stream-fields",
+      "prompt": "What is the shortest signed two’s-complement encoding of +6?",
+      "code": "",
+      "options": [
+        "110",
+        "00110",
+        "0110",
+        "1010"
+      ],
+      "correct": 2,
+      "explanation": "Three signed bits can represent at most +3. Add a leading zero to 110 to get 0110, which means +6. A second leading zero would be redundant.",
+      "lesson": "pack"
+    },
+    {
+      "id": "stream-fields-11",
+      "topic": "stream-fields",
+      "prompt": "You have already read a length of 7. The buffer contains 16 bits in total and p is 10. Can you read the whole payload?",
+      "code": "",
+      "options": [
+        "No, only 6 bits remain.",
+        "Yes, exactly 7 bits remain.",
+        "Yes, the next byte has 8 bits.",
+        "No, only 5 bits remain."
+      ],
+      "correct": 0,
+      "explanation": "The remaining indices are 10 through 15, so 16 − 10 = 6 bits remain. Reading seven would reach index 16, past the buffer.",
+      "lesson": "cursor"
+    },
+    {
+      "id": "stream-fields-12",
+      "topic": "stream-fields",
+      "prompt": "Which expression extracts bits 6 through 9 for any byte pair a, b, with bit 6 as the most significant bit of the result?",
+      "code": "unsigned char a = 0x72, b = 0x43;\n/* stream: a followed by b */",
+      "options": [
+        "((a & 3u) << 2) | (b & 3u)",
+        "(a >> 6) | (b >> 6)",
+        "((a >> 6) << 2) | (b & 3u)",
+        "((a & 3u) << 2) | (b >> 6)"
+      ],
+      "correct": 3,
+      "explanation": "Use the bottom two bits of a, shift them up two places, then insert the top two of b. This joins 10 and 01 into 1001. The same selection must work for any two input bytes.",
+      "lesson": "bit-order"
+    },
+    {
+      "id": "stream-fields-13",
+      "topic": "stream-fields",
+      "prompt": "Which test is true exactly when the bit at stream index i is set? The leftmost bit is index 0.",
+      "code": "const unsigned char *data;  // points to the bitmap\n// 0 <= i < max, max is the number of bits",
+      "options": [
+        "data[i / 8] & (1u << (7 - i % 8))",
+        "data[i / 8] & (1u << (i % 8))",
+        "data[i % 8] & (1u << (7 - i / 8))",
+        "data[i / 8] | (1u << (7 - i % 8))"
+      ],
+      "correct": 0,
+      "explanation": "Divide by 8 to select the byte. Subtract the remainder from 7 to count from the left. For i = 8 you need byte 1 and mask 0x80. AND tests the bit. OR would set it in the result.",
+      "lesson": "bit-order",
+      "written": 2
+    },
+    {
+      "id": "stream-fields-14",
+      "topic": "stream-fields",
+      "prompt": "Return the first set bit, or −1 if there is none. Where should the failure return go?",
+      "code": "// is_set(data, i) tests just bit i.\nint first(const unsigned char *data, int max) {\n    for (int i = 0; i < max; ++i) {\n        if (is_set(data, i)) return i;\n        /* A */\n    }\n    /* B */\n}",
+      "options": [
+        "return -1; at B",
+        "return -1; at A",
+        "return 0; at B",
+        "return max; at B"
+      ],
+      "correct": 0,
+      "explanation": "A zero at bit 0 tells you nothing about later bits. Finish checking every allowed bit before returning −1. At B this also works when max is zero.",
+      "lesson": "bit-order",
+      "written": 2
+    },
+    {
+      "id": "build-tools-01",
+      "topic": "build-tools",
+      "prompt": "Which stage handles the include and expands SIZE?",
+      "code": "#include \"settings.h\"  // defines SIZE as 16\nint a[SIZE];",
+      "options": [
+        "Preprocessing",
+        "Assembly",
+        "Linking",
+        "Execution"
+      ],
+      "correct": 0,
+      "explanation": "The preprocessor handles #include and macro substitution. The compiler then sees a declaration equivalent to int a[16].",
+      "lesson": "build"
+    },
+    {
+      "id": "build-tools-02",
+      "topic": "build-tools",
+      "prompt": "Both source files include this guarded header. Why does linking their object files fail?",
+      "code": "#ifndef SCORE_H\n#define SCORE_H\nint score(void) { return 7; }\n#endif",
+      "options": [
+        "Each object file defines the same external function.",
+        "The guard hides score from every source file.",
+        "The function needs a semicolon after the body.",
+        "A function cannot return a literal."
+      ],
+      "correct": 0,
+      "explanation": "A guard prevents repeat inclusion within one translation unit. Each .c file is processed separately. Put the prototype in the header and the ordinary function body in one .c file.",
+      "lesson": "interface"
+    },
+    {
+      "id": "build-tools-03",
+      "topic": "build-tools",
+      "prompt": "Which command fixes the missing definition using the object files already built?",
+      "code": "# calc.h declares int total(void);\n# main.c calls total. calc.c defines it.\ngcc -c main.c calc.c\ngcc main.o -o app\n# undefined reference to total",
+      "options": [
+        "gcc main.o calc.o -o app",
+        "gcc -c main.c -o main.o",
+        "gcc -E calc.c -o calc.i",
+        "gcc -S main.c -o main.s"
+      ],
+      "correct": 0,
+      "explanation": "The prototype lets main.c compile. The body is in calc.o. Pass both .o files to the link command so the reference in main.o can be resolved.",
+      "lesson": "build"
+    },
+    {
+      "id": "build-tools-04",
+      "topic": "build-tools",
+      "prompt": "Which declaration belongs in a public header if clients may hold pointers to Stack while its fields stay private?",
+      "code": "// stack.c privately defines struct Stack { int top; };",
+      "options": [
+        "typedef struct Stack Stack;",
+        "typedef struct Stack { int top; } Stack;",
+        "static int top;",
+        "int top;"
+      ],
+      "correct": 0,
+      "explanation": "typedef struct Stack Stack; gives a name to an incomplete struct type. Clients can use Stack * without knowing the layout. Its full definition remains in stack.c.",
+      "lesson": "handle"
+    },
+    {
+      "id": "build-tools-05",
+      "topic": "build-tools",
+      "prompt": "Two files each contain this file-scope variable and helper. How many separate total objects are there?",
+      "code": "// This text appears in both a.c and b.c.\nstatic int total;\nstatic void count(void) { ++total; }",
+      "options": [
+        "Two, one for each translation unit",
+        "One shared by both files",
+        "One new object per call",
+        "None until malloc runs"
+      ],
+      "correct": 0,
+      "explanation": "At file scope, static gives the name internal linkage. Each file’s helper uses its own total, and both totals keep their values across calls.",
+      "lesson": "interface"
+    },
+    {
+      "id": "build-tools-06",
+      "topic": "build-tools",
+      "prompt": "Only util.h was edited after a successful build. Which targets does make app rebuild, in order?",
+      "code": "app: main.o util.o\nmain.o: main.c\nutil.o: util.c util.h\n# Each rule has a working recipe, omitted here.",
+      "options": [
+        "util.o, then app",
+        "app only",
+        "main.o, then app",
+        "main.o, util.o, then app"
+      ],
+      "correct": 0,
+      "explanation": "util.h is a prerequisite of util.o. Its newer timestamp makes util.o stale. The rebuilt object is then newer than app, so make relinks app. No main.o prerequisite changed.",
+      "lesson": "make"
+    },
+    {
+      "id": "build-tools-07",
+      "topic": "build-tools",
+      "prompt": "Both prerequisites exist. In which case will make run the recipe for report?",
+      "code": "report: data.txt format.txt\n    # Assume a valid recipe that creates report.",
+      "options": [
+        "report is missing.",
+        "report is newer than both input files.",
+        "All three timestamps are equal.",
+        "report is up to date and an unrelated file changed."
+      ],
+      "correct": 0,
+      "explanation": "An ordinary file target needs its recipe if it is missing or a prerequisite is newer. Equal timestamps alone do not trigger a rebuild.",
+      "lesson": "make"
+    },
+    {
+      "id": "build-tools-08",
+      "topic": "build-tools",
+      "prompt": "Which command builds an executable with debug information and optimization disabled?",
+      "code": "// trace.c contains main. Use GCC.",
+      "options": [
+        "gcc -g -O0 trace.c -o trace",
+        "gcc -E trace.c -o trace",
+        "gcc -g -c trace.c -o trace",
+        "gcc -O3 -S trace.c -o trace"
+      ],
+      "correct": 0,
+      "explanation": "-g includes debug information and -O0 disables optimization. Leaving out -c, -S and -E allows GCC to finish the link and produce the executable.",
+      "lesson": "debug-tools"
+    },
+    {
+      "id": "build-tools-09",
+      "topic": "build-tools",
+      "prompt": "You just opened gdb ./app. Which commands stop execution when append is first called and show the chain of callers?",
+      "code": "// The program has debug symbols and calls append.",
+      "options": [
+        "break append\nrun\nbacktrace",
+        "run\nbreak append\nquit",
+        "print append\nquit",
+        "break main\nrun\nnext"
+      ],
+      "correct": 0,
+      "explanation": "Set the breakpoint before starting the program. run stops there, and backtrace displays the stack of active calls, including the caller of append.",
+      "lesson": "debug-tools"
+    },
+    {
+      "id": "build-tools-10",
+      "topic": "build-tools",
+      "prompt": "Which tool and command directly reports the heap allocation that was never released?",
+      "code": "// ./app exits normally but loses its only pointer to a malloc allocation.",
+      "options": [
+        "valgrind --leak-check=full ./app",
+        "gcc -E app.c",
+        "make clean",
+        "gdb --version"
+      ],
+      "correct": 0,
+      "explanation": "Valgrind’s Memcheck tracks allocations and releases while the program runs. A full leak check reports where lost blocks were allocated.",
+      "lesson": "debug-tools"
+    },
+    {
+      "id": "build-tools-11",
+      "topic": "build-tools",
+      "prompt": "What does main print when this function is called twice?",
+      "code": "#include <stdio.h>\nint visit(void) {\n    static int n = 0;\n    return ++n;\n}\nint main(void) {\n    int a = visit();\n    int b = visit();\n    printf(\"%d %d\", a, b);\n}",
+      "options": [
+        "1 2",
+        "1 1",
+        "0 1",
+        "2 2"
+      ],
+      "correct": 0,
+      "explanation": "The local static n is initialized once and survives the return. The first call increments it to 1, the second to 2. Each return value is copied into a separate variable.",
+      "lesson": "functions"
+    },
+    {
+      "id": "build-tools-12",
+      "topic": "build-tools",
+      "prompt": "Which measurement lets you compare cycles per instruction (CPI) between two runs of the same workload?",
+      "code": "perf stat -e cycles:u,instructions:u ./walk row",
+      "options": [
+        "User cycles divided by user instructions",
+        "User instructions divided by user cycles",
+        "Total instructions divided by elapsed seconds",
+        "Elapsed seconds divided by the input size"
+      ],
+      "correct": 0,
+      "explanation": "The unit is cycles per instruction. With 9 million cycles for 6 million instructions, CPI is 9 / 6 = 1.5. The inverse is instructions per cycle.",
+      "lesson": "cpi"
+    },
+    {
+      "id": "x86-operands-01",
+      "topic": "x86-operands",
+      "prompt": "Which instruction puts the actual number 24 into %rax?",
+      "code": "",
+      "options": [
+        "movq 24, %rax",
+        "movq %rax, 24",
+        "movq $24, %rax",
+        "movq (%rax), %rax"
+      ],
+      "correct": 2,
+      "explanation": "In AT&T syntax, $24 is the number 24. A bare 24 names a memory address. The destination %rax goes second.",
+      "lesson": "operands"
+    },
+    {
+      "id": "x86-operands-02",
+      "topic": "x86-operands",
+      "prompt": "What are the final values of %rax and %rdx, in that order?",
+      "code": "movq $8, %rax\nmovq $3, %rdx\nsubq %rdx, %rax",
+      "options": [
+        "5 and 3",
+        "8 and −5",
+        "3 and 5",
+        "11 and 3"
+      ],
+      "correct": 0,
+      "explanation": "Read subq source, destination as destination -= source. Subtract 3 from 8 and put 5 back into %rax. The source %rdx stays 3.",
+      "lesson": "operands"
+    },
+    {
+      "id": "x86-operands-03",
+      "topic": "x86-operands",
+      "prompt": "At address 0x2000 the 8-byte value is 7. What does %rax hold after the addition?",
+      "code": "movq $12, %rax\nmovq $0x2000, %rdx\naddq (%rdx), %rax",
+      "options": [
+        "0x200c",
+        "19",
+        "7",
+        "12"
+      ],
+      "correct": 1,
+      "explanation": "The parentheses tell addq to read memory at the address in %rdx. That read gives 7, so %rax becomes 12 + 7 = 19.",
+      "lesson": "operands"
+    },
+    {
+      "id": "x86-operands-04",
+      "topic": "x86-operands",
+      "prompt": "The address in %rsi is readable. What else do you need to calculate the final %rax?",
+      "code": "movq $9, %rax\naddq (%rsi), %rax",
+      "options": [
+        "The original value of %rax",
+        "Only the numerical address in %rsi",
+        "The address of the next instruction",
+        "The 8-byte value at the address in %rsi"
+      ],
+      "correct": 3,
+      "explanation": "The first line fixes the starting value at 9. The second adds a long from memory. Even knowing the address would leave the value stored there unknown.",
+      "lesson": "operands"
+    },
+    {
+      "id": "x86-operands-05",
+      "topic": "x86-operands",
+      "prompt": "Given %rdi = 1000 and %rsi = 3, which address does the load read from? Use decimal.",
+      "code": "movl 8(%rdi,%rsi,4), %eax",
+      "options": [
+        "1011",
+        "1036",
+        "1020",
+        "1012"
+      ],
+      "correct": 2,
+      "explanation": "The address is displacement + base + index × scale. Put in the numbers to get 8 + 1000 + 3 × 4 = 1020. The l suffix specifies a 4-byte read.",
+      "lesson": "lea"
+    },
+    {
+      "id": "x86-operands-06",
+      "topic": "x86-operands",
+      "prompt": "The address in %rdi is 0x1000. There is a long with value 42 at 0x1008. What goes into %rax?",
+      "code": "leaq 8(%rdi), %rax",
+      "options": [
+        "42",
+        "0x1008",
+        "0x1000",
+        "0x1040"
+      ],
+      "correct": 1,
+      "explanation": "lea calculates the address 0x1000 + 8 = 0x1008 and stops there. Replacing leaq with movq would fetch the stored value 42.",
+      "lesson": "lea"
+    },
+    {
+      "id": "x86-operands-07",
+      "topic": "x86-operands",
+      "prompt": "The base address of int a[] is in %rdi and the index i is in %rsi. Which instruction returns &a[i] in %rax?",
+      "code": "",
+      "options": [
+        "leaq (%rdi,%rsi,4), %rax",
+        "movl (%rdi,%rsi,4), %eax",
+        "leaq (%rdi,%rsi,8), %rax",
+        "leaq (%rdi,%rsi), %rax"
+      ],
+      "correct": 0,
+      "explanation": "Each int occupies 4 bytes, so index i contributes 4 × i bytes. Use lea for the address. The 8-byte width of an address does not change the int stride.",
+      "lesson": "lea"
+    },
+    {
+      "id": "x86-operands-08",
+      "topic": "x86-operands",
+      "prompt": "The base of int a[3][5] is in %rdi. Which instruction loads a[1][2] into %eax?",
+      "code": "",
+      "options": [
+        "movl 7(%rdi), %eax",
+        "movl 20(%rdi), %eax",
+        "movl 12(%rdi), %eax",
+        "movl 28(%rdi), %eax"
+      ],
+      "correct": 3,
+      "explanation": "Skip one row of 5 ints and then 2 more ints. That is 7 ints from the start. Multiply by 4 bytes to get the displacement 28.",
+      "lesson": "rows"
+    },
+    {
+      "id": "x86-operands-09",
+      "topic": "x86-operands",
+      "prompt": "The register %rdi holds p, a pointer to a writable long. Which line performs *p = 6?",
+      "code": "",
+      "options": [
+        "movq $6, %rdi",
+        "movq (%rdi), %rax",
+        "movq $6, (%rdi)",
+        "movb $6, (%rdi)"
+      ],
+      "correct": 2,
+      "explanation": "Use $6 for the number and (%rdi) for the destination in memory. The q suffix writes all 8 bytes of the long. A b suffix would change only one byte.",
+      "lesson": "operands"
+    },
+    {
+      "id": "x86-operands-10",
+      "topic": "x86-operands",
+      "prompt": "What is the full 64-bit value of %rax after the second instruction?",
+      "code": "movq $-1, %rax\nmovl $5, %eax",
+      "options": [
+        "0x0000000000000005",
+        "0xffffffff00000005",
+        "0xffffffffffffff05",
+        "0x0000000500000000"
+      ],
+      "correct": 0,
+      "explanation": "The first instruction fills %rax with ones. On x86-64 a write to %eax replaces the low 32 bits and clears the upper 32 bits. The result is 5.",
+      "lesson": "operands"
+    },
+    {
+      "id": "x86-operands-11",
+      "topic": "x86-operands",
+      "prompt": "The byte at (%rdi) is 0xff. Which instruction reads it as a signed byte and extends it to a 64-bit −1?",
+      "code": "",
+      "options": [
+        "movzbq (%rdi), %rax",
+        "movsbq (%rdi), %rax",
+        "movb (%rdi), %al",
+        "movq (%rdi), %rax"
+      ],
+      "correct": 1,
+      "explanation": "The s in movsbq requests sign extension from a byte to a quadword. The top bit of 0xff is 1, so every added bit is 1. Zero extension would give 255.",
+      "lesson": "convert"
+    },
+    {
+      "id": "x86-operands-12",
+      "topic": "x86-operands",
+      "prompt": "Before this instruction %rax holds −9. What signed result does it produce?",
+      "code": "sarq $2, %rax",
+      "options": [
+        "−2",
+        "2",
+        "−36",
+        "−3"
+      ],
+      "correct": 3,
+      "explanation": "An arithmetic right shift copies the sign bit. Shifting by 2 divides by 4 and rounds down. The value −2.25 rounds down to −3, while C integer division would truncate toward zero.",
+      "lesson": "shift"
+    },
+    {
+      "id": "x86-calls-01",
+      "topic": "x86-calls",
+      "prompt": "Which registers hold dst, n and k, in order, at function entry?",
+      "code": "long update(long *dst, long n, long k);",
+      "options": [
+        "%rax, %rbx, %rcx",
+        "%rdi, %rsi, %rdx",
+        "%rsi, %rdi, %rdx",
+        "%rcx, %rdx, %r8"
+      ],
+      "correct": 1,
+      "explanation": "The first three integer or pointer arguments arrive in %rdi, %rsi and %rdx. The pointer dst takes the first slot. A long return value goes in %rax.",
+      "lesson": "call"
+    },
+    {
+      "id": "x86-calls-02",
+      "topic": "x86-calls",
+      "prompt": "Which order describes what gets put on the stack or reserved there?",
+      "code": "call f\n# ... caller continues here ...\n\nf:\n    pushq %rbp\n    movq %rsp, %rbp\n    subq $16, %rsp",
+      "options": [
+        "Saved %rbp → locals → return address",
+        "Locals → return address → saved %rbp",
+        "Return address → saved %rbp → locals",
+        "Saved %rbp → return address → locals"
+      ],
+      "correct": 2,
+      "explanation": "call saves the address of the next instruction. The callee then pushes the old %rbp. Moving %rsp down by 16 reserves space for local data.",
+      "lesson": "call"
+    },
+    {
+      "id": "x86-calls-03",
+      "topic": "x86-calls",
+      "prompt": "After this prologue, where is the return address saved by the caller’s call instruction?",
+      "code": "pushq %rbp\nmovq %rsp, %rbp\nsubq $32, %rsp",
+      "options": [
+        "8(%rbp)",
+        "(%rbp)",
+        "-8(%rbp)",
+        "(%rsp)"
+      ],
+      "correct": 0,
+      "explanation": "The saved old %rbp is at offset 0. The return address was pushed first, so it is one 8-byte slot higher. The 32 bytes for locals are below %rbp.",
+      "lesson": "call"
+    },
+    {
+      "id": "x86-calls-04",
+      "topic": "x86-calls",
+      "prompt": "Which stack slot receives the original exponent p?",
+      "code": "# long powq(long n, unsigned long p)\nmovq %rdi, -24(%rbp)\nmovq %rsi, -32(%rbp)\nmovq $1,   -8(%rbp)",
+      "options": [
+        "-24(%rbp)",
+        "-8(%rbp)",
+        "8(%rbp)",
+        "-32(%rbp)"
+      ],
+      "correct": 3,
+      "explanation": "The second argument p arrives in %rsi. Follow the line that copies %rsi into memory. It goes to -32(%rbp). The other two stores save n and initialize the result.",
+      "lesson": "frames",
+      "written": 5
+    },
+    {
+      "id": "x86-calls-05",
+      "topic": "x86-calls",
+      "prompt": "The local variable long x occupies -8(%rbp). Which C statement matches this instruction?",
+      "code": "movq $1, -8(%rbp)",
+      "options": [
+        "x++;",
+        "x = -8;",
+        "x = 1;",
+        "x = 8;"
+      ],
+      "correct": 2,
+      "explanation": "The source $1 supplies the number 1. The destination -8(%rbp) means the slot 8 bytes below the frame pointer. Writing 1 there initializes x.",
+      "lesson": "frames",
+      "written": 5
+    },
+    {
+      "id": "x86-calls-06",
+      "topic": "x86-calls",
+      "prompt": "Which instruction supplies the flags that jle reads?",
+      "code": "subq $16, %rsp\ncmpq $1, %rdi\nmovq %rdi, %rax\njle .base",
+      "options": [
+        "subq $16, %rsp",
+        "cmpq $1, %rdi",
+        "movq %rdi, %rax",
+        "jle .base"
+      ],
+      "correct": 1,
+      "explanation": "cmpq sets flags for %rdi minus 1. The following movq preserves those flags. The signed jle uses them to branch when %rdi is at most 1.",
+      "lesson": "flags"
+    },
+    {
+      "id": "x86-calls-07",
+      "topic": "x86-calls",
+      "prompt": "For unsigned long a in %rdi and b in %rsi, which branch jumps exactly when a > b?",
+      "code": "cmpq %rsi, %rdi\n___ .larger",
+      "options": [
+        "ja",
+        "jg",
+        "jb",
+        "jae"
+      ],
+      "correct": 0,
+      "explanation": "cmpq uses the destination minus the source, so the comparison is a against b. Unsigned strictly above uses ja. The signed version is jg and jae also accepts equality.",
+      "lesson": "flags"
+    },
+    {
+      "id": "x86-calls-08",
+      "topic": "x86-calls",
+      "prompt": "With n = 3 and p = 0, what does this version of powq return?",
+      "code": "# n in %rdi, p in %rsi\nmovq $1, %rax\njmp .test\n.body:\n    imulq %rdi, %rax\n    subq $1, %rsi\n.test:\n    testq %rsi, %rsi\n    jne .body\nret",
+      "options": [
+        "0",
+        "3",
+        "1",
+        "The loop must run at least once"
+      ],
+      "correct": 2,
+      "explanation": "The initial jump reaches the test before any multiplication. Since p is zero, the branch is skipped. The initial 1 is still in %rax when ret runs.",
+      "lesson": "loop-recall",
+      "written": 5
+    },
+    {
+      "id": "x86-calls-09",
+      "topic": "x86-calls",
+      "prompt": "Which C statements describe one pass through this loop body?",
+      "code": "# n at -24(%rbp), p at -32(%rbp)\n# x at -8(%rbp)\nmovq -8(%rbp), %rax\nimulq -24(%rbp), %rax\nmovq %rax, -8(%rbp)\nsubq $1, -32(%rbp)",
+      "options": [
+        "n *= x; p--;",
+        "x += n; p--;",
+        "x *= p; n--;",
+        "x *= n; p--;"
+      ],
+      "correct": 3,
+      "explanation": "Load x into %rax, multiply by n, then store the product back into the x slot. The last instruction subtracts 1 from the p slot.",
+      "lesson": "loop-recall",
+      "written": 5
+    },
+    {
+      "id": "x86-calls-10",
+      "topic": "x86-calls",
+      "prompt": "For an unsigned counter p in %rsi, which branch repeats the body while p is nonzero?",
+      "code": "jmp .test\n.body:\n    imulq %rdi, %rax\n    subq $1, %rsi\n.test:\n    cmpq $0, %rsi\n    ___ .body",
+      "options": [
+        "jne",
+        "je",
+        "jmp",
+        "js"
+      ],
+      "correct": 0,
+      "explanation": "Comparing p to zero sets the zero flag when p is zero. jne jumps when that flag is clear. This sends execution back to .body only while p is nonzero.",
+      "lesson": "loop-recall",
+      "written": 5
+    },
+    {
+      "id": "x86-calls-11",
+      "topic": "x86-calls",
+      "prompt": "The signed long n starts in %rdi. Which C expression gives the return value for all n?",
+      "code": "leaq 7(%rdi), %rax\ntestq %rdi, %rdi\njle .shift\nmovq %rdi, %rax\n.shift:\n    sarq $3, %rax\n    ret",
+      "options": [
+        "n * 8",
+        "n / 8",
+        "n % 8",
+        "(n + 7) / 8"
+      ],
+      "correct": 1,
+      "explanation": "Positive n uses n directly. For n ≤ 0 the code uses n + 7 before shifting right by 3. This compensates for rounding down so the result matches C division toward zero. For −9, shifting −2 gives −1.",
+      "lesson": "shift"
+    },
+    {
+      "id": "x86-calls-12",
+      "topic": "x86-calls",
+      "prompt": "Which instruction places the local result x into the register used to return a long?",
+      "code": "# x at -8(%rbp)\nmovq -8(%rbp), %rax\nmovq %rbp, %rsp\npopq %rbp\nret",
+      "options": [
+        "movq -8(%rbp), %rax",
+        "movq %rbp, %rsp",
+        "popq %rbp",
+        "ret"
+      ],
+      "correct": 0,
+      "explanation": "The first instruction copies the saved x into %rax. The next two restore the stack and frame pointers. ret transfers control to the caller with the result already in %rax.",
+      "lesson": "call",
+      "written": 5
+    },
+    {
+      "id": "gnu-asm-01",
+      "topic": "gnu-asm",
+      "prompt": "What do the three sections after the template describe, from top to bottom?",
+      "code": "unsigned long total = 4, amount = 3;\n__asm__(\"addq %1, %0\"\n        : \"+r\" (total)\n        : \"r\" (amount)\n        : \"cc\");",
+      "options": [
+        "Inputs, outputs, clobbers",
+        "Outputs, clobbers, inputs",
+        "Outputs, inputs, clobbers",
+        "Registers, memory, labels"
+      ],
+      "correct": 2,
+      "explanation": "The first colon introduces outputs, including read/write operands. The second introduces inputs. The third lists other effects such as changed condition flags.",
+      "lesson": "inline"
+    },
+    {
+      "id": "gnu-asm-02",
+      "topic": "gnu-asm",
+      "prompt": "The input section is empty. What does \"+r\" tell GCC about x?",
+      "code": "unsigned long x = 7;\n__asm__(\"incq %0\" : \"+r\" (x) : : \"cc\");",
+      "options": [
+        "x is only an output.",
+        "x is both an input and an output.",
+        "x is only an input.",
+        "x is a memory address."
+      ],
+      "correct": 1,
+      "explanation": "The + means GCC supplies the old x and receives the new x in the same operand. The r puts it in a general register. Incrementing 7 produces 8.",
+      "lesson": "inline"
+    },
+    {
+      "id": "gnu-asm-03",
+      "topic": "gnu-asm",
+      "prompt": "The template replaces the value of out. Which constraint requests a write-only general register?",
+      "code": "unsigned long out;\n__asm__(\"movq $17, %0\" : ___ (out));",
+      "options": [
+        "\"+r\"",
+        "\"r\"",
+        "\"=m\"",
+        "\"=r\""
+      ],
+      "correct": 3,
+      "explanation": "The = marks an output whose old value is unused. The r requests a general register. The m alternative would request a location in memory.",
+      "lesson": "inline"
+    },
+    {
+      "id": "gnu-asm-04",
+      "topic": "gnu-asm",
+      "prompt": "Which operands do %0 and %1 refer to, respectively?",
+      "code": "unsigned long x = 12, y = 5;\n__asm__(\"subq %1, %0\"\n        : \"+r\" (x) : \"r\" (y) : \"cc\");",
+      "options": [
+        "x and y",
+        "y and x",
+        "%rax and %rdx",
+        "x and x"
+      ],
+      "correct": 0,
+      "explanation": "GCC numbers outputs first, starting at 0. The read/write x is operand 0 and y is operand 1. AT&T subtraction therefore changes x to 12 − 5 = 7.",
+      "lesson": "inline"
+    },
+    {
+      "id": "gnu-asm-05",
+      "topic": "gnu-asm",
+      "prompt": "How do you spell the literal register %rax inside this extended asm template?",
+      "code": "unsigned long out;\n__asm__(\"movq $9, ___\\n\\t\"\n        \"movq ___, %0\"\n        : \"=r\" (out) : : \"rax\");",
+      "options": [
+        "%rax",
+        "rax",
+        "%%rax",
+        "$rax"
+      ],
+      "correct": 2,
+      "explanation": "A double percent sign passes one literal % to the assembler. GCC replaces %0 with the chosen output register. The clobber list uses the register name \"rax\".",
+      "lesson": "inline"
+    },
+    {
+      "id": "gnu-asm-06",
+      "topic": "gnu-asm",
+      "prompt": "Which two general registers must the clobber list name here? The only declared output is cur.",
+      "code": "unsigned long cur;\n__asm__ volatile (\"rdtsc\\n\\t\"\n    \"shlq $32, %%rdx\\n\\t\"\n    \"orq %%rdx, %%rax\\n\\t\"\n    \"movq %%rax, %0\"\n    : \"=r\" (cur) : : ___, \"cc\");",
+      "options": [
+        "\"rdi\", \"rsi\"",
+        "\"rax\", \"rdx\"",
+        "\"rax\", \"rdi\"",
+        "\"rdtsc\", \"rdx\""
+      ],
+      "correct": 1,
+      "explanation": "rdtsc writes EAX and EDX. Later instructions also change RAX and RDX. GCC must know both registers are overwritten in addition to the cur output. rdtsc is an instruction.",
+      "lesson": "counter"
+    },
+    {
+      "id": "gnu-asm-07",
+      "topic": "gnu-asm",
+      "prompt": "After rdtsc the high 32 bits are in %edx and the low 32 bits in %eax. Which C expression reconstructs the counter?",
+      "code": "unsigned int hi, lo;\n__asm__ volatile (\"rdtsc\" : \"=a\" (lo), \"=d\" (hi));",
+      "options": [
+        "((unsigned long)lo << 32) | hi",
+        "(unsigned long)hi | lo",
+        "((unsigned long)hi << 16) | lo",
+        "((unsigned long)hi << 32) | lo"
+      ],
+      "correct": 3,
+      "explanation": "Widen hi to 64 bits, then shift by 32 to make room for lo. OR inserts the low half. For hi = 1 and lo = 2 the result is 0x100000002.",
+      "lesson": "counter"
+    },
+    {
+      "id": "gnu-asm-08",
+      "topic": "gnu-asm",
+      "prompt": "Which clobber describes the change to condition flags caused by this instruction?",
+      "code": "unsigned long x = 5;\n__asm__(\"addq $1, %0\"\n        : \"+r\" (x) : : ___);",
+      "options": [
+        "\"cc\"",
+        "\"memory\"",
+        "\"rax\"",
+        "\"addq\""
+      ],
+      "correct": 0,
+      "explanation": "addq updates flags such as the zero and carry flags. The cc clobber describes this effect on condition codes. The modified x is already covered by +r.",
+      "lesson": "inline"
+    },
+    {
+      "id": "gnu-asm-09",
+      "topic": "gnu-asm",
+      "prompt": "Which clobber tells GCC about a memory write through p when only the pointer itself is declared as an input?",
+      "code": "unsigned long x = 0;\nunsigned long *p = &x;\n__asm__ volatile (\"movq $1, (%0)\"\n                  : : \"r\" (p) : ___);",
+      "options": [
+        "\"cc\"",
+        "\"memory\"",
+        "\"p\"",
+        "\"rsp\""
+      ],
+      "correct": 1,
+      "explanation": "The input register holds an address. The instruction stores 1 at that address. A memory clobber tells GCC that memory outside its listed operands can change.",
+      "lesson": "inline"
+    },
+    {
+      "id": "gnu-asm-10",
+      "topic": "gnu-asm",
+      "prompt": "Two reads are meant to sample the counter at different times. Which keyword tells GCC to keep each asm as a separate side effect?",
+      "code": "unsigned int lo, hi;\n__asm__ ___ (\"rdtsc\"\n             : \"=a\" (lo), \"=d\" (hi));",
+      "options": [
+        "static",
+        "const",
+        "volatile",
+        "register"
+      ],
+      "correct": 2,
+      "explanation": "volatile keeps GCC from treating the counter read as a reusable calculation with unchanged inputs. This alone does not serialize the CPU or guarantee precise timing.",
+      "lesson": "counter"
+    },
+    {
+      "id": "gnu-asm-11",
+      "topic": "gnu-asm",
+      "prompt": "On a CPU with POPCNT, what value is stored in count?",
+      "code": "unsigned long x = 0x2d, count;\n__asm__(\"popcntq %1, %0\"\n        : \"=r\" (count) : \"r\" (x) : \"cc\");",
+      "options": [
+        "4",
+        "45",
+        "6",
+        "2"
+      ],
+      "correct": 0,
+      "explanation": "popcntq counts the set bits of its 64-bit source. Write 0x2d as 0010 1101. Four bits are 1, so operand 0 receives 4.",
+      "lesson": "inline"
+    },
+    {
+      "id": "gnu-asm-12",
+      "topic": "gnu-asm",
+      "prompt": "Which template computes out = 5 * x using only address arithmetic?",
+      "code": "unsigned long x = 7, out;\n__asm__(___ : \"=r\" (out) : \"r\" (x));",
+      "options": [
+        "\"leaq 5(%1), %0\"",
+        "\"leaq (,%1,4), %0\"",
+        "\"leaq (%1,%1,2), %0\"",
+        "\"leaq (%1,%1,4), %0\""
+      ],
+      "correct": 3,
+      "explanation": "Operand 1 is x. Use it once as the base and again as the index scaled by 4. lea computes x + 4 × x = 35 for x = 7, with no load from memory.",
+      "lesson": "lea"
+    },
+    {
+      "id": "cache-sets-01",
+      "topic": "cache-sets",
+      "prompt": "A load misses in L1 and hits in L2. Which level supplies the block to L1?",
+      "code": "CPU → L1 → L2 → main memory\nA read miss fills the missing line.",
+      "options": [
+        "L2 cache",
+        "Main memory",
+        "A CPU register",
+        "The L1 line that just missed"
+      ],
+      "correct": 0,
+      "explanation": "L1 has no valid copy. L2 already has the block, so it can supply the requested bytes without fetching them from main memory.",
+      "lesson": "hierarchy"
+    },
+    {
+      "id": "cache-sets-02",
+      "topic": "cache-sets",
+      "prompt": "How many data bytes does each cache line hold?",
+      "code": "Capacity = 32 KiB\n64 sets, 8 ways per set",
+      "options": [
+        "64 bytes",
+        "8 bytes",
+        "512 bytes",
+        "128 bytes"
+      ],
+      "correct": 0,
+      "explanation": "There are 64 × 8 = 512 lines. Divide 32 × 1,024 = 32,768 bytes by 512 lines to get 64 bytes per line.",
+      "lesson": "geometry"
+    },
+    {
+      "id": "cache-sets-03",
+      "topic": "cache-sets",
+      "prompt": "How many sets are in this cache?",
+      "code": "Capacity = 16 KiB\n4 ways per set, 32 bytes per line",
+      "options": [
+        "128 sets",
+        "512 sets",
+        "32 sets",
+        "4 sets"
+      ],
+      "correct": 0,
+      "explanation": "Each set holds 4 × 32 = 128 data bytes. Divide 16,384 by 128 to get 128 sets. The cache has 512 total lines.",
+      "lesson": "geometry",
+      "written": 4
+    },
+    {
+      "id": "cache-sets-04",
+      "topic": "cache-sets",
+      "prompt": "How many bits go to the tag, set index and byte offset, in that order?",
+      "code": "32-bit address\n128 sets, 4 ways, 16-byte lines",
+      "options": [
+        "21 tag, 7 index, 4 offset",
+        "19 tag, 9 index, 4 offset",
+        "21 tag, 4 index, 7 offset",
+        "23 tag, 7 index, 2 offset"
+      ],
+      "correct": 0,
+      "explanation": "A line holds 2^4 bytes and there are 2^7 sets. That leaves 32 − 4 − 7 = 21 tag bits. The cache checks the ways inside the selected set.",
+      "lesson": "decode",
+      "written": 4
+    },
+    {
+      "id": "cache-sets-05",
+      "topic": "cache-sets",
+      "prompt": "How many different sets can this address format select?",
+      "code": "32 bits total\n[ 12 tag bits | ? index bits | 10 offset bits ]",
+      "options": [
+        "1,024",
+        "10",
+        "4,096",
+        "1,048,576"
+      ],
+      "correct": 0,
+      "explanation": "Subtract the tag and offset widths to find 32 − 12 − 10 = 10 index bits. Ten bits can represent 2^10 = 1,024 set numbers, from 0 to 1,023.",
+      "lesson": "decode",
+      "written": 4
+    },
+    {
+      "id": "cache-sets-06",
+      "topic": "cache-sets",
+      "prompt": "Decode the address. Which answer gives the tag, set and offset in decimal?",
+      "code": "8-bit address = 0xAE\n8 sets, 4 bytes per line",
+      "options": [
+        "Tag 5, set 3, offset 2",
+        "Tag 10, set 3, offset 2",
+        "Tag 5, set 2, offset 3",
+        "Tag 43, set 3, offset 2"
+      ],
+      "correct": 0,
+      "explanation": "0xAE is 10101110 in binary. Four bytes need 2 offset bits and eight sets need 3 index bits. Split as 101 | 011 | 10 to get 5, 3, 2.",
+      "lesson": "decode",
+      "written": 4
+    },
+    {
+      "id": "cache-sets-07",
+      "topic": "cache-sets",
+      "prompt": "Which return expression extracts just the set number for every valid input?",
+      "code": "unsigned long addr;  // byte address\nunsigned b, e;       // b offset bits, e index bits\n// b > 0, e > 0, b + e < 32",
+      "options": [
+        "return (addr >> b) & ((1UL << e) - 1);",
+        "return (addr >> e) & ((1UL << b) - 1);",
+        "return addr >> (b + e);",
+        "return addr & ((1UL << e) - 1);"
+      ],
+      "correct": 0,
+      "explanation": "Shift right by b to remove the byte offset. The set is now in the low e bits. For e = 3, (1UL << 3) − 1 gives binary 111, which keeps those three bits.",
+      "lesson": "decode",
+      "written": 4
+    },
+    {
+      "id": "cache-sets-08",
+      "topic": "cache-sets",
+      "prompt": "Which expression computes the tag for any byte address in this cache?",
+      "code": "unsigned int addr;   // 32-bit address\n32 sets, 64-byte lines",
+      "options": [
+        "addr >> 11",
+        "addr >> 6",
+        "(addr >> 6) & 31u",
+        "addr & 63u"
+      ],
+      "correct": 0,
+      "explanation": "Drop 6 offset bits for 64 bytes and 5 index bits for 32 sets. Shifting by 6 + 5 = 11 leaves the tag. Shifting by just 6 leaves the whole block number.",
+      "lesson": "decode"
+    },
+    {
+      "id": "cache-sets-09",
+      "topic": "cache-sets",
+      "prompt": "Which byte address shares a set with address 20 but belongs to a different block?",
+      "code": "Direct-mapped cache\n4 sets, 8-byte lines\nAll addresses are decimal.",
+      "options": [
+        "52",
+        "23",
+        "28",
+        "32"
+      ],
+      "correct": 0,
+      "explanation": "20 lies in block 2 (bytes 16–23). Address 52 lies in block 6. Both 2 and 6 leave remainder 2 when divided by 4, so both blocks use set 2. Byte 23 is still in block 2.",
+      "lesson": "direct",
+      "written": 4
+    },
+    {
+      "id": "cache-sets-10",
+      "topic": "cache-sets",
+      "prompt": "The requested block maps to set 1 with tag 6. Does the load hit?",
+      "code": "Set   Way   Valid   Tag\n 0     0      1      6\n 0     1      1      2\n 1     0      0      6\n 1     1      1      3",
+      "options": [
+        "Miss. Neither way in set 1 has a valid match.",
+        "Hit in set 0, way 0.",
+        "Hit in set 1, way 0.",
+        "Hit in set 1, way 1."
+      ],
+      "correct": 0,
+      "explanation": "Search only set 1. Way 0 has the right tag but its valid bit is zero. Way 1 is valid but its tag is 3. A hit needs both conditions in the same way.",
+      "lesson": "ways"
+    },
+    {
+      "id": "cache-sets-11",
+      "topic": "cache-sets",
+      "prompt": "If the number of ways doubles, what happens to the sets and candidate lines per lookup?",
+      "code": "Before: 64 sets, 2 ways\nAfter: 4 ways, same capacity and line size",
+      "options": [
+        "32 sets, 4 candidate lines",
+        "64 sets, 4 candidate lines",
+        "128 sets, 2 candidate lines",
+        "32 sets, 2 candidate lines"
+      ],
+      "correct": 0,
+      "explanation": "The total stays at 64 × 2 = 128 lines. Four lines per set give 128 ÷ 4 = 32 sets. More ways let more blocks share a set, while a lookup may need to compare more tags.",
+      "lesson": "ways"
+    },
+    {
+      "id": "cache-sets-12",
+      "topic": "cache-sets",
+      "prompt": "How many bytes from the start of rows does rows[2].score begin?",
+      "code": "struct Row { char grade; int score; short id; };\nstruct Row rows[5];\n// Sizes and alignments: char 1, int 4, short 2\n// Use minimum padding and 4-byte struct alignment.",
+      "options": [
+        "28 bytes",
+        "24 bytes",
+        "22 bytes",
+        "18 bytes"
+      ],
+      "correct": 0,
+      "explanation": "grade occupies byte 0. Padding puts score at byte 4, then id at byte 8. Round 10 bytes up to 12 so the next struct is aligned. Skip two structs and add the field offset to get 2 × 12 + 4 = 28.",
+      "lesson": "padding"
+    },
+    {
+      "id": "cache-cost-01",
+      "topic": "cache-cost",
+      "prompt": "Within the inner loop, how far apart are consecutive reads of grid in bytes?",
+      "code": "int grid[5][12];   // initialized, 4-byte int\nfor (int c = 0; c < 12; ++c)\n    for (int r = 0; r < 5; ++r)\n        use(grid[r][c]);",
+      "options": [
+        "48 bytes",
+        "4 bytes",
+        "20 bytes",
+        "12 bytes"
+      ],
+      "correct": 0,
+      "explanation": "The inner loop changes r and holds c fixed. Moving down one row skips 12 ints, or 12 × 4 = 48 bytes. Changing c by one within a row moves just 4 bytes.",
+      "lesson": "locality"
+    },
+    {
+      "id": "cache-cost-02",
+      "topic": "cache-cost",
+      "prompt": "Which array indices are read, in order, before this loop finishes?",
+      "code": "int link[] = {4, 0, 1, 2, 3};\nint i = 0;\ndo {\n    i = link[i];\n} while (i != 0);",
+      "options": [
+        "0, 4, 3, 2, 1",
+        "4, 3, 2, 1, 0",
+        "0, 1, 2, 3, 4",
+        "0, 4, 3, 2, 1, 0"
+      ],
+      "correct": 0,
+      "explanation": "Start at index 0. Its value 4 picks index 4 next. Continue through indices 3, 2 and 1. Reading link[1] gives 0, so the loop exits before reading link[0] again. The values determine the access order.",
+      "lesson": "locality"
+    },
+    {
+      "id": "cache-cost-03",
+      "topic": "cache-cost",
+      "prompt": "Which pair best illustrates spatial locality followed by temporal locality?",
+      "code": "int a[1000];  // initialized, contiguous\nEach pair lists two consecutive reads.",
+      "options": [
+        "a[6] then a[7]  /  a[6] then a[6]",
+        "a[6] then a[6]  /  a[6] then a[7]",
+        "a[6] then a[999]  /  a[6] then a[7]",
+        "a[6] then a[7]  /  a[6] then a[999]"
+      ],
+      "correct": 0,
+      "explanation": "Reading a neighbor soon illustrates spatial locality. Reading the very same element again soon illustrates temporal locality.",
+      "lesson": "locality"
+    },
+    {
+      "id": "cache-cost-04",
+      "topic": "cache-cost",
+      "prompt": "How many comparisons does each search make, including the successful comparison?",
+      "code": "int grid[6][8];  // only match at grid[5][0]\nStart at [0][0]. Stop on the first match.\nRow first: finish one row before moving down.\nColumn first: finish one column before moving right.",
+      "options": [
+        "Row first 41, column first 6",
+        "Row first 40, column first 5",
+        "Row first 6, column first 41",
+        "Row first 48, column first 48"
+      ],
+      "correct": 0,
+      "explanation": "The row search checks 5 complete rows of 8, then the match, for 41. The column search reaches the match on its sixth comparison. A smaller stride alone cannot tell you which search examines fewer cells.",
+      "lesson": "locality"
+    },
+    {
+      "id": "cache-cost-05",
+      "topic": "cache-cost",
+      "prompt": "How many cache misses occur in this full pass over the cyan fields?",
+      "code": "struct Pixel { int c, m, y, k; };\nstruct Pixel image[16][16];  // initialized, line-aligned\n// 16 bytes per pixel, c at offset 0, 4-byte int\n// 2,048-byte direct-mapped cache, 32-byte lines\nfor (int r = 0; r < 16; ++r)\n    for (int col = 0; col < 16; ++col)\n        use(image[r][col].c);",
+      "options": [
+        "128 misses",
+        "64 misses",
+        "256 misses",
+        "32 misses"
+      ],
+      "correct": 0,
+      "explanation": "Each 32-byte line holds two 16-byte pixels. The first cyan read in each pair fetches the line and the next hits. There are 16 × 16 = 256 reads, so 256 ÷ 2 = 128 misses.",
+      "lesson": "locality"
+    },
+    {
+      "id": "cache-cost-06",
+      "topic": "cache-cost",
+      "prompt": "How many misses occur when the inner loop runs down a column?",
+      "code": "int a[4][4];  // initialized, line-aligned, 4-byte int\n// Direct-mapped cache: 2 sets, 16-byte lines\nfor (int c = 0; c < 4; ++c)\n    for (int r = 0; r < 4; ++r)\n        use(a[r][c]);",
+      "options": [
+        "16 misses",
+        "4 misses",
+        "8 misses",
+        "12 misses"
+      ],
+      "correct": 0,
+      "explanation": "One row fills one line. Rows 0 and 2 compete for one set, and rows 1 and 3 compete for the other. Each new column starts by evicting the last two rows before they can be reused. All 4 × 4 reads miss.",
+      "lesson": "locality"
+    },
+    {
+      "id": "cache-cost-07",
+      "topic": "cache-cost",
+      "prompt": "Which sequence of hits and misses occurs for these byte reads?",
+      "code": "Direct-mapped cache: 4 sets, 8 bytes per line\nByte addresses: 10, 15, 42, 8, 9",
+      "options": [
+        "Miss, hit, miss, miss, hit",
+        "Miss, hit, miss, hit, hit",
+        "Miss, miss, miss, miss, miss",
+        "Miss, hit, miss, miss, miss"
+      ],
+      "correct": 0,
+      "explanation": "Bytes 10 and 15 share block 1. Byte 42 brings block 5 into the same set and evicts block 1. Byte 8 reloads block 1, so byte 9 hits. A four-line fully associative cache could keep both blocks, making the miss at 8 a conflict miss.",
+      "lesson": "direct"
+    },
+    {
+      "id": "cache-cost-08",
+      "topic": "cache-cost",
+      "prompt": "Which block is evicted when block 16 arrives?",
+      "code": "4 sets, 2 ways per set\nReplacement: least recently used (LRU)\nBlock numbers in order: 4, 12, 4, 16",
+      "options": [
+        "Block 12",
+        "Block 4",
+        "Block 16",
+        "No block is evicted"
+      ],
+      "correct": 0,
+      "explanation": "All three block numbers are multiples of 4, so they use set 0. Blocks 4 and 12 fill both ways. Reading 4 again makes 12 the least recently used block. Block 16 replaces 12.",
+      "lesson": "ways"
+    },
+    {
+      "id": "cache-cost-09",
+      "topic": "cache-cost",
+      "prompt": "How do you classify the final access to block 2?",
+      "code": "Fully associative cache with 3 lines\nLeast recently used (LRU) replacement\nBlock numbers: 2, 5, 6, 7, 2",
+      "options": [
+        "Capacity miss",
+        "Compulsory miss",
+        "Conflict miss",
+        "Hit"
+      ],
+      "correct": 0,
+      "explanation": "The first three blocks fill the cache. Block 7 evicts the oldest block, 2. This is a repeat access that misses even when the blocks can use any line. The cache lacks capacity for all four.",
+      "lesson": "misses"
+    },
+    {
+      "id": "cache-cost-10",
+      "topic": "cache-cost",
+      "prompt": "What happens immediately after a store misses under these policies?",
+      "code": "Write-allocate + write-back\nAn empty line is available in the selected set.",
+      "options": [
+        "Load the block, update it and mark it dirty.",
+        "Write only to the next level and leave the line empty.",
+        "Load the block and leave the old bytes unchanged.",
+        "Update the line and the next level immediately."
+      ],
+      "correct": 0,
+      "explanation": "Write-allocate brings the missing block into the cache. The store updates its bytes. Write-back marks the line dirty so a later eviction will carry the changes to the next level.",
+      "lesson": "writes"
+    },
+    {
+      "id": "cache-cost-11",
+      "topic": "cache-cost",
+      "prompt": "What is the average memory access time (AMAT) in cycles per access?",
+      "code": "Hit time = 2 cycles on every access\nHit rate = 98%\nExtra penalty per miss = 50 cycles",
+      "options": [
+        "3 cycles",
+        "1 cycle",
+        "51 cycles",
+        "2.96 cycles"
+      ],
+      "correct": 0,
+      "explanation": "The miss rate is 100% − 98% = 2%. Every access costs 2 cycles, and 2% pay an extra 50. The mean is 2 + 0.02 × 50 = 3 cycles per access.",
+      "lesson": "amat"
+    },
+    {
+      "id": "cache-cost-12",
+      "topic": "cache-cost",
+      "prompt": "What is the total time per instruction, including memory stalls?",
+      "code": "Base cost = 2 cycles per instruction\nMisses per instruction = 0.03\nExtra penalty = 40 cycles per miss\nClock period = 250 ps per cycle\nAssume stalls do not overlap.",
+      "options": [
+        "800 ps per instruction",
+        "300 ps per instruction",
+        "500 ps per instruction",
+        "3.2 ps per instruction"
+      ],
+      "correct": 0,
+      "explanation": "Misses add 0.03 × 40 = 1.2 cycles per instruction. Add the base cost to get 3.2 cycles per instruction. Multiply by 250 ps per cycle to get 800 ps per instruction.",
+      "lesson": "cpi"
+    },
+    {
+      "id": "file-io-01",
+      "topic": "file-io",
+      "prompt": "The path does not exist. Which file calls actually run in this function?",
+      "code": "void peek(const char *path) {\n    char ch;\n    int fd = open(path, O_RDONLY);\n    if (fd == -1) return;\n    read(fd, &ch, 1);\n    close(fd);\n}",
+      "options": [
+        "Only open, which fails",
+        "open and read, both of which fail",
+        "All three, all of which fail",
+        "Only open, which creates the file"
+      ],
+      "correct": 0,
+      "explanation": "O_RDONLY requests reading. Without O_CREAT, open fails on the missing path and returns −1. The return statement exits before read or close can run.",
+      "lesson": "file-descriptor"
+    },
+    {
+      "id": "file-io-02",
+      "topic": "file-io",
+      "prompt": "The file does not exist and this code skips the error check. Which calls report errors?",
+      "code": "char ch;\nint fd = open(\"missing.dat\", O_RDONLY);\nssize_t n = read(fd, &ch, 1);\nint result = close(fd);",
+      "options": [
+        "Only open",
+        "Only read and close",
+        "Only open and read",
+        "open, read and close"
+      ],
+      "correct": 3,
+      "explanation": "Without O_CREAT, open returns −1 for a missing file. Both read and close then receive −1 as their file descriptor, which is invalid.",
+      "lesson": "file-descriptor"
+    },
+    {
+      "id": "file-io-03",
+      "topic": "file-io",
+      "prompt": "A program closed standard input earlier. Now open returns 0. Which test detects a failed open without rejecting this valid descriptor?",
+      "code": "int fd = open(\"notes.txt\", O_RDONLY);\nif ( /* choose a test */ ) return -1;",
+      "options": [
+        "fd == 0",
+        "fd <= 0",
+        "fd == -1",
+        "fd == 1"
+      ],
+      "correct": 2,
+      "explanation": "open returns a nonnegative integer on success. Descriptor 0 can be reused when it is available. Only −1 signals failure.",
+      "lesson": "file-descriptor"
+    },
+    {
+      "id": "file-io-04",
+      "topic": "file-io",
+      "prompt": "A file copy must overwrite an existing destination. Which flags allow writing and discard the old contents as soon as open succeeds?",
+      "code": "int out = open(\"copy.bin\", /* flags */);",
+      "options": [
+        "O_WRONLY | O_APPEND",
+        "O_WRONLY | O_TRUNC",
+        "O_WRONLY",
+        "O_RDONLY"
+      ],
+      "correct": 1,
+      "explanation": "O_WRONLY enables writing. O_TRUNC sets the file length to zero, so a shorter copy cannot leave old bytes at the end. O_APPEND adds new bytes after the old ones.",
+      "lesson": "file-descriptor"
+    },
+    {
+      "id": "file-io-05",
+      "topic": "file-io",
+      "prompt": "Which call can create a missing file for writing? Assume its directory exists and permits creation.",
+      "code": "",
+      "options": [
+        "open(path, O_WRONLY | O_CREAT, 0600)",
+        "open(path, O_WRONLY)",
+        "open(path, O_WRONLY | O_TRUNC)",
+        "open(path, O_RDONLY)"
+      ],
+      "correct": 0,
+      "explanation": "O_CREAT requests creation if needed. The third argument supplies the requested permissions for a new file. O_TRUNC on its own only changes an existing file.",
+      "lesson": "file-descriptor"
+    },
+    {
+      "id": "file-io-06",
+      "topic": "file-io",
+      "prompt": "The descriptor is open for reading and the file is empty. With no I/O error, what value goes into n?",
+      "code": "char data[16];\nssize_t n = read(fd, data, sizeof data);",
+      "options": [
+        "−1",
+        "16",
+        "1",
+        "0"
+      ],
+      "correct": 3,
+      "explanation": "This call requests up to 16 bytes. The file is already at its end, so read returns 0. A return value of −1 would signal an error.",
+      "lesson": "file-descriptor"
+    },
+    {
+      "id": "file-io-07",
+      "topic": "file-io",
+      "prompt": "read returned 3. Which call requests exactly those three bytes, even if one of them is the zero byte?",
+      "code": "char buf[64];\nssize_t n = read(in, buf, sizeof buf);\nif (n > 0) {\n    /* write the bytes just read */\n}",
+      "options": [
+        "write(out, buf, sizeof buf);",
+        "write(out, buf, strlen(buf));",
+        "write(out, buf, (size_t)n);",
+        "write(out, buf, sizeof n);"
+      ],
+      "correct": 2,
+      "explanation": "n counts the bytes just received. sizeof buf gives the capacity, 64. strlen requires a terminated string and would stop at the first zero. A complete copy also checks how many bytes write accepted.",
+      "lesson": "file-descriptor"
+    },
+    {
+      "id": "file-io-08",
+      "topic": "file-io",
+      "prompt": "You asked write to send 8 bytes from buf. It wrote the first 3. Which call requests the remaining bytes once, in order?",
+      "code": "char buf[] = \"ABCDEFGH\";\nssize_t sent = write(out, buf, 8);  /* returns 3 */",
+      "options": [
+        "write(out, buf, 5);",
+        "write(out, buf + 3, 5);",
+        "write(out, buf + 3, 8);",
+        "write(out, buf + 5, 3);"
+      ],
+      "correct": 1,
+      "explanation": "The file received A, B and C. The next byte is D at buf[3]. Start at buf + 3 and request 8 − 3 = 5 bytes.",
+      "lesson": "file-descriptor"
+    },
+    {
+      "id": "file-io-09",
+      "topic": "file-io",
+      "prompt": "A file’s current offset is 8. Which call moves to byte offset 20 measured from the start, regardless of the file’s length?",
+      "code": "",
+      "options": [
+        "lseek(fd, 20, SEEK_SET);",
+        "lseek(fd, 20, SEEK_CUR);",
+        "lseek(fd, 8, SEEK_SET);",
+        "lseek(fd, 20, SEEK_END);"
+      ],
+      "correct": 0,
+      "explanation": "SEEK_SET measures from the start of the file. SEEK_CUR measures from the current position, so adding 20 there would land at 28. SEEK_END measures from the end.",
+      "lesson": "file-descriptor"
+    },
+    {
+      "id": "file-io-10",
+      "topic": "file-io",
+      "prompt": "Print the current file position, then read a four-byte little-endian offset there. Jump to that offset unless it is zero, which ends the loop. What gets printed?",
+      "code": "Start at offset 0.\nBytes at offset 0:   0C 00 00 00\nBytes at offset 12:  04 00 00 00\nBytes at offset 4:   00 00 00 00",
+      "options": [
+        "0, 4, 12",
+        "0, 12, 4, 0",
+        "12, 4",
+        "0, 12, 4"
+      ],
+      "correct": 3,
+      "explanation": "Print 0 first. The low byte 0C means 12 in decimal, so jump to 12. There the value is 4. Reading zero at offset 4 stops the loop before another jump.",
+      "lesson": "file-descriptor"
+    },
+    {
+      "id": "file-io-11",
+      "topic": "file-io",
+      "prompt": "fp is a C stream. Which line uses the matching API to close it?",
+      "code": "FILE *fp = fopen(\"data.bin\", \"rb\");\nif (fp == NULL) return -1;",
+      "options": [
+        "close(fp);",
+        "fclose(&fp);",
+        "fclose(fp);",
+        "free(fp);"
+      ],
+      "correct": 2,
+      "explanation": "fopen returns a FILE pointer that you pass directly to fclose. The POSIX pair is open and close, which use an integer descriptor.",
+      "lesson": "file-descriptor"
+    },
+    {
+      "id": "file-io-12",
+      "topic": "file-io",
+      "prompt": "The stream has exactly 12 bytes left. The read reaches the end without an error. How many complete items does fread report?",
+      "code": "unsigned char buf[20];\nsize_t n = fread(buf, 4, 5, fp);",
+      "options": [
+        "12",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct": 1,
+      "explanation": "The second argument is bytes per item. The third is the maximum item count. Twelve bytes fill three complete four-byte items, so n is 3.",
+      "lesson": "file-descriptor"
+    },
+    {
+      "id": "process-control-01",
+      "topic": "process-control",
+      "prompt": "Which event can interrupt a program that is doing arithmetic in a tight loop and makes no system calls?",
+      "code": "",
+      "options": [
+        "A hardware timer expires",
+        "The program calls write",
+        "The program calls fork",
+        "The program calls waitpid"
+      ],
+      "correct": 0,
+      "explanation": "A timer runs independently of the program. Its interrupt gives the kernel a chance to schedule another process even if the current program never requests a service.",
+      "lesson": "timer-trap"
+    },
+    {
+      "id": "process-control-02",
+      "topic": "process-control",
+      "prompt": "Which line deliberately requests a service from the kernel to send two bytes to standard output?",
+      "code": "",
+      "options": [
+        "int count = 1 + 1;",
+        "char msg[] = \"OK\";",
+        "char ch = 'O';",
+        "write(1, \"OK\", 2);"
+      ],
+      "correct": 3,
+      "explanation": "The Linux write call requests output through descriptor 1. This request starts when the program executes the call. A device completion interrupt can arrive independently later.",
+      "lesson": "process-privilege"
+    },
+    {
+      "id": "process-control-03",
+      "topic": "process-control",
+      "prompt": "An external interrupt arrives during user code. Which order matches the lecture’s simplified interrupt sequence?",
+      "code": "A  Enter kernel mode\nB  Save the program counter\nC  Use the interrupt ID to look up a handler\nD  Jump to the handler",
+      "options": [
+        "B → D → C → A",
+        "C → B → D → A",
+        "A → B → C → D",
+        "D → A → B → C"
+      ],
+      "correct": 2,
+      "explanation": "In this model the CPU enters privileged mode and saves where the program should resume. It uses the ID to find the handler before jumping to that address.",
+      "lesson": "interrupt-dispatch"
+    },
+    {
+      "id": "process-control-04",
+      "topic": "process-control",
+      "prompt": "The controller reports vector 9. Where does the CPU begin executing the handler in this example?",
+      "code": "Interrupt table\n  entry 3  → 0x7000\n  entry 9  → 0x8400\nSaved user program counter = 0x1020",
+      "options": [
+        "0x1020",
+        "0x8400",
+        "0x7000",
+        "0x0009"
+      ],
+      "correct": 1,
+      "explanation": "9 selects a row in the table. Row 9 contains the handler address 0x8400. The saved user address 0x1020 tells the CPU where to resume the interrupted program.",
+      "lesson": "interrupt-dispatch"
+    },
+    {
+      "id": "process-control-05",
+      "topic": "process-control",
+      "prompt": "A device interrupt is accepted after A finishes and before B starts. The kernel resumes the same process without changing its saved state. What is the first user instruction to run?",
+      "code": "A  Add 1 to x\nB  Double x\nC  Store x",
+      "options": [
+        "B",
+        "A",
+        "C",
+        "The first instruction of main"
+      ],
+      "correct": 0,
+      "explanation": "A has already finished. The saved program counter points to B, so the return from this external interrupt continues there.",
+      "lesson": "interrupt-flow"
+    },
+    {
+      "id": "process-control-06",
+      "topic": "process-control",
+      "prompt": "Start when P is interrupted. Follow entry into the kernel and the return to P. Which order matches the lecture’s two-stack model?",
+      "code": "A  Save P’s state\nB  Restore P’s state\nC  Save the kernel’s state\nD  Restore the kernel’s state",
+      "options": [
+        "A → C → D → B",
+        "C → B → A → D",
+        "B → C → A → D",
+        "A → D → C → B"
+      ],
+      "correct": 3,
+      "explanation": "On entry, save P and restore the kernel. On exit, save the kernel and restore P. Each side keeps its own register values while the other side runs.",
+      "lesson": "context-return"
+    },
+    {
+      "id": "process-control-07",
+      "topic": "process-control",
+      "prompt": "The scheduler selects Q after P is interrupted. What is R immediately after Q executes its next instruction?",
+      "code": "P’s saved R = 6\nQ’s saved R = 4\nKernel’s live R = 20\nQ’s next instruction adds 3 to R.",
+      "options": [
+        "9",
+        "23",
+        "7",
+        "4"
+      ],
+      "correct": 2,
+      "explanation": "Selecting Q restores its saved 4. Executing Q’s instruction adds 3, giving 7. P’s 6 stays in P’s saved context.",
+      "lesson": "context-return"
+    },
+    {
+      "id": "process-control-08",
+      "topic": "process-control",
+      "prompt": "A process is blocked waiting for a disk read. The read completes, but the scheduler has not yet given the process a CPU. Which state is it in?",
+      "code": "",
+      "options": [
+        "Running",
+        "Ready",
+        "Blocked",
+        "Terminated"
+      ],
+      "correct": 1,
+      "explanation": "Completion removes the reason for waiting. The process is now ready to run. It enters the running state when the scheduler gives it the CPU.",
+      "lesson": "context-entry"
+    },
+    {
+      "id": "process-control-09",
+      "topic": "process-control",
+      "prompt": "A parent with process ID 30 creates a child with ID 81. What is the value of result in each process immediately after this successful call?",
+      "code": "pid_t result = fork();",
+      "options": [
+        "Parent 81, child 0",
+        "Parent 0, child 81",
+        "Parent 30, child 81",
+        "Parent 81, child 30"
+      ],
+      "correct": 0,
+      "explanation": "The parent receives the new child’s process ID. The child receives zero from fork, even though its own process ID is 81.",
+      "lesson": "fork-exec"
+    },
+    {
+      "id": "process-control-10",
+      "topic": "process-control",
+      "prompt": "After a successful fork, which condition belongs in the blank so only the child runs run_child()?",
+      "code": "pid_t result = fork();\nif (result < 0) return 1;\nif ( /* condition */ ) run_child();",
+      "options": [
+        "result > 0",
+        "result == -1",
+        "result >= 0",
+        "result == 0"
+      ],
+      "correct": 3,
+      "explanation": "The error branch has already handled a negative return. The child sees zero and the parent sees a positive ID. A test for >= 0 would let both run the function.",
+      "lesson": "fork-exec"
+    },
+    {
+      "id": "process-control-11",
+      "topic": "process-control",
+      "prompt": "A child with process ID 81 successfully runs execv. What happens to the child?",
+      "code": "execv(path, args);\nputs(\"Still here\");",
+      "options": [
+        "A new child gets a different PID",
+        "PID 81 runs the next puts immediately",
+        "PID 81 starts the replacement program",
+        "The parent’s program is replaced"
+      ],
+      "correct": 2,
+      "explanation": "execv replaces the calling process’s program while keeping its process ID. A successful call starts the new program, so the old puts line is never reached.",
+      "lesson": "fork-exec"
+    },
+    {
+      "id": "process-control-12",
+      "topic": "process-control",
+      "prompt": "A parent is timing one child. The child is still running and its positive ID is in child. Which call waits for that specific child to finish and collects its status?",
+      "code": "int status;",
+      "options": [
+        "waitpid(child, &status, WNOHANG);",
+        "waitpid(child, &status, 0);",
+        "waitpid(child, NULL, 0);",
+        "getpid();"
+      ],
+      "correct": 1,
+      "explanation": "Pass the child’s ID, &status to store its exit information, and 0 to wait. NULL discards the status. WNOHANG allows an immediate return while the child is still running.",
+      "lesson": "fork-exec"
     }
   ]
 }

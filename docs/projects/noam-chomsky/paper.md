@@ -1,4 +1,6 @@
-# Noam Chomsky: A Short Biography in relation to Computer Science and Activism
+# The Enduring Relevance of Noam Chomsky
+
+A short biography in relation to his contributions to computer science, academia and activism.
 
 ## Personal Life
 
@@ -20,7 +22,7 @@ These publications helped formalize the concept of context-free grammar and deve
 
 In his 1959 paper, he also introduced an early form of what we now call Chomsky normal form, a standardized representation of context-free grammars (Chomsky, 1956; Chomsky, 1959, pp. 149–151, Theorem 5; Erickson, 2018, §5.8). 
 
-Chomsky’s work has informed many aspects of computer science, including formal language theory, automata theory, compiler design, syntax analysis, parsing, programming language theory, and natural language processing. (Shallit, 2008, chap. 5; Jurafsky & Martin, 2026, pp. 1– 2). 
+Chomsky’s work has informed many aspects of computer science, including formal language theory, automata theory, compiler design, syntax analysis, parsing, programming language theory, and natural language processing (Shallit, 2008, chap. 5; Jurafsky & Martin, 2026, pp. 1–2). 
 
 In 1963, Chomsky was elected to the American Academy of Arts and Sciences. In 1999, he received the Benjamin Franklin Medal in Computer and Cognitive Science for his contributions to linguistics and its implications for computer science and the understanding of human thought (American Academy of Arts and Sciences, 2026; Franklin Institute, 1999). 
 
@@ -32,7 +34,7 @@ Chomsky’s political interests began early, though his political commentary bec
 
 In 1967, he published The Responsibility of Intellectuals in The New York Review of Books, arguing that academics and intellectuals have a moral responsibility to expose deception and bring abuses of power to light (Chomsky, 1967). 
 
-Chomsky took on this responsibility himself, becoming an active opponent of imperialism, state- sponsored violence, colonial and corporate power, and forms of concentrated political authority (Chomsky, 1967, 2004; Wilson, 2013). 
+Chomsky took on this responsibility himself, becoming an active opponent of imperialism, state-sponsored violence, colonial and corporate power, and forms of concentrated political authority (Chomsky, 1967, 2004; Wilson, 2013). 
 
 In 1988, he co-authored with Edward S. Herman arguably one of the most widely recognized political works of his career, Manufacturing Consent: The Political Economy of the Mass Media. Together, they examine how economic and political power structurally shapes the media and its role in producing public consent. They argue that media ownership, advertising, and reliance on government and corporate sources influence what becomes news (Herman & Chomsky, 1988, chap. 1). 
 
@@ -54,11 +56,11 @@ Although Chomsky admired many aspects of social life on the kibbutz, he recalled
 
 These experiences occurred within a broader political context in which American and Soviet policies towards Jewish populations were often highly contradictory. The Soviet Union recognized Israel in May 1948. In November of that same year, Soviet authorities closed the Jewish Anti-Fascist Committee, and a wave of arrests followed (Durbrow, 1948; Rubenstein, 2010). 
 
-The United States, on the other hand, passed the Displaced Persons Act of 1948. In signing the Act, President Harry S. Truman publicly criticized its discriminatory restrictions, including a cut- off date that excluded many Jewish survivors of the Holocaust from admission under the Act (Truman, 1948). 
+The United States, on the other hand, passed the Displaced Persons Act of 1948. In signing the Act, President Harry S. Truman publicly criticized its discriminatory restrictions, including a cut-off date that excluded many Jewish survivors of the Holocaust from admission under the Act (Truman, 1948). 
 
 Chomsky remained a strong opponent of Israeli state practices that he considered discriminatory and oppressive towards Palestinians. Although he originally advocated for a binational society, Chomsky eventually advocated for a two-state solution as a practical and politically attainable outcome, even though he continued to consider a binational society a preferable long-term solution (Chomsky, 2004, 2014; Rabbani, 2012, pp. 93–94). 
 
-Much of his political work concerning Israel's state action can be viewed through this lens on American imperialism. Chomsky consistently emphasized American responsibility for its own foreign policy and for its support of those actions (Chomsky, 2004; Rabbani, 2012, pp. 108– 109). 
+Much of his political work concerning Israel's state action can be viewed through this lens on American imperialism. Chomsky consistently emphasized American responsibility for its own foreign policy and for its support of those actions (Chomsky, 2004; Rabbani, 2012, pp. 108–109). 
 
 As a libertarian socialist and anarchist, Chomsky found himself opposing American imperialism, Stalinist communism, and forms of exclusive nationalism. His opposition to the development of an exclusively Jewish nation-state was part of his broader opposition to state-sponsored violence and concentrated political authority (Chomsky, 1987; Kreisler, 2002; Rabbani, 2012, pp. 93–95; Wilson, 2013). 
 
@@ -102,7 +104,7 @@ Chomsky, whether understood as a linguist, a philosopher, a political and social
 
 ## References
 
-Allott, N., Lohndal, T., & Rey, G. (2021). Biographical sketch. In N. Allott, T. Lohndal, & G. Rey (Eds.), A companion to Chomsky (pp. 18–22). Wiley. https://doi.org/ 10.1002/9781119598732.ch2 
+Allott, N., Lohndal, T., & Rey, G. (2021). Biographical sketch. In N. Allott, T. Lohndal, & G. Rey (Eds.), A companion to Chomsky (pp. 18–22). Wiley. https://doi.org/10.1002/9781119598732.ch2 
 
 American Academy of Arts and Sciences. (2026, November). Avram Noam Chomsky. 
 
@@ -120,7 +122,9 @@ Chomsky, N. (1957). Syntactic structures. Mouton.
 
 Chomsky, N. (1959). On certain formal properties of grammars. Information and Control, 2(2), 137–167. https://doi.org/10.1016/S0019-9958(59)90362-6 
 
-Chomsky, N. (1967, February 23). The responsibility of intellectuals. The New York Review of Books. Chomsky, N. (1980, October 11). Some elementary comments on the rights of freedom of expression. 
+Chomsky, N. (1967, February 23). The responsibility of intellectuals. The New York Review of Books. 
+
+Chomsky, N. (1980, October 11). Some elementary comments on the rights of freedom of expression. 
 
 Chomsky, N. (1981, February 28). His right to say it. The Nation. 
 
@@ -152,7 +156,9 @@ Herman, E. S., & Chomsky, N. (1988). Manufacturing consent: The political econom
 
 Jurafsky, D., & Martin, J. H. (2026, August 19). Constituency grammars. In Speech and language processing (3rd ed. draft, Appendix F). 
 
-Kreisler, H. (2002, March 22). Activism, anarchism, and power: An interview with Noam Chomsky. Conversations with History. University of California, Berkeley. MIT Department of Linguistics and Philosophy. (2002). Noam Chomsky. Massachusetts Institute of Technology. 
+Kreisler, H. (2002, March 22). Activism, anarchism, and power: An interview with Noam Chomsky. Conversations with History. University of California, Berkeley. 
+
+MIT Department of Linguistics and Philosophy. (2002). Noam Chomsky. Massachusetts Institute of Technology. 
 
 Rabbani, M. (2012). Reflections on a lifetime of engagement with Zionism, the Palestine question, and American empire: An interview with Noam Chomsky. Journal of Palestine Studies, 41(3), 92–120. https://doi.org/10.1525/jps.2012.XLI.3.92 
 

@@ -28,7 +28,7 @@ In 1963, Chomsky was elected to the American Academy of Arts and Sciences. In 19
 
 Alongside his academic career, Noam Chomsky maintained an active political life as a social critic and became widely known as a public dissident. Chomsky is commonly characterized as a libertarian socialist or social anarchist (Kreisler, 2002; Wilson, 2013). 
 
-Chomsky’s political interests began early, though his political commentary became widely recognized during the Vietnam War, during which he participated in anti-war demonstrations and acts of civil disobedience, including the 1967 March on the Pentagon, where he was quentky subsequently arrested for his troubles. 
+Chomsky’s political interests began early, though his political commentary became widely recognized during the Vietnam War, during which he participated in anti-war demonstrations and acts of civil disobedience, including the 1967 March on the Pentagon, where he was subsequently arrested for his troubles. 
 
 In 1967, he published The Responsibility of Intellectuals in The New York Review of Books, arguing that academics and intellectuals have a moral responsibility to expose deception and bring abuses of power to light (Chomsky, 1967). 
 

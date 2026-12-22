@@ -23,8 +23,8 @@ def read(path):
  return files
 def test():
  manifest=open('kit/overrides.csv','w');w=csv.writer(manifest);w.writerow(['mod','path','bytes','verified_crc32'])
- for src,mod in [('mod','Jason-Drifter-v02.vpk'),('optional','Jason-Quick-Swing-v02.vpk'),('portrait','Jason-Portraits-v02.vpk')]:
-  files=read(mod);assert len(files)==dict(mod=4,optional=6,portrait=7)[src]
+ for src,mod in [('mod','Jason-Drifter-v03.vpk'),('stance','Jason-Movement-v03.vpk'),('optional','Jason-Quick-Swing-v03.vpk'),('portrait','Jason-Portraits-v03.vpk')]:
+  files=read(mod);assert len(files)==dict(mod=4,stance=11,optional=6,portrait=7)[src]
   for key,z in files.items():
    q=Path(src)/key;base=Path('work')/key
    assert base.exists() and q.read_bytes()==z
@@ -56,6 +56,10 @@ def test():
        assert (data['w'].sum(1)==255).all()
        assert np.all(np.logical_or.reduce([(ix.reshape(-1,3)==np.roll(f.reshape(-1,3),k,axis=1)).all(1) for k in range(3)]))
       else:assert not ix.any()
+   elif src=='stance':
+    from posture import verify_stance,FILES
+    assert q.stem in FILES
+    verify_stance(base,q)
    elif key.endswith('vnmclip_c'):
     x=load(q);y=load(base)
     for k in ('m_nNumFrames','m_flDuration','m_events','m_rootMotion','m_syncTrack','m_skeleton'):assert x[k]==y[k]

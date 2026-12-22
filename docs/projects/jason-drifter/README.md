@@ -1,58 +1,77 @@
-# Jason / Drifter 0.2
+# Jason / Drifter · 0.3
 
-Experimental client-side mod for the Drifter resources in your uploaded drifter_dir.vpk. Build the VPKs locally using the instructions below. Game files and exported project artifacts are excluded from source control.
+An unofficial Deadlock character conversion. A worn hockey mask, a heavy jacket, a dark shirt, boots and a hand-bound machete replace Drifter’s silhouette. The model, movement, quick melee and portraits can be tested separately. The game still supplies its animation graph, abilities, sounds and hit detection.
 
-## Test in order
+[![Front comparison of the 0.2 and 0.3 models](media/idle.webp)](media/idle.webp)
 
-1. Close Deadlock. Disable the older Jason packages, the reference VPK and competing Drifter overrides. Leave the game's original files intact.
-2. In Deadlock Mod Manager, open **Mods Library → Add Local Mod**. Import **Jason-Drifter-v02.vpk**, name it and enable it. Start the modded game. In Sandbox check the head, chest, jacket, gloves and boots in idle, running, airborne and charged-melee poses. Check the back from the normal play camera and inspect the model from farther away.
-3. Close the game and add **Jason-Quick-Swing-v02.vpk** separately. Keep the base enabled. Compare both quick attacks at level, upward and downward aim and in the air. Check the recovery and transition into idle. Charged melee still uses the game clip.
-4. Close the game again and add **Jason-Portraits-v02.vpk** if desired. Check the card and small icon. Some UI states only appear during play.
-5. If a problem appears, disable the last addition and restart. Disable all three and restart to revert. An engine update may change resource paths, animation contracts or model layout.
+**Left** is the [0.2 checkpoint](https://github.com/IFCGIT2024/my-portfolio/commit/92bfb77023d2b9b4252eafef0a1c78898e2672d5). **Right** is 0.3 with the movement option. Open this folder’s `index.html` locally for the interactive comparison. It runs without a server or a game install.
 
-## Files in the separate project kit
+## What changed
 
-- Jason-Revision-Brief.md contains the design review and reusable prompt. Jason-Comparison.jpg uses the same camera and pose for both versions. LODs.jpg shows front and rear renders at a constant display scale.
-- Jason-Drifter.blend and Jason-Drifter.glb both include six actions on 79 animation joints. In Blender 4.3 the timeline runs from idle (0–120) to the original charged hit (121–146), original quick 1 and 2 (147–167 and 168–198), and the revised quick 1 and 2 (199–219 and 220–250). The 2,048-square color texture is embedded and provided as atlas.png.
-- Portraits.png shows the standard, critical, gloat, vertical and small images. Seven compiled textures cover six views because one small portrait has two formats. The background, abilities, sound, voice lines and gameplay scripts remain unchanged.
-- inventory.csv lists the 3,141 original entries. overrides.csv lists the four base, six motion and seven portrait resources. melee.csv and melee-wrists.csv map 26 original melee clips and 538 pose samples. motion-comparison.csv compares the previous and revised optional clips. Its prop measurements use the same 0.1 reference point for both versions. Rotation values are degrees between successive authored samples. Displacements use Source coordinates.
-- The `src` directory contains the generator and resource packer for this specific archive. It builds from the Python geometry definitions. Editing the Blender scene alone will not change a rebuilt VPK.
+The front pockets used to disappear into the trousers when a knee came up. The new hem has more room and follows each thigh more closely. The optional movement package squares the shoulders at rest and brings the head back over the hips during runs. The quick melee package is byte-for-byte identical to 0.2. The viewer compares that package against the stock clip using the same 0.3 mesh on both sides.
 
-## Offline verification
-
-All three archives passed CRC, path and resource read-back checks. The model retains the source rig, attachments, physics, original hitbox metadata and external animation graph links. The replacement mesh is rendered through the body group with both stock heads suppressed. We decoded the packed indices, position, joint mapping, weights, normal and UV attributes for comparison. Each detail level was simplified independently.
-
-| Distance level | Referenced vertices | Triangles |
+| Offline measure | Before | After |
 | --- | ---: | ---: |
-| Near | 13,604 | 23,108 |
-| 1 | 9,688 | 16,175 |
-| 2 | 6,180 | 9,819 |
-| Far | 3,667 | 5,607 |
+| Coat samples inside estimated thighs across 20 held-out poses | 5,166 | 1,402 |
+| Idle shoulder angle from the side axis | 43.13° | 21.16° |
+| Mean forward head offset from the pelvis in the forward run, in model units | 18.73 | 13.77 |
 
-These are active model counts. Underlying compiled buffers retain the original capacity, with unused space padded. They do not establish a frame-rate improvement. Rendered comparisons use decoded mesh data with offline lighting. The video interpolates local joint rotations for slow motion and briefly holds frame 4.
+The coat search varied five parameters over 44 trials. Twelve steps reduced the training loss. Trial 36 was the last improvement. Only 29 poses contributed to the loss, which penalizes intersections and excessive changes to the resting shape. The held-out count uses the uncompressed mesh, approximate thigh volumes, stock movement and revised quick attacks. One vertex can count in several frames. Some overlap remains at high knee lifts.
 
-All six revised animation files retain their original durations, frame counts, root and lower-body motion, sync and event data. Start and end poses were checked within compression tolerance. The right hand leads at sample 4 in all six. The two directional quick 2 clips already use the right hand and remain original. The largest per-sample rotation across the six modified clips fell from 91.19 to 55.19 degrees. This describes offline poses. Actual game blending, IK, material rendering, distance culling, UI cropping and compatibility require in-game testing. The installed game supplies shared resources.
+The posture search evaluated 595 trials across 11 noncombat clips and kept 108 improving steps. The objective balances shoulder angle, lean and arm movement. Read the decoded measurements along with the renders. A lower cost captures a chosen style and cannot establish what will look best in play.
 
-## Rebuild on Linux
+- [Coat trials](results/coat_scores.csv)
+- [Posture trials](results/posture-search.csv)
+- [Measurements by clip](results/posture-scores.csv)
 
-Use a fresh copy of the `src` folder. Place the supplied archive at upload/drifter_dir.vpk within it. The scripts are specific to this trusted input. Use Python 3 with NumPy, SciPy and Pillow 13, g++, liblz4.so.1 and Blender 4.3. Run with assertions enabled.
+## Try the packages
+
+Use locally built files or the separate test kit. Close Deadlock between changes. Disable older Jason versions, the input archive and other Drifter overrides first. Keep the original game files intact. In Deadlock Mod Manager choose **Mods Library → Add Local Mod**, import one package, enable it and launch the modded game in Sandbox.
+
+| Order | Package | Check |
+| --- | --- | --- |
+| 1 | Jason-Drifter-v03.vpk | Base model and materials. Inspect the head, back, coat and boots at several distances. |
+| 2 | Jason-Movement-v03.vpk | Optional idle and ten run clips. Check starts, stops, direction changes and transitions to combat. |
+| 3 | Jason-Quick-Swing-v03.vpk | Optional six quick clips. Compare level, up, down and airborne poses. Charged melee keeps the original animation. |
+| 4 | Jason-Portraits-v03.vpk | Optional seven textures. Check the card and small icon for cropping. |
+
+If anything looks wrong, disable the last addition and restart. To go back to stock, disable all four and restart. To return to 0.2, disable all four before enabling the older set. Game updates can change file paths and animation data.
+
+## Build from the branch
+
+The source targets one specific input archive. Game files, extracted resources and installable packages are excluded from this repository. Use Linux or WSL with Python 3.12, a C++ compiler (g++), liblz4.so.1 and the packages pinned below. Blender 4.3 is optional for the editable scene.
 
 ```sh
-mkdir -p kit
-export OPENBLAS_NUM_THREADS=1
-g++ -O2 -fPIC -shared vertexcodec.cpp indexcodec.cpp simplifier.cpp -o opt.so
-g++ -O3 -fPIC -shared render.cpp -o render.so
-python3 inventory.py
-python3 clips.py
-python3 skin.py
-python3 quick_override.py
-python3 make.py
-python3 readback.py
-python3 portraits.py
-python3 verify.py
-python3 gltf.py --compare
-blender -b --python-exit-code 1 -P blender_stage.py -- kit/Jason-Drifter.glb kit/Jason-Drifter.blend
+git clone --branch projects/jason-drifter https://github.com/IFCGIT2024/my-portfolio.git
+cd my-portfolio/docs/projects/jason-drifter/src
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+mkdir -p upload
 ```
+
+Put the matching archive at `upload/drifter_dir.vpk` and run `bash build.sh`. The input SHA-256 is `2bb590159874bbf23f224fc418f536ab573f063f359fad07b95bc5acfe10c333`. The script stops on a mismatch. Every run gets its own directory under `build/`. The last line prints its location.
+
+- Four VPKs are written in the run directory. The `kit/` subdirectory contains the GLB, optional Blender file, portraits and CSV files. The coat search writes `coat_scores.csv` directly in the run directory.
+- Mesh edits start in `skin.py` and `coat_fit.py`. Set `WINNER` to the selected parameters when accepting a new coat revision. Editing the exported Blender scene alone does not change the generated VPK.
+- To refresh the comparison, run `python review.py /path/to/decoded-v02 /path/to/new-media` from the new run directory. It needs the older build’s `lod0.npz` and `decoded.png`, plus DejaVu Sans Bold at the standard Debian path. The 18 run images omit the repeated end pose. The quick comparison shows all 21 samples.
+- The GLB uses 79 animation joints and nine actions. In Blender compare the original idle at frames 0–120 against 270–390, the original forward run at 251–269 against 391–409, and the two quick attacks at 147–198 against 199–250. Charged melee occupies 121–146.
+
+## Iterate and roll back
+
+Start each experiment from the version you want to beat. From the repository root, create a trial branch with `git switch -c trial/coat-04`. Change one feature and keep the same poses and camera. Rebuild, compare the saved scores and inspect the frames. Commit only changes worth keeping. Review the diff against `projects/jason-drifter` before merging an experiment into that branch.
+
+For a separate working copy of the original 0.2 generator, run the following from the repository root. This leaves the current project and any uncommitted changes alone.
+
+```sh
+git worktree add -b trial/from-v02 ../drifter-v02 92bfb77023d2b9b4252eafef0a1c78898e2672d5
+```
+
+Follow the 0.2 README in that copy. To undo a later individual commit on a shared branch, use `git revert <commit>` and review the result. The website stays on its existing branch until a separate merge.
+
+## Verification limits
+
+The four packages passed offline path, CRC and resource read-back checks for 28 overrides. The decoded model preserves the skeleton, attachments and hitbox metadata. Clip checks cover duration, events, sync, root movement and lower-body motion. The four detail levels contain 23,108 / 16,175 / 9,819 / 5,605 triangles. These counts do not predict frame rate. The portfolio uses offline lighting. Live blending, material response, UI, clipping and compatibility with the installed game need a Sandbox test.
 
 ## References and credits
 

@@ -32,7 +32,7 @@ def replace(src,dst,image):
  assert out.tobytes()==image.tobytes()
  return out
 def draw_portraits():
- model=Mesh();idle=anim('out_of_combat_stand_idle')[0]
+ model=Mesh();idle=model_space(local_frames(kv.load('stance/models/heroes_wip/drifter/clips/out_of_combat_stand_idle.vnmclip_c')),pa)[0]
  dest=Path('portrait/panorama/images/heroes');dest.mkdir(exist_ok=True,parents=True)
  sheet=Image.new('RGB',(1000,380),'#30373b')
  for i,(key,angle,el,roll,span,sink,mul) in enumerate([
@@ -59,5 +59,5 @@ def draw_portraits():
    assert tex.decode(dest/sm.name).size==im.size
   sheet.paste(out,[(0,0),(280,0),(560,0),(860,0),(853,205),(893,329)][i],out)
  sheet.save('kit/Portraits.png')
- pack('portrait','Jason-Portraits-v02.vpk')
+ pack('portrait','Jason-Portraits-v03.vpk')
 if __name__=='__main__':draw_portraits()

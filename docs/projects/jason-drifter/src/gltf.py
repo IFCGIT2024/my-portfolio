@@ -139,6 +139,8 @@ def build(model, atlas, output, compare=False):
     actions = [(key, clips.base) for key in ACTIONS]
     if compare:
         actions += [(key, Path('optional/models/heroes_wip/drifter')) for key in ACTIONS[-2:]]
+        actions += [('out_of_combat_run_n',clips.base)]
+        actions += [(key, Path('stance/models/heroes_wip/drifter')) for key in ['out_of_combat_stand_idle','out_of_combat_run_n']]
     for action, base in actions:
         stock = clips.base
         try:

@@ -424,6 +424,8 @@ for j,(t,x,y) in enumerate(stations):
 tris.extend([(l-4,l-3,l-2),(l-4,l-2,l-1),(l-4,l-1,l)])
 # surface
 pos,uv,joints,weights=map(np.array,zip(*vertices))
+from coat_fit import fit as fit_coat, WINNER
+fit_coat(pos,joints,weights,names,globals().get("coat_revision",WINNER))
 faces=np.array(tris)
 v=pos[faces];fn=unit(np.cross(v[:,1]-v[:,0],v[:,2]-v[:,0]))
 norm=np.zeros_like(pos)
@@ -434,5 +436,5 @@ for i,p in enumerate(pos.round(5)):groups[tuple(p)].append(i)
 for g in groups.values():
  if len(g)>1:norm[g]=norm[g].sum(0)
 norm=unit(norm);norm[np.linalg.norm(norm,axis=1)<.1]=[1,0,0]
-np.savez('model.npz',pos=pos,norm=norm,uv=uv,joints=joints,weights=weights,faces=faces)
+np.savez(globals().get('model_output','model.npz'),pos=pos,norm=norm,uv=uv,joints=joints,weights=weights,faces=faces)
 print('final',len(vertices),len(faces),np.unique(joints),np.min(pos,0),np.max(pos,0))

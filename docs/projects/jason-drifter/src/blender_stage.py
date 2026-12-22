@@ -40,6 +40,9 @@ markers = [
     (168, 'Quick 2', 'melee_quick_2'),
     (199, 'Test 1', 'test_melee_quick_1'),
     (220, 'Test 2', 'test_melee_quick_2'),
+    (251, 'Original run', 'out_of_combat_run_n'),
+    (270, 'Revised idle', 'test_out_of_combat_stand_idle'),
+    (391, 'Revised run', 'test_out_of_combat_run_n'),
 ]
 for frame, label, key in markers[:len(actions)]:
     act = bpy.data.actions[key]

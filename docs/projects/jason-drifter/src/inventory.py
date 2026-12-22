@@ -1,6 +1,10 @@
 import struct,io,os,csv,zlib,collections
 from pathlib import Path
+import hashlib
 f=open('upload/drifter_dir.vpk','rb')
+if hashlib.file_digest(f,'sha256').hexdigest()!='2bb590159874bbf23f224fc418f536ab573f063f359fad07b95bc5acfe10c333':
+ raise ValueError("Archive differs from this build's input. Review paths, animation tracks and model layout before porting.")
+f.seek(0)
 signature,v,ts,ds,*rest=struct.unpack('<7I',f.read(28))
 t=io.BytesIO(f.read(ts))
 def names():

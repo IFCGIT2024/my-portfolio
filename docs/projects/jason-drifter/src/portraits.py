@@ -59,5 +59,5 @@ def draw_portraits():
    assert tex.decode(dest/sm.name).size==im.size
   sheet.paste(out,[(0,0),(280,0),(560,0),(860,0),(853,205),(893,329)][i],out)
  sheet.save('kit/Portraits.png')
- pack('portrait','Jason-Portraits-v03.vpk')
+ pack('portrait','Jason-Portraits-v04.vpk')
 if __name__=='__main__':draw_portraits()

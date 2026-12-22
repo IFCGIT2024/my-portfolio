@@ -94,6 +94,6 @@ def pack(folder,target):
  print(target,len(data))
 if __name__=='__main__':
  build()
- pack('mod','Jason-Drifter-v03.vpk')
- pack('optional','Jason-Quick-Swing-v03.vpk')
- pack('stance','Jason-Movement-v03.vpk')
+ pack('mod','Jason-Drifter-v04.vpk')
+ pack('optional','Jason-Quick-Swing-v04.vpk')
+ pack('stance','Jason-Movement-v04.vpk')

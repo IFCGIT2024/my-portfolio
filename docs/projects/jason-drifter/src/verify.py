@@ -23,7 +23,7 @@ def read(path):
  return files
 def test():
  manifest=open('kit/overrides.csv','w');w=csv.writer(manifest);w.writerow(['mod','path','bytes','verified_crc32'])
- for src,mod in [('mod','Jason-Drifter-v03.vpk'),('stance','Jason-Movement-v03.vpk'),('optional','Jason-Quick-Swing-v03.vpk'),('portrait','Jason-Portraits-v03.vpk')]:
+ for src,mod in [('mod','Jason-Drifter-v04.vpk'),('stance','Jason-Movement-v04.vpk'),('optional','Jason-Quick-Swing-v04.vpk'),('portrait','Jason-Portraits-v04.vpk')]:
   files=read(mod);assert len(files)==dict(mod=4,stance=11,optional=6,portrait=7)[src]
   for key,z in files.items():
    q=Path(src)/key;base=Path('work')/key
@@ -79,4 +79,4 @@ def test():
     tex.decode(q).load()
   print('Read-back verified',mod,len(files))
  manifest.close()
-test()
+if __name__=='__main__':test()

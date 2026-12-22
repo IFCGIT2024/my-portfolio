@@ -141,6 +141,13 @@ def build(model, atlas, output, compare=False):
         actions += [(key, Path('optional/models/heroes_wip/drifter')) for key in ACTIONS[-2:]]
         actions += [('out_of_combat_run_n',clips.base)]
         actions += [(key, Path('stance/models/heroes_wip/drifter')) for key in ['out_of_combat_stand_idle','out_of_combat_run_n']]
+        # Include every independently switchable clip for review in Blender.
+        for layer in ('optional','stance'):
+            folder=Path(layer)/'models/heroes_wip/drifter'
+            for clip in sorted((folder/'clips').glob('*.vnmclip_c')):
+                if (clip.stem,folder) not in actions:
+                    actions.append((clip.stem,folder))
+        assert len(actions)==22 and len(set(actions))==len(actions)
     for action, base in actions:
         stock = clips.base
         try:

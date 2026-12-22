@@ -38,12 +38,19 @@ markers = [
     (121, 'Charged', 'melee_hit'),
     (147, 'Quick 1', 'melee_quick_1'),
     (168, 'Quick 2', 'melee_quick_2'),
-    (199, 'Test 1', 'test_melee_quick_1'),
-    (220, 'Test 2', 'test_melee_quick_2'),
+    (199, 'Revised quick 1', 'test_melee_quick_1'),
+    (220, 'Revised quick 2', 'test_melee_quick_2'),
     (251, 'Original run', 'out_of_combat_run_n'),
     (270, 'Revised idle', 'test_out_of_combat_stand_idle'),
     (391, 'Revised run', 'test_out_of_combat_run_n'),
 ]
+next_frame=410
+for action in sorted(actions,key=lambda a:a.name):
+    if not action.name.startswith('test_') or action.name in {r[2] for r in markers}:
+        continue
+    markers.append((next_frame, action.name.replace('test_out_of_combat_', '').replace('test_','').replace('_',' ').title(), action.name))
+    next_frame+=round(action.frame_range[1]-action.frame_range[0])+1
+assert len(actions)==len(markers) or len(actions)==4
 for frame, label, key in markers[:len(actions)]:
     act = bpy.data.actions[key]
     strip = track.strips.new(key, frame, act)
@@ -101,7 +108,7 @@ scene.cycles.use_denoising = False
 scene.render.resolution_x = scene.render.resolution_y = 1000
 scene.render.resolution_percentage = 100
 scene.render.filepath = '//Drifter.png'
-scene.frame_set(0)
+scene.frame_set(270 if len(actions)>4 else 0)
 bpy.ops.object.select_all(action='DESELECT')
 mesh.select_set(True)
 bpy.context.view_layer.objects.active = mesh

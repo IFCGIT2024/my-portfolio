@@ -25,7 +25,7 @@ def transition(a, b, weights):
     axis = q[:,:3] / np.maximum(size[:,None], 1e-12)
     return Rotation.from_rotvec(axis * (angle*weights)[:,None]).as_matrix() @ a
 
-def poses(raw, donor, name):
+def poses(raw, donor, name, recovery=None):
     """Use Drifter's right quick motion. Keep body placement, gait and gaze."""
     names, parents, _ = clips.skeleton()
     src = clips.local_frames(raw)
@@ -66,8 +66,11 @@ def poses(raw, donor, name):
     delta = ease((frames-2)/2)*ease((11-frames)/5)*np.clip(yaw(refworld[:,9])-wish,0,np.radians(47))
     adjust = Rotation.from_euler('z',delta[:,None]).as_matrix()
     target[:,15,:3,:3] = shoulder.transpose(0,2,1) @ adjust @ rotated[:,15,:3,:3]
-    new_world = clips.model_space(target, parents)
     target = shape_motion(target, src, raw, name)
+    if recovery is None:
+        recovery = RECOVERY
+    if any(recovery):
+        refine_recovery(target, parents, name, *recovery)
     new_world=clips.model_space(target,parents)
     # Carry helper transforms relative to their corresponding wrist and chest.
     for i,anchor in [(1,9),(2,17),(3,13)]:
@@ -150,6 +153,51 @@ def shape_motion(target, src, raw, name):
     return target
 
 
+# Recovery parameters selected with quick_trials.py on the first grounded clip.
+RECOVERY = (0.3125, -0.09375, 0.25, 20.)
+
+def refine_recovery(target, parents, name, lag, hand_lag, penalty, roll=0.):
+    """Retime only the right arm after the action pose, then soften the return.
+
+    Work in model space so the forearm and hand have independent curves.
+    Keep the action, original ending and preceding two samples as hard anchors.
+    The helper tracks are reconstructed from the resulting wrists in poses().
+    """
+    from scipy.interpolate import CubicSpline
+    end=20 if name.endswith(('_up','_down')) else 16
+    world=clips.model_space(target,parents)
+    times=np.arange(2,min(end+3,len(target)))
+    free=(times>4)&(times<end)
+    # Lag fades out well before the transition back to the source motion.
+    phase=np.maximum(0,times-4)/3.
+    ease=phase*np.exp(1-phase)*np.clip((end-times)/(end-10),0,1)
+    # Small least-squares problem with bounded ends. Penalize discrete
+    # acceleration and jerk of the continuous unit-quaternion path.
+    ident=np.eye(len(times))
+    d2=np.diff(ident,n=2,axis=0)
+    d3=np.diff(d2,axis=0)
+    system=ident+penalty*(d2.T@d2+.5*d3.T@d3)
+    for bone,offset in ((15,lag),(16,lag),(17,hand_lag)):
+        q=Rotation.from_matrix(world[times,bone,:3,:3]).as_quat()
+        for i in range(1,len(q)):
+            if q[i]@q[i-1]<0: q[i]*=-1
+        rhs=CubicSpline(times,q,axis=0)(times-offset*ease)
+        if bone==17 and roll and end==16 and name.endswith('_1'):
+            # The level clips otherwise turn edge-on through recovery. A
+            # short twist around the existing prop axis keeps its heading.
+            phase=(times[free]-4)/3.
+            pulse=phase**2*np.exp(2*(1-phase))*np.clip((end-times[free])/5.,0,1)
+            axis=np.array([.24,-.55,-.85])
+            axis=clips.skeleton()[2][17,:3,:3].T@(axis/np.linalg.norm(axis))
+            twist=Rotation.from_rotvec(np.outer(pulse*roll,axis),degrees=True)
+            rhs[free]=(Rotation.from_quat(rhs[free])*twist).as_quat()
+        q[free]=np.linalg.solve(system[free][:,free],
+                                rhs[free]-system[free][:,~free]@q[~free])
+        ids=times[free]
+        world[ids,bone,:3,:3]=Rotation.from_quat(q[free]).as_matrix()
+        target[ids,bone,:3,:3]=(world[ids,parents[bone],:3,:3].transpose(0,2,1)
+                                 @world[ids,bone,:3,:3])
+
 def compact_rotation(basis):
     quat = Rotation.from_matrix(basis).as_quat()
     omit = np.abs(quat).argmax(axis=1)
@@ -222,7 +270,7 @@ def encode(d, raw, loc, a, b, sample):
     h[13]=len(a1)+len(b1)
     return pack('<30I',*h)+a1+b1+end+d[-4:]
 
-def build(path,destination):
+def build(path,destination,recovery=None,verbose=True):
     data = bytearray(path.read_bytes())
     directory=8+unpack_from('<I',data,8)[0]
     entry = directory+2*12
@@ -233,7 +281,7 @@ def build(path,destination):
     raw,loc,a,b=kv.unpack(d)
     donorname = 'melee_quick_2_down' if '_down.' in path.name else 'melee_quick_2_up'
     donor = kv.load(clips.base/'clips'/(donorname+'.vnmclip_c'))
-    target = poses(raw,donor,path.stem)
+    target = poses(raw,donor,path.stem,recovery)
     replacement = encode(d,raw,loc,a,b,target)
     pack_into('<I',data,entry+8,len(replacement))
     pack_into('<I',data,0,pos+len(replacement))
@@ -252,6 +300,7 @@ def build(path,destination):
     assert np.allclose(world[:,2,:3,3],world[:,51,:3,3],atol=.03)
     assert np.allclose(world[:,3,:3,3],world[:,13,:3,3],atol=.03)
     assert np.allclose(world[:,4,:3,3],world[:,17,:3,3],atol=.03)
+    if not verbose: return world
     print(path.name,len(data),'old',original[4,[13,17],0,3].round(2),'new',world[4,[13,17],0,3].round(2))
     print('x',world[:17,17,0,3].round(1))
     print('y',world[:17,17,1,3].round(1))

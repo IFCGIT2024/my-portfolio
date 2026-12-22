@@ -1,67 +1,72 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jason / Drifter · Mizel Cluett</title>
-  <meta name="description" content="A Deadlock character mod in progress. Compare two builds of Jason Voorhees on Drifter’s rig, frame by frame.">
-  <meta name="theme-color" content="#f6f5ef">
-  <link rel="stylesheet" href="project.css">
-  <script defer src="viewer.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jason / Drifter · 0.4 · Mizel Cluett</title>
+<meta name="description" content="Compare the coat, run and quick melee of an unofficial Deadlock character mod.">
+<meta name="theme-color" content="#f6f5ef">
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="revision.css">
+<script defer src="revision.js"></script>
 </head>
 <body>
-  <header>
-    <a class="name" href="../../../index.html#fun"><span aria-hidden="true">←</span> Mizel Cluett</a>
-    <nav aria-label="Project"><a href="#process">Test results</a><a href="https://github.com/IFCGIT2024/my-portfolio/tree/projects/jason-drifter/docs/projects/jason-drifter">Source <span aria-hidden="true">↗</span></a></nav>
-  </header>
-  <main>
-    <section class="feature" aria-labelledby="title">
-      <div class="intro">
-        <p class="eyebrow">05 &nbsp; / &nbsp; Just for fun</p>
-        <h1 id="title">Jason <i>/</i> <em>Drifter</em></h1>
-        <p class="lede">What makes Jason Voorhees look like Jason when you can’t see the mask?</p>
-        <p class="summary">This unofficial Deadlock mod puts him on Drifter’s rig. The shoulders, the weight of the coat and the way he moves all have to work from behind.</p>
-        <a class="jump" href="#comparison" id="quick">Compare the melee swing <span aria-hidden="true">↗</span></a>
+<header>
+  <a class="name" href="../../../index.html#fun"><span aria-hidden="true">←</span> Mizel Cluett</a>
+  <nav aria-label="Project"><a href="#process">Test results</a><a href="https://github.com/IFCGIT2024/my-portfolio/tree/projects/jason-drifter/docs/projects/jason-drifter">Source ↗</a></nav>
+</header>
+<main>
+<section class="feature" aria-labelledby="title">
+  <div class="intro">
+    <p class="eyebrow">Deadlock &nbsp; / &nbsp; Fan mod &nbsp; 0.4</p>
+    <h1 id="title">Jason <i>/</i> <em>Drifter</em></h1>
+    <p class="lede">Can you recognize Jason Voorhees from behind?</p>
+    <p class="summary">For most of a match you see the coat. This pass gives the shoulders a clearer shape, fits the pockets around the stride and lets the swing settle more slowly.</p>
+    <a class="jump" href="#comparison" id="quick">Compare the quick swing <span aria-hidden="true">↗</span></a>
+  </div>
+  <figure id="comparison" aria-label="Offline comparison" tabindex="-1">
+    <div class="views" role="group" aria-label="Camera and motion">
+      <button data-view="front" aria-pressed="true">Front</button>
+      <button data-view="rear">Rear</button>
+      <button data-view="head">Mask</button>
+      <button data-view="back">Jacket</button>
+      <button data-view="pocket">Fit</button>
+      <button data-view="run">Run</button>
+      <button data-view="stock">Swing</button>
+      <button data-view="behind">Rear swing</button>
+      <button data-view="side">Side</button>
+    </div>
+    <div class="panel">
+      <div class="labels"><span id="original" hidden>Drifter clip</span><span>0.3</span><span>0.4</span></div>
+      <div class="stage"><img id="frame" src="v04/front00.webp" width="1136" height="622" alt="Front view of the previous and current models."></div>
+      <div id="transport" hidden>
+        <button id="play">Play</button>
+        <button id="prev" aria-label="Previous frame">‹</button>
+        <input id="scrub" aria-label="Frame, starting at zero" type="range" min="0" max="20" step="1" value="0">
+        <button id="next" aria-label="Next frame">›</button>
+        <output id="count" for="scrub">00 / 20</output>
+        <button id="event" title="Jump to the authored event on frame 4">Event 04</button>
+        <select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
       </div>
-      <figure id="comparison" tabindex="-1" aria-label="Character comparison">
-        <div class="views" role="group" aria-label="Choose a comparison">
-          <button type="button" data-view="idle" aria-pressed="true">Idle</button>
-          <button type="button" data-view="back" aria-pressed="false">Rear</button>
-          <button type="button" data-view="coat" aria-pressed="false">Coat</button>
-          <button type="button" data-view="stride" aria-pressed="false">Run</button>
-          <button type="button" data-view="swing" aria-pressed="false">Melee</button>
-        </div>
-        <div class="panel">
-          <div class="labels"><span id="left">0.2 · Original</span><span id="right">0.3 · Revised</span></div>
-          <div class="stage"><img id="frame" width="1320" height="790" src="media/idle.webp" alt="Two front views of Jason. On the right his shoulders are more square and his arms hang lower."></div>
-          <div id="transport" hidden>
-            <button type="button" id="play">Play</button>
-            <input type="range" min="1" max="18" value="1" aria-label="Animation frame" id="scrub">
-            <output for="scrub" id="count" aria-live="off">01 / 18</output>
-            <button type="button" id="event" hidden>Attack frame</button>
-          </div>
-        </div>
-        <figcaption>
-          <strong id="topic">Idle stance</strong>
-          <span id="note" aria-live="polite">Look at the line of the shoulders. The right side turns toward the camera, taking some of the twist out of the stance.</span>
-        </figcaption>
-        <noscript>The still compares builds 0.2 and 0.3. Enable JavaScript for other views and playback.</noscript>
-      </figure>
-    </section>
-    <section id="process" aria-labelledby="changes">
-      <div class="section-head"><p class="eyebrow">Build 0.3 &nbsp; / &nbsp; Offline tests</p><h2 id="changes">Where the coat gave way</h2></div>
-      <div class="story">
-        <p>At rest, the pockets looked fine. When a knee came up, the trousers pushed through the front of the jacket. Giving the hem more room helped. Letting each side follow its own thigh helped more.</p>
-        <p>I used hill climbing to test small changes one at a time. Each step had to improve the score before it became the starting point for the next trial. The coat went through 44 trials on 29 poses. Another 20 poses stayed out of the scoring so I could check how well the fit carried over.</p>
-      </div>
-      <div class="evidence">
-        <div><h3>Coat overlap</h3><p class="measure">5,166 <span>→</span> 1,402</p><p>Fewer coat points fell inside the estimated thigh shapes across the 20 unseen poses. Some pinching remains.</p><a href="results/coat_scores.csv" download>Coat trials <span>CSV ↓</span></a></div>
-        <div><h3>Idle shoulder angle</h3><p class="measure">43.1° <span>→</span> 21.2°</p><p>The shoulders face more directly forward. The head keeps its original gaze while the torso turns.</p><a href="results/posture-scores.csv" download>Clip measurements <span>CSV ↓</span></a></div>
-        <div><h3>Forward lean</h3><p class="measure">18.7 <span>→</span> 13.8</p><p>The head sits closer to the hips in the forward run, measured in model units. The original footwork stays intact.</p><a href="results/posture-search.csv" download>Posture trials <span>CSV ↓</span></a></div>
-      </div>
-      <aside><strong>What still needs testing</strong><p>These images use the decoded model and clips with offline lighting. The next check is in Deadlock’s Sandbox, especially when a run blends into a melee attack. The optional movement and swing files can be switched off independently.</p></aside>
-    </section>
-  </main>
-  <footer><span>© 2026 Mizel Cluett</span><a href="https://github.com/IFCGIT2024/my-portfolio/commit/92bfb77023d2b9b4252eafef0a1c78898e2672d5">0.2 checkpoint ↗</a><a href="#title">Back to top ↑</a></footer>
+    </div>
+    <figcaption aria-live="polite"><strong id="caption">Front · Idle</strong><span id="detail">Both versions use their own mesh and idle. Look at the collar, elbow folds and boot cuffs.</span></figcaption>
+    <noscript>Enable JavaScript to select angles and step through the motion clips.</noscript>
+  </figure>
+</section>
+<section id="process" aria-labelledby="notes">
+  <div><p class="eyebrow">Offline tests &nbsp; / &nbsp; 0.3 → 0.4</p><h2 id="notes">After the swing</h2></div>
+  <div class="story">
+    <p>Pause at sample 04. Both edited clips reach the same pose at the same instant. Step through 05–08 to see the difference in the hand and the angle of the prop.</p>
+    <p>The swing comparison holds the model fixed. The rear and side views show the complete builds. Use the arrow keys to step and the spacebar to play while the comparison has focus.</p>
+  </div>
+  <div class="evidence">
+    <div><h3>Quick recovery</h3><p class="measure">825 → 682 <span>°/s</span></p><p>Peak wrist speed after the first quick attack. Peak arm acceleration rose 4.3%.</p><a href="results/quick-scores.csv">See clip measurements ↗</a></div>
+    <div><h3>Coat overlap</h3><p class="measure">5.87 → 3.43<span>%</span></p><p>Estimated area inside thigh volumes across 27 fresh poses. The start of a ground jump still folds the jacket.</p><a href="results/cloth-final.csv">See the pose tests ↗</a></div>
+    <div><h3>Rear panel contrast</h3><p class="measure">24.8 → 40.4</p><p>Difference in average display brightness between shoulder panel and lower coat, measured at about 128 pixels tall.</p><a href="results/combined-light.csv">Compare lighting and mips ↗</a></div>
+  </div>
+  <aside><strong>What still needs playtesting</strong><p>These offline renders use the decoded packages. The game’s lighting, clip blending and camera can change how the silhouette reads. The charged attack, abilities and hitbox metadata stay intact.</p></aside>
+</section>
+</main>
+<footer><span>Jason / Drifter · Unofficial fan project</span><a href="v03.html">Previous study</a><a href="#title">Back to top ↑</a></footer>
 </body>
 </html>

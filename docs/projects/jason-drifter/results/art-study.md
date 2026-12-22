@@ -1,4 +1,6 @@
-# Jason / Drifter 0.4 · Material study
+# Jason / Drifter 0.4 · Initial material study
+
+This records the isolated paint experiment. The assembled model lost its first blind review. The [second paint pass](review.md) and [combined lighting table](combined-light.csv) describe the shipped atlas.
 
 These measurements isolate the atlas change on the v0.3 body and v0.3 idle pose at sample zero. Test the assembled character separately. The stock Drifter bind pose was an offline reference for quiet coat panels, the angular back flap and the red at the collar. The forest photograph establishes the aged brown jacket and pale mask. The full-body cutout informs proportions, the graphic illustration informs plane breaks and the blue illustration informs the mask relief. The green costume was excluded. No in-game capture was available to calibrate the lighting.
 

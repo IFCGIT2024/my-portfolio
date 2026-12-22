@@ -85,6 +85,44 @@ def candidate(src,original,params,goals):
     return out
 
 
+# These controls distribute an extra rotation across spine links for the
+# in-place noncombat runs, keeping model-space head and arm orientations.
+BALANCE=(2.25,.89375)
+# Keep the NE and E tilt axes from diverging across the strafe transition.
+BLEND_AXES={'out_of_combat_run_e':14.,'out_of_combat_run_ne':-14.}
+
+
+def balance(local, gain, exponent, axis_turn=0.):
+    if not gain:return local
+    old=clips.model_space(local,P)
+    shift=(old[:,19,:3,3]-old[:,5,:3,3]).mean(0)
+    distance=norms(shift[:2])
+    excess=distance-10.0
+    if excess<.65:return local
+    # Counter a small part of the per-frame shift in the horizontal plane.
+    # This avoids increasing head sway when the shorter lean is applied.
+    movement=old[:,19,:3,3]-old[:,5,:3,3]-shift
+    sway=np.column_stack([movement[:,1],-movement[:,0],np.zeros(len(local))])
+    tilt=min(14.,gain*excess)
+    axis=np.array([shift[1],-shift[0],0.])/distance
+    angles=(matrix("z",axis_turn) @ axis)*tilt+sway*.40*min(1.,gain)
+    out=local.copy()
+    parent=old[:,5,:3,:3]
+    for i in range(6,10):
+        q=Rotation.from_rotvec(np.radians(angles)*((i-5)/4)**exponent).as_matrix()
+        world=q @ old[:,i,:3,:3]
+        out[:,i,:3,:3]=parent.transpose(0,2,1) @ world
+        parent=world
+    for joint in (11,15,19):
+        ref=parent @ local[:,P[joint],:3,:3]
+        out[:,joint,:3,:3]=ref.transpose(0,2,1) @ old[:,joint,:3,:3]
+    world=clips.model_space(out,P)
+    for j,anchor in ((1,9),(2,17),(3,13)):
+        world[:,j]=world[:,anchor] @ np.linalg.inv(old[:,anchor]) @ old[:,j]
+        out[:,j]=np.linalg.inv(world[:,P[j]])@world[:,j]
+    return out
+
+
 def measurements(world):
     xyz=world[:,:,:3,3]
     tips=xyz[:,[13,17]]
@@ -209,6 +247,7 @@ def build(path,folder=OUTPUT):
     raw,loc,a,b=kv.unpack(d)
     history=[]
     target,initial,score,params=climb(raw,path.stem.endswith('idle'),history)
+    target=balance(target,*BALANCE,BLEND_AXES.get(path.stem,0.))
     blob=encode(d,raw,loc,a,b,target)
     pack_into('<I',data,entry+8,len(blob));pack_into('<I',data,0,start+len(blob))
     data[start:]=blob

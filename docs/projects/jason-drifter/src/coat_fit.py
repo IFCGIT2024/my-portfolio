@@ -4,25 +4,44 @@ Usage: OPENBLAS_NUM_THREADS=1 python coat_fit.py
 """
 import numpy as np
 # pelvis/thigh weight at front and back, fade height, width ease, depth ease
-WINNER=(.83,.685,68.5,1.65,1.8975)
+TROUSERS=(4310,6321)
+V03=(.83,.685,68.5,1.65,1.8975)
+WINNER=(.95,.58,68.8,1.65,1.8975,.9,.9,5.2,1.2,.75)
 def garment(pos):
  # Identity is guarded. Excludes the shirt, arms, gloves, legs, boots, head and prop.
- if len(pos)!=13604:raise ValueError("Re-identify garment after a topology change")
+ # Keep the original 13,604-vertex prefix. Appended geometry is separate.
+ anchors=[449,531,532,1778,2014,2589,3748,4309,4310,5759,6321]
+ heights=[55.554,52.522,56.806,55.554,74.809,66.935,57.345,85.045,6.745,57.470,9.190]
+ if len(pos)<13604 or not np.allclose(pos[anchors,2],heights,rtol=0,atol=.001):
+  raise ValueError("Re-identify garment after a topology change")
+ for start,side in zip(TROUSERS,(1,-1)):
+  trouser=pos[start:start+360].reshape(20,18,3)
+  if not np.allclose(trouser[:,0],trouser[:,-1],atol=.001) or not (trouser[:,:,1].mean(1)*side>0).all():
+   raise ValueError("Unexpected trouser ring ordering")
  idx=np.arange(len(pos))
  return np.flatnonzero((pos[:,2]<69)&(((449<=idx)&(idx<4310))|((5759<=idx)&(idx<6321))))
 def fit(pos,joints,weights,names,parameters=WINNER):
  i=garment(pos)
  if parameters is None:return
- front,back,fade,width,depth=parameters
+ front,back,fade,width,depth,*extra=parameters
+ front_curve,back_curve,seam=extra[:3] or (0.,0.,6.)
+ spread,tip=extra[3:] or (0.,0.)
  x,y,z=pos[i].T
  def smooth(t):
   s=np.clip(t,0,1)
   return s*s*(3-2*s)
  forward=smooth((x+8)/16)
- share=(back+(front-back)*forward)*smooth((fade-z)/(fade-54))*smooth(abs(y)/6)
+ blend=smooth((fade-z)/(fade-54))
+ bend=back_curve+(front_curve-back_curve)*forward
+ share=(back+(front-back)*forward)*blend*(1+bend*(1-blend))*smooth(abs(y)/seam)
  flare=smooth((69-z)/15)
  pos[i,0]+=depth*flare*np.tanh(.13*x)
  pos[i,1]+=width*flare*np.tanh(.13*y)
+ # Pattern ease at the front opening. Pull the lower front panel outward at
+ # the high thigh, then blend into the untouched side and lapel.
+ panel=smooth((x-3)/5)*smooth((16-abs(y))/7)*smooth((70-z)/4)
+ pos[i,1]+=spread*panel*np.sign(y)
+ pos[i,0]+=tip*panel
  sel=z<fade; mask=i[sel]
  joints[mask]=0
  joints[mask,0]=names.index('pelvis')
@@ -51,7 +70,7 @@ def measure():
   return out
  # Estimate clearance using the animated thigh centrelines, radii from the corresponding trouser rings.
  proxies=[]
- for start in (4310,6321):
+ for start in TROUSERS:
   rows=posed(pos,j,w,np.arange(start,start+18*20)).reshape(len(mats),20,18,3)[:,12:20,:17]
   centre=rows.mean(2)
   radius=np.linalg.norm(rows-centre[:,:,None,:],axis=-1).mean(-1)

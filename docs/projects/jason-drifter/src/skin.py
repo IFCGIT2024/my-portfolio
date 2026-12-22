@@ -6,6 +6,8 @@ rng=np.random.default_rng(13)
 names,parents,rest=skeleton()
 vec=lambda v:np.array(v,dtype=float)
 def unit(v):return v/(np.linalg.norm(v,axis=-1,keepdims=True)+1e-12)
+# Three controls are exposed to the local design study.
+collar_rise,collar_flare,yoke_depth=globals().get('design',(.86,1.03,1.92))
 def atlas():
  img=Image.new('RGB',(2048,2048))
  colors=['#574935','#39291f','#1f2229','#20242a','#251e19','#43342c','#100f12','#c3aa7d','#594937','#83755b','#8c979f','#484d52','#302520','#47382a','#35343c','#ad8652']
@@ -81,6 +83,8 @@ def atlas():
  from facepaint import paint
  from patina import patina
  paint(img);patina(img)
+ from revision import refine
+ refine(img)
  img.save('atlas.png')
 if __name__=='__main__':atlas()
 vertices=[];tris=[]
@@ -185,8 +189,12 @@ strip([[coat(u,94) for u in U],[(p+vec([.2,-.36*p[1],-1]),b) for p,b in [coat(u,
 # Storm flap, back box pleat and worn piping
 def yoke(u,t):
  base=80.25+2.25*abs((u-.5)*3.5)**1.5+.42*sin(u*24)
- return coat(u,base+(92.8-base)*t,.55+.6*(1-t)**3)
-strip(arraygrid(np.linspace(.21,.79,37),[0,.055,.28,.55,.8,1],yoke),8)
+ # Worn storm shield with two shallow squared points, lowered at the back.
+ j=abs(u-.5)/.29
+ cut=np.interp(j,[0,.22,.34,.42,.76,1],[.88,1.,1.65,.2,-.55,-.18])
+ base-=cut*yoke_depth
+ return coat(u,base+(92.8-base)*t,.65+.87*(1-t)**3)
+strip(arraygrid(np.linspace(.21,.79,37),[0,.055,.28,.55,.8,1],yoke),15)
 stitch([yoke(u,0) for u in np.linspace(.21,.79,33)],1,.26)
 stitch([yoke(u,.06) for u in np.linspace(.21,.79,33)],13,.14)
 for side in [-1,1]:
@@ -226,12 +234,17 @@ for s,side in [(1,'L'),(-1,'R')]:
   z,x,y,rx,ry=row;rad=2*pi*u+pi
   fold=.38*sin(5*rad+z*.14)+.24*cos(9*rad+z*.13)
   bend=(1.23*sin(rad+z*.21*s)+.56*sin(rad*2+.4*z))
+  # Round the trouser cuff over the boot shaft and break up the parallel shin.
+  if z<=16.6:
+   rx+=.55;ry+=.55;y+=.86*(16.6-z)/8.6
+  if 16<z<=40:
+   fold+=.42*cos(3*rad+z*.32)*(.6+.4*cos(rad+s))
   p=vec([x+(rx+fold)*cos(rad),s*y+(ry+fold)*sin(rad),z+bend])
   return p,leg(z)
  strip(arraygrid(np.linspace(0,1,18),rows,trouser),3)
  ring([(-6.83,11.9*s,8.9,5.12,4.8,f),(-6.57,11.9*s,11,5.29,4.96,leg(11)),(-5.6,11.6*s,15,4.56,4.25,k)],13,3)
  for m,rows2 in [(6,[(.1,-2.9,13.6,8.7,4.6),(.5,-2.75,13.6,9.52,4.9),(1.85,-2.75,13.6,9.54,4.9),(2.35,-2.75,13.6,9.23,4.9)]),(4,[(2.25,-2.8,13.6,9.3,4.8),(3.1,-2.9,13.6,9.25,4.8),(4.8,-3,13.6,8.85,4.7),(5.9,-4.1,13.1,7.7,4.5),(7.9,-6.6,12.1,4.9,4.3),(10,-7,12,4.6,4.6),(12,-6.4,11.9,4.95,4.9)])]:
-  ring([(x,y*s,z,rx,ry,f) for z,x,y,rx,ry in rows2],16,m,shape=.68)
+  ring([(x,y*s,z,rx*(.81 if z>=10 else 1),ry*(.78 if z>=10 else 1),f) for z,x,y,rx,ry in rows2],16,m,shape=.68)
  for z in [6.2,7.2,8.3]:
   x=3.2-(z-6.5)*2.01;tube([(x-1.35,12*s-2.5,z-.7),(x,12*s,z),(x-1.35,12*s+2.5,z-.7)],.25,f,5,5)
  # coat sleeves
@@ -240,8 +253,12 @@ for s,side in [(1,'L'),(-1,'R')]:
  def sleeve(u,row):
   z,x,y,r=row;v=u*2*pi+pi;r*=np.interp(z,[61,67,74,82,88],[1,.90,.928,.974,1])
   fl=.37*cos(5*v+z*.3)+.17*sin(v*7+z*.2+s)
+  # Broad compression creases at bent elbows. Fade out before the caps.
+  crease=np.interp(z,[61.9,65,67,68,70,73.7,75.6,77.4,80,84,93],[0,.24,-.45,.38,-.31,.38,-.56,.63,-.24,0,0])
+  fl+=crease*(.75+.45*cos(2*v+s*.7))
+  fl+=max(0,1-abs(z-83)/8)*.31*cos(3*v+1.2*s)
   slope=np.interp(z,[62,73,79,85,91],[.455,.42,.32,.22,.04])
-  p=vec([x+(r+fl)*cos(v),s*y+(r+fl)*sin(v)*1.01,z+s*slope*r*sin(v)+.65*cos(2*v-z*.32)])
+  p=vec([x+(r+fl)*cos(v),s*y+(r+fl)*sin(v)*1.01,z+s*slope*r*sin(v)+.65*cos(2*v-z*.32)+1.08*crease*sin(3*v+s*z*.15)])
   return p,arm(z)
  strip(arraygrid(np.linspace(0,1,21),rows,sleeve),8)
  for row,point,flip in [(rows[-1],((-3.7,11*s,93.43),arm(93)),False),(rows[0],((3.1,31.8*s,61.6),arm(62)),True)]:
@@ -329,11 +346,11 @@ def goalie_head():
   b-=.138*nick
   x=5.32-5.34*a*a-4.09*b*b-.29*b
   x+=1.57*exp(-54*a*a-25*(b+.078)**2)
-  x-=.99*exp(-24*(abs(a)-.4)**2-57*(b-.16)**2)
+  x-=1.11*exp(-24*(abs(a)-.4)**2-57*(b-.16)**2)
   x+=.48*exp(-149*(b-.30-.105*abs(a))**2)*exp(-6*a*a)
-  x+=.25*exp(-67*(abs(a)-.54)**2-46*(b+.1)**2)
+  x+=.44*exp(-67*(abs(a)-.54)**2-46*(b+.1)**2)
   x-=.31*exp(-176*(b+.258)**2-17*a*a)
-  return vec([x+dx,6.63*a*(.997+.118*b),101.08+b*8.43+.14*a])
+  return vec([x+dx,6.63*a*(.997+.094*b),101.08+b*8.43+.14*a])
  def surface(a,b,off=0):return vert(maskpoint(a,b,off),head,7,.5+.5*a,.5-.5*b)
  xy=[];loops=[]
  for p in holes:
@@ -423,6 +440,9 @@ for j,(t,x,y) in enumerate(stations):
    q=l-1 if i else l+4;quad(q-5,l-5,l,q)
 tris.extend([(l-4,l-3,l-2),(l-4,l-2,l-1),(l-4,l-1,l)])
 # surface
+from tailoring import finish_geometry
+assert len(vertices)==13604
+finish_geometry(vert,quad,tube,ball,body,mix,collar_rise,collar_flare)
 pos,uv,joints,weights=map(np.array,zip(*vertices))
 from coat_fit import fit as fit_coat, WINNER
 fit_coat(pos,joints,weights,names,globals().get("coat_revision",WINNER))

@@ -41,6 +41,7 @@ async function main(){
   };
   try{
     await go("");
+    assert.equal(await page.innerText("#family option:checked"),"Packing boxes");
     await audit("worked example");await noOverflow("desktop");
     if(process.env.STUDIO_SCREENSHOT)console.log("PREVIEW "+(await page.screenshot({type:"jpeg",quality:65})).toString("base64"));
     await page.keyboard.press("Tab");assert.equal(await page.evaluate(()=>document.activeElement.className),"skip");
@@ -103,6 +104,11 @@ async function main(){
     await go("family=dispatch&task=integrate&depth=3&fault=overload&seed=0");
     if(process.env.STUDIO_PROJECT_PREVIEW)console.log("PREVIEW "+(await page.screenshot({type:"jpeg",quality:65})).toString("base64"));
     await page.setViewportSize({width:320,height:720});await noOverflow("project");await audit("320px project");
+    if(process.env.STUDIO_MOBILE_PREVIEW)console.log("PREVIEW "+(await page.screenshot({type:"jpeg",quality:65,fullPage:true})).toString("base64"));
+    await page.locator(".brief .jump").click();
+    assert.equal(await page.evaluate(()=>document.activeElement.id),"task");
+    await page.locator("#task .jump").click();
+    assert.equal(await page.evaluate(()=>document.activeElement.id),"program");
     for(const name of ["Source","Trace","Cases","Edit","UML","API"]){await button(name);await noOverflow(name);}
     await page.click("#settings");await noOverflow("settings");await page.keyboard.press("Escape");
     await page.setViewportSize({width:1280,height:900});
@@ -113,6 +119,12 @@ async function main(){
     await page.click("#path");await page.keyboard.press("Escape");
     await page.goto(base+"java-drills.html?seed=19952&level=easy&drill=bug");
     await page.waitForSelector("#answers > *");assert.match(await page.locator("#source").innerText(),/scoreRounds/);
+    await page.locator('a[href="java-studio.html"]').first().click();
+    await page.waitForSelector("#prompt");
+    for(const name of ["index.html","csci2134-final.html","java-drills.html"]){
+      assert.ok(fs.readFileSync(path.join(root,name),"utf8").includes('href="java-studio.html"'));
+    }
+    assert.ok(fs.readFileSync(path.resolve(__dirname,"../index.html"),"utf8").includes('href="docs/projects/fall-2026/java-studio.html"'));
     assert.deepEqual(errors,[]);
     assert.deepEqual(violations,[]);
     console.log("Chromium journey passed",steps.length,"activities, keyboard, local drafts, layout, legacy links, accessible states.");

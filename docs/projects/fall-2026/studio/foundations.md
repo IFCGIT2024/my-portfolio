@@ -16,7 +16,7 @@ Before expanding the grammar, we required a public contract, an example that sep
 
 | Family | Decision the learner must make | Example transfer or modification |
 | --- | --- | --- |
-| Packing costs | Distinguish quotient, remainder and a repeated input | Count a partly filled pack without overflow |
+| Packing boxes | Distinguish quotient, remainder and a repeated input | Count a partly filled pack without overflow |
 | Entry rules | Check the allowed side and equality | Validate a two-sided inclusive interval |
 | Dispatch codes | Select a switch case or default after input validation | Add a zero-code service without changing the other branches |
 | Sensor samples | Trace an index and counter over an integer array | Find the smallest index that matches |
@@ -41,7 +41,7 @@ The first pass supported six families and forward traversal. Across seeds 0 to 9
 
 | Default family | Distinct Java sources in first 100 seeds | Distinct main calls |
 | --- | ---: | ---: |
-| Packing costs | 23 | 87 |
+| Packing boxes | 23 | 87 |
 | Entry rules | 2 | 58 |
 | Dispatch codes | 91 | 6 |
 | Sensor samples | 83 | 97 |

@@ -14,7 +14,7 @@
     route:"Wrong switch arm", fallback:"Wrong default", base: "Wrong base case", step: "Wrong recursive step", clean: "Correct implementation"
   };
   const families = [
-    ["arithmetic", "Packing costs", "Whole groups, remainders and integer arithmetic", "operator","argument"],
+    ["arithmetic", "Packing boxes", "Whole groups, remainders and integer arithmetic", "operator","argument"],
     ["conditional", "Entry rules", "Boolean decisions at a threshold", "boundary","direction","argument"],
     ["routing", "Dispatch codes", "Follow switch cases and the default", "route","fallback"],
     ["array", "Sensor samples", "Filter an array without changing its contents", "boundary","skip","reset"],

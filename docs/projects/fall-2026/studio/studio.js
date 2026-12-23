@@ -106,18 +106,25 @@
     if(!helped){helped=true;record("exposure");}
     if($("support-status"))$("support-status").textContent="Guided attempt · Assistance recorded";
   }
-  function setup(next,focus=true,historyMode="pushState"){
-    cfg=config(next);f=family(cfg.family);
+  function generate(cfg){
+    const f=family(cfg.family);
     const project=isProject(f.id), faultsHere=faults(f);
     const mix=cfg.fault==="mix"||cfg.fault==="auto"&&bugTasks.includes(cfg.task);
     const index=(Math.imul(cfg.seed^0x758d31,2654435761)>>>0)%faultsHere.length;
-    bug=mix?faultsHere[index].id:cfg.fault==="auto"?"clean":cfg.fault;
-    if(historyMode)history[historyMode](null,"",url(cfg));
-    m=(project?P:F).make({...cfg,bug});
-    t=A.offer(cfg.task,m,cfg.seed);
-    key=[f.id,cfg.seed,bug,cfg.depth,cfg.size].join(":");
-    identity=A.fingerprint(JSON.stringify(t.id==="complete"?[f.id,t.answer]:
+    const bug=mix?faultsHere[index].id:cfg.fault==="auto"?"clean":cfg.fault;
+    const m=(project?P:F).make({...cfg,bug});
+    const t=A.offer(cfg.task,m,cfg.seed);
+    const key=[f.id,cfg.seed,bug,cfg.depth,cfg.size].join(":");
+    const identity=A.fingerprint(JSON.stringify(t.id==="complete"?[f.id,t.answer]:
       t.id==="recall"?[t.id,t.answer]:[f.id,m.spec,t.call||m.call]));
+    return {m,t,key,identity,f,bug,mix,project};
+  }
+  function setup(next,focus=true,historyMode="pushState"){
+    cfg=config(next);
+    const current=generate(cfg);
+    const {project,mix}=current;
+    ({m,t,key,identity,f,bug}=current);
+    if(historyMode)history[historyMode](null,"",url(cfg));
     draft=loadDraft(key);
     helped=false;checked=false;frame=0;
     if(draft.sourceSeen && (t.pane==="brief"||t.id==="complete"||t.id==="create"))assist();
@@ -161,8 +168,16 @@
       const options=mode==="far"&&unseen.length?unseen:others;
       choice=options[n%options.length].id;
     }
-    go({seed:n,task,family:choice,practice:mode,fault:base===choice&&base===cfg.family?cfg.fault:"auto",
+    const next=config({...cfg,seed:n,task,family:choice,practice:mode,fault:base===choice&&base===cfg.family?cfg.fault:"auto",
       support:["near","far","review"].includes(mode)?"solo":cfg.support});
+    const recent=new Set(events.slice(-50).map(e=>e.fingerprint));
+    // Try to avoid immediate repetition, even when multiple seeds share the same exercise.
+    for(let i=0;i<12;i++){
+      const candidate=generate(next);
+      if(candidate.identity!==identity&&!recent.has(candidate.identity))break;
+      next.seed=seed();
+    }
+    setup(next);
   }
   $("focus").onclick=()=>{if(isProject(f.id))go({family:"arithmetic",fault:"auto",task:"orient"});};
   $("projects").onclick=()=>{if(!isProject(f.id))go({family:"ledger",fault:"auto",task:"orient"});};
@@ -567,13 +582,14 @@
       tips.ontoggle=()=>{if(tips.open)assist();};panel.append(tips);
     }
     if(t.call)panel.append(el("pre",t.call,"call"));
+    const jump=el("a","Go to workspace","jump");jump.href="#program";panel.append(jump);
     if(t.id==="orient"){worked();return;}
     if(cfg.support==="guided"&&t.kind==="production")panel.append(p(s.hint,"tip"));
     const help=details("Hint",p(t.id==="debug"?m.diagnosis.hint:s.hint));
     help.ontoggle=()=>{if(help.open)assist();};
     const criteria=details("Success criteria",p(s.outcome),list(s.rubric,"ul"));
     const status=note("");status.id="support-status";
-    status.textContent=events.some(e=>e.program.split(":").slice(0,2).join(":")===f.id+":"+cfg.seed)?"Familiar example · Use New example for a fresh attempt.":cfg.support==="solo"?"Independent mode · Help is available on request.":"Hints, cases and traces count as assistance.";
+    status.textContent=events.some(e=>e.fingerprint===identity||e.program.split(":").slice(0,2).join(":")===f.id+":"+cfg.seed)?"Familiar example · Use New example for a fresh attempt.":cfg.support==="solo"?"Independent mode · Help is available on request.":"Hints, cases and traces count as assistance.";
     if(t.id==="probe")suiteCard();else if(t.kind==="production")reviewProduct(s);else answerCard();
     if(cfg.support==="guided"&&t.kind==="production")criteria.open=true;
     if(cfg.support==="solo")panel.append(details("Request support",help,criteria),status);

@@ -1,5 +1,7 @@
 # Jason / Drifter · 0.4
 
+**[Try Lake Return, the experimental 0.5 builder](v05/README.md)** for new canvas and denim artwork, an alternate coat fit and an optional Drifter tracer. Keep the 0.4 body for rollback. The release instructions below cover the original 0.4 set.
+
 An unofficial Deadlock conversion for Drifter. An aged ivory hockey mask, weathered canvas jacket, dark shirt, boots and a single right-hand machete define the silhouette. The mod changes visuals and animation. It leaves gameplay logic and charged melee alone.
 
 [![0.3 and 0.4 front views](v04/front00.webp)](v04/front00.webp)

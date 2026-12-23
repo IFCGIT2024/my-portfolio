@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Lake Return · Jason / Drifter 0.5</title>
+<style>
+:root{--night:#162322;--dark:#0f1a1b;--mist:#abbeb5;--paper:#f5e8ca;--edge:#465653;--rust:#f3a179;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);background:var(--dark);font:16px/1.55 system-ui,sans-serif}
+main{width:min(1060px,92%);margin:auto}
+h1,h2,p,figure{margin:0}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{padding:22px 0}
+header{border-bottom:1px solid var(--edge)}
+.mono,.step,header{font:600 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.mono,.step{color:var(--rust)}
+header span:last-child{color:var(--mist)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;align-items:center;padding:42px 0}
+h1{font:normal clamp(58px,7.8vw,94px)/1 Georgia,serif;letter-spacing:-.06em;margin:10px 0 17px}
+h2{font:normal clamp(32px,4vw,43px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:12px 0}
+p,small,footer{color:var(--mist)}
+strong{color:var(--paper)}
+a{color:var(--paper)}
+canvas{max-width:100%;height:auto;display:block}
+.hero canvas{width:100%;height:auto}
+figcaption{font:12px/1.45 var(--mono);color:var(--mist);padding-top:8px}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:34px;padding:32px 0;border-top:1px solid var(--edge)}
+aside{padding:24px;background:var(--night);border:1px solid #354540}
+label{font-size:14px;font-weight:600}
+button,.button,select,input{font:inherit;max-width:100%}
+select{padding:10px 12px;width:100%;margin:6px 0 14px;color:var(--paper);background:#111e1f;border:1px solid #758078}
+input{font-size:13px;color:var(--mist);width:100%;padding:9px 0 17px}
+input::file-selector-button{background:transparent;color:var(--paper);border:1px solid #758078;padding:9px 12px;margin-right:10px;cursor:pointer}
+button,.button{display:inline-block;cursor:pointer;color:var(--dark);background:var(--paper);border:none;padding:12px 16px;font:bold 15px/1.3 system-ui,sans-serif;text-decoration:none}
+button:hover,.button:hover{background:#ffcf9c}
+button:disabled{opacity:.45;cursor:wait}
+:focus-visible{outline:3px solid #ff9768;outline-offset:4px}
+.row{flex-wrap:wrap;justify-content:flex-start;margin:12px 0;gap:10px}
+.alt{color:var(--paper);border:1px solid #77827a;background:transparent}
+.alt:hover{color:var(--dark)}
+.button{background:#bbd6b9;margin-top:14px}
+.output{font:14px/1.5 var(--mono);color:#c5d8bc;overflow-wrap:anywhere;white-space:pre-line;margin-top:14px}
+.fail{color:var(--rust)}
+[hidden]{display:none!important}
+aside .mono{margin-bottom:12px}
+code{font-size:.93em;color:#f6d5ba;overflow-wrap:anywhere}
+details{padding:16px 0;color:var(--mist);border-top:1px solid var(--edge)}
+summary{cursor:pointer;color:var(--paper);font-weight:600}
+details p{margin-top:10px}
+footer{font-size:13px}
+#preview{margin-top:18px}
+#preview canvas{width:100%}
+@media(max-width:760px){.hero,section{grid-template-columns:1fr;gap:22px;padding:26px 0}header{font-size:10px}aside{padding:16px}footer{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body><main>
+<header><span>Jason / Drifter &nbsp; · &nbsp; 0.5</span><span>Local builder &nbsp; / &nbsp; Experimental</span></header>
+<div class="hero">
+ <div><span class="mono">Deadlock &nbsp; / &nbsp; Costume study</span><h1>Lake Return</h1>
+ <p>Rework the weathered jacket and denim. Replace the claw marks with chipped ivory trails carrying the hockey mask’s red chevron and three vents. Each part saves as a separate cosmetic VPK.</p></div>
+ <figure><canvas id="trail" width="800" height="270" aria-label="Three tapered ivory trails with broken red edges"></canvas><figcaption>Ivory Wake / Proposed texture · engine tint may differ</figcaption></figure>
+</div>
+<section>
+ <div><span class="step">01 / Costume</span><h2>The lake jacket</h2>
+ <p>Choose the original <strong>0.4 Mods ZIP</strong> or the extracted <strong>Jason-Drifter-v04.vpk</strong>. Keep the previous version for rollback.</p>
+ <figure id="preview"><canvas id="swatches" width="960" height="430" aria-label="Yoke, back, sleeve and both knees"></canvas><figcaption id="artlabel">Procedural paint on neutral swatches. Building replaces these samples with the decoded output.</figcaption></figure>
+ </div>
+ <aside><label for="bodyfile">Select the 0.4 costume</label>
+ <input id="bodyfile" type="file" accept=".zip,.vpk">
+ <label for="mode">Costume option</label>
+ <select id="mode"><option value="fit">New paint + separate knees + coat adjustment</option><option value="uv">New paint + separate knees, original fit</option><option value="paint">Paint only, unchanged mesh</option></select>
+ <button id="bodybuild">Build costume</button>
+ <div id="bodyout" class="output" role="status">Your file stays on this device. Nothing is installed automatically.</div>
+ <a id="bodydl" hidden class="button" download="Jason-Drifter-v05.vpk">Save costume VPK ↓</a>
+ </aside>
+</section>
+<section>
+ <div><span class="step">02 / Optional firing effect</span><h2>Ivory wake</h2>
+ <p>Choose Deadlock’s <code>game/citadel</code> folder. The builder reads the archive directory and the linked particle and texture entries. It saves new private copies of the beam textures and redirects the two firing effects to them.</p>
+ <p style="margin-top:12px">If the folder picker is unavailable, start with <code>pak01_dir.vpk</code>. Select any numbered archives requested below along with the directory file. If the game repeats the streaks, try one per sheet. You can also try your original <code>drifter_dir.vpk</code> if it includes the effects.</p></div>
+ <aside>
+ <button class="alt" id="folder" hidden>Choose citadel folder</button>
+ <div style="margin-top:13px"><label for="fxfile">Or choose VPK files</label></div>
+ <input type="file" id="fxfile" multiple accept=".vpk">
+ <label for="layout">Beam texture layout</label><select id="layout"><option value="auto">Three streaks on wide sheets</option><option value="one">One streak per sheet</option></select>
+ <button id="fxbuild">Build firing effect</button>
+ <div id="fxout" class="output" role="status">No files selected. You can use the costume on its own.</div>
+ <a hidden id="fxdl" class="button" download="Jason-Ivory-Wake-v05.vpk">Save firing effect VPK ↓</a>
+ <details id="logwrap" hidden><summary>Output paths</summary><div id="log" class="output"></div></details>
+ </aside>
+</section>
+<details open><summary>Install and compare</summary>
+ <p>Quit Deadlock. Disable the old body. In Deadlock Mod Manager choose <strong>Mods Library → Add Local Mod</strong>, import the saved body VPK, then enable it. The 0.4 movement, swing and portraits are separate and unchanged. Keep your original Drifter source archive disabled.</p>
+ <p>Try Sandbox with the body alone first. Inspect high steps, a crouched turn and a mantle from behind. Try the original-fit variant if the adjusted coat looks worse. Import the optional effect separately and test alternating shots. If either option fails, disable it and re-enable 0.4.</p>
+</details>
+<details><summary>What this can verify</summary><p>The tool checks the 0.4 input digest, VPK CRCs, vertex stream round trips, a resting garment proxy, colour decoding and effect references. A positive contact count is an estimate. A zero count cannot establish clearance in a moving game. The viewer shows texture samples rather than a posed character. Firing effects depend on your local particle formats. Shared texture files are never replaced. Test game lighting, engine tint, motion and compatibility in Sandbox.</p></details>
+<noscript>Open this saved file in a browser with JavaScript enabled.</noscript>
+<footer>Independent cosmetic project · Unofficial &nbsp; <a href="https://github.com/IFCGIT2024/my-portfolio/tree/projects/jason-drifter/docs/projects/jason-drifter" target="_blank" rel="noreferrer">Project history ↗</a></footer>
+</main>
+<script id="lake-core">
+"use strict";
+// Lake Return. Local-only Source 2 cosmetic builder. All file offsets are little-endian.
+function check(ok,msg){if(!ok)throw new Error(msg)}
+const U8=Uint8Array,view=b=>new DataView(b.buffer,b.byteOffset,b.length),u32=(b,i)=>view(b).getUint32(i,true),u16=(b,i)=>view(b).getUint16(i,true);
+function w32(b,i,x){view(b).setUint32(i,x,true)}
+function w16(b,i,x){view(b).setUint16(i,x,true)}
+function eq(a,b){return a.length===b.length&&a.every((x,i)=>x===b[i])}
+function concat(...chunks){let b=new U8(chunks.reduce((n,x)=>n+x.length,0)),o=0;for(let x of chunks){b.set(x,o);o+=x.length}return b}
+const bytes=s=>U8.from(s,c=>c.charCodeAt(0)),asc=b=>Array.from(b,c=>String.fromCharCode(c)).join('');
+const table=Uint32Array.from({length:256},(_,n)=>{for(let j=0;j<8;j++)n=(n>>>1)^((n&1)?0xedb88320:0);return n});
+function crc(b){let n=0xffffffff;for(let i=0;i<b.length;i++)n=(n>>>8)^table[(n^b[i])&255];return (~n)>>>0}
+function directory(b,keep=null){
+ check(b.length>=12&&u32(b,0)===0x55aa1234,'Select a Source 2 VPK file.');
+ let head=({1:12,2:28})[u32(b,4)],end=head+u32(b,8),p=head,m=new Map();
+ check(head&&end<=b.length&&end<=128*1024*1024,'Unsupported directory header.');
+ function str(){let q=b.indexOf(0,p);check(q>=p&&q<end&&q-p<1024,'Bad VPK path.');let s=String.fromCharCode(...b.subarray(p,q));p=q+1;return s}
+ for(let ext;ext=str();)for(let folder;folder=str();)for(let file;file=str();){
+  check(p+18<=end&&u16(b,p+16)===65535,'Truncated VPK entry.');
+  let key=(folder===' '?'':folder+'/')+file+'.'+ext,n=u16(b,p+4),index=u16(b,p+6);
+  check(!m.has(key)&&p+18+n<=end,'Duplicate or malformed entry.');
+  if(!keep||keep.has(key))m.set(key,{index,crc:u32(b,p),offset:u32(b,p+8)+(index===32767?end:0),length:u32(b,p+12),pre:b.subarray(p+18,p+18+n)});
+  p+=18+n
+ }
+ check(p===end,'Unexpected directory length.');return m
+}
+function verified(entry,b){check(b.length===entry.length,'Incomplete resource.');const x=entry.pre.length?concat(entry.pre,b):b;check(crc(x)===entry.crc,'Resource CRC mismatch.');return x}
+function readPack(b){let r=new Map();for(let [key,e] of directory(b)){check(e.index===32767,'The body must be a self-contained v0.4 VPK.');r.set(key,verified(e,b.subarray(e.offset,e.offset+e.length)))}return r}
+function packageFiles(files){
+ let idx=[],groups=new Map(),size=0,parts=[];
+ function string(s=''){idx.push(...bytes(s),0)}
+ for(let [key,data] of [...files].sort(([a],[b])=>a<b?-1:a>b?1:0)){
+  let dot=key.lastIndexOf('.'),slash=key.lastIndexOf('/'),ext=key.slice(dot+1),dir=key.slice(0,slash);
+  check(slash>0&&dot>slash&&data.length>0&&/^[a-z0-9_./-]+$/.test(key)&&!key.includes('..'),'Unexpected output path.');
+  if(!groups.has(ext))groups.set(ext,new Map());let g=groups.get(ext);if(!g.has(dir))g.set(dir,[]);g.get(dir).push([key.slice(slash+1,dot),data]);
+ }
+ for(let [ext,group] of groups){string(ext);for(let [dir,items] of group){string(dir);
+  for(let [stem,data] of items){string(stem);size=Math.ceil(size/16)*16;let e=new U8(18);
+   w32(e,0,crc(data));w16(e,6,32767);w32(e,8,size);w32(e,12,data.length);w16(e,16,65535);idx.push(...e);parts.push([size,data]);size+=data.length
+  }string()
+ }string()}string();
+ let out=new U8(28+idx.length+size);[0x55aa1234,2,idx.length,size].forEach((n,i)=>w32(out,i*4,n));out.set(idx,28);for(let [off,b] of parts)out.set(b,28+idx.length+off);
+ let read=readPack(out);check(read.size===files.size&&[...files].every(([k,d])=>read.has(k)&&eq(d,read.get(k))),'Output archive verification failed.');return out
+}
+function blocks(b){
+ check(b.length>=16&&u16(b,4)===12&&u32(b,0)<=b.length,'Unsupported Source 2 header.');
+ let start=8+u32(b,8),n=u32(b,12);check(n>0&&n<500&&start+12*n<=u32(b,0),'Invalid block count.');
+ return Array.from({length:n},(_,i)=>{let h=start+12*i,o=h+4+u32(b,h+4),l=u32(b,h+8);check(!l||o+l<=u32(b,0),'Invalid block bounds.');return {tag:asc(b.subarray(h,h+4)),h,o,data:b.subarray(o,o+l)}})
+}
+function rebuild(b,list){
+ check(b.length===u32(b,0),'Unexpected trailing payload.');let n=list.at(-1).h+12,head=n;
+ for(let e of list){n=Math.ceil(n/16)*16;e.newOff=n;n+=e.data.length}
+ let out=new U8(n);out.set(b.subarray(0,head));w32(out,0,n);
+ for(let e of list){w32(out,e.h+4,e.newOff-e.h-4);w32(out,e.h+8,e.data.length);out.set(e.data,e.newOff)}
+ check(blocks(out).every((e,i)=>e.tag===list[i].tag&&eq(e.data,list[i].data)),'Block readback failed.');return out
+}
+const sat=x=>Math.max(0,Math.min(1,x)),ease=t=>{t=sat(t);return t*t*(3-2*t)},byte=v=>Math.min(255,Math.max(0,Math.round(v)));
+const version='0.5 preview',bodyPrefix='models/heroes_wip/drifter/',modelKey=bodyPrefix+'drifter.vmdl_c';
+
+// The 0.4 colour surface is RGBA BC7 mode 6 with packed alpha zero.
+function surface(src,body=false){
+ const entry=blocks(src).find(e=>e.tag==='DATA');check(entry,'No texture descriptor.');let p=entry.o,w=u16(src,p+20),h=u16(src,p+22),fmt=src[p+26],levels=src[p+27];
+ check(u16(src,p)===1&&u16(src,p+24)===1&&levels>=1&&levels<=16&&w>0&&h>0&&w<=4096&&h<=4096,'Unsupported texture dimensions.');
+ let mips=[],end=src.length;
+ for(let i=0;i<levels;i++){
+  let bw=Math.ceil(w/4),bh=Math.ceil(h/4),size=fmt===4||fmt===28?w*h*4:fmt===1||fmt===27?bw*bh*8:bw*bh*16;
+  end-=size;mips.push({w,h,start:end,size});w=Math.max(1,w>>1);h=Math.max(1,h>>1)
+ }
+ check(end===u32(src,0),'Compressed or nonstandard texture.');if(body)check(fmt===20&&mips[0].w===2048&&mips[0].h===2048,'Expected the 2048px v0.4 BC7 atlas.');
+ return {p,fmt,mips}
+}
+const levels7=[0,4,9,13,17,21,26,30,34,38,43,47,51,55,60,64];
+function decode7(data,m){
+ let {w,h,start}=m,result=new U8(w*h*4),ep=new Int32Array(8);
+ for(let y=0;y<h;y+=4)for(let x=0;x<w;x+=4,start+=16){
+  check((data[start]&127)===64,'Input is not a v0.4 BC7 mode 6 texture.');
+  for(let k=0;k<8;k++){
+   let t=7+7*k,r=start+(t>>3),lsb=k&1?data[start+8]&1:data[start+7]>>7;
+   ep[k]=2*(((data[r]|(data[r+1]<<8))>>>(t&7))&127)+lsb
+  }
+  for(let i=0;i<16;i++){
+   let j=x+(i&3),l=y+(i>>2);if(j>=w||l>=h)continue;
+   let a=data[start+8+(i>>1)],id=i?(a>>((i&1)*4))&15:(a>>1)&7,v=levels7[id];
+   for(let c=0;c<4;c++)result[(l*w+j)*4+c]=(ep[2*c]*(64-v)+ep[2*c+1]*v+32)>>6
+  }
+ }return result
+}
+function emit7(pix,out,at){
+ // Principal axis over RGBA. Force even endpoints to preserve a zero packed material mask.
+ let hi=0,lo=0,weight=-1;
+ for(let c=0;c<4;c++){let l=c,h=c;for(let i=c+4;i<64;i+=4){if(pix[i]<pix[l])l=i;if(pix[i]>pix[h])h=i}
+  if(pix[h]-pix[l]>weight){weight=pix[h]-pix[l];lo=l-c;hi=h-c}
+ }
+ let x=pix[hi]-pix[lo],y=pix[hi+1]-pix[lo+1],z=pix[hi+2]-pix[lo+2],a=pix[hi+3]-pix[lo+3];
+ let min=Infinity,max=-Infinity;
+ for(let k=0;k<64;k+=4){let t=pix[k]*x+pix[k+1]*y+pix[k+2]*z+pix[k+3]*a;if(t>max){hi=k;max=t}if(t<min){lo=k;min=t}}
+ let r=pix[lo]&254,g=pix[lo+1]&254,b=pix[lo+2]&254,h=pix[lo+3]&254;
+ x=(pix[hi]&254)-r;y=(pix[hi+1]&254)-g;z=(pix[hi+2]&254)-b;a=(pix[hi+3]&254)-h;
+ let den=15/Math.max(1,x*x+y*y+z*z+a*a),flip=false;
+ out.fill(0,at,at+16);out[at]=64;
+ for(let i=0;i<16;i++){
+  let k=i*4,idx=Math.max(0,Math.min(15,Math.round(((pix[k]-r)*x+(pix[k+1]-g)*y+(pix[k+2]-b)*z+(pix[k+3]-h)*a)*den)));
+  if(!i)flip=idx>=8;if(flip)idx=15-idx;
+  out[at+8+(i>>1)]|=idx<<(i?4*(i&1):1)
+ }
+ if(flip){let temp=hi;hi=lo;lo=temp}
+ for(let k=0;k<8;k++){let val=pix[(k&1?hi:lo)+(k>>1)]>>1,t=7+7*k,o=at+(t>>3);out[o]|=val<<(t&7);out[o+1]|=val>>>(8-(t&7))}
+}
+function down(p,w,h){
+ let W=Math.max(1,w>>1),H=Math.max(1,h>>1),out=new U8(W*H*4);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  let i=4*(2*y*w+2*x),r=w>1?4:0,s=h>1?w*4:0;
+  for(let c=0;c<4;c++,i++)out[(y*W+x)*4+c]=(p[i]+p[i+r]+p[i+s]+p[i+r+s]+2)>>2
+ }return out
+}
+function writeSurface(src,layout,pixels){
+ let out=src.slice(),block=new U8(64),im=pixels;const {p,fmt,mips}=layout;
+ for(let [i,m] of mips.entries()){
+  let {w,h,start,size}=m,off=start;check(im.length===w*h*4,'Mip mismatch.');
+  if(fmt===4||fmt===28){
+   for(let j=0;j<im.length;j+=4){let swap=fmt===28?2:0;out[off++]=im[j+swap];out[off++]=im[j+1];out[off++]=im[j+2-swap];out[off++]=im[j+3]}
+  }else{
+   for(let y=0;y<h;y+=4)for(let x=0;x<w;x+=4){
+    for(let j=0;j<16;j++){let k=(Math.min(h-1,y+(j>>2))*w+Math.min(w-1,x+(j&3)))*4;for(let c=0;c<4;c++)block[4*j+c]=im[k+c]}
+    if(fmt===20)emit7(block,out,off);else emitDXT(block,out,off,fmt);off+=fmt===1||fmt===27?8:16
+   }
+  }
+  check(off===start+size,'Pixel block count mismatch.');if(i<mips.length-1)im=down(im,w,h)
+ }
+ check(surface(out).mips.length===mips.length,'Rebuilt texture layout invalid.');return out
+}
+function emitDXT(block,out,off,fmt){
+ check([1,2,27].includes(fmt),'Unknown particle texture format.');
+ let min=0,max=0;out.fill(0,off,off+(fmt===2?16:8));
+ if(fmt!==1){
+  let c=fmt===27?0:3,lo=255,hi=0;
+  for(let i=c;i<64;i+=4){lo=Math.min(lo,block[i]);hi=Math.max(hi,block[i])}
+  out[off]=hi;out[off+1]=lo;
+  for(let i=0;i<16;i++){
+   let code=[0,2,3,4,5,6,7,1][Math.round(7*(hi-block[4*i+c])/Math.max(1,hi-lo))],p=off+2+((i*3)>>3),shift=(i*3)&7;
+   out[p]|=code<<shift;if(shift>5)out[p+1]|=code>>(8-shift)
+  }
+  if(fmt===27)return;off+=8
+ }
+ let lum=k=>block[k]*3+block[k+1]*5+block[k+2]*2;
+ for(let i=4;i<64;i+=4){if(lum(i)>lum(max))max=i;if(lum(i)<lum(min))min=i}
+ let rgb=k=>((block[k]>>3)<<11)|((block[k+1]>>2)<<5)|(block[k+2]>>3);
+ let a=rgb(max),b=rgb(min);if(a<b){[a,b]=[b,a];[min,max]=[max,min]}if(a===b){if(b)b--;else a++}
+ w16(out,off,a);w16(out,off+2,b);
+ for(let i=0;i<16;i++){
+  let t=sat((lum(4*i)-lum(max))/(lum(min)-lum(max)||1));
+  out[off+4+(i>>2)]|=[0,2,3,1][Math.round(t*3)]<<((i&3)*2)
+ }
+}
+
+// Format reference: meshoptimizer vertexcodec.cpp version 1, MIT, Arseny Kapoulkine.
+// Only the prefix containing live vertices is rewritten. A zero vertex separates it from the suffix.
+function vertexPrefix(src,live){
+ let n=Math.ceil((live+1)/256)*256,tail=src.length-35,p=1;
+ check(src[0]===161&&tail>0,'Expected meshoptimizer vertex v1.');
+ let raw=new U8(n*28),prev=src.slice(tail,tail+28),modes=src.slice(-7);
+ for(let base=0;base<n;base+=256){
+  let ctrl=src.subarray(p,p+7);p+=7;
+  for(let k=0;k<7;k++){
+   let buf=new U8(1024);
+   for(let j=0;j<4;j++){
+    let c=ctrl[k]>>(j*2)&3,s=j*256;
+    if(c===2)continue;
+    if(c===3){buf.set(src.subarray(p,p+256),s);p+=256;continue}
+    let head=p;p+=4;
+    for(let g=0;g<16;g++){
+     let bits=[0,1,2,4,8][c+((src[head+(g>>2)]>>(2*(g&3)))&3)],q=p,mask=(1<<bits)-1;
+     p+=bits*2;if(!bits)continue;
+     for(let i=0;i<16;i++){let a=i*bits,r=bits===1?i&7:8-bits-(a&7),v=(src[q+(a>>3)]>>r)&mask;
+      buf[s+g*16+i]=bits!==8&&v===mask?src[p++]:v}
+    }
+   }
+   check(p<=tail,'Malformed vertex prefix.');
+   let type=modes[k]&3,w=1<<type,rot=modes[k]>>4;check(type<3,'Unsupported channel.');
+   for(let j=0;j<4;j+=w){
+    let off=4*k+j,x=0;
+    for(let a=0;a<w;a++)x|=prev[off+a]<<(a*8);
+    for(let i=0;i<256;i++){
+     let v=0;for(let a=0;a<w;a++)v|=buf[(a+j)*256+i]<<(8*a);
+     x=type===2?x^((v>>>rot)|(v<<(32-rot))):(x+((v>>>1)^-(v&1)))&(w===1?255:65535);
+     for(let a=0;a<w;a++)raw[(base+i)*28+off+a]=x>>>(8*a)
+    }
+   }
+  }
+  prev.set(raw.subarray((base+255)*28,(base+256)*28));
+ }
+ check(eq(src.subarray(tail,tail+28),raw.subarray(0,28)),'Vertex seed mismatch.');
+ for(let i=live;i<n;i++)check(raw[i*28+24]===255&&u32(raw,28*i)===0&&u32(raw,28*i+12)===0,'Unexpected body padding.');
+ return {raw,modes,suffix:src.subarray(p)}
+}
+function writePrefix(prefix){
+ let {raw,modes,suffix}=prefix,enc=new U8(1+raw.length+7*(raw.length/7168));enc[0]=161;
+ let p=1,prev=suffix.slice(-35,-7);
+ for(let base=0;base<raw.length;base+=7168){
+  let header=p;p+=7;
+  for(let k=0;k<7;k++){
+   let type=modes[k]&3,rot=modes[k]>>4,w=1<<type,temp=new U8(1024);
+   for(let j=0;j<4;j+=w){
+    let off=k*4+j,x=0;for(let a=0;a<w;a++)x|=prev[off+a]<<(a*8);
+    for(let i=0;i<256;i++){
+     let z=0;for(let a=0;a<w;a++)z|=raw[base+i*28+off+a]<<(a*8);
+     let d=z^x,v=(d<<rot)|(d>>>(32-rot));
+     if(type!==2){let r=32-8*w,y=((z-x)<<r)>>r;v=(y<<1)^(y>>31)}
+     for(let a=0;a<w;a++)temp[(a+j)*256+i]=v>>>(8*a);
+     x=z
+    }
+   }
+   for(let j=0;j<4;j++){let plane=temp.subarray(j*256,(j+1)*256);
+    if(plane.some(x=>x)){enc[header+k]|=3<<(2*j);enc.set(plane,p);p+=256}
+    else enc[header+k]|=2<<(2*j)
+   }
+  }
+  prev.set(raw.subarray(base+7140,base+7168))
+ }
+ return concat(enc.subarray(0,p),suffix)
+}
+function half(n){let e=n>>10&31;return (n&32768?-1:1)*(e===0?(n&1023)*2**-24:(1+(n&1023)/1024)*2**(e-15))}
+function asHalf(x){check(x>0&&x<1,'UV out of range.');let e=Math.floor(Math.log2(x));return ((e+15)<<10)+Math.round(1024*(x/2**e-1))}
+function point(b,i){let v=view(b),k=28*i;return [v.getFloat32(k,true),v.getFloat32(k+4,true),v.getFloat32(k+8,true)]}
+function offset04(x,y,z){
+ let a=x,b=y,flare=ease((69-z)/15),dir=Math.sign(y);
+ for(let i=0;i<16;i++){
+  let panel=ease((a-3)/5)*ease((16-Math.abs(b))/7)*ease((70-z)/4);
+  a=x-1.8975*flare*Math.tanh(.13*a)-.75*panel;
+  b=y-1.65*flare*Math.tanh(.13*b)-1.2*panel*dir;
+ }
+ let area=ease((a-1)/4)*ease((16-Math.abs(b))/5)*ease((70-z)/4)*ease((z-50)/6);
+ return [area*(.35+1.05*ease((9-a)/3.5)),dir*.55*area]
+}
+function moveNormal(d,o,x,y,z){
+ let t=d.getUint32(o+16,true),u=((t>>>12)&1023)/511.5-1,v=(t>>>22)/511.5-1,h=1-Math.abs(u)-Math.abs(v);
+ const sg=x=>x<0?-1:1;
+ if(h<0){u+=sg(u)*h;v+=sg(v)*h}
+ let p=[x,y,z],diff=k=>{let a=p.slice(),b=p.slice();a[k]+=.002;b[k]-=.002;
+  let f=offset04(...a),g=offset04(...b);return [(f[0]-g[0])*250,(f[1]-g[1])*250]};
+ let [i,j]=diff(0),[k,l]=diff(1),[m,n]=diff(2);
+ let det=(1+i)*(1+l)-k*j;check(det>.08,'Folded fit gradient.');
+ let a=((1+l)*u-j*v)/det,b=((1+i)*v-k*u)/det,c=h-a*m-b*n,r=Math.abs(a)+Math.abs(b)+Math.abs(c);
+ a/=r;b/=r;if(c<0)[a,b]=[(1-Math.abs(b))*sg(a),(1-Math.abs(a))*sg(b)];
+ d.setUint32(o+16,(t&4095)|(Math.round((a+1)*511.5)<<12)|(Math.round((b+1)*511.5)<<22),true)
+}
+function fitReport(b){
+ let spheres=[],count=0,max=0,points=0;
+ for(let start of [4310,6321]){
+  let rings=[];
+  for(let r=12;r<20;r++){
+   let row=Array.from({length:17},(_,j)=>point(b,start+r*18+j)),c=[0,1,2].map(k=>row.reduce((t,p)=>t+p[k],0)/17);
+   let radius=row.reduce((t,p)=>t+Math.hypot(...p.map((x,k)=>x-c[k])),0)/17;rings.push([...c,radius])
+  }
+  for(let i=0;i<7;i++)spheres.push(rings[i],rings[i].map((x,k)=>(x+rings[i+1][k])/2))
+ }
+ for(let i=449;i<6321;i++){
+  if(i>=4310&&i<5759)continue;
+  let [x,y,z]=point(b,i);if(z>=69)continue;points++;
+  let depth=0;for(let [a,c,d,r] of spheres)depth=Math.max(depth,r-Math.hypot(x-a,y-c,z-d));
+  if(depth>0){count++;max=Math.max(max,depth)}
+ }
+ return {points,count,max}
+}
+function alterModel(src,fit=true){
+ let list=blocks(src),streams=list.filter(x=>x.tag==='MVTX'),patches=new Map(),before,after,counts=[];
+ check(streams.length===12,'Expected twelve v0.4 model streams.');
+ for(let [level,n] of [15192,10839,6933,4163].entries()){
+  let stream=streams[3*level],prefix=vertexPrefix(stream.data,n),v=prefix.raw,d=view(v),moves=0;
+  if(!level){
+   for(let [i,h] of [[449,55.554],[531,52.522],[532,56.806],[1778,55.554],[2014,74.809],[2589,66.935],[3748,57.345],[4309,85.045],[4310,6.745],[5759,57.470],[6321,9.190]])check(Math.abs(point(v,i)[2]-h)<.001,'Incompatible body landmarks.');
+   if(fit)check(Math.hypot(...point(v,1782).map((a,j)=>a-[5.957233,6.329685,56.805996][j]))<.003,'Only use the unmodified 0.4 body.');before=fitReport(v);check(before.points===1750,'Unexpected coat topology.')
+  }
+  for(let i=0;i<n;i++){
+   let o=i*28,key=asc(v.subarray(o,o+28));
+   if(level){let q=patches.get(key);if(q){v.set(q,o);moves++}continue}
+   let [x,y,z]=point(v,i),u=half(u16(v,o+12)),t=half(u16(v,o+14)),tile=Math.floor(u*4)+4*Math.floor(t*4);
+   check([x,y,z,u,t].every(Number.isFinite)&&u>=0&&t>=0&&u<1&&t<1,'Invalid vertex in body.');
+   if(fit&&z<69&&((i>=449&&i<4310)||(i>=5759&&i<6321))){
+    let [dx,dy]=offset04(x,y,z);check(Math.hypot(dx,dy)<1.51,'Fit bound exceeded.');
+    if(dx>.00001){moveNormal(d,o,x,y,z);d.setFloat32(o,x+dx,true);d.setFloat32(o+4,y+dy,true);moves++}
+   }
+   // Give the right leg its own painted tile. The neck gets the old leather/collar cell.
+   let remap=tile===14?12:(i>=6321&&i<6681&&tile===3)?14:((i>=3796&&i<3828)||(i>=5807&&i<5839))&&tile===0?13:tile;
+   if(remap!==tile){
+    w16(v,o+12,asHalf(u+((remap&3)-(tile&3))*.25));
+    w16(v,o+14,asHalf(t+((remap>>2)-(tile>>2))*.25))
+   }
+   if(key!==asc(v.subarray(o,o+28)))patches.set(key,v.slice(o,o+28))
+  }
+  if(!level){after=fitReport(v);check(!fit||after.count<=before.count&&after.max<=before.max+.0001,'Static garment fit regressed.')}
+  else check(moves>50,'Unexpected detail-level mapping.');
+  counts.push(moves);let dst=writePrefix(prefix),again=vertexPrefix(dst,n);
+  check(eq(again.raw,v)&&eq(again.suffix,prefix.suffix),'Vertex stream failed round trip.');stream.data=dst
+ }
+ return {data:rebuild(src,list),before,after,counts}
+}
+
+/**
+ * Copyright (c) 2016-2026 Arseny Kapoulkine
+ *
+ * Permission is hereby granted, free of charge, to any person
+ * obtaining a copy of this software and associated documentation
+ * files (the "Software"), to deal in the Software without
+ * restriction, including without limitation the rights to use,
+ * copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the
+ * Software is furnished to do so, subject to the following
+ * conditions:
+ *
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+ * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+ * OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+
+// Painting in 16 material cells. Coordinates are pixel centres of the 512px UV islands.
+// Splits, lacing and repairs are albedo. No geometry is removed and no alpha holes are punched.
+function hash(x,y,z=0){let n=Math.imul(x,1597334677)^Math.imul(y,3812015801)^Math.imul(z,90240919);n=Math.imul(n^n>>>16,0x45d9f3b);n=Math.imul(n^n>>>16,0x45d9f3b);return ((n^n>>>16)>>>0)/4294967296}
+function noise(x,y,z=0){
+ let a=Math.floor(x),b=Math.floor(y),u=ease(x-a),v=ease(y-b);
+ return (1-v)*((1-u)*hash(a,b,z)+u*hash(a+1,b,z))+v*((1-u)*hash(a,b+1,z)+u*hash(a+1,b+1,z))
+}
+const index=(tile,x,y)=>((y+512*(tile>>2))*2048+512*(tile&3)+x)*4;
+function atelier(p,tile){
+ let rub=(x,y,c,f)=>{let k=index(tile,x,y);f=sat(f);for(let i=0;i<3;i++)p[k+i]=byte(p[k+i]*(1-f)+c[i]*f)};
+ function line(x,y,X,Y,width,c,amount=1){
+  let dx=X-x,dy=Y-y,l=dx*dx+dy*dy||1,w=width/2;
+  for(let b=Math.max(3,Math.floor(Math.min(y,Y)-w-1));b<=Math.min(508,Math.ceil(Math.max(y,Y)+w+1));b++)
+  for(let a=Math.max(3,Math.floor(Math.min(x,X)-w-1));a<=Math.min(508,Math.ceil(Math.max(x,X)+w+1));a++){
+   let t=sat(((a-x)*dx+(b-y)*dy)/l);
+   let v=sat(w+.6-Math.hypot(a-x-dx*t,b-y-dy*t));
+   if(v)rub(a,b,c,v*amount*(.75+.25*hash(a,b,12)))
+  }
+ }
+ const light=[205,168,105],dark=[22,15,14],cream=[222,194,146],fray=[172,132,82];
+ function thread(x,y,X,Y,r=2,c=light){
+  line(x+1,y+2,X+1,Y+2,r+2,dark,.82);line(x,y,X,Y,r,c,.94);line(x,y,X,Y,.7,cream,.56);
+ }
+ function join(x,y,X,Y,width=2,space=12,col=fray){
+  line(x,y,X,Y,width*3,dark,.76);line(x-2,y-1,X-2,Y-1,width*1.6,col,.55);
+  let n=Math.max(1,Math.floor(Math.hypot(X-x,Y-y)/space));
+  for(let k=0;k<n;k++)if(hash(k,x|0,tile)>.13){
+   let a=(k+.04)/n,b=(k+.65)/n;
+   line(x+a*(X-x),y+a*(Y-y),x+b*(X-x),y+b*(Y-y),width,cream,.78)
+  }
+ }
+ function patch(cx,cy,w,h,tilt,cloth){
+  let pt=(u,v)=>[cx+u-tilt*v,cy+v+tilt*u];
+  for(let y=-h-8;y<=h+8;y++)for(let x=-w-8;x<=w+8;x++){
+   let d=Math.max(Math.abs(x)-w,Math.abs(y)-h)+5*(noise(x/6,y/5,26)-.5)+2*(hash(x,y,6)-.5);
+   let [X,Y]=pt(x,y);X=Math.round(X);Y=Math.round(Y);
+   if(d>4||X<4||X>507||Y<4||Y>507)continue;
+   rub(X+2,Y+2,dark,.85);
+   if(d<=0){let q=.67+hash(x,y,8)*.27+noise(x/14,y/17)*.33+.10*Math.cos((x-y)*2);
+    rub(X,Y,cloth.map(a=>a*q),.96);if(d>-2)rub(X,Y,fray,.72)}
+  }
+  for(let s of [-1,1]){
+   join(...pt(-w+4,s*(h-5)),...pt(w-4,s*(h-5)),1.4,10);
+   join(...pt(s*(w-5),-h+5),...pt(s*(w-5),h-5),1.4,10);
+   for(let x=-w+7;x<w;x+=13)thread(...pt(x,s*(h+3)),...pt(x+3,s*(h-7)),2);
+   for(let y=-h+8;y<h;y+=13)thread(...pt(s*(w+3),y),...pt(s*(w-7),y-2),2)
+  }
+ }
+ function rip(x,y,X,Y,r,sewn,denim=false){
+  let dx=X-x,dy=Y-y,l=Math.hypot(dx,dy),n=Math.max(6,Math.ceil(l/7));
+  let pt=(t,o=0)=>[x+t*dx-o*dy/l,y+t*dy+o*dx/l];
+  let edge=t=>Math.max(0,Math.sin(t*Math.PI))**.55;
+  let path=Array.from({length:n+1},(_,k)=>pt(k/n,(hash(k,x,tile)-.5)*r*.76));
+  for(let [size,col] of [[1.55,dark],[1.29,denim?[158,152,133]:fray],[1,[12,13,17]]])
+   for(let k=1;k<=n;k++)line(...path[k-1],...path[k],(1+r*edge((k-.5)/n))*size,col,.97);
+  for(let i=1;i<l/3;i++){
+   let t=3*i/l,s=hash(i,y,tile)>.5?1:-1,b=s*r*.6*edge(t),c=denim?[193,181,153]:fray;
+   line(...pt(t,b),...pt(t+.027,b+12*(hash(x,i)-.4)),1.25,c,.76)
+  }
+  for(let k=1;k<=Math.floor(l/14);k++){
+   let t=(k-.4)/Math.floor(l/14),q=edge(t)*(.6*r+6),j=hash(k,x,2);
+   if(sewn){thread(...pt(t-.035,-q),...pt(t+.025,q),3.1);if(j>.64)thread(...pt(t+.035,-q),...pt(t-.047,q),2.6)}
+   else{
+    let [a,b]=pt(t,q-5);line(a,b,a-2,b+5+j*22,1.3,cream,.72);
+    if(j>.39)line(...pt(t-.015,-q+4),...pt(t+.018,q-3),1.2,cream,.58)
+   }
+  }
+ }
+ function badge(){
+  // The storm yoke is much wider in world space than on its square UV island.
+  let cx=202,cy=282,rx=43,ry=124;
+  for(let y=cy-ry-14;y<cy+ry+14;y++)for(let x=cx-rx-7;x<=cx+rx+7;x++){
+   let u=(x-cx)/rx,v=(y-cy)/ry,n=hash(x,y,31),d=Math.hypot(u,v)+.032*(noise(x/3,y/7)-.5);
+   if(d>1.08)continue;
+   let shade=[129,51,31];if((u-.25)**2+(v+.39)**2<.266**2)shade=[220,179,116];
+   if(v>.14-.17*Math.abs(Math.sin(5*u)))shade=[50,41,30];
+   if(v>.29){shade=[29,39,38];if(Math.abs(u-.18)<.55-.23*v+.17*Math.sin(75*v)&&Math.cos(v*42+.7*Math.sin(9*u))>.16)shade=[194,153,93]}
+   for(let [a,b,h] of [[-.52,-.62,.95],[-.28,-.37,.69],[-.72,-.31,.69]]){
+    let t=(v-b)/h;if(t>0&&t<1&&Math.abs(u-a)<.024+h*(t*.125+.064*((t*6)%1)))shade=[23,28,23]
+   }
+   if(d>.88)shade=d>1?[19,15,14]:d>.95?[93,38,23]:[187,132,73];
+   rub(x,y,shade,.68+.31*n);
+  }
+  for(let j=0;j<24;j++){let a=j*Math.PI/12,c=Math.cos(a),s=Math.sin(a);if(j===8||j===19)continue;
+   thread(cx+c*39,cy+s*114,cx+c*48+2,cy+s*136,2.1)
+  }
+  line(188,203,206,348,1.5,[79,57,32],.53);line(208,232,218,279,1.5,[203,143,72],.54)
+ }
+ if(tile===15){badge();rip(282,270,350,181,21,true);rip(301,341,368,254,17,true);
+  join(74,427,428,427,2.4,9);join(100,101,414,103,1.6,8)}
+ if(tile===0){
+  for(let x of [154,199,316,357])join(x,215,x+(x<230?6:-6),484,1.7,10);
+  rip(29,101,52,224,8,true);rip(441,125,477,158,12,false);
+  patch(48,268,17,38,-.08,[75,72,43]);rip(170,341,194,294,6,true);rip(282,428,310,335,7,false);
+  for(let i=0;i<110;i++){let x=12+hash(i,4)*487,y=472+hash(i,7)*23;line(x,y,x+1,y+hash(i,22)*11,1.1,cream,.63)}
+ }
+ if(tile===8){
+  patch(377,284,38,40,-.21,[76,71,43]);rip(93,204,163,149,19,false);
+  rip(70,344,141,291,13,true);rip(310,153,371,96,11,true);
+  rip(234,347,274,316,9,false);
+  join(24,376,200,381,1.8);join(277,383,477,379,1.8)
+ }
+ if(tile===3||tile===14){
+  let out=tile===3?379:133;
+  for(let x of [out-5,out+5])join(x,16,x,496,1.8,9,[149,113,71]);
+  join(9,420,502,422,1.9,10);join(9,435,502,437,1.6,9);
+  if(tile===3){rip(199,201,317,178,24,false,true);rip(254,219,319,202,7,false,true);rip(384,318,407,293,7,false,true)}
+  else{patch(222,204,47,31,.15,[47,57,66]);rip(295,103,340,83,8,false,true);rip(106,348,142,342,6,true)}
+ }
+ if(tile===13){join(24,42,490,42,3,16);join(24,456,490,456,3,14);join(35,39,35,451,3,16);join(480,42,480,453,3,17)}
+ if(tile===2){join(240,43,240,449,1.6,9,[67,57,46]);rip(268,124,286,102,8,false);rip(224,293,242,281,4,false)}
+ if(tile===4||tile===5){join(18,373,494,373,1.8,11);for(let i=0;i<24;i++){let a=hash(i,98)*456+20,b=hash(i,29)*380+60;line(a,b,a+20*hash(i,11),b-10,1.2,fray,.55)}}
+}
+function paint(p,split){
+ if(split)for(let y=0;y<512;y++){let a=index(3,0,y);p.copyWithin(index(14,0,y),a,a+2048)}
+ for(let tile of [0,1,2,3,4,5,8,13,15,...(split?[14]:[])]){
+  let denim=tile===3||tile===14,canvas=[0,1,8,13,15].includes(tile),leather=tile===4||tile===5;
+  for(let y=0;y<512;y++)for(let x=0;x<512;x++){
+   let k=index(tile,x,y),u=(x-9)/493,v=(y-9)/493;
+   let grit=hash(x,y,tile)-.5,streak=noise(x/5,y/52,tile)-.5,cloud=noise(x/45,y/50,tile)-.5;
+   let cloth=Math.cos(2.05*x+1.85*y+.75*cloud),d=grit*13+cloud*12+streak*7;
+   let c0=0,c1=0,c2=0,fade=1;
+   if(denim){
+    let front=Math.max(0,Math.cos(6.283*(u-.5))),r=Math.min(Math.abs(u-.25),Math.abs(u-.75));
+    let wear=front*(.48+.36*Math.cos(13*v-4))+.37*sat(1-r*36);
+    let f=0;
+    for(let center of [.175,.22,.335,.417,.467,.618,.736]){
+     let dist=v-center-.027*Math.sin(9*u+center*31+tile)-.014*cloud;
+     f+=Math.max(0,1-Math.abs(dist)/.018)*22-Math.max(0,1-Math.abs(dist-.017)/.013)*13
+    }
+    let mud=sat((v-.68+.16*streak+.12*cloud)*6),salt=sat(1-Math.abs(v-.753+.057*streak+.055*cloud)*36);
+    d+=cloth*6.5+wear*19+f*(.42+.6*front)+10*salt+mud*(12+18*grit);
+    c0=12*mud-3;c1=3;c2=8-17*mud;fade=.99-.18*mud
+   }else if(canvas){
+    let tide=(tile===8?.67:.72)+.11*cloud+.072*streak+.017*grit;
+    let wet=tile===15?0:ease((v-tide+.025)*14);
+    let edge=tile===15?0:sat(1-Math.abs(v-tide)*42);
+    let stain=tile===8?sat(1-Math.hypot((u-.75)*4.6,(v-.15)*5.2)+.42*cloud+.22*streak):
+      tile===0?sat(1-Math.hypot((u-.95)*9,(v-.31)*5)+.5*cloud+.3*streak):0;
+    d+=cloth*3.9+cloud*12+streak*14+edge*(39+26*grit);
+    d+=sat(1-Math.abs(v-.948+streak*.038)*32)*(31+22*grit);
+    if(tile===0||tile===8)d+=14*sat((noise(x/2,y/33,1)-.75)*8)*sat((v-.5)*4);
+    c0=7+edge*13+stain*43;c1=1-stain*13;c2=-4-stain*16;fade=1.05-.34*wet
+   }else if(leather){
+    let scuff=sat((v-.52)+.8*cloud+.39*streak);d+=scuff*(22+28*grit);c0=8*scuff;c2=-6*scuff
+   }else{d=d*.58+3.8*cloth+7*Math.cos(u*92+v*6+cloud*2);c2=4}
+   p[k]=byte(Math.max(7,p[k]*fade+d+c0));p[k+1]=byte(Math.max(6,p[k+1]*fade+.93*d+c1));p[k+2]=byte(Math.max(7,p[k+2]*fade+.85*d+c2))
+  }
+  atelier(p,tile)
+ }
+ return p
+}
+
+// Names are the two hand-specific effects, never an ability definition.
+const fxDir='particles/weapon_fx/drifter/drifter_weapon_tracer_v2';
+const fxRoots=[fxDir+'.vpcf',fxDir+'_r.vpcf'],glow=fxDir+'_glow.vpcf';
+const beams=['beam','thin_beam','single_beam','single_thin_beam'].map(k=>'materials/particle/abilities/drifter/drifter_tracer_'+k+'.vtex');
+function privateName(key){check(beams.includes(key)||key===glow,'Unknown dependency.');return key.replace('/drifter/', '/jason05/')}
+function id64(path){
+ // Source 2 canonical resource ID, public-domain MurmurHash64B.
+ let b=bytes(path),f=x=>Math.imul(x,0x5bd1e995),m=x=>{let v=f(x);return f(v^(v>>>24))};
+ let h=0xedabcdef^b.length,l=0,j=0;
+ for(;j+8<=b.length;j+=8){h=f(h)^m(u32(b,j));l=f(l)^m(u32(b,j+4))}
+ if(j+4<=b.length){h=f(h)^m(u32(b,j));j+=4}
+ if(j<b.length){for(let i=0;j<b.length;i++,j++)l^=b[j]<<(8*i);l=f(l)}
+ h=f(h^(l>>>18));l=f(l^(h>>>22));h=f(h^(l>>>17));l=f(l^(h>>>19));
+ return [l>>>0,h>>>0]
+}
+function refs(b){
+ let e=blocks(b).find(t=>t.tag==='RERL');if(!e||!e.data.length)return [];
+ let r=e.data,i=u32(r,0),count=u32(r,4),arr=[];
+ check(count<500&&i+16*count<=r.length,'Unrecognized RERL.');
+ for(let j=0;j<count;j++,i+=16){
+  let off=i+8+u32(r,i+8),end=r.indexOf(0,off);
+  check(end>off&&end-off<1024,'Malformed resource name.');arr.push({name:asc(r.subarray(off,end)),off,i,lo:u32(r,i),hi:u32(r,i+4)})
+ }
+ return arr
+}
+function lz4(src,n){
+ check(n>0&&n<=16777216,'Unrecognized buffer size.');let a=new U8(n),i=0,p=0;
+ function size(v){if(v<15)return v;let q=255;while(q===255){check(i<src.length,'Invalid LZ4 length.');q=src[i++];v+=q}return v}
+ while(i<src.length){
+  let token=src[i++],num=size(token>>4);
+  check(i+num<=src.length&&p+num<=n,'Truncated literals.');a.set(src.subarray(i,i+num),p);i+=num;p+=num;
+  if(i===src.length)break;let gap=u16(src,i);i+=2;
+  let run=4+size(token&15);check(gap>0&&gap<=p&&p+run<=n,'Invalid LZ4 match.');
+  while(run--){a[p]=a[p-gap];p++}
+ }
+ check(p===n,'LZ4 size mismatch.');return a
+}
+function encodeLZ(raw){
+ let a=[],dict=new Map(),i=0,base=0;
+ function extra(n){while(n>=255){a.push(255);n-=255}if(n>=0)a.push(n)}
+ function emit(j,L,back){
+  let literals=j-base;
+  a.push(Math.min(15,literals)*16+Math.min(15,Math.max(0,L-4)));extra(literals-15);
+  for(let k=base;k<j;k++)a.push(raw[k]);
+  if(L){a.push(back&255,back>>8);extra(L-19)}
+ }
+ while(i+12<=raw.length){
+  let key=u32(raw,i),prev=dict.get(key);dict.set(key,i);
+  if(prev===undefined||i-prev>65535){i++;continue}
+  let len=4;while(i+len<raw.length-5&&raw[i+len]===raw[prev+len])len++;
+  emit(i,len,i-prev);base=i+=len
+ }
+ emit(raw.length,0,0);let dst=U8.from(a);check(eq(lz4(dst,raw.length),raw),'LZ4 round trip failed.');return dst
+}
+function kvStrings(d){
+ check(u32(d,0)===0x4b563305&&d.length>=120,'The tracer needs KV3 v5.');
+ let h=Array.from({length:30},(_,i)=>u32(d,i*4));check(h[5]===1&&h[19]+h[21]===h[13]&&!h[14]&&120+h[13]===d.length,'Expected a two-buffer LZ4 particle.');
+ let a=lz4(d.subarray(120,120+h[19]),h[18]),end=h[7],pos=0;
+ let count=u32(a,Math.ceil((Math.ceil(end/2)*2+2*h[16])/4)*4);
+ check(end<=a.length&&count<65536,'Invalid KV3 string count.');
+ let strings=[];for(let i=0;i<count;i++){
+  let stop=a.indexOf(0,pos);check(stop>=pos&&stop<end,'Invalid KV string table.');
+  strings.push([asc(a.subarray(pos,stop)),pos]);pos=stop+1
+ }return {strings,a,h}
+}
+function cloneLinks(src,names){
+ let list=blocks(src),r=list.find(t=>t.tag==='RERL'),d=list.find(t=>t.tag==='DATA');
+ check(r&&d,'Missing tracer data.');r.data=r.data.slice();
+ let {strings,a,h}=kvStrings(d.data);
+ for(let key of names){
+  let dest=privateName(key),hits=refs(src).filter(v=>v.name===key),matches=strings.filter(v=>v[0]===key);
+  check(matches.length&&hits.length&&dest.length===key.length,'Reference mismatch for '+key);
+  let [lo,hi]=id64(key),[newLo,newHi]=id64(dest);
+  for(let e of hits){
+   check(e.lo===lo&&e.hi===hi,'Unexpected resource ID for '+key);
+   r.data.set(bytes(dest),e.off);w32(r.data,e.i,newLo);w32(r.data,e.i+4,newHi)
+  }
+  for(let [,pos] of matches)a.set(bytes(dest),pos)
+ }
+ let packed=encodeLZ(a),header=d.data.slice(0,120);
+ w32(header,19*4,packed.length);w32(header,13*4,packed.length+h[21]);
+ d.data=concat(header,packed,d.data.subarray(120+h[19]));
+ let out=rebuild(src,list),reload=kvStrings(blocks(out).find(x=>x.tag==='DATA').data);
+ check(eq(reload.a,a),'Particle string readback failed.');
+ for(let k of names)check(refs(out).some(v=>v.name===privateName(k))&&reload.strings.some(v=>v[0]===privateName(k)),'Private reference missing.');
+ return out
+}
+function streak(w,h,single,thin,maskOnly=false){
+ let pix=new U8(w*h*4);
+ // One ribbon in each single-beam map. A multi-beam sheet carries a trio of ragged glints.
+ let count=single?1:3;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  let u=(x+.5)/w,v=(y+.5)/h;if(h>w)[u,v]=[v,u];
+  let q=Math.min(count-1,Math.floor(v*count)),z=v*count-q-.5;
+  let t=sat((u-.026-.026*q)/(.935-.041*q)),haze=hash(x,y,42),chips=noise(u*105,z*8,71+q);
+  z+=.039*Math.cos(t*3.5+q*.72)+.014*(chips-.5);
+  // A stuttering trail, a squared-off shoulder, then an angled leading glint.
+  let tip=sat((1-t)*7.2),tail=ease(t*2.5),taper=tail*Math.pow(tip,.56);
+  z+=.077*(1-tip)*(1-tip);
+  if(t<.34)z+=.017*(chips-.5);
+  
+  let radius=(thin?.153:.231)*(.67+.68*t)*taper+.0015,r=z/radius;
+  let edge=sat(3.4*(1.08-Math.abs(r))+.32*(haze-.5)+.85*(chips-.55));
+  let scratch=ease((Math.abs(r)-.14)*3)*sat(1.4*(.49-chips)+.18*haze);
+  let hot=Math.exp(-((r+.27)**2)*15)*(.71+.29*haze),glint=sat(.59-r*1.91);
+  let val=(edge*(1-scratch)+.22*Math.exp(-Math.abs(r)*1.4))*ease(taper*7);
+  let cut=Math.abs(z-.025-.03*Math.cos(t*12))<.011&&t>.31&&t<.64?.39:1;
+  // Three vent cutouts and the red stitched V from the mask. No extra lateral paths.
+  let holes=1;
+  for(let i=0;i<3;i++){
+   let gap=Math.hypot((t-.476-.039*i)/.0108,(r+.05-.06*i)/.29);
+   holes=Math.min(holes,.06+.94*ease((gap-.72)*2.1))
+  }
+  let crest=t-.769+.076*Math.abs(r+.035);
+  let blaze=ease((.026-Math.abs(crest))/.011)*ease((.94-Math.abs(r))/.12);
+  glint*=1-.98*blaze;hot*=1-blaze;
+  let tear=t<.38?(.31+.69*ease((chips-.35)*3.8+t*1.46)):1;
+  val*=holes*tear;
+  cut*=1-.74*ease((.006-Math.abs(t-.608+r*.022))*280)*ease((r+.37)*4);
+  let k=(y*w+x)*4,alpha=byte(255*val*cut);
+  pix[k]=maskOnly?alpha:byte((177+50*glint+36*hot)*val*cut);
+  pix[k+1]=byte((23+139*glint+87*hot)*val*cut);
+  pix[k+2]=byte((12+126*glint+92*hot)*val*cut);pix[k+3]=alpha
+ }return pix
+}
+function refinishBeam(src,key,one=false){
+ let hdr=blocks(src).find(t=>t.tag==='DATA');check(hdr,'Missing beam header.');
+ let p=hdr.o,w=u16(src,p+20),h=u16(src,p+22),fmt=src[p+26],levels=src[p+27],size=u32(src,0);
+ check([1,2,4,20,27,28].includes(fmt)&&levels>=1&&levels<=14&&w>0&&h>0&&w*h<=4194304&&u16(src,p+24)===1,'Unsupported beam texture format '+fmt);
+ let b=src.slice(0,size),count=u32(src,p+36),off=p+32+u32(src,p+32),mips=[];
+ for(let k=0;k<levels;k++){
+  let a=Math.max(1,w>>k),c=Math.max(1,h>>k);
+  mips.push(fmt===4||fmt===28?a*c*4:Math.ceil(a/4)*Math.ceil(c/4)*(fmt===1||fmt===27?8:16))
+ }
+ let expected=mips.reduce((n,t)=>n+t,0);check(count<100,'Unsupported texture extras.');
+ for(let i=0;i<count;i++){
+  let e=off+12*i,tag=u32(src,e),at=e+4+u32(src,e+4);
+  if(tag===4){
+   let ptr=at+4+u32(src,at+4);check(u32(src,at+8)===levels&&ptr+4*levels<=size,'Unknown compressed texture layout.');
+   w32(b,at,0);mips.forEach((n,j)=>w32(b,ptr+j*4,n))
+  }
+ }
+ b=concat(b,new U8(expected));return writeSurface(b,surface(b),streak(w,h,one||key.includes('single'),key.includes('thin'),fmt===27))
+}
+async function fxBuild(get,one=false){
+ let result=new Map(),trace=[],done=new Map();
+ async function clone(name){
+  if(done.has(name))return done.get(name);
+  let src=await get(name+'_c'),links=[...new Set(refs(src).map(r=>r.name))],take=[];
+  trace.push([name,links]);
+  for(let key of links)if(beams.includes(key)){
+   if(!result.has(privateName(key)+'_c'))result.set(privateName(key)+'_c',refinishBeam(await get(key+'_c'),key,one));
+   take.push(key)
+  }else if(key===glow&&name!==glow&&await clone(glow))take.push(key);
+  if(!take.length){done.set(name,false);return false}
+  result.set((name===glow?privateName(name):name)+'_c',cloneLinks(src,take));done.set(name,true);return true
+ }
+ for(let k of fxRoots)check(await clone(k),'Could not verify a Drifter beam on '+k+'. No effect package was made.');
+ check([...result.keys()].every(k=>fxRoots.includes(k.slice(0,-2))||k.includes('/jason05/')),'Non-local tracer override.');
+ return {pack:packageFiles(result),trace,paths:[...result.keys()]}
+}
+
+const release04='88b54675c9e9d5266c8edb92dc567af99a5a61b6d2a6285181fbbc67a25133a6';
+function buildBody(vpk,mode='fit'){
+ let files=readPack(vpk),col=[...files.keys()].find(k=>k.startsWith(bodyPrefix+'materials/drifter_lower_body_color_')&&k.endsWith('.vtex_c'));
+ check(files.size===4&&files.has(modelKey)&&col,'Select Jason-Drifter-v04.vpk from the Mods ZIP.');
+ let mesh=null;
+ if(mode!=='paint'){mesh=alterModel(files.get(modelKey),mode==='fit');files.set(modelKey,mesh.data)}
+ let src=files.get(col),desc=surface(src,true),pix=decode7(src,desc.mips[0]);
+ let art=paint(pix,!!mesh),repainted=writeSurface(src,desc,art);
+ let stored=decode7(repainted,desc.mips[0]),sum=0;
+ for(let k=0;k<art.length;k+=4){
+  check(stored[k+3]===0,'Packed mask changed.');
+  sum+=Math.abs(art[k]-stored[k])+Math.abs(art[k+1]-stored[k+1])+Math.abs(art[k+2]-stored[k+2])
+ }
+ let mae=sum/(3*2048**2);check(mae<4,'Excessive colour error.');files.set(col,repainted);
+ return {pack:packageFiles(files),preview:stored,mae,fit:mesh&&{before:mesh.before,after:mesh.after,counts:mesh.counts}}
+}
+async function zipBody(b){
+ if(u32(b,0)===0x55aa1234)return b;
+ check(u32(b,0)===0x04034b50,'Use the downloaded Mods ZIP or its extracted body VPK.');
+ let e=b.length-22;
+ while(e>=0&&e>b.length-65560&&u32(b,e)!==0x06054b50)e--;
+ check(e>=0&&u32(b,e)===0x06054b50&&u16(b,e+10)<4096,'Invalid ZIP directory.');
+ let p=u32(b,e+16);
+ for(let i=0;i<u16(b,e+10);i++){
+  check(u32(b,p)===0x02014b50,'Missing ZIP record.');
+  let size=u32(b,p+20),method=u16(b,p+10),off=u32(b,p+42),name=asc(b.subarray(p+46,p+46+u16(b,p+28)));
+  if(name.split('/').pop()==='Jason-Drifter-v04.vpk'){
+   check(u32(b,off)===0x04034b50&&u32(b,p+24)===15411348&&[0,8].includes(method),'Extract the 0.4 body VPK and select it directly.');
+   let k=off+30+u16(b,off+26)+u16(b,off+28),a=b.subarray(k,k+size);
+   if(method===8){
+    if(typeof DecompressionStream==='undefined')throw Error('Extract the ZIP first, then select Jason-Drifter-v04.vpk.');
+    let reader=new Blob([a]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),dst=new U8(15411348),q=0;
+    for(;;){let {value,done}=await reader.read();if(done)break;dst.set(value,q);q+=value.length}
+    check(q===dst.length,'Incomplete ZIP entry.');a=dst
+   }
+   check(crc(a)===u32(b,p+16),'ZIP CRC check failed.');return a
+  }
+  p+=46+u16(b,p+28)+u16(b,p+30)+u16(b,p+32)
+ }
+ throw Error('This ZIP does not include Jason-Drifter-v04.vpk.')
+}
+async function digest(b){
+ check(globalThis.crypto&&crypto.subtle,'Open the saved file locally in an up-to-date Chrome or Edge browser.');
+ return [...new U8(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('')
+}
+async function sourceBody(file){
+ check(file.size<=80000000,'Use the v0.4 Mods ZIP, or Jason-Drifter-v04.vpk.');
+ let b=await zipBody(new U8(await file.arrayBuffer()));
+ check(b.length===15411348&&await digest(b)===release04,'Only the original 0.4 body is supported. Your files have not changed.');return b
+}
+async function fetchEffects(files,locate,one=false){
+ let pick=files.find(f=>f.name.toLowerCase()==='pak01_dir.vpk')||files.find(f=>f.name.toLowerCase()==='drifter_dir.vpk')||files.find(f=>/_dir\.vpk$/i.test(f.name));
+ check(pick,'Select pak01_dir.vpk in the game’s citadel folder, or the Drifter archive.');
+ async function chunk(file,at,n){check(at>=0&&at+n<=file.size&&n<=134217728,'Invalid or absent VPK segment.');return new U8(await file.slice(at,at+n).arrayBuffer())}
+ let needed=[...fxRoots,glow,...beams];
+ let hdr=await chunk(pick,0,28),map=directory(await chunk(pick,0,(u32(hdr,4)===2?28:12)+u32(hdr,8)),new Set(needed.map(k=>k+'_c')));
+ let segments=new Map([[32767,pick]]),missing=[];
+ for(let key of needed){
+  let entry=map.get(key+'_c');if(!entry||segments.has(entry.index))continue;
+  let name=pick.name.replace(/dir\.vpk$/i,String(entry.index).padStart(3,'0')+'.vpk');
+  let next=files.find(f=>f.name.toLowerCase()===name.toLowerCase());
+  if(!next&&locate)next=await locate(name);
+  if(next)segments.set(entry.index,next);else missing.push(name)
+ }
+ check(fxRoots.every(k=>map.has(k+'_c')),'This archive lacks the two firing effects. Choose the game/citadel folder or its pak01_dir.vpk.');
+ let data=new Map();
+ let result=await fxBuild(async path=>{
+  check(map.has(path),'Missing linked resource '+path);
+  if(!data.has(path)){
+   let e=map.get(path),part=segments.get(e.index);
+   check(part,'Select '+pick.name+' together with '+[...new Set(missing)].join(', ')+'.');
+   check(e.length<16777216,'Unrecognized effect resource.');
+   data.set(path,verified(e,await chunk(part,e.offset,e.length)))
+  }
+  return data.get(path)
+ },one);
+ return result
+}
+
+</script>
+<script>
+const el=id=>document.getElementById(id);
+let chosen=null;
+function say(kind,msg,bad=false){let box=el(kind+'out');box.classList.toggle('fail',bad);box.textContent=msg}
+function clearLink(kind){let a=el(kind+'dl');if(a.hasAttribute('href'))URL.revokeObjectURL(a.href);a.removeAttribute('href');a.hidden=true;if(kind==='fx')el('logwrap').hidden=true}
+function save(kind,data){let a=el(kind+'dl');a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));a.hidden=false}
+function showTrail(){
+ let canvas=el('trail'),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,t=streak(w,h,el("layout").value==="one",false);
+ canvas.setAttribute?.('aria-label',el('layout').value==='one'?'Single ivory trail with mask vents and a red chevron':'Three ivory trails with mask vents and red chevrons');
+ let img=ctx.createImageData(w,h);
+ for(let k=0;k<t.length;k+=4){
+  img.data[k]=byte(15+.92*t[k]);img.data[k+1]=byte(26+.86*t[k+1]);img.data[k+2]=byte(27+.86*t[k+2]);img.data[k+3]=255
+ }
+ ctx.putImageData(img,0,0);
+}
+function draw(){
+ showTrail();
+ let p=new U8(2048*2048*4);
+ for(let [tile,color] of [[15,[92,73,53]],[0,[76,59,42]],[3,[33,37,46]],[14,[32,39,44]],[8,[81,67,50]]]){
+  for(let y=0;y<512;y++)for(let x=0;x<512;x++){
+   let k=index(tile,x,y),f=hash(x,y,tile)*.25+.8+noise(x/27,y/35)*.17;
+   for(let i=0;i<3;i++)p[k+i]=byte(color[i]*f)
+  }
+  atelier(p,tile)
+ }
+ swatches(p,true)
+}
+function swatches(data,split){
+ let c=el('swatches').getContext('2d'),cell=document.createElement('canvas');cell.width=512;cell.height=512;
+ let a=cell.getContext('2d'),pixels=a.createImageData(512,512);
+ function part(tile,source,target){
+  for(let y=0;y<512;y++){let start=index(tile,0,y);pixels.data.set(data.subarray(start,start+2048),y*2048)}
+  for(let i=3;i<pixels.data.length;i+=4)pixels.data[i]=255;
+  a.putImageData(pixels,0,0);c.drawImage(cell,...source,...target)
+ }
+ c.fillStyle='#0f1a1b';c.fillRect(0,0,960,430);
+ part(15,[98,69,317,390],[0,0,590,234]);part(0,[149,220,216,282],[0,240,325,190]);part(8,[72,84,367,341],[331,240,259,190]);
+ part(3,[113,39,282,338],[596,0,364,212]);part(split?14:3,[87,39,282,338],[596,218,364,212])
+}
+function runBody(vpk,mode){
+ if(!window.Worker)return Promise.resolve(buildBody(vpk,mode));
+ let workerSrc=el('lake-core').textContent+'\nonmessage=e=>{try{let r=buildBody(e.data.vpk,e.data.mode);postMessage(r,[r.pack.buffer,r.preview.buffer])}catch(err){postMessage({error:String(err.message)})}}';
+ let url=URL.createObjectURL(new Blob([workerSrc],{type:'text/javascript'}));
+ return new Promise((resolve,reject)=>{
+  let worker=new Worker(url);URL.revokeObjectURL(url);
+  worker.onerror=()=>{worker.terminate();reject(new Error('Cannot start the local renderer. Open the downloaded file in Chrome or Edge.'))};
+  worker.onmessage=e=>{worker.terminate();if(e.data.error)reject(Error(e.data.error));else resolve(e.data)};
+  worker.postMessage({vpk,mode},[vpk.buffer])
+ })
+}
+function busy(kind,flag){for(let id of kind==='body'?['bodyfile','mode','bodybuild']:['fxfile','fxbuild','folder','layout'])el(id).disabled=flag}
+el('bodybuild').onclick=async()=>{
+ let file=el('bodyfile').files[0],mode=el('mode').value;
+ clearLink('body');busy('body',true);
+ try{
+  check(file,'Choose the original 0.4 VPK or Mods ZIP first.');
+  say('body','Checking file identity and unpacking the costume…');
+  let vpk=await sourceBody(file);say('body','Painting the atlas and verifying the rebuilt resources. This can take a minute…');
+  let r=await runBody(vpk,mode);
+  swatches(r.preview,mode!=='paint');
+  el('artlabel').textContent='Decoded output · shoulder panel, hem, sleeve and knees';
+  let msg='Four entries verified. Mean colour error '+r.mae.toFixed(2)+' / 255.';
+  if(r.fit)msg+='\nRest-pose thigh proxy contacts '+r.fit.before.count+' → '+r.fit.after.count+' of '+r.fit.after.points+'.';
+  if(mode==='fit')msg+='\nMoved '+r.fit.counts[0]+' lower jacket vertices. Check the live animations in Sandbox.';
+  if(mode==='paint')msg+='\nOriginal mesh and shared knee pattern retained.';
+  say('body',msg);save('body',r.pack)
+ }catch(e){say('body',e.message+(mode!=='paint'?' If mesh decoding failed, try Paint only.':''),true)}
+ finally{busy('body',false)}
+};
+for(let id of ['mode','bodyfile'])el(id).onchange=()=>{clearLink('body');say('body','Ready to check the 0.4 body.');el('artlabel').textContent='Sample only. Build to review the selected output.'};
+async function makeFx(){
+ clearLink('fx');busy('fx',true);
+ try{
+  say('fx','Reading the archive index and validating the two firing effects…');
+  let locate=chosen?async name=>{try{return await (await chosen.getFileHandle(name)).getFile()}catch{return null}}:null;
+  let selected=chosen?[await locate('pak01_dir.vpk')].filter(Boolean):[...el('fxfile').files];
+  let r=await fetchEffects(selected,locate,el("layout").value==="one");save('fx',r.pack);
+  el('logwrap').hidden=false;el('log').textContent=r.paths.join('\n');
+  say('fx','Both firing effects verified. '+r.paths.length+' resources in the optional package. Check the final colour in Sandbox.')
+ }catch(e){say('fx',e.message,true)}finally{busy('fx',false)}
+}
+el('layout').onchange=()=>{clearLink('fx');showTrail();say('fx','Rebuild to apply this layout.')};
+el('fxfile').onchange=()=>{chosen=null;clearLink('fx');say('fx','Ready to inspect '+el('fxfile').files.length+' file(s).')};
+el('fxbuild').onclick=makeFx;
+if(typeof window.showDirectoryPicker==='function'){
+ el('folder').hidden=false;
+ el('folder').onclick=async()=>{
+  try{
+   chosen=await window.showDirectoryPicker({mode:'read'});el('fxfile').value='';await makeFx()
+  }catch(e){if(e.name!=='AbortError')say('fx','Choose the VPK files manually. '+e.message,true)}
+ }
+}
+draw();
+</script>
+</body>
+</html>

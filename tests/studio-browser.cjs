@@ -62,7 +62,7 @@ async function main(){
     assert.equal(await page.evaluate(()=>Learning.summary(Learning.load(),"build").independent),0);
     await go("task=investigate&family=dispatch&seed=131");
     await page.click("#info");assert.doesNotMatch(await page.locator("#modal").innerText(),/observed frames/i);await page.keyboard.press("Escape");
-    await go("task=guard&seed=526&family=readings");await audit("guard");
+    await go("task=guard&seed=526&family=readings&support=solo");await audit("guard");
     await grade(await page.evaluate(()=>Activities.offer("guard",Projects.make({family:"readings",seed:526,bug:"clean"}),526).answer));
     await go("task=probe&seed=17&family=array");
     const suite=await page.evaluate(()=>Activities.matrix(Foundations.make({family:"array",seed:17,bug:"clean"}),Foundations,{family:"array",seed:17},Foundations.families.find(f=>f.id==="array")).rows.map(row=>row.expected));
@@ -91,10 +91,17 @@ async function main(){
     await page.locator("#task textarea").first().fill("Check the constructor first.");await page.click("#review");await audit("editor");
     await task("design");await button("Add relationship");await button("Compare with a model");await page.keyboard.press("Escape");
     await task("junit");await button("MyTests.java");await edit.fill("class Tests {}");
+    const download=page.waitForEvent("download");await page.click("#archive");
+    assert.match((await download).suggestedFilename(),/ledger-3\.zip$/);
+    await page.click("#access");await button("Check my prediction");
+    await button("Fix the sign and hide the helper");await button("Check my prediction");
+    await button("Rename the private helper");await button("Check my prediction");
+    await audit("access example");await page.keyboard.press("Escape");
     await task("create");assert.ok((await edit.inputValue()).includes("Implement the contract"));
     await go("task=debug&family=readings&fault=test&depth=3");await button("SensorLogTest.java");
     await task("repair");await button("SensorLogTest.java");assert.match(await edit.inputValue(),/assert/);
     await go("family=dispatch&task=integrate&depth=3&fault=overload&seed=0");
+    if(process.env.STUDIO_PROJECT_PREVIEW)console.log("PREVIEW "+(await page.screenshot({type:"jpeg",quality:65})).toString("base64"));
     await page.setViewportSize({width:320,height:720});await noOverflow("project");await audit("320px project");
     for(const name of ["Source","Trace","Cases","Edit","UML","API"]){await button(name);await noOverflow(name);}
     await page.click("#settings");await noOverflow("settings");await page.keyboard.press("Escape");

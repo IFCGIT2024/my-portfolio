@@ -52,7 +52,7 @@
     }catch{const n=el("textarea");n.value=text;dialog("Copy manually",label("Select and copy",n));n.select();}
   }
   function download(name,text){
-    const link=el("a");link.href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+    const link=el("a");link.href=URL.createObjectURL(text instanceof Blob?text:new Blob([text],{type:"text/plain;charset=utf-8"}));
     link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
   }
   const families=[...F.families,...P.families];
@@ -267,7 +267,7 @@
     }
     return root;
   }
-  const starter="import org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\n\nclass MyTests {\n    @Test\n    void boundary() throws Exception {\n        // Arrange, act, assert\n    }\n}\n";
+  const starter="import org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\n\nclass MyTests {\n    @Test\n    void boundary() throws Exception {\n        fail(\"Replace this placeholder with a boundary assertion.\");\n    }\n}\n";
   const extraNames=()=>Object.keys(draft).filter(k=>/^extra\.[A-Z][A-Za-z0-9_]{0,48}\.java$/.test(k)).map(k=>k.slice(6)).filter(k=>!Object.hasOwn(m.files,k)&&k!=="MyTests.java");
   function originals(){
     const extra=Object.fromEntries(extraNames().map(n=>[n,"class "+n.slice(0,-5)+" {\n    // Define this collaborator\n}\n"]));
@@ -303,15 +303,24 @@
           $("modal").close();renderView("editor");
         },"primary"),error);input.focus();
     });
-    const tools=line(addFile,btn("Copy file",e=>copy(area.value,e.currentTarget)),
+    const archive=btn("Download project",()=>{
+      const files=Object.fromEntries(Object.entries(fs).map(([n,s])=>[n,draft[workKey(n)]??s]));
+      const notes=["Java Learning Studio",location.href,m.summary,m.spec,t.request||"",
+        "Review the source and tests before running locally. Open pom.xml as a Maven project with JDK 21 and use mvn test.",
+        "The MyTests starter deliberately fails until replaced with a real assertion. Some exercises intentionally include defective tests or code.",
+        "Compare results before and after each change. Record remaining failures and assumptions."];
+      for(const [k,v] of Object.entries(draft))if(/^(report\.|why\.|edges$)/.test(k))notes.push(k,v);
+      download("java-studio-"+f.id+"-"+cfg.seed+".zip",StudioArchive.project(files,notes.join("\n\n")));
+    },"primary","archive");
+    const tools=line(archive,addFile,btn("Copy file",e=>copy(area.value,e.currentTarget)),
       btn("Download file",()=>download(name,area.value)),
       btn("Reset file",()=>dialog("Reset "+name+"?",p("This replaces this draft with its starting text. Other files are preserved."),
         btn("Reset this file",()=>{save(workKey(name),fs[name]);$("modal").close();renderView("editor");},"primary"))));
     return group("",nav,group("pad stack",note("Drafts save in this browser. The studio does not compile or run your edits."),label("Editing "+name,area),tools,
-      details("Verify in a Java project",list(["Download the Java files and your test class. Use a local JDK 21 project with JUnit Jupiter. Put tests in the test source folder.",
-        "Review the files before running them. Use a temporary folder for file tests. Run the tests on the starting code and record the first failure.",
+      details("Verify in a Java project",list(["Download the project ZIP and extract it. Open pom.xml as a Maven project with JDK 21. Add assertions to MyTests.java. Use a name ending in Test or Tests for additional test classes.",
+        "Review the files before running them. Use a temporary folder for file tests. Replace the deliberate placeholder failure, then run mvn test and record the first failure. A test without assertions can pass without checking anything.",
         "Make one change and rerun the entire suite. Record both outputs in your report, including any failing tests."]),
-        p("Use the Case tab to compare your predictions with the supplied version. Your draft needs its own test run."))));
+        p("Use the Cases tab to compare your predictions with the supplied version. Your draft needs its own test run."))));
   }
   function diagram(){
     const relations=m.relations||[];
@@ -519,11 +528,44 @@
     };
     panel.append(form,feedback);
   }
+  function accessExample(){
+    assist();
+    const demo=window.AccessExample;
+    const output=stack();
+    function state(i){
+      const [title,answer]=demo.scenarios[i];
+      const inspect=btn("Check my prediction",()=>{
+        result.textContent=answer;
+        if(i<2)output.append(btn(demo.scenarios[i+1][0],()=>state(i+1),"primary"));
+        inspect.disabled=true;
+      });
+      const result=p("");result.setAttribute("role","status");
+      output.replaceChildren(h(title),listing(demo.source(i)),
+        p("A separate test class expects 10 from "+demo.calls[0]+" and 90 from "+demo.calls[1]+". Which test fails? Does it compile?"),
+        writeField("access."+i,"My prediction",2),inspect,result);
+      if(i===2)output.append(p("Use public for behaviour a client needs. A private method is not inherited. Make an extension point protected only when subclasses need a supported contract. A public interface method must remain public when implemented."),
+        p("Now test the public entry point of your own example. Identify one internal detail you could change without editing that test."));
+      $("modal").scrollTop=0;$("caption").focus();
+    }
+    dialog("Why hide a helper?",p("A checkout takes 10% off a nonnegative whole number of cents. Round the discount down."),output,
+      note("These are fixed, JVM-checked examples. Your prediction is for self-review."));
+    state(0);
+  }
   function renderTask(){
     const s=skill(t.skill),panel=$("task");panel.replaceChildren();
     const title=el("h2",t.title);title.id="prompt";
     panel.append(p(s.title,"over"),title,p(t.prompt));
     if(t.request)panel.append(p(t.request,"tip"));
+    if(["design","refactor","junit"].includes(t.id))panel.append(btn("Try it · Why hide a helper?",accessExample,"link","access"));
+    if(["design","refactor","integrate"].includes(t.id)){
+      const tips=details("Design questions for this project",p(m.design||"Separate a calculation from its validation only when it makes the rule easier to change."),
+        list(["Single responsibility. Which change would force this class to change for an unrelated reason?",
+          "Open/closed. Could another implementation add a policy without changing the caller?",
+          "Liskov substitution. Could a subclass reject a call its parent accepts?",
+          "Interface segregation. Does every client need every operation it can see?",
+          "Dependency inversion. Could an interface let you test an event without a live display?"]));
+      tips.ontoggle=()=>{if(tips.open)assist();};panel.append(tips);
+    }
     if(t.call)panel.append(el("pre",t.call,"call"));
     if(t.id==="orient"){worked();return;}
     if(cfg.support==="guided"&&t.kind==="production")panel.append(p(s.hint,"tip"));
@@ -533,7 +575,9 @@
     const status=note("");status.id="support-status";
     status.textContent=events.some(e=>e.program.split(":").slice(0,2).join(":")===f.id+":"+cfg.seed)?"Familiar example · Use New example for a fresh attempt.":cfg.support==="solo"?"Independent mode · Help is available on request.":"Hints, cases and traces count as assistance.";
     if(t.id==="probe")suiteCard();else if(t.kind==="production")reviewProduct(s);else answerCard();
-    panel.append(line(help,criteria),status);
+    if(cfg.support==="guided"&&t.kind==="production")criteria.open=true;
+    if(cfg.support==="solo")panel.append(details("Request support",help,criteria),status);
+    else panel.append(line(help,criteria),status);
   }
 
   const entry={read:"plan",trace:"predict",contracts:"contract",test:"test",guard:"guard",build:"complete",design:"design",refactor:"refactor",debug:"debug",integrate:"integrate"};

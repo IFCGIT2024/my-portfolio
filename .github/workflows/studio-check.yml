@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - name: Existing array drill regression
@@ -18,6 +18,8 @@ jobs:
           node docs/projects/fall-2026/tests/2134-java-check.cjs
       - name: Verify Java models, assessment and persistence
         run: |
+          export JUNIT_JAR="$RUNNER_TEMP/junit.jar"
+          curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-console-standalone/1.13.4/junit-platform-console-standalone-1.13.4.jar -o "$JUNIT_JAR"
           for suite in tests/studio-*.cjs; do
             if [ -f "$suite" ] && [ "$suite" != tests/studio-browser.cjs ]; then node "$suite"; fi
           done

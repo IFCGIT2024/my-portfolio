@@ -11,11 +11,12 @@
     boundary: "Off-by-one comparison", skip: "Skip the final item",
     reset: "Overwrite the running count", operator: "Wrong arithmetic operator",
     argument: "Repeated argument", direction: "Reversed comparison",
-    base: "Wrong base case", step: "Wrong recursive step", clean: "Correct implementation"
+    route:"Wrong switch arm", fallback:"Wrong default", base: "Wrong base case", step: "Wrong recursive step", clean: "Correct implementation"
   };
   const families = [
     ["arithmetic", "Packing costs", "Whole groups, remainders and integer arithmetic", "operator","argument"],
     ["conditional", "Entry rules", "Boolean decisions at a threshold", "boundary","direction","argument"],
+    ["routing", "Dispatch codes", "Follow switch cases and the default", "route","fallback"],
     ["array", "Sensor samples", "Filter an array without changing its contents", "boundary","skip","reset"],
     ["string", "Text scan", "Index a string and compare characters", "boundary","skip","reset"],
     ["collection", "Word list", "Inspect the lengths of items in a List", "boundary","skip","reset"],
@@ -106,6 +107,14 @@
     function block(statements, type, pad = "        ") {
       for (const st of statements) {
         switch (st.tag) {
+          case "switch":
+            lines.push(pad + "switch (" + simple(st.expr) + ") {");
+            for (const arm of st.arms) {
+              lines.push(pad + "    " + (arm.code === null ? "default:" : "case " + arm.code + ":"));
+              block(arm.body,type,pad + "        ");
+            }
+            lines.push(pad + "}");
+            break;
           case "if": case "while":
             lines.push(pad + st.tag + " (" + simple(st.expr) + ") {");
             block(st.body,type,pad + "    ");
@@ -183,6 +192,13 @@
             throw thrown;
           }
           const expression = simple(st.expr);
+          if (st.tag === "switch") {
+            const code = value(st.expr);
+            const arm = st.arms.find(a => a.code === code || a.code === null);
+            const selected = arm.code === null ? "default" : "case " + arm.code;
+            record("switch (" + expression + ") → " + selected,{selected});
+            return run(arm.body);
+          }
           if (st.tag === "return") {
             const result = value(st.expr);
             record("Return " + expression + " → " + result, {result});
@@ -231,9 +247,12 @@
     entry.body.push(ret(expression));
     return [entry,...rest];
   }
+  function between(pick, low, high) {
+    return low + pick(Array.from({length:high-low+1}, (_,i) => i));
+  }
   function numbers(family, depth, size, pick) {
     const arithmetic = family === "arithmetic", upper = pick([true,false]);
-    const limit = pick([2,3,4,5,6,7,8,9]);
+    const limit = arithmetic ? between(pick,2,24) : between(pick,4,80);
     const a = variable(arithmetic ? "boxes" : "age");
     const b = variable(arithmetic ? "perBox" : "limit");
     const entry = method(arithmetic ? "fullPacks" : "eligible",arithmetic ? I : B,a,b);
@@ -257,7 +276,8 @@
       entry.body[1] = branch(call(negative,b),invalid);
       methods.push(negative);
     }
-    const sample = limit * (size+1);
+    const sample = limit * (size + between(pick,1,4));
+    const perBox = between(pick,1,limit-1);
     const edge = upper ? Math.max(0,limit - size) : limit + size;
     return {
       methods, cls:arithmetic ? "Packing" : "Entry", rule:action,result,error,
@@ -267,9 +287,10 @@
       plan:["Reject either negative input.",...(arithmetic ?
         ["Multiply boxes by perBox.",`Divide the product by ${limit} using integer division. The quotient counts full packs.`] :
         [`Compare age with limit. Include equality and the ${upper ? "higher" : "lower"} side.`, "Return the boolean directly."])],
-      completion:simple(rule), alternatives:arithmetic ? [`(perBox * boxes) / ${limit}`] : [upper ? "limit <= age" : "limit >= age"],
+      completion:simple(rule), alternatives:arithmetic ? [`(perBox * boxes) / ${limit}`, `Math.floorDiv(boxes * perBox, ${limit})`] :
+        [upper ? "limit <= age" : "limit >= age", upper ? "!(age < limit)" : "!(age > limit)"],
       scenarios:arithmetic ? [
-        [[sample,limit-1],"A multiple with different arguments separates the quotient from the remainder."],
+        [[sample,perBox],"A multiple with different arguments separates the quotient from the remainder."],
         [[1,limit-1],"One item short of the first pack."], [[1,limit],"Exactly one pack."],
         [[0,4],"No boxes gives no packs."],[[3,0],"Empty boxes."],
         [[-1,3],"Reject negative box count."],[[2,-1],"Reject negative contents."]] :
@@ -288,13 +309,53 @@
     };
   }
 
+
+  function dispatch(expr, choices, fallback) {
+    const codes = choices.map(([code]) => code);
+    check(expr.type === I && codes.every(Number.isInteger) && new Set(codes).size === codes.length);
+    check(choices.every(([,r]) => r.type === I) && fallback.type === I);
+    return {tag:"switch",expr,arms:[...choices,[null,fallback]].map(([code,value]) => ({code,body:[ret(value)]}))};
+  }
+
+  function routing(depth,size,pick) {
+    const code = variable("code"), entry = method("delay",I,code);
+    const lookup = method("lookup",I,code);
+    const negative = method("negative",B,code);
+    negative.body = [ret(binary(code,"<",0))];
+    const guard = branch(depth === 3 ? call(negative,code) : binary(code,"<",0),invalid);
+    const base = pick([3,4,5,6,7,8]), fast = pick([1,2]), slow = pick([10,12,14,16]);
+    const a = pick([1,2,3,4,5,6]), b = a + pick([1,2,3,4]);
+    const x = binary(base,"+",fast), y = binary(slow,"+",base);
+    const table = dispatch(code,[[a,site(x,{route:y})],[b,y]],site(literal(base),{fallback:literal(0)}));
+    entry.body = [guard, depth === 1 ? table : ret(call(lookup,code))];
+    lookup.body = [table];
+    return {
+      methods:[entry,lookup,negative].slice(0,depth), cls:"Dispatch",
+      summary:"Use a service code to look up a processing delay.",
+      rule:`Start with ${base} minutes. Code ${a} adds ${fast} more. Code ${b} adds ${slow} more. Other nonnegative codes add nothing.`,
+      result:"total processing time in minutes",error:"if code is negative",params:["service code"],
+      plan:["Reject negative codes.",`Match one case. Add its extra minutes to ${base}.`,
+        "If no case matches, return the base delay."],
+      completion:simple(x),alternatives:[`${fast} + ${base}`,String(base+fast)],
+      scenarios:[[[a],"First listed code."],[[b],"Second listed code."],
+        [[b+size],"Unlisted code after both cases."],[[0],"Zero is a valid unlisted code."],[[-1],"Invalid codes must bypass the switch."]],
+      faults:{
+        route:["Two services receive the same extra delay.",`For code ${a}, add ${fast} to the base.`,"Compare the two listed services."],
+        fallback:["The default drops the base time for unlisted codes.",`Return ${base} from default.`,"Which branch handles zero?"]
+      },
+      change:{prompt:"Extend the switch to handle code zero as a new service taking one minute total.",
+        rubric:["Preserve both existing cases.","Keep the exception and check the new zero case.","Verify that an unlisted positive code still returns the base delay."]}
+    };
+  }
   function scanning(family,depth,size,pick) {
     const chars = family === "string", words = family === "collection";
     const [cls,name,type,param,unit] = chars ? ["Letters","text",S,"a string of lowercase English letters","letter"] :
       words ? ["WordList","words",L,"a list of non-null strings","word"] :
       ["Samples","samples",A,"an array of integer readings","reading"];
-    const offset = chars ? pick([98,100,106,109,110,114,118,121]) : pick([2,3,4,5,6,7]);
-    const raw = k => chars ? String.fromCharCode(offset+k) : words ? "x".repeat(offset+k) : offset+k;
+    const vocabulary = ["","a","an","oak","seed","plant","garden","harvest","orchards","seedlings","greenhouse"];
+    const offset = chars ? between(pick,98,121) : words ? between(pick,2,9) : between(pick,2,80);
+    const reverse = pick([true,false]);
+    const raw = k => chars ? String.fromCharCode(offset+k) : words ? vocabulary[offset+k] : offset+k;
     const limit = chars ? literal(raw(0),C) : literal(offset);
     const upper = pick([true,false]);
     const relation = chars ? (upper ? "at or after" : "at or before") :
@@ -315,10 +376,14 @@
     const predicate = depth > 1 ? call(qualifies,depth > 2 ? call(at,seq,i) : key) : condition;
     const length = site(access(seq),{skip:binary(access(seq),"-",1)});
     const increment = site(binary(count,"+",1),{reset:literal(1)});
-    entry.body = [branch(isNull(seq),invalid),set(count,0,true),set(i,0,true),
-      loop(binary(i,"<",length),branch(predicate,set(count,increment)),set(i,binary(i,"+",1))),
+    const start = reverse ? binary(length,"-",1) : 0;
+    const inBounds = reverse ? binary(i,">=",0) : binary(i,"<",length);
+    entry.body = [branch(isNull(seq),invalid),set(count,0,true),set(i,start,true),
+      loop(inBounds,branch(predicate,set(count,increment)),set(i,binary(i,reverse ? "-" : "+",1))),
       ret(count)];
-    const yes = raw(upper ? 1 : -1), no = raw(upper ? -1 : 1), edge = raw(0);
+    const distance = Math.min(chars ? 122-offset : words ? 10-offset : 8, offset-(chars ? 97 : 1));
+    const delta = between(pick,1,distance);
+    const yes = raw(upper ? delta : -delta), no = raw(upper ? -delta : delta), edge = raw(0);
     const input = a => [chars ? a.join("") : a];
     const prefix = Array.from({length:size-1},() => pick([yes,no,edge]));
     const methods = [entry,qualifies,at].slice(0,depth);
@@ -328,26 +393,30 @@
       methods,cls,summary,rule:`Return ${result} without changing the input.`,
       params:[param + ", possibly empty"], result,error:`if ${name} is null`,
       constraint:chars ? "Use lowercase English letters a through z." : words ? "Assume every list element is a non-null string. Count duplicates separately." : "",
-      plan:["Reject null. Start the counter and index at zero.",
-        `Inspect each ${unit} in input order. Increment the counter once for each ${unit} ${test}.`,
-        "Advance the index on every iteration. Return the counter after the last item."],
-      completion:simple(condition),alternatives:[java(limit)+(upper ? " <= " : " >= ")+java(condition.left)],
+      plan:[reverse ? "Reject null. Start the counter at zero and the index at length minus one." :
+          "Reject null. Start the counter and index at zero.",
+        `Inspect each ${unit} in ${reverse ? "reverse" : "input"} order. Increment the counter once for each ${unit} ${test}.`,
+        `${reverse ? "Decrease" : "Increase"} the index by one on every iteration. Return the counter after the loop.`],
+      completion:simple(condition),alternatives:[java(limit)+(upper ? " <= " : " >= ")+java(condition.left),
+        "!("+java(condition.left)+(upper ? " < " : " > ")+java(limit)+")"],
       scenarios:[[input([...prefix,edge,no,yes]),"This mixes the cutoff, a miss and a final match."],
         [input([]),"Empty input skips the loop."],[input([no]),"One nonmatch."],
         [input([edge]),"Equality must count."],[input([yes]),"An unambiguous match at the last index."],
         [input([yes,yes]),"Each match contributes separately."],[[null],"Reject a missing input."]],
       faults:{
         boundary:["The comparison drops a value exactly at the cutoff.","Include equality in the comparison.","Trace one item at the exact cutoff."],
-        skip:["The loop exits before processing the last index.",`Use i < ${java(access(seq))}.`,"Try a sequence of length one."],
+        skip:["The loop never processes the last index.",reverse ? `Start at ${java(access(seq))} - 1.` :
+          `Use i < ${java(access(seq))}.`,"Try a sequence of length one."],
         reset:["Assigning 1 erases earlier matches.","Add one to the current count.","What happens at the second match?"]
       },
-      change:{prompt:`Return the zero-based index of the first matching ${unit}, or -1 when none match. Keep the same input rules.`,
-        rubric:["Keep null rejection and the inclusive comparison.","Stop on the first match, including index zero.","Check empty input, a final-only match and two matches."]}
+      change:{prompt:`Return the zero-based index of the first matching ${unit} in the original input order, or -1 when none match. Keep the same input rules.`,
+        rubric:["Keep null rejection and the inclusive comparison.","Return the smallest matching index, even when scanning backwards. Include index zero.","Check empty input, a final-only match and two matches."]}
     };
   }
 
   function reduction(depth,size,pick) {
-    const d = pick([2,3,4,5]), x = variable("units");
+    const d = between(pick,2,12), x = variable("units");
+    const witness = between(pick,d**size,(d+1)**size - 1);
     const entry = method("rounds",I,x);
     const inner = method("countRounds",I,x);
     const next = method("reduce",I,x);
@@ -364,10 +433,10 @@
       summary:"Count how many rounds it takes to reduce a quantity to zero.",
       rule:`Until zero, divide units by ${d} using integer division. Return the number of divisions.`,
       result:"the number of rounds, zero for zero units",error:"if units is negative",params:["starting quantity"],
-      completion:simple(expr),alternatives:[`(units / ${d})`],
+      completion:simple(expr),alternatives:[`(units / ${d})`, `Math.floorDiv(units, ${d})`],
       plan:["Reject negative units. Zero needs no divisions.",`For a positive input, divide by ${d} and solve the smaller problem.`,
         "As each call returns, add one for the division in its own frame."],
-      scenarios:[[[d**size],"An exact power separates two possible divisors."],[[0],"Zero requires no steps."],[[1],"One division reaches zero."],
+      scenarios:[[[witness],"This value separates two possible divisors."],[[0],"Zero requires no steps."],[[1],"One division reaches zero."],
         [[d-1],"Just below the first full divisor."],[[d],"The first division leaves one."],[[-1],"Reject negative input."]],
       faults:{
         step:["The recursive step uses a larger divisor, so some inputs reach zero early.",`Divide units by ${d} before the recursive call.`,"Trace the first input that should take two steps."],
@@ -398,7 +467,10 @@
     let decisions = 0, nesting = 0;
     function walk(body,depth) {
       nesting = Math.max(nesting,depth);
-      for (const node of body) if (node.body) {
+      for (const node of body) if (node.tag === "switch") {
+        decisions += node.arms.length-1;
+        for (const arm of node.arms) walk(arm.body,depth+1);
+      } else if (node.body) {
         decisions++;
         walk(node.body,depth+1);
       }
@@ -418,7 +490,7 @@
       x = Math.imul(x ^ x >>> 13, 0xc2b2ae35);
       return list[((x ^ x >>> 16) >>> 0) % list.length];
     }
-    const m = family === "recursion" ? reduction(depth,size,pick) :
+    const m = family === "routing" ? routing(depth,size,pick) : family === "recursion" ? reduction(depth,size,pick) :
       ["arithmetic","conditional"].includes(family) ? numbers(family,depth,size,pick) :
       scanning(family,depth,size,pick);
     m.family = family;
@@ -443,7 +515,7 @@
       } else cases.push({call,expected,actual:run.out,why});
     }
     check(trace, "Missing counterexample");
-    check(reference[file].split(m.completion).length === 2,"Ambiguous completion");
+    check(reference[file].split(m.completion).length === 2,"Ambiguous completion "+m.completion+" in "+reference[file]);
     const [cause,fix,hint] = m.faults[bug] || [
       "The implementation agrees with these examples. Passing a finite suite cannot prove correctness.",
       "Keep the existing behaviour. Look for an untested input partition.",

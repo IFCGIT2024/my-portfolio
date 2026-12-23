@@ -18,6 +18,11 @@ function solve(family, spec, call) {
   const [a,b] = args(call);
   if (a === null || (typeof a === "number" && (a < 0 || b < 0))) return "IllegalArgumentException";
   if (family === "conditional") return String(spec.includes("at least") ? a >= b : a <= b);
+  if (family === "routing") {
+    const base = Number(spec.match(/with (\d+) minutes/)[1]);
+    const extras = Object.fromEntries([...spec.matchAll(/Code (\d+) adds (\d+)/g)].map(m => [m[1],Number(m[2])]));
+    return String(base + (extras[a] || 0));
+  }
   if (family === "arithmetic") {
     const pack = Number(spec.match(/of (\d+) items/)[1]);
     let count = 0;
@@ -78,7 +83,6 @@ for (const opts of [{family:"bad"},{bug:"typo"},{size:4},{depth:0}]) {
 }
 console.log({generated,outcomes,mutants});
 
-
 // Nest each generated class in its own namespace. Imports are shared.
 // Compile uninstrumented Java and an independent branch probe side by side.
 const java = [`import java.util.List;
@@ -100,7 +104,8 @@ for (const {id:family,bugs} of families) {
       const c = p.completion, reference = p.reference[c.file], candidate = p.files[c.file];
       const variants = [
         [candidate,"actual"],
-        [candidate.replace(/(if|while) \((.+)\) \{/g, "$1 (probeBranch($2)) {"),"path"]
+        [candidate.replace(/(if|while) \((.+)\) \{/g, "$1 (probeBranch($2)) {")
+          .replace(/(case \d+|default):/g, '$1: history.append("$1");'),"path"]
       ];
       if (bug === "clean") variants.push(...c.alternatives.map(a => [reference.replace(c.before,a),"expected"]));
       for (const [src,kind] of variants) {
@@ -119,8 +124,8 @@ for (const {id:family,bugs} of families) {
             '        catch (IllegalArgumentException ex) { result = "IllegalArgumentException"; }',
             `        equal("${kind === "expected" ? row.expected : row.actual}", result, ${where});`);
           if (kind === "path") {
-            const path = p.trace.filter(e => Object.hasOwn(e.vars,"condition"))
-              .map(e => e.vars.condition ? "T" : "F").join("");
+            const path = p.trace.map(({vars}) => vars.selected ||
+              (Object.hasOwn(vars,"condition") ? (vars.condition ? "T" : "F") : "")).join("");
             java.push(`        equal("${path}", history.toString(), ${where});`);
             paths++;
           }

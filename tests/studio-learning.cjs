@@ -45,6 +45,24 @@ equal(stats(baseline).recall, 1, "Recall");
 equal(stats(baseline).due, day, "First interval");
 equal(stats(add(baseline, {program:"loop:2", distance:"far"})).far, 0, "Same family cannot be far");
 equal(stats(add(baseline, {program:"string:2", distance:"near"})).near, 0, "Different family cannot be near");
+const identical = add([], {fingerprint:"case-a_7.2"});
+const duplicate = add(identical, {program:"loop:2", fingerprint:"case-a_7.2", distance:"near"}, day);
+equal(stats(duplicate).nearAttempts, 0, "Duplicate content across seeds cannot be transfer");
+equal(stats(duplicate).retentionAttempts, 0, "Duplicate content cannot count as delayed retrieval");
+equal(stats(duplicate).repeated, 1, "Identical content is a repeat");
+equal(stats(add(identical, {program:"loop:1:other", fingerprint:"variant-b"})).independent, 1, "Changing variant cannot evade seed check");
+equal(stats(add(identical, {program:"loop:2", fingerprint:"different-item",distance:"near"})).near, 1, "Genuinely new item accepted");
+const replay = add(identical, {program:"string:1", fingerprint:"case-a_7.2",distance:"far"});
+equal(stats(replay).farAttempts, 0, "Renaming identical material cannot make it distant");
+for (const patch of [{kind:"recognition"}, {kind:"exposure"}, {kind:"production",result:"unverified"}, {helped:true}, {confidence:"guess"}]) {
+  const seen = add(baseline, {program:"string:1", distance:"far", ...patch});
+  equal(stats(seen).farAttempts, 0, "No far attempt credit for non-independent evidence");
+  equal(stats(add(seen, {program:"string:2", distance:"far"})).farAttempts, 0, "Prior family encounter rules out far transfer");
+}
+const missedFar = add(baseline, {program:"string:3", distance:"far", result:"miss"});
+equal(stats(missedFar).far, 0, "Failed transfer");
+equal(stats(missedFar).farAttempts, 1, "Keep missed far denominator");
+equal(stats(add(missedFar, {program:"string:4", distance:"far"})).farAttempts, 1, "Fail then retry cannot inflate far success");
 const near = add(baseline, {program:"loop:2", distance:"near", kind:"application"}, day - 1);
 equal(stats(near).near, 1, "Fresh case, same family, explicit transfer");
 equal(stats(near).application, 1, "Application");
@@ -62,6 +80,16 @@ equal(stats(back).last, 2*day, "Backward clock does not break event order");
 const drafts = add([], {skill:"read", kind:"production", result:"unverified"});
 equal(L.recommend(drafts, 0).skill, "trace", "Draft does not lock next skill");
 equal(L.summary(drafts, "read").independent, 0, "Draft remains unverified");
+let mixed = [];
+for (let i=0; i<10; i++) {
+  const skill = L.recommend(mixed,i).skill;
+  const draft = skill !== "trace";
+  mixed = add(mixed, {skill, program:"loop:"+i, kind:draft?"production":"application", result:draft?"unverified":"pass"}, i);
+}
+equal(new Set(mixed.map(e=>e.skill)).size, 10, "Practice all skills despite reviewer-only evidence");
+mixed = add(mixed, {skill:"read", program:"loop:20", kind:"production", result:"unverified"}, 10);
+equal(L.recommend(mixed,10).task, "transfer", "Draft-only skills cannot starve transfer");
+equal(L.recommend(mixed,10).skill, "trace", "Suggest checked skill for transfer");
 const missed = add(far, {program:"string:4", result:"miss"}, 5*day);
 equal(stats(missed).due, 6*day, "Miss resets interval");
 equal(stats(missed).retentionAttempts, 2, "Include failed retrieval");
@@ -97,7 +125,7 @@ check(L.save(migrated, storage, 0), "Migration saved");
 equal(JSON.parse(storage.text).version, 2, "Current version");
 const badInputs = [
   "{", "null", "[]", '{"version":3,"events":[]}',
-  ...[{skill:"none"}, {program:"oops"}, {kind: "bogus"}, {time:1}, {helped:"false"}, {confidence:"100%"}]
+  ...[{skill:"none"}, {program:"oops"}, {fingerprint:"unsafe string*"}, {fingerprint:"x".repeat(65)}, {fingerprint:0}, {kind: "bogus"}, {time:1}, {helped:"false"}, {confidence:"100%"}]
       .map(patch => JSON.stringify({version:2, events:[{...baseline[0], ...patch}]}))
 ];
 for (const raw of badInputs) {

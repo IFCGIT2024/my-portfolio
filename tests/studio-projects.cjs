@@ -105,7 +105,9 @@ function runProperties() {
 // checks exception types. It never substitutes a mock JUnit implementation.
 function runJVM() {
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),"studio-projects-"));
-  const sources=[], runs=[];
+  const sources=[], runs=[], suites=[], failNames=[];
+  const jar=process.env.JUNIT_JAR && path.resolve(process.env.JUNIT_JAR);
+  let testCount=0;
   let comparisons=0;
   function add(file,contents) {
     fs.writeFileSync(path.join(dir,file),contents);
@@ -119,6 +121,19 @@ function runJVM() {
         fs.mkdirSync(path.join(dir,pkg));
         for (const [k,v] of Object.entries(p[view])) {
           if (!k.endsWith("Test.java")) add(pkg+"/"+k,"package "+pkg+";\n"+v);
+        }
+        if (jar) {
+          const className=p.junit.match(/class (\w+Test) /)[1];
+          const file=className+".java";
+          const suite=p[view][file]||p.junit;
+          add(pkg+"/"+file,"package "+pkg+";\n"+suite);
+          suites.push(pkg+"."+className);
+          p.cases.forEach((t,i)=>{
+            if (view==="files" && (t.expected!==t.actual || (bug==="test" && i===0))) {
+              failNames.push(pkg+"."+className+".case"+(i+1));
+            }
+            testCount++;
+          });
         }
         const probes=p.cases.map((c,i)=>{
           const want=view==="reference"?c.expected:c.actual;
@@ -162,10 +177,44 @@ function runJVM() {
           ${runs.join("\n")}
         }
       }`);
+    if (jar) add("RunJupiter.java",`import java.util.*;
+      import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
+      import org.junit.platform.engine.support.descriptor.MethodSource;
+      import org.junit.platform.launcher.core.*;
+      import org.junit.platform.launcher.listeners.*;
+      public class RunJupiter {
+        public static void main(String[] args) {
+          var request = LauncherDiscoveryRequestBuilder.request();
+          for (String name : List.of(${suites.map(s=>JSON.stringify(s)).join(",")})) {
+            request.selectors(selectClass(name));
+          }
+          var listener = new SummaryGeneratingListener();
+          LauncherFactory.create().execute(request.build(), listener);
+          var summary = listener.getSummary();
+          Set<String> expected = Set.of(${failNames.map(s=>JSON.stringify(s)).join(",")});
+          Set<String> observed = new TreeSet<>();
+          for (var failure : summary.getFailures()) {
+            var source = (MethodSource)failure.getTestIdentifier().getSource().orElseThrow();
+            observed.add(source.getClassName()+"."+source.getMethodName());
+          }
+          if (summary.getTestsSucceededCount() != ${testCount-failNames.length}
+              || summary.getTestsFoundCount() != ${testCount}
+              || summary.getTestsFailedCount() != expected.size()
+              || summary.getContainersFailedCount() != 0
+              || !expected.equals(observed)) {
+            summary.printTo(new java.io.PrintWriter(System.err,true));
+            throw new AssertionError("Unexpected Jupiter results: "+observed);
+          }
+          System.out.println("JUnit passed. "+summary.getTestsSucceededCount()
+            +" expected passes and "+observed.size()+" expected failures on injected defects.");
+        }
+      }`);
     const java=args=>execFileSync("java",args,{cwd:dir,stdio:"inherit",timeout:90000});
-    java(["-m","jdk.compiler/com.sun.tools.javac.Main","-proc:none","-d",".",...sources]);
+    java(["-m","jdk.compiler/com.sun.tools.javac.Main","-proc:none","-d",".",...(jar?["-cp",jar]:[]),...sources]);
     java(["-cp",".","Run"]);
     console.log("JVM checks passed",{variants:runs.length,comparisons});
+    if (jar) java(["-cp","."+path.delimiter+jar,"RunJupiter"]);
+    else console.log("JUnit skipped. Set JUNIT_JAR to a standalone JUnit Platform console jar.");
   } finally {
     fs.rmSync(dir,{recursive:true,force:true});
   }

@@ -92,6 +92,7 @@
     return !!row && typeof row === "object" && !Array.isArray(row)
       && known.has(row.skill) && typeof row.task === "string" && id.test(row.task)
       && typeof row.program === "string" && row.program.length <= 180 && programId.test(row.program)
+      && (row.fingerprint === undefined || (typeof row.fingerprint === "string" && id.test(row.fingerprint)))
       && kinds.includes(row.kind) && results.includes(row.result)
       && typeof row.helped === "boolean"
       && [null, "guess", "unsure", "sure"].includes(row.confidence)
@@ -109,6 +110,7 @@
       result: item.result ?? "unverified", helped: item.helped ?? false,
       confidence: item.confidence || null, distance: item.distance || null, time: now
     };
+    if (item.fingerprint != null) row.fingerprint = item.fingerprint;
     // A backwards clock cannot earn delayed evidence or crash the current session.
     if (events.length) row.time = Math.max(row.time, events[events.length - 1].time);
     if (!valid(row, row.time) || !validLog(events, row.time)) throw new TypeError("Invalid learning event or device time.");
@@ -156,9 +158,10 @@
   }
 
   // One first response per family + seed across tasks, variants and skills.
+  // Identical items can recur under different seeds. Track the actual material too.
   // Seeing a worked case in one panel makes it familiar in all other panels.
   function summary(events, skill, now = Date.now()) {
-    const seen = new Set(), families = new Set();
+    const seen = new Set(), seenContent = new Set(), encountered = new Set(), families = new Set();
     const s = {
       exposure: 0, recognition: 0, assisted: 0, independent: 0,
       recall: 0, application: 0, production: 0, near: 0, far: 0, retention: 0,
@@ -170,8 +173,11 @@
     for (const e of events) {
       const [family, seed] = e.program.split(":");
       const caseId = family + ":" + seed;
-      const fresh = !seen.has(caseId);
+      const fresh = !seen.has(caseId) && !seenContent.has(e.fingerprint);
+      const newFamily = !encountered.has(family);
       seen.add(caseId);
+      encountered.add(family);
+      if (e.fingerprint) seenContent.add(e.fingerprint);
       if (e.skill !== skill) continue;
 
       const spaced = s.independent > 0 && e.time - s.last >= day;
@@ -195,7 +201,7 @@
         if (fresh && e.kind !== "recognition" && !e.helped && e.confidence !== "guess") {
           s.independentAttempts++;
           const near = e.distance === "near" && families.has(family);
-          const far = e.distance === "far" && families.size > 0 && !families.has(family);
+          const far = e.distance === "far" && families.size > 0 && newFamily;
           if (near) s.nearAttempts++;
           if (far) s.farAttempts++;
           if (spaced) s.retentionAttempts++;
@@ -245,10 +251,11 @@
         : "Try the next skill and relate it to the cases you have seen.";
       return suggestion(next, "orient", why);
     }
-    const weak = rows.filter(row => !row.independent).sort((a,b) => a.last - b.last);
-    if (weak.length) return suggestion(weak[0], "predict");
-    const transfer = rows.find(row => !row.near || !row.far);
-    if (transfer) return suggestion(transfer, "transfer");
+    // Rotate by recency so reviewer-only skills cannot indefinitely
+    // displace transfer opportunities for objectively checked skills.
+    const pending = rows.filter(row => !row.independent || !row.near || !row.far)
+      .sort((a,b) => a.last - b.last);
+    if (pending.length) return suggestion(pending[0], pending[0].independent ? "transfer" : "predict");
     return suggestion(rows.sort((a,b) => a.due - b.due)[0], "review", "Revisit a skill with a new example. Your scheduled reviews are still ahead.");
   }
 

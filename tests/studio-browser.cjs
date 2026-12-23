@@ -1,0 +1,95 @@
+// Run with a local Chrome binary (CHROME), playwright-core and axe-core. No learner code runs here.
+"use strict";
+const {chromium}=require("playwright-core");
+const assert=require("node:assert/strict");
+const path=require("node:path"),http=require("node:http"),fs=require("node:fs");
+const root=path.resolve(__dirname,"../docs/projects/fall-2026");
+const server=http.createServer((req,res)=>{
+  const p=path.resolve(root,"."+new URL(req.url,"http://localhost").pathname);
+  if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404).end();return;}
+  res.setHeader("Content-Type",({".html":"text/html",".js":"text/javascript",".css":"text/css"})[path.extname(p)]+";charset=utf-8");
+  fs.createReadStream(p).pipe(res);
+});
+async function main(){
+  await new Promise(ok=>server.listen(0,"127.0.0.1",ok));
+  const base="http://127.0.0.1:"+server.address().port+"/";
+  const browser=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/chromium",headless:true});
+  const page=await browser.newPage({viewport:{width:1366,height:920}});
+  const errors=[],violations=[];
+  page.setDefaultTimeout(5000);
+  page.on("pageerror",e=>{errors.push(e.message);console.error(e.stack);});
+  const button=text=>page.getByRole("button",{name:text,exact:true}).first().click();
+  const task=id=>page.selectOption("#activity",id);
+  const go=async query=>{
+    await page.goto(base+"java-studio.html?"+query);
+    await page.waitForSelector("#prompt");
+    assert.equal(errors.length,0);
+  };
+  async function audit(name){
+    if(!await page.evaluate(()=>!!window.axe))await page.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
+    const issues=await page.evaluate(async()=> (await axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]}})).violations.map(v=>[v.id,v.impact,v.nodes.slice(0,3).map(n=>[n.target,n.failureSummary])]));
+    if(issues.length){console.log(name,JSON.stringify(issues));violations.push(...issues);}
+    else console.log("axe checks passed",name);
+  }
+  async function noOverflow(label){
+    const sizes=await page.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
+    assert.ok(sizes[0]<=sizes[1]+1,label+" overflow "+sizes);
+  }
+  const grade=async answer=>{
+    await page.fill("#response",String(answer));await page.selectOption("#confidence","sure");await page.click("#check");
+    assert.ok((await page.locator(".diagnostic").innerText()).includes("Correct"));
+  };
+  try{
+    await go("");
+    await audit("worked example");await noOverflow("desktop");
+    if(process.env.STUDIO_SCREENSHOT)console.log("PREVIEW "+(await page.screenshot({type:"jpeg",quality:65})).toString("base64"));
+    await page.keyboard.press("Tab");assert.equal(await page.evaluate(()=>document.activeElement.className),"skip");
+    await page.keyboard.press("Enter");assert.equal(await page.evaluate(()=>document.activeElement.id),"task");
+    await page.click("#settings");await audit("settings");
+    await page.keyboard.press("Escape");assert.equal(await page.evaluate(()=>document.activeElement.id),"settings");
+    await page.click("#trace-step");await button("Next step");await audit("trace");
+    await page.click("#fresh-predict");
+    const expected=await page.evaluate(()=>Foundations.make({...Object.fromEntries(new URLSearchParams(location.search)),size:1,depth:1,bug:"clean"}).actual);
+    await grade(expected);
+    assert.equal(await page.evaluate(()=>Learning.summary(Learning.load(),"trace").independent),1);
+    await page.click("#progress");await page.locator("details.skill").nth(1).locator("summary").click();await audit("progress");await page.keyboard.press("Escape");
+    await go("task=contract&seed=902&family=string");await button("Cases");
+    await grade(await page.evaluate(()=>Activities.offer("contract",Foundations.make({family:"string",seed:902,bug:"clean"}),902).answer));
+    assert.equal(await page.evaluate(()=>Learning.summary(Learning.load(),"contracts").independent),0);
+    await go("task=complete&seed=99&family=ledger");
+    assert.ok((await page.locator(".listing").first().innerText()).includes("▢"));
+    await grade("this.balance = (balance);");
+    await go("family=ledger&task=debug&fault=multiple&seed=3");
+    await button("Wallet.java");await audit("fault");
+    await page.locator("#task textarea").first().fill("Isolate the wrong initial value and a divergent object.");
+    await page.selectOption("#response","multiple");await page.selectOption("#confidence","unsure");await page.click("#check");
+    await page.click("#next");await button("Wallet.java");
+    const edit=page.locator("#view textarea");
+    await edit.fill('class Wallet { /* <img src=x onerror="alert(1)"> */ }');
+    await button("Source");await button("Edit");assert.match(await edit.inputValue(),/onerror/);
+    await page.reload();assert.match(await edit.inputValue(),/onerror/);
+    assert.equal(await page.locator("#view img").count(),0);
+    await page.click("#review");await audit("editor");
+    await task("design");await button("Add relationship");await button("Compare with a model");await page.keyboard.press("Escape");
+    await task("junit");await button("MyTests.java");await edit.fill("class Tests {}");
+    await task("create");assert.ok((await edit.inputValue()).includes("Implement the contract"));
+    await go("task=debug&family=readings&fault=test&depth=3");await button("SensorLogTest.java");
+    await task("repair");await button("SensorLogTest.java");assert.match(await edit.inputValue(),/assert/);
+    await go("family=dispatch&task=integrate&depth=3&fault=overload&seed=0");
+    await page.setViewportSize({width:320,height:720});await noOverflow("project");await audit("320px project");
+    for(const name of ["Source","Trace","Cases","Edit","UML","API"]){await button(name);await noOverflow(name);}
+    await page.click("#settings");await noOverflow("settings");await page.keyboard.press("Escape");
+    await page.setViewportSize({width:1280,height:900});
+    const steps=await page.evaluate(()=>Activities.steps.map(t=>t.id));
+    for(const id of steps){await task(id);assert.ok(await page.locator("#prompt").innerText());}
+    await page.click("#focus");await page.selectOption("#family","recursion");await task("investigate");
+    await page.click("#reveal");await button("Compare source");await audit("solution");
+    await page.click("#path");await page.keyboard.press("Escape");
+    await page.goto(base+"java-drills.html?seed=19952&level=easy&drill=bug");
+    await page.waitForSelector("#answers > *");assert.match(await page.locator("#source").innerText(),/scoreRounds/);
+    assert.deepEqual(errors,[]);
+    assert.deepEqual(violations,[]);
+    console.log("Chromium journey passed",steps.length,"activities, keyboard, local drafts, layout, legacy links, accessible states.");
+  }finally{await browser.close();}
+}
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

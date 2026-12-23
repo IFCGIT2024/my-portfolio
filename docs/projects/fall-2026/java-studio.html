@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java Learning Studio · CSCI 2134</title>
+  <meta name="description" content="Learn Java by reading, tracing, testing and repairing generated programs. Move from one method to a project with several classes.">
+  <link rel="stylesheet" href="studio/studio.css">
+  <script defer src="studio/foundations.js"></script>
+  <script defer src="studio/projects.js"></script>
+  <script defer src="studio/learning.js"></script>
+  <script defer src="studio/activities.js"></script>
+  <script defer src="studio/studio.js"></script>
+</head>
+<body>
+  <a href="#task" class="skip">Skip to exercise</a>
+  <header>
+    <nav class="wrap line" aria-label="Course">
+      <a class="brand" href="../../../index.html">Mizel Cluett<span>.</span></a>
+      <a href="index.html">Course hub</a>
+      <a href="java-drills.html">23 quick drills</a>
+      <a href="../junit-lab/index.html">JUnit lab</a>
+      <button id="progress">My progress</button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="line heading">
+      <div>
+        <div class="over">CSCI 2134 <span class="slash">/</span> Software Development</div>
+        <h1>Java Learning Studio</h1>
+      </div>
+      <div class="line">
+        <button id="settings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h6"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Configure</button>
+        <button class="primary" id="fresh"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 13-3l3 3m0-6v6h-6M20 15a8 8 0 0 1-13 3l-3-3m0 6v-6h6"/></svg>New example</button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript for the interactive studio.</noscript>
+    <div class="line route">
+      <div class="segment line" role="group" aria-label="Workspace">
+        <button id="focus">Methods</button>
+        <button id="projects">Projects</button>
+      </div>
+      <label><span class="sr">Program family</span><select id="family"></select></label>
+      <label class="stage"><span class="sr">Learning activity</span><select id="activity"></select></label>
+      <button class="link" id="path">Learning path</button>
+    </div>
+    <p id="warnings" role="status"></p>
+    <section class="brief" aria-labelledby="title">
+      <div class="line"><h2 id="title" tabindex="-1"></h2><button id="share" class="link">Copy link</button></div>
+      <p id="spec"></p>
+    </section>
+    <div id="workspace">
+      <section aria-label="Program workspace" class="panel" id="program">
+        <div class="line tabs" id="tabs" role="group" aria-label="Inspect the example"></div>
+        <div id="view"></div>
+        <div class="status line"><span id="version"></span><button id="info" class="link">Program details</button></div>
+      </section>
+      <section class="panel task" id="task" aria-labelledby="prompt" tabindex="-1"></section>
+    </div>
+    <footer class="line"><span>Independent practice · Untimed</span><a href="csci2134-final.html#coverage">Lecture review</a><a href="../junit-lab/index.html#workbench">JUnit workshop</a><a href="https://github.com/IFCGIT2024/my-portfolio/tree/main/docs/projects/fall-2026/studio">Guide &amp; evidence</a></footer>
+    <div class="sr" role="status" id="live"></div>
+  </main>
+  <dialog aria-labelledby="caption" id="modal">
+    <div class="line"><h2 id="caption" tabindex="-1"></h2><button id="close">Close</button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>

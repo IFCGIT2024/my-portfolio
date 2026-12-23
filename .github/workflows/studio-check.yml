@@ -27,5 +27,5 @@ jobs:
         run: |
           if [ -f tests/studio-browser.cjs ]; then
             npm install --no-save --ignore-scripts playwright-core@1.51.1 axe-core@4.10.3
-            CHROME=$(which google-chrome) node tests/studio-browser.cjs
+            STUDIO_SCREENSHOT=1 CHROME=$(which google-chrome) node tests/studio-browser.cjs
           fi

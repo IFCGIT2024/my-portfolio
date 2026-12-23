@@ -58,7 +58,12 @@
   function specification(options) {
     const seed = options.seed >>> 0, rng = random(seed);
     const pick = list => list[Math.floor(rng() * list.length)];
-    const choose = (value, choices, preferred = choices) => choices.includes(value) ? value : pick(preferred);
+    // A fixed setting consumes the same draw as a mixed one, so pinning
+    // a generated option leaves the remaining decisions reproducible.
+    function choose(value, choices, preferred = choices) {
+      const fallback = pick(preferred);
+      return choices.includes(value) ? value : fallback;
+    }
     const level = choose(options.level, ["easy", "medium", "hard"], ["easy"]);
     const easy = level === "easy", hard = level === "hard";
     const loop = choose(options.loop, keys(loops), easy ? ["each", "for"] : keys(loops));

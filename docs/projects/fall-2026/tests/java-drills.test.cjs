@@ -105,3 +105,14 @@ test("each compatible mutation preserves the reference and explains a real chang
   }
   assert.deepEqual(seen, new Set(Object.keys(D.bugs)));
 });
+
+test("the first drill shows a repeated argument and keeps its example when settings are pinned", () => {
+  const p = D.generate({seed:19952, level:"easy"});
+  assert.equal(p.bug,"argument");
+  assert.deepEqual([p.witness.input,p.witness.result,p.witness.bugResult],[[9],0,9]);
+  const {seed,level,methods,loop,variables,operation,bug} = p;
+  const pinned = D.generate({seed,level,methods,loop,variables,operation,bug});
+  assert.equal(pinned.code,p.code);
+  assert.equal(pinned.call,p.call);
+  assert.equal(pinned.bugCode,p.bugCode);
+});

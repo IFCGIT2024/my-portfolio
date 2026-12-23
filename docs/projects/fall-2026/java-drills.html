@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Generate Java programs and practise debugging, path tracing, Javadoc, JUnit 5 and access control for CSCI 2134.">
+  <title>Java Practice Lab · CSCI 2134</title>
+  <link rel="stylesheet" href="java-drills.css">
+  <script defer src="java-drills-core.js"></script>
+  <script defer src="java-drills-questions.js"></script>
+  <script defer src="java-drills-tasks.js"></script>
+  <script defer src="java-drills.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to practice</a>
+  <header>
+    <nav class="wrap top" aria-label="Course resources">
+      <a class="brand" href="../../../index.html">Mizel Cluett<span>.</span></a>
+      <a href="index.html">Course hub</a>
+      <a href="../junit-lab/index.html">Java Testing Lab</a>
+      <a href="csci2134-final.html">Lecture review</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <div class="heading">
+      <div>
+        <p class="kicker">CSCI 2134 <span>/</span> Software Development</p>
+        <h1>Java Practice Lab</h1>
+        <p class="lede">Keep one program and switch skills, or generate a new one.</p>
+      </div>
+      <div class="tools">
+        <label class="level"><span class="sr">Difficulty</span><select id="level" aria-label="Difficulty">
+          <option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option>
+        </select></label>
+        <button id="customize" aria-expanded="false" aria-controls="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+          Customize
+        </button>
+        <button class="primary" id="new">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11a8.5 8.5 0 0 1 14-5.5L21 9m0-6v6h-6M20.5 13a8.5 8.5 0 0 1-14 5.5L3 15m0 6v-6h6"/></svg>
+          New program
+        </button>
+      </div>
+    </div>
+    <form id="settings" hidden>
+      <div class="fields">
+        <label>Loop<select id="loop"></select></label>
+        <label>Working variables<select id="variables"></select></label>
+        <label>Methods<select id="methods"></select></label>
+        <label>Calculation<select id="operation"></select></label>
+        <label>Bug type<select id="bug"></select></label>
+        <label>Program number<input id="seed" type="number" min="0" max="4294967295" step="1" required></label>
+      </div>
+      <p id="level-note"></p>
+      <p>Variable counts exclude parameters and loop controls. A repeated argument needs a helper method. A skipped end element needs an indexed for or while loop.</p>
+      <div class="actions"><button type="button" id="reset">Mix all settings</button><button type="submit" class="primary">Apply settings</button></div>
+    </form>
+    <nav id="groups" aria-label="Practice skills"></nav>
+    <noscript>Enable JavaScript to generate the practice programs.</noscript>
+    <section class="workspace" aria-label="Practice workspace">
+      <div class="left">
+        <section class="editor" aria-labelledby="file">
+          <div class="bar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+            <h2 id="file">Practice.java</h2>
+            <button id="copy" aria-label="Copy displayed code">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <div id="source" tabindex="0" role="region" aria-label="Program"></div>
+          <div class="statusbar"><span id="meta"></span><button id="share" title="Copy a link to this exact exercise">Copy link</button></div>
+        </section>
+        <details id="walk" class="aux">
+          <summary>Walk through the code</summary>
+          <div id="steps"></div>
+        </details>
+      </div>
+      <section class="exercise" aria-labelledby="question-label">
+        <div class="exercise-head">
+          <div><span id="question-label" class="kicker"></span><span id="score"></span></div>
+          <button id="mix" title="Choose a random drill for this program">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-3m4-6c1-1 2-3 4-3h3m-3-3 3 3-3 3"/></svg>
+            Mix
+          </button>
+        </div>
+        <select id="drill" aria-label="Choose a drill"></select>
+        <p id="brief" hidden></p>
+        <p id="prompt"></p>
+        <pre id="call" hidden></pre>
+        <form id="attempt">
+          <div id="answers"></div>
+          <p id="hint" hidden></p>
+          <div id="feedback" role="status" tabindex="-1" hidden></div>
+          <div class="actions">
+            <button type="button" id="hint-btn">Hint</button>
+            <button type="button" id="reveal">Show answer</button>
+            <button type="submit" class="primary" id="check">Check answer</button>
+            <button type="button" id="retry" hidden>Try again</button>
+            <button type="button" id="next" class="primary" hidden>Next drill →</button>
+          </div>
+        </form>
+      </section>
+    </section>
+    <footer>
+      <span>CSCI 2134 · Independent practice</span>
+      <a href="quiz.html?course=2134">Lectures 2–10</a>
+      <a href="csci2134-final.html#coverage">Lectures 10–20</a>
+      <a href="../junit-lab/index.html#workbench">JUnit workshop</a>
+    </footer>
+    <p id="announce" class="sr" role="status"></p>
+  </main>
+</body>
+</html>

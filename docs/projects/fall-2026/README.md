@@ -4,6 +4,38 @@ This directory is intentionally self-contained. `index.html` is the course hub a
 
 Each course owns one file in `data/`: `2115.json`, `2122.json`, `2134.json`, or `2141.json`.
 
+## CSCI 2134 Java Practice Lab
+
+[Java Practice Lab](java-drills.html) generates small Java methods for 23 drills in
+debugging, tracing, contracts, testing and design. Choose a skill and use the
+question title to switch drills. New program retains the selected drill and
+filters. Copy link records the program number, filters and drill in the URL.
+The review count is local to the open program and resets on reload.
+
+The current grammar scores an integer array. It supports four loop forms,
+one or two methods, one to six working variables (excluding loop controls
+and parameters), six contribution rules, optional penalties, a second
+short-circuited comparison and ten kinds of defects. Each program is finite.
+The path drill counts inner decision outcomes for a specified input length.
+The existing lecture banks and Java Testing Lab cover the broader course.
+
+- `java-drills-core.js` generates a specification and renders it as Java,
+  derives its contract and simulates execution. Each mutation changes a copy.
+  A failing case illustrates every behavioural defect. A misleading name
+  deliberately preserves all results.
+- `java-drills-questions.js` and `java-drills-tasks.js` derive questions,
+  choices and explanations from that specification. The browser evaluates
+  structured answers without running student code.
+- `java-drills.js` displays and grades drills. The URL selects the initial state.
+
+From the repository root, run the generator tests with Node. The second
+command also needs a JDK and runs both Java variants against their answer keys.
+
+```sh
+node --test docs/projects/fall-2026/tests/java-drills.test.cjs
+node docs/projects/fall-2026/tests/2134-java-check.cjs
+```
+
 ## CSCI 2122 course navigation
 
 The portfolio and term hub point to the Systems Lab. Learn contains 70 lessons across ten sections. Practice groups the professor’s papers, focused drills, tests, and lecture references. The master checklist groups 47 recall skills and preserves the original skill indices and notes.

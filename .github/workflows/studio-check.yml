@@ -1,0 +1,29 @@
+name: Java studio checks
+on:
+  push:
+    branches: [studio-verification]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Existing array drill regression
+        run: |
+          node --test docs/projects/fall-2026/tests/java-drills.test.cjs
+          node docs/projects/fall-2026/tests/2134-java-check.cjs
+      - name: Verify Java models, assessment and persistence
+        run: |
+          for suite in tests/studio-*.cjs; do
+            if [ -f "$suite" ] && [ "$suite" != tests/studio-browser.cjs ]; then node "$suite"; fi
+          done
+      - name: Exercise the learner journey in Chromium
+        run: |
+          if [ -f tests/studio-browser.cjs ]; then
+            npm install --no-save --ignore-scripts playwright-core@1.51.1 axe-core@4.10.3
+            CHROME=$(which google-chrome) node tests/studio-browser.cjs
+          fi

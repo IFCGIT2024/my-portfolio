@@ -61,7 +61,24 @@ function runProperties() {
         assert.equal(p.actual!==p.expected,operational);
         assert.ok(p.cases.some(t=>t.actual===t.expected));
         if (!operational) assert.ok(p.cases.every(t=>t.actual===t.expected));
-        if (bug==="ambiguous") assert.notEqual(p.spec,clean.spec);
+        assert.ok(p.metrics.productionFiles>=2);
+        if (bug==="ambiguous") {
+          assert.notEqual(p.spec,clean.spec);
+          // Never decide an unresolved policy through the examples.
+          for (const {call} of p.cases) {
+            if (family==="readings") {
+              const content=JSON.parse(call.split("UTF-8 text ")[1]);
+              assert.ok(!content || content.split("\n").every(s=>s.trim()));
+            } else {
+              const args=call.match(/\((.*)\)/)[1].split(", ").map(Number);
+              if (family==="dispatch") assert.ok(!args.includes(+p.spec.match(/above (\d+) qualify/)[1]));
+              else {
+                const cap=+p.spec.match(/through (\d+)/)[1];
+                if (args[0]<=cap) assert.ok(args.reduce((a,b)=>a+b,0)<=cap);
+              }
+            }
+          }
+        }
         if (bug==="test") {
           const test=Object.keys(p.files).find(s=>s.endsWith("Test.java"));
           assert.equal(p.reference[test],p.junit);

@@ -393,18 +393,28 @@ public final class SensorLog {
             while ((line = input.readLine()) != null) {
                 String raw = line.trim();
                 if (raw.isEmpty()) ${f.stop ? "break" : "continue"};
-                int value = Integer.parseInt(raw);
+                int value = ReadingParser.parse(raw);
                 if (${helper?(external?"Threshold.":"")+"accepts(value)":condition}) {
                     count++;
                 }
             }
-        } catch (NumberFormatException ex) {
-            throw new IOException("Invalid reading", ex);
         }
         return count;
     }
 ${helper && !external?"\n"+predicate:""}}
 `};
+      src["ReadingParser.java"]=`import java.io.IOException;
+
+final class ReadingParser {
+    static int parse(String raw) throws IOException {
+        try {
+            return Integer.parseInt(raw);
+        } catch (NumberFormatException ex) {
+            throw new IOException("Invalid reading", ex);
+        }
+    }
+}
+`;
       if (external) src["Threshold.java"]=`final class Threshold {
 ${predicate}}
 `;
@@ -423,6 +433,7 @@ ${predicate}}
         }
         const value=Number(raw);
         if (!Number.isInteger(value)||value>2147483647||value< -2147483648) return {trace,value:"IOException"};
+        trace.push(frame("Parse signed integer",root.concat("ReadingParser.parse"),{raw,value}));
         const accepted=f.cutoff?value>cutoff:value>=cutoff;
         trace.push(frame("Check reading",helper?root.concat(name+".accepts"):root,{line,value,accepted}));
         if (accepted) count++;
@@ -433,7 +444,7 @@ ${predicate}}
     }
     return {
       name:"SensorLog",render,simulate,rows,
-      relations:[edge("SensorLog","Files","uses"),edge("SensorLog","BufferedReader","closes"),...(external?[edge("SensorLog","Threshold","uses")]:[])],
+      relations:[edge("SensorLog","ReadingParser","uses"),edge("SensorLog","Files","uses"),edge("SensorLog","BufferedReader","closes"),...(external?[edge("SensorLog","Threshold","uses")]:[])],
       oracle:lines=>{
         const xs=lines.map(v=>v.trim()).filter(Boolean);
         if (xs.some(s=>!/^[-+]?\d+$/.test(s)||BigInt(s)< -2147483648n||BigInt(s)>2147483647n)) return "IOException";
@@ -442,8 +453,8 @@ ${predicate}}
       call:lines=>`SensorLog.run(path) with UTF-8 text ${JSON.stringify(lines.join("\n"))}`,
       suite:suite("SensorLog",true),
       summary:"A file importer reads sensor measurements and reports the number meeting a threshold.",
-      spec:`For a non-null Path to a UTF-8 file of at most 10,000 lines, count readings at least ${cutoff}. Use one signed decimal int per line and trim surrounding ASCII spaces. ${incomplete?"":"Skip blank lines. "}Report an invalid nonblank number or file error as IOException. Close the reader on every exit. In examples, \\n separates lines.`,
-      plan:["Open the file with try-with-resources.","Read to EOF. Trim each record, parse numeric text and check the inclusive cutoff.","Count matches and translate invalid input to IOException."],
+      spec:`For a non-null Path to a UTF-8 file of at most 10,000 lines, count readings at least ${cutoff}. Apply String.trim() to each line. Each nonblank result must be a signed decimal int accepted by Integer.parseInt. ${incomplete?"":"Skip blank lines. "}Report an invalid nonblank number or file error as IOException. Close the reader on every exit. In examples, \\n separates lines.`,
+      plan:["Open the file with try-with-resources.","Read to EOF. Trim each record. Have ReadingParser translate bad numbers to IOException.","Count readings that meet the inclusive cutoff."],
       completion:blank(name+".java",`value >= ${cutoff}`,"The threshold itself counts. Compare the neighbouring readings as well.",[`${cutoff} <= value`,`value > ${low}`]),
       issues:{
         cutoff:diagnose("Exclusive cutoff",`A strict comparison excludes a reading equal to ${cutoff}. Other values still behave correctly.`,
@@ -463,7 +474,7 @@ ${predicate}}
       docFix:"Document the inclusive cutoff and test a file containing exactly that value.",
       change:{prompt:"Report the one-based physical line number of a malformed reading in the IOException message. Keep its cause and preserve valid counts.",
         rubric:["A malformed first line reports line 1.","An invalid record after a valid line and a blank reports line 3 when blanks are skipped.","Retain NumberFormatException as the cause and close the reader on failure."]},
-      design:"Keep file ownership in the importer. A separate threshold policy helps when multiple importers share the rule. For one fixed comparison, a private helper keeps the API small. Testing through a temporary file also exercises parsing, cleanup and error translation."
+      design:"Keep file ownership in the importer. The parser converts text and translates failures without knowing the threshold. A separate threshold policy helps when multiple importers share the rule. For one fixed comparison, a private helper keeps the API small. Testing through a temporary file also exercises parsing, cleanup and error translation."
     };
   }
   return {families,make};

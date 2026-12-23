@@ -19,7 +19,7 @@ jobs:
       - name: Verify Java models, assessment and persistence
         run: |
           export JUNIT_JAR="$RUNNER_TEMP/junit.jar"
-          curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-console-standalone/1.13.4/junit-platform-console-standalone-1.13.4.jar -o "$JUNIT_JAR"
+          curl -fsSL https://maven-central.storage-download.googleapis.com/maven2/org/junit/platform/junit-platform-console-standalone/1.13.4/junit-platform-console-standalone-1.13.4.jar -o "$JUNIT_JAR" || { sudo apt-get update -qq && sudo apt-get install -y junit5 && export JUNIT_JAR=/usr/share/java/junit-platform-console-standalone.jar; }
           for suite in tests/studio-*.cjs; do
             if [ -f "$suite" ] && [ "$suite" != tests/studio-browser.cjs ]; then node "$suite"; fi
           done

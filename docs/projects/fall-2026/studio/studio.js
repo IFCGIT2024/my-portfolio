@@ -116,9 +116,11 @@
     m=(project?P:F).make({...cfg,bug});
     t=A.offer(cfg.task,m,cfg.seed);
     key=[f.id,cfg.seed,bug,cfg.depth,cfg.size].join(":");
-    identity=A.fingerprint(JSON.stringify([f.id,m.spec,m.reference,t.call||m.call]));
+    identity=A.fingerprint(JSON.stringify(t.id==="complete"?[f.id,t.answer]:
+      t.id==="recall"?[t.id,t.answer]:[f.id,m.spec,t.call||m.call]));
     draft=loadDraft(key);
     helped=false;checked=false;frame=0;
+    if(draft.sourceSeen && (t.pane==="brief"||t.id==="complete"||t.id==="create"))assist();
     file=t.id==="complete"?m.completion.file:Object.keys(m.files)[0];
     view=t.pane==="worked"?"source":t.pane;
     for(const [id,on] of [["focus",!project],["projects",project]])$(id).setAttribute("aria-pressed",String(on));
@@ -126,15 +128,28 @@
     fill($("activity"),A.steps.filter(x=>project||!["design","integrate"].includes(x.id)).map((x,i)=>[x.id,(i+1)+". "+x.label]),t.id);
     $("title").textContent=m.summary;
     $("spec").textContent=m.spec;
-    $("version").textContent="Seed "+cfg.seed+" · "+(mix?"Blind review":cfg.fault==="auto"?"Worked source":"Selected variant");
+    $("version").textContent="Seed "+cfg.seed+" · "+(mix?"Blind review":cfg.fault==="auto"?"Reference source":"Selected variant");
     if(t.id==="orient")assist();
     renderTask();renderView();
     if(focus)$("title").focus();
   }
   const go=(changes)=>setup({...cfg,...changes});
   const transition=id=>{
+    // Keep the blind snapshot after the diagnosis phase, including for subsequent edits.
+    const carry=cfg.fault==="auto"&&bugTasks.includes(cfg.task)&&!bugTasks.includes(id);
+    const transfer=cfg.fault==="auto"&&!bugTasks.includes(cfg.task)&&bugTasks.includes(id);
     const useProjects=["integrate","design"].includes(id)&&!isProject(f.id);
-    go({task:id,...(useProjects?{family:"ledger",fault:"auto"}:{})});
+    const notes={};
+    if(transfer){
+      for(const k of ["edit.MyTests.java","edges","report.junit","report.plan","report.document"])
+        if(draft[k])notes[k]=draft[k];
+    }
+    go({task:id,...(carry?{fault:"mix"}:{}),...(useProjects?{family:"ledger",fault:"auto"}:{})});
+    if(transfer&&!useProjects){
+      for(const [k,v] of Object.entries(notes))if(!draft[k])save(k,v);
+      $("version").textContent+=" · New review snapshot. Your tests and notes carry over.";
+      say("A blind source variant is now under review. Check your saved tests against it.");
+    }
   };
   function newCase(mode=cfg.practice,task=cfg.task,base=cfg.family){
     const n=seed(),pool=isProject(base)?P.families:F.families;
@@ -174,8 +189,8 @@
     dialog("Configure this family",form);
   }
   $("settings").onclick=configure;
-  $("info").onclick=()=>dialog("Program details",p(f.description),table("Structure",["Measure","Value"],Object.entries(m.metrics).map(([k,v])=>[k.replace(/[A-Z]/g,x=>" "+x.toLowerCase()),v])),
-    p("Compare one dimension at a time. Hold the seed and fault fixed. Increase input scale to follow more data or increase depth to track calls. A small method can still demand difficult reasoning about state."),
+  $("info").onclick=()=>dialog("Program details",p(f.description),table("Structure",["Measure","Value"],Object.entries(m.metrics).filter(([k])=>k!=="observedFrames"||checked).map(([k,v])=>[k.replace(/[A-Z]/g,x=>" "+x.toLowerCase()),v])),
+    p("Compare one dimension at a time. Hold the seed and fault fixed. Vary input scale to change the sample data or depth to track calls. Some boundary inputs keep a fixed size. A small method can still demand difficult reasoning about state."),
     note("The cases and trace are models of the generated snapshot. Editing a draft never changes them. Links include the exercise settings only."));
 
   function listing(code){
@@ -197,6 +212,7 @@
     }));
   }
   function source(){
+    if(t.id!=="complete"&&!draft.sourceSeen)save("sourceSeen","yes");
     const fs=files();if(!Object.hasOwn(fs,file))file=Object.keys(fs)[0];
     const bar=filePicker(Object.keys(fs),file,name=>{file=name;renderView("file");});
     bar.append(btn("Copy",e=>copy(fs[file],e.currentTarget)));
@@ -209,7 +225,8 @@
   }
   function brief(){
     const x=api();
-    return group("pad stack",h("Public entry point"),note(x.name),el("pre",x.signature,"sample"),
+    const display=x.signature;
+    return group("pad stack",h("Public entry point"),note(x.name),el("pre",display,"sample"),
       p("Derive the outcome from the brief. Write down a small input and a case that sits exactly on a boundary."),
       note("Inspecting the implementation before submitting a black-box answer counts as help."));
   }
@@ -251,24 +268,42 @@
     return root;
   }
   const starter="import org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\n\nclass MyTests {\n    @Test\n    void boundary() throws Exception {\n        // Arrange, act, assert\n    }\n}\n";
+  const extraNames=()=>Object.keys(draft).filter(k=>/^extra\.[A-Z][A-Za-z0-9_]{0,48}\.java$/.test(k)).map(k=>k.slice(6)).filter(k=>!Object.hasOwn(m.files,k)&&k!=="MyTests.java");
   function originals(){
+    const extra=Object.fromEntries(extraNames().map(n=>[n,"class "+n.slice(0,-5)+" {\n    // Define this collaborator\n}\n"]));
     if(t.id==="create"){
       const x=api();
       const imports=Object.values(m.reference)[0].match(/^import .+;$/gm)||[];
-      return {[x.name]:imports.join("\n")+"\npublic final class "+x.name.slice(0,-5)+" {\n    "+x.signature+" {\n        // Implement the contract\n    }\n}\n","MyTests.java":starter};
+      return {...extra,[x.name]:imports.join("\n")+"\npublic final class "+x.name.slice(0,-5)+" {\n    "+x.signature+" {\n        // Implement the contract\n    }\n}\n","MyTests.java":starter};
     }
-    return {...m.files,"MyTests.java":starter};
+    return {...m.files,...extra,"MyTests.java":starter};
   }
   const workKey=name=>(t.id==="create"?"own.":"edit.")+name;
   function editor(){
     const fs=originals(),names=Object.keys(fs);
-    const current=workKey("current");
+    const current=workKey("current."+t.id);
     let name=names.includes(draft[current])?draft[current]:t.id==="junit"?"MyTests.java":names[0];
+    if(t.id!=="create"&&name!=="MyTests.java"){
+      if(!draft.sourceSeen)save("sourceSeen","yes");
+      if(t.id==="junit")assist();
+    }
     const area=el("textarea",undefined,"editor");area.spellcheck=false;area.autocapitalize="off";
     area.value=draft[workKey(name)]??fs[name];
     area.oninput=()=>save(workKey(name),area.value);
     const nav=filePicker(names,name,n=>{save(current,n);renderView("editor");});
-    const tools=line(btn("Copy file",e=>copy(area.value,e.currentTarget)),
+    const addFile=btn("Add class",()=>{
+      const input=el("input");input.placeholder="Observer";input.maxLength=49;const error=p("");error.role="alert";
+      dialog("Add a collaborator",label("Java class name",input),note("Use an uppercase letter followed by letters, digits or underscores."),
+        btn("Create file",()=>{
+          const value=input.value.trim(),filename=value+".java";
+          if(!/^[A-Z][A-Za-z0-9_]{0,48}$/.test(value)||Object.hasOwn(fs,filename)||Object.hasOwn(m.files,filename)){
+            error.textContent="Use a new class name such as AuditLog.";return;
+          }
+          save("extra."+filename,"yes");save(current,filename);
+          $("modal").close();renderView("editor");
+        },"primary"),error);input.focus();
+    });
+    const tools=line(addFile,btn("Copy file",e=>copy(area.value,e.currentTarget)),
       btn("Download file",()=>download(name,area.value)),
       btn("Reset file",()=>dialog("Reset "+name+"?",p("This replaces this draft with its starting text. Other files are preserved."),
         btn("Reset this file",()=>{save(workKey(name),fs[name]);$("modal").close();renderView("editor");},"primary"))));
@@ -280,7 +315,7 @@
   }
   function diagram(){
     const relations=m.relations||[];
-    const names=[...new Set(relations.flatMap(e=>[e.from,e.to]))];
+    const names=[...new Set([...relations.flatMap(e=>[e.from,e.to]),...extraNames().map(n=>n.slice(0,-5))])];
     const kinds=["uses","references","creates","extends","implements","notifies","closes"];
     const edges=(draft.edges||"").split("\n").filter(Boolean).map(row=>row.split("|"))
       .filter(([a,k,b])=>names.includes(a)&&names.includes(b)&&kinds.includes(k)).slice(0,40);
@@ -367,13 +402,14 @@
     };
     const panel=$("task"),feedback=stack();
     const answer=writeField("report."+t.id,notes[t.id]||"Plan, decisions and evidence from your tests",5);
+    const initial=Object.fromEntries(Object.keys(originals()).map(n=>[n,draft[workKey(n)]]));
     const model=btn("Review my draft",()=>{
       const written=answer.querySelector("textarea").value.trim();
-      const changed=Object.entries(originals()).some(([n,s])=>draft[workKey(n)]?.trim()&&draft[workKey(n)]!==s);
+      const changed=t.pane==="edit"&&Object.entries(originals()).some(([n,s])=>draft[workKey(n)]?.trim()&&draft[workKey(n)]!==s&&draft[workKey(n)]!==initial[n]);
       if(!written&&!changed&&!(t.id==="design"&&draft.edges)){
         feedback.replaceChildren(p("Add a draft or notes before reviewing. You can also open the example for guidance.","tip"));return;
       }
-      record("production");checked=true;
+      record("production");checked=true;renderView();
       feedback.replaceChildren(h("Draft saved for review"),p("Compare your work with the criteria. A checked box is a self-report. A reviewer or a local test run must verify the result."),
         rubric(sk),p(sk.transfer),line(btn("Download report",evidence),nextActivity()));
       feedback.tabIndex=-1;feedback.focus();
@@ -405,6 +441,41 @@
     nodes.push(line(btn(t.id==="junit"?"See JUnit suite":"Compare source",()=>showPane(target)),nextActivity()));
     feedback.replaceChildren(...nodes);feedback.className="stack diagnostic";feedback.tabIndex=-1;
     renderView();feedback.focus();
+  }
+  function suiteCard(){
+    const data=A.matrix(m,isProject(f.id)?P:F,cfg,f);
+    const form=el("form",undefined,"stack");
+    const inputs=data.rows.map((row,i)=>{
+      const input=el("input");input.value=draft["probe."+i]||"";input.autocomplete="off";
+      input.oninput=()=>save("probe."+i,input.value);
+      const l=label(row.call,input);l.className="call";
+      form.append(l);return input;
+    });
+    const feedback=stack();feedback.setAttribute("role","status");feedback.tabIndex=-1;
+    const confidence=select([["","Choose confidence"],["guess","Guessing"],["unsure","Unsure"],["sure","Confident"]]);
+    confidence.required=true;confidence.id="confidence";
+    const check=btn("Evaluate suite",null,"primary","check");check.type="submit";
+    form.append(label("How sure are you?",confidence),line(check,btn("Give a counterexample",()=>{
+      assist();
+      const row=data.rows.slice().sort((a,b)=>b.kills.length-a.kills.length)[0];
+      feedback.replaceChildren(p(row.call+" should give "+row.expected+". "+row.why,"tip"));feedback.focus();
+    })));
+    form.onsubmit=e=>{
+      e.preventDefault();
+      const test=A.challenge(data,inputs.map(n=>n.value));
+      if(!test.used.length){feedback.replaceChildren(p("Enter a prediction for at least one call."));feedback.focus();return;}
+      record(t.kind,test.pass?"pass":"miss",confidence.value);
+      checked=true;helped=true;
+      feedback.className="stack diagnostic"+(test.pass?"":" miss");
+      feedback.replaceChildren(h((data.targets.length-test.missed.length)+" of "+data.targets.length+" faults detected"),
+        note("Simulated against one change at a time. Incorrect expectations cannot detect a fault."));
+      test.incorrect.forEach(r=>feedback.append(p(r.call+" should give "+r.expected+". "+r.why)));
+      test.missed.forEach(b=>feedback.append(p("Survived · "+b.title+". Try a case that separates this behaviour from the rule.")));
+      if(!test.rejected)feedback.append(p("Include an invalid input and its required exception."));
+      if(test.pass)feedback.append(p("All selected outcomes are correct. Could you remove a call without losing a detection?"),nextActivity());
+      renderView();feedback.focus();
+    };
+    $("task").append(note("Use a value or exception class name. The model compares your expectations with "+data.targets.length+" different single faults."),form,feedback);
   }
   function answerCard(){
     const panel=$("task"),form=el("form",undefined,"stack"),feedback=stack();
@@ -444,7 +515,7 @@
         feedback.replaceChildren(h("Correct"),p(t.why),note(verified?"First independent success on this case.":debug?"Diagnosis recognised. Explain the fix in the repair activity.":"Practice recorded. Only a fresh, unassisted first answer counts as independent."),
           line(nextActivity(),btn("Another like this",()=>newCase("blocked"))));
       }
-      checked=true;helped=true;feedback.focus();
+      checked=true;helped=true;renderView();feedback.focus();
     };
     panel.append(form,feedback);
   }
@@ -461,14 +532,20 @@
     const criteria=details("Success criteria",p(s.outcome),list(s.rubric,"ul"));
     const status=note("");status.id="support-status";
     status.textContent=events.some(e=>e.program.split(":").slice(0,2).join(":")===f.id+":"+cfg.seed)?"Familiar example · Use New example for a fresh attempt.":cfg.support==="solo"?"Independent mode · Help is available on request.":"Hints, cases and traces count as assistance.";
-    if(t.kind==="production")reviewProduct(s);else answerCard();
+    if(t.id==="probe")suiteCard();else if(t.kind==="production")reviewProduct(s);else answerCard();
     panel.append(line(help,criteria),status);
   }
 
   const entry={read:"plan",trace:"predict",contracts:"contract",test:"test",guard:"guard",build:"complete",design:"design",refactor:"refactor",debug:"debug",integrate:"integrate"};
   function onPath(id,mode="blocked",which=entry[id]){
     $("modal").close();
-    const last=events.slice().reverse().find(e=>e.skill===id&&e.result==="pass"&&!e.helped&&e.kind!=="recognition");
+    const seenPrograms=new Set(),seenItems=new Set();
+    let last;
+    for(const e of events){
+      const caseId=e.program.split(":").slice(0,2).join(":");
+      if(e.skill===id&&e.result==="pass"&&!e.helped&&e.kind!=="recognition"&&e.confidence!=="guess"&&!seenPrograms.has(caseId)&&!seenItems.has(e.fingerprint))last=e;
+      seenPrograms.add(caseId);if(e.fingerprint)seenItems.add(e.fingerprint);
+    }
     const recent=last?.program.split(":")[0];
     let base=recent&&families.some(f=>f.id===recent)?recent:cfg.family;
     if(["design","integrate"].includes(id)&&!isProject(base))base="ledger";
@@ -478,7 +555,7 @@
     const recommendation=L.recommend(events);
     const active=skill(recommendation.skill);
     const plan=[h("Suggested next step · "+active.title),p(events.length?recommendation.reason:"Start with one worked method. Predict a result on a fresh input, then compare with a trace."),
-      btn(events.length?"Try recommended activity":"Open worked example",()=>onPath(active.id,["transfer","review"].includes(recommendation.task)?recommendation.task==="review"?"review":"near":"blocked",events.length?entry[active.id]:"orient"),"primary"),
+      btn(events.length?"Try recommended activity":"Open worked example",()=>onPath(active.id,["transfer","review"].includes(recommendation.task)?recommendation.task==="review"?"review":L.summary(events,active.id).near?"far":"near":"blocked",events.length?entry[active.id]:"orient"),"primary"),
       note("Each outcome has a practice path. You can skip ahead. A review is due after 1, 3, 7 or 14 days depending on past practice.")];
     if(progress)plan.push(p("Only a new, unaided first response can count independently. Recognition and self-reviewed work are listed separately. Transfer here measures success on a different generated case or family. It cannot establish real-world competence."));
     L.skills.forEach((s,i)=>{

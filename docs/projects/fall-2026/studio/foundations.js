@@ -10,7 +10,7 @@
   const labels = {
     boundary: "Off-by-one comparison", skip: "Skip the final item",
     reset: "Overwrite the running count", operator: "Wrong arithmetic operator",
-    argument: "Repeated argument", direction: "Reversed comparison",
+    argument: "Repeated input operand", direction: "Reversed comparison",
     route:"Wrong switch arm", fallback:"Wrong default", base: "Wrong base case", step: "Wrong recursive step", clean: "Correct implementation"
   };
   const families = [
@@ -501,7 +501,7 @@
     const files = {[file]:render(m,suspect)};
     const entry = correct[0];
     const seen = new Set(), cases = [];
-    let trace;
+    const examples = [];
     for (const [args, why] of m.scenarios) {
       const call = m.cls + "." + entry.name + "(" +
         args.map((x,i) => javaValue(entry.params[i].type,x)).join(", ") + ")";
@@ -509,12 +509,17 @@
       seen.add(call);
       const expected = execute(correct,args).out;
       const run = execute(suspect,args);
-      if (!trace && (bug === "clean" || run.out !== expected)) {
-        trace = run.trace;
-        cases.unshift({call,expected,actual:run.out,why});
-      } else cases.push({call,expected,actual:run.out,why});
+      const row = {call,expected,actual:run.out,why};
+      cases.push(row);
+      if (bug === "clean" ? expected !== "IllegalArgumentException" : run.out !== expected)
+        examples.push({row,trace:run.trace});
     }
-    check(trace, "Missing counterexample");
+    check(examples.length > 0, "Missing example");
+    // A fixed equality probe would let learners guess 'true' on every clean
+    // prediction. Keep a discriminating witness for diagnosis, vary clean calls.
+    const {row,trace} = bug === "clean" && family !== "arithmetic" ? pick(examples) : examples[0];
+    cases.splice(cases.indexOf(row),1);
+    cases.unshift(row);
     check(reference[file].split(m.completion).length === 2,"Ambiguous completion "+m.completion+" in "+reference[file]);
     const [cause,fix,hint] = m.faults[bug] || [
       "The implementation agrees with these examples. Passing a finite suite cannot prove correctness.",

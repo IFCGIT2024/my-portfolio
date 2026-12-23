@@ -60,6 +60,8 @@ for (const {id:family,bugs} of families) {
           check(p.actual === String(p.trace.at(-1).vars.result), "Missing final result " + key);
           check(p.trace.every(e => e.stack.length > 0 && e.step.length && e.vars), "Bad snapshot " + key);
           check((p.actual === p.expected) === (bug === "clean"),"Missing witness " + key);
+          check(p.cases.length === ref.cases.length && p.cases.every(c => ref.cases.some(r =>
+              r.call === c.call && r.expected === c.expected)), "Different scenario sets " + key);
           check(p.cases.some(c => c.expected === c.actual), "No control case " + key);
           check(p.cases.some(c => c.expected === "IllegalArgumentException"), "Missing guard " + key);
           const changed = src.split("\n").filter((line,i) => line !== candidate.split("\n")[i]);
@@ -76,6 +78,11 @@ for (const {id:family,bugs} of families) {
     }
   }
 }
+for (const {id:family} of families) {
+  const outputs = new Set();
+  for (let seed=0;seed<32;seed++) outputs.add(make({family,seed,bug:"clean"}).actual);
+  check(outputs.size > 1, "Predictable clean output for " + family);
+}
 for (const opts of [{family:"bad"},{bug:"typo"},{size:4},{depth:0}]) {
   let rejected = false;
   try { make(opts); } catch (error) { rejected = error instanceof TypeError; }
@@ -83,68 +90,137 @@ for (const opts of [{family:"bad"},{bug:"typo"},{size:4},{depth:0}]) {
 }
 console.log({generated,outcomes,mutants});
 
-// Nest each generated class in its own namespace. Imports are shared.
-// Compile uninstrumented Java and an independent branch probe side by side.
-const java = [`import java.util.List;
-public class Probe {
-static StringBuilder history = new StringBuilder();
-static boolean probeBranch(boolean test) {
-  history.append(test ? 'T' : 'F');
-  return test;
+if (!process.argv.includes("--model-only")) {
+  runJava();
+  checkJUnit(process.env.JUNIT_JAR);
 }
-static void equal(String expected, String actual, String where) {
-  if (!expected.equals(actual)) throw new AssertionError(where + " expected " + expected + " got " + actual);
-}`];
-let checked = 0, paths = 0, programs = 0;
-const invoke = [];
-for (const {id:family,bugs} of families) {
-  for (const seed of [1,31]) for (const depth of [1,2,3]) {
-    for (const {id:bug} of [...bugs,{id:"clean"}]) {
-      const p = make({family,seed,depth,size:depth,bug});
-      const c = p.completion, reference = p.reference[c.file], candidate = p.files[c.file];
-      const variants = [
-        [candidate,"actual"],
-        [candidate.replace(/(if|while) \((.+)\) \{/g, "$1 (probeBranch($2)) {")
-          .replace(/(case \d+|default):/g, '$1: history.append("$1");'),"path"]
-      ];
-      if (bug === "clean") variants.push(...c.alternatives.map(a => [reference.replace(c.before,a),"expected"]));
-      for (const [src,kind] of variants) {
-        const name = "Case" + programs++;
-        invoke.push(`    ${name}.run();`);
-        java.push(`  static class ${name} {`,
-          src.replace("import java.util.List;","").replace("public final class","public static final class"),
-          "    static void run() {");
-        const checkCases = kind === "path" ? p.cases.slice(0,1) : p.cases;
-        for (const row of checkCases) {
-          const where = JSON.stringify(`${name} ${family} ${bug} ${row.call}`);
-          java.push("      {",
-            "        history.setLength(0);",
-            "        String result;",
-            `        try { result = String.valueOf(${row.call}); }`,
-            '        catch (IllegalArgumentException ex) { result = "IllegalArgumentException"; }',
-            `        equal("${kind === "expected" ? row.expected : row.actual}", result, ${where});`);
-          if (kind === "path") {
-            const path = p.trace.map(({vars}) => vars.selected ||
-              (Object.hasOwn(vars,"condition") ? (vars.condition ? "T" : "F") : "")).join("");
-            java.push(`        equal("${path}", history.toString(), ${where});`);
-            paths++;
+
+function runJava() {
+  // Nest each generated class in its own namespace. Imports are shared.
+  // Compile uninstrumented Java and an independent branch probe side by side.
+  const java = [`import java.util.List;
+  public class Probe {
+  static StringBuilder history = new StringBuilder();
+  static boolean probeBranch(boolean test) {
+    history.append(test ? 'T' : 'F');
+    return test;
+  }
+  static void equal(String expected, String actual, String where) {
+    if (!expected.equals(actual)) throw new AssertionError(where + " expected " + expected + " got " + actual);
+  }`];
+  let checked = 0, paths = 0, programs = 0;
+  const invoke = [];
+  for (const {id:family,bugs} of families) {
+    for (const seed of [1,31]) for (const depth of [1,2,3]) {
+      for (const {id:bug} of [...bugs,{id:"clean"}]) {
+        const p = make({family,seed,depth,size:depth,bug});
+        const c = p.completion, reference = p.reference[c.file], candidate = p.files[c.file];
+        const variants = [
+          [candidate,"actual"],
+          [candidate.replace(/(if|while) \((.+)\) \{/g, "$1 (probeBranch($2)) {")
+            .replace(/(case \d+|default):/g, '$1: history.append("$1");'),"path"]
+        ];
+        if (bug === "clean") variants.push(...c.alternatives.map(a => [reference.replace(c.before,a),"expected"]));
+        for (const [src,kind] of variants) {
+          const name = "Case" + programs++;
+          invoke.push(`    ${name}.run();`);
+          java.push(`  static class ${name} {`,
+            src.replace("import java.util.List;","").replace("public final class","public static final class"),
+            "    static void run() {");
+          const checkCases = kind === "path" ? p.cases.slice(0,1) : p.cases;
+          for (const row of checkCases) {
+            const where = JSON.stringify(`${name} ${family} ${bug} ${row.call}`);
+            java.push("      {",
+              "        history.setLength(0);",
+              "        String result;",
+              `        try { result = String.valueOf(${row.call}); }`,
+              '        catch (IllegalArgumentException ex) { result = "IllegalArgumentException"; }',
+              `        equal("${kind === "expected" ? row.expected : row.actual}", result, ${where});`);
+            if (kind === "path") {
+              const path = p.trace.map(({vars}) => vars.selected ||
+                (Object.hasOwn(vars,"condition") ? (vars.condition ? "T" : "F") : "")).join("");
+              java.push(`        equal("${path}", history.toString(), ${where});`);
+              paths++;
+            }
+            java.push("      }");
+            checked++;
           }
-          java.push("      }");
-          checked++;
+          java.push("    }","  }");
         }
-        java.push("    }","  }");
       }
     }
   }
+  java.push("  public static void main(String[] args) {",...invoke,"  }","}");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),"studio-probes-"));
+  try {
+    fs.writeFileSync(path.join(dir,"Probe.java"),java.join("\n"));
+    const opts = {cwd:dir,timeout:90000,stdio:"inherit"};
+    execFileSync("java",["-m","jdk.compiler/com.sun.tools.javac.Main","-encoding","UTF-8","Probe.java"],opts);
+    execFileSync("java",["-cp",".","Probe"],opts);
+    console.log({programs,checked,paths});
+  } finally {
+    fs.rmSync(dir,{recursive:true,force:true});
+  }
 }
-java.push("  public static void main(String[] args) {",...invoke,"  }","}");
-const dir = fs.mkdtempSync(path.join(os.tmpdir(),"studio-probes-"));
-try {
-  fs.writeFileSync(path.join(dir,"Probe.java"),java.join("\n"));
-  const opts = {cwd:dir,timeout:90000,stdio:"inherit"};
-  execFileSync("java",["-m","jdk.compiler/com.sun.tools.javac.Main","-encoding","UTF-8","Probe.java"],opts);
-  execFileSync("java",["-cp",".","Probe"],opts);
-  console.log({programs,checked,paths});
-} finally {
-  fs.rmSync(dir,{recursive:true,force:true});
+
+function checkJUnit(jar) {
+  if (!jar) return console.log("JUnit skipped. Set JUNIT_JAR to a standalone JUnit Platform console jar.");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),"studio-junit-"));
+  try {
+    const sources = [], checks = [];
+    for (const {id:family,bugs} of families) {
+      for (const {id:bug} of [...bugs,{id:"clean"}]) {
+        const p = make({family,bug,depth:3,size:2,seed:31});
+        const pkg = "example" + checks.length;
+        fs.mkdirSync(path.join(dir,pkg));
+        for (const [name,contents] of Object.entries({...p.files,"PracticeTest.java":p.junit})) {
+          const file = path.join(pkg,name);
+          fs.writeFileSync(path.join(dir,file),`package ${pkg};\n${contents}`);
+          sources.push(file);
+        }
+        const failing = p.cases.flatMap((c,i) => c.expected === c.actual ? [] : [`"example${i+1}"`]);
+        checks.push(`verify(${pkg}.PracticeTest.class, ${p.cases.length}, Set.of(${failing.join(",")}));`);
+      }
+    }
+    fs.writeFileSync(path.join(dir,"Verify.java"),`
+      import java.util.Set;
+      import java.util.TreeSet;
+      import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
+      import org.junit.platform.engine.support.descriptor.MethodSource;
+      import org.junit.platform.launcher.core.*;
+      import org.junit.platform.launcher.listeners.*;
+      public class Verify {
+        static int tested, detected;
+        static void verify(Class<?> suite, int count, Set<String> expected) {
+          var request = LauncherDiscoveryRequestBuilder.request().selectors(selectClass(suite)).build();
+          var listener = new SummaryGeneratingListener();
+          LauncherFactory.create().execute(request,listener);
+          var result = listener.getSummary();
+          var actual = new TreeSet<String>();
+          for (var failure : result.getFailures()) {
+            var method = (MethodSource) failure.getTestIdentifier().getSource().orElseThrow();
+            actual.add(method.getMethodName());
+          }
+          if (result.getTestsFoundCount() != count || result.getContainersFailedCount() != 0 ||
+              result.getTestsSucceededCount() != count - expected.size() ||
+              result.getTestsFailedCount() != expected.size() || !actual.equals(expected)) {
+            throw new AssertionError(suite+" expected failures "+expected+", saw "+actual);
+          }
+          tested += count;
+          detected += actual.size();
+        }
+        public static void main(String[] args) {
+          ${checks.join("\n            ")}
+          System.out.println("Foundations JUnit verified "+tested+" outcomes, including "+detected+" expected failures.");
+        }
+      }`);
+    const opts = {cwd:dir,timeout:90000,stdio:"inherit"};
+    const cp = "." + path.delimiter + path.resolve(jar);
+    execFileSync("java",["-m","jdk.compiler/com.sun.tools.javac.Main","-proc:none","-encoding","UTF-8",
+      "-cp",cp,"-d",".","Verify.java",...sources],opts);
+    execFileSync("java",["-cp",cp,"Verify"],opts);
+  } finally {
+    fs.rmSync(dir,{recursive:true,force:true});
+  }
 }
+
